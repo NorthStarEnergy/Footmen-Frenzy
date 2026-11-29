@@ -48,22 +48,22 @@ function FF_LearnTip_AMu2 takes unit hero returns nothing
     local integer rank = GetUnitAbilityLevel(hero, 'AMu2')
     if rank == 0 then
         call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 1", 0)
-        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 35 to 70 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 0)
+        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 35 to 70 damage per second. Health cost rises from 12 to 24 per second and mana cost from 6 to 12. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 0)
     elseif rank == 1 then
         call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 2", 0)
-        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 50 to 100 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 0)
+        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 50 to 100 damage per second. Health cost rises from 16 to 32 per second and mana cost from 8 to 16. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 0)
     elseif rank == 2 then
         call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 3", 0)
-        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 65 to 130 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 0)
+        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 65 to 130 damage per second. Health cost rises from 20 to 40 per second and mana cost from 10 to 20. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 0)
     elseif rank == 3 then
         call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 4", 0)
-        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 80 to 160 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 0)
+        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 80 to 160 damage per second. Health cost rises from 24 to 48 per second and mana cost from 12 to 24. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 0)
     elseif rank == 4 then
         call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 5", 0)
-        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 95 to 190 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 0)
+        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 95 to 190 damage per second. Health cost rises from 28 to 56 per second and mana cost from 14 to 28. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 0)
     elseif rank >= 5 then
         call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 6", 0)
-        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 110 to 220 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 0)
+        call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 110 to 220 damage per second. Health cost rises from 32 to 64 per second and mana cost from 16 to 32. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 0)
     endif
 endfunction
 
@@ -411,50 +411,8 @@ function MU_Pay takes unit u, real cost, integer spell returns boolean
     return true
 endfunction
 
-function MU_ZeroResources takes unit u returns nothing
-    local integer i = 0
-    local integer id
-    local integer amount
-    local integer bit = 1
-    if GetHeroInt(u,false) == 0 and GetHeroInt(u,true) == 0 and BlzGetUnitMaxMana(u) == 0 then
-        return
-    endif
-    loop
-        exitwhen i == 20
-        if i < 10 then
-            set id = 'AMi0' + i
-        else
-            set id = 'AMj0' + i - 10
-        endif
-        call UnitRemoveAbility(u, id)
-        set i = i + 1
-    endloop
-    call SetHeroInt(u, 0, true)
-    set amount = GetHeroInt(u, true)
-    set i = 0
-    loop
-        exitwhen i == 20
-        if ModuloInteger(amount / bit, 2) == 1 then
-            if i < 10 then
-                set id = 'AMi0' + i
-            else
-                set id = 'AMj0' + i - 10
-            endif
-            call UnitAddAbility(u, id)
-            call BlzUnitHideAbility(u, id, true)
-        endif
-        set bit = bit * 2
-        set i = i + 1
-    endloop
-    if BlzGetUnitMaxMana(u) != 0 then
-        call BlzSetUnitMaxMana(u, 0)
-    endif
-    call SetUnitState(u, UNIT_STATE_MANA, 0.0)
-endfunction
-
 function MU_Register takes unit u returns nothing
     if GetUnitTypeId(u) == 'HMu1' and not IsUnitIllusion(u) and not HaveSavedInteger(MU_Hash, GetHandleId(u), 9) and MU_Count < 8190 then
-        call MU_ZeroResources(u)
         call BlzUnitHideAbility(u, 'AMup', true)
         set MU_Count = MU_Count + 1
         set MU_Hero[MU_Count] = u
@@ -738,11 +696,22 @@ function MC_Integral takes real age returns real
     return RMaxBJ(0.0, age) + ramp * ramp * 0.05 + RMaxBJ(0.0, age - 10.0)
 endfunction
 
-function MC_Drain takes unit u, integer rank returns real
+function MC_PayGas takes unit u, integer rank returns boolean
     local integer h = GetHandleId(u)
     local real started = LoadReal(MU_Hash, h, 24)
     local real previous = LoadReal(MU_Hash, h, 25)
-    return (8.0 + 4.0 * rank) * (MC_Integral(MC_Now() - started) - MC_Integral(previous - started))
+    local real paidThrough = MC_Now() + 0.25
+    local real healthCost = (8.0 + 4.0 * rank) * (MC_Integral(paidThrough - started) - MC_Integral(previous - started))
+    local real manaCost = 0.5 * healthCost
+    local real health = GetWidgetLife(u)
+    local real mana = GetUnitState(u, UNIT_STATE_MANA)
+    if health - healthCost <= 0.405 or mana < manaCost then
+        return false
+    endif
+    call SetWidgetLife(u, health - healthCost)
+    call SetUnitState(u, UNIT_STATE_MANA, mana - manaCost)
+    call SaveReal(MU_Hash, h, 25, paidThrough)
+    return true
 endfunction
 
 function MU_RefreshE takes unit u returns nothing
@@ -757,14 +726,10 @@ endfunction
 function MU_TickHero takes unit u returns nothing
     local integer h = GetHandleId(u)
     local integer rank
-    local real cost
     local real heal
     local real remaining
     local group targets
     local unit target
-    if GetUnitTypeId(u) != 0 and not IsUnitIllusion(u) then
-        call MU_ZeroResources(u)
-    endif
     if GetUnitTypeId(u) == 0 or IsUnitIllusion(u) then
         call MU_Clear(u)
         call FlushChildHashtable(MU_Hash, h)
@@ -801,12 +766,9 @@ function MU_TickHero takes unit u returns nothing
         if LoadBoolean(MU_Hash, h, 1) then
             set rank = GetUnitAbilityLevel(u, 'AMu2')
             call MU_GasIcon(u,rank,MC_Heat(u))
-            set cost = MC_Drain(u, rank)
-            if rank == 0 or GetWidgetLife(u) <= cost + 0.405 then
+            if rank == 0 or not MC_PayGas(u, rank) then
                 call MU_BurnOff(u)
             else
-                call SetWidgetLife(u, GetWidgetLife(u) - cost)
-                call SaveReal(MU_Hash, h, 25, MC_Now())
                 call SetUnitAbilityLevel(u, 'AMur', rank)
                 if LoadReal(MU_Hash, h, 23) <= MC_Now() then
                     call MU_GasSpawn(u, rank)
@@ -855,11 +817,13 @@ function MU_GasOrder takes nothing returns nothing
             call SaveReal(MU_Hash,h,24,MC_Now())
             call SaveReal(MU_Hash,h,25,MC_Now())
             call SaveReal(MU_Hash,h,23,MC_Now()+0.5)
-            if GetWidgetLife(u) > (8.+4.*rank)*.25+.405 then
+            if MC_PayGas(u, rank) then
                 call UnitAddAbility(u,'AMur')
                 call SetUnitAbilityLevel(u,'AMur',rank)
                 call BlzUnitHideAbility(u,'AMur',true)
                 call MU_GasSpawn(u,rank)
+            else
+                call MU_BurnOff(u)
             endif
         elseif order == OrderId("healoff") and LoadBoolean(MU_Hash,h,1) then
             call SaveBoolean(MU_Hash,h,1,false)
@@ -933,17 +897,17 @@ function MU_Init takes nothing returns nothing
     call BlzSetAbilityResearchTooltip('AMu1', "Learn Infected Cleaver [|cffffcc00Q|r] - Level 6", 5)
     call BlzSetAbilityResearchExtendedTooltip('AMu1', "Throw a cleaver 1100 units in a straight line. The first enemy hit takes a wound and triggers a 180-radius impact. Deals 280 base magic damage, increasing with distance and missing health. A hit restores health once.", 5)
     call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 35 to 70 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 0)
+    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 35 to 70 damage per second. Health cost rises from 12 to 24 per second and mana cost from 6 to 12. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 0)
     call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 50 to 100 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 1)
+    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 50 to 100 damage per second. Health cost rises from 16 to 32 per second and mana cost from 8 to 16. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 1)
     call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 65 to 130 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 2)
+    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 65 to 130 damage per second. Health cost rises from 20 to 40 per second and mana cost from 10 to 20. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 2)
     call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 80 to 160 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 3)
+    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 80 to 160 damage per second. Health cost rises from 24 to 48 per second and mana cost from 12 to 24. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 3)
     call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 95 to 190 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 4)
+    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 95 to 190 damage per second. Health cost rises from 28 to 56 per second and mana cost from 14 to 28. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 4)
     call BlzSetAbilityResearchTooltip('AMu2', "Learn Poison Gas - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to turn Poison Gas on or off. Newly released clouds deal 110 to 220 damage per second as gas warms over 10 seconds. The icon turns green, amber, then red. Gas drains health and grants spell resistance.", 5)
+    call BlzSetAbilityResearchExtendedTooltip('AMu2', "Right-click to toggle Poison Gas. Over 10 seconds, new clouds rise from 110 to 220 damage per second. Health cost rises from 32 to 64 per second and mana cost from 16 to 32. Green, amber, and red show heat. Grants spell resistance while active. Gas switches off if either resource runs low.", 5)
     call BlzSetAbilityResearchTooltip('AMu4', "Learn Undying - Level 1", 0)
     call BlzSetAbilityResearchExtendedTooltip('AMu4', "Spend 20% of current health. Transform for 15s, gaining spell immunity, regeneration, cleave, and faster attacks and movement. Lethal damage grants 10 final seconds of life.", 0)
     call BlzSetAbilityResearchTooltip('AMu4', "Learn Undying - Level 2", 1)
