@@ -1,0 +1,7 @@
+[BsgQ : Bdef]
+end = new
+ftip string = "Siege Mode"
+fnam string = "Siege Mode (Sergeant Hammer)"
+fube string = "Sieged: long range and splash damage, cannot move."
+fart string = "ReplaceableTextures\\CommandButtons\\BTNSiegeTankSiegeMode.blp"
+ftat string = ""
