@@ -1,4 +1,4 @@
-# Sergeant Hammer
+# Sergeant Hammer (WIP)
 
 RJE development hero for Warcraft III. The tank model, portrait, gun and transformation sounds, Siege Mode, and Concussive Blast come from Theo’s *Footmen Frenzy Forever* 7.09. The three additional spells are specific to this kit.
 

@@ -1,33 +1,39 @@
+[BMuh : BOae]
+end = new
+fnam string = "Undying"
+ftip string = "Undying"
+fube string = "Movement and attack speed increased."
+fart string = "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp"
+
 [BMuv : BOae]
 end = new
-fnam string = "Sadism"                  # Name (Editor Only)
-ftip string = "Sadism"                  # Tooltip
-fube string = "Mundo is regenerating health and moving faster." # Tooltip - Extended
-fart string = "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp" # Icon
+fnam string = "Sadism"
+ftip string = "Sadism"
+fube string = "Mundo is regenerating health and moving faster."
+fart string = "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp"
 
 [BMwR : Beng]
 end = new
-fnam string = "Cleaver Wound"           # Name (Editor Only)
-ftip string = "Cleaver Wound"           # Tooltip
-fube string = "Movement impaired. Speed Scroll cannot grant haste while wounded." # Tooltip - Extended
-fart string = "ReplaceableTextures\\CommandButtons\\BTNMundoCleaver.blp" # Icon
-ftat string = ""                        # Target
-feat string = ""                        # Effect
-fsat string = ""                        # Special
-fmat string = ""                        # Missile Art
-flig string = ""                        # Lightning
-ftac int = 0                            # Target Attachments
+fnam string = "Cleaver Wound"
+ftip string = "Cleaver Wound"
+fube string = "Movement impaired. Speed Scroll cannot grant haste while wounded."
+fart string = "ReplaceableTextures\\CommandButtons\\BTNMundoCleaver.blp"
+ftat string = ""
+feat string = ""
+fsat string = ""
+fmat string = ""
+flig string = ""
+ftac int = 0
 
 [BMwS : Bslo]
 end = new
-fnam string = "Cleaver Wound"           # Name (Editor Only)
-ftip string = "Cleaver Wound"           # Tooltip
-fube string = "Movement impaired. Speed Scroll cannot grant haste while wounded." # Tooltip - Extended
-fart string = "ReplaceableTextures\\CommandButtons\\BTNMundoCleaver.blp" # Icon
-ftat string = ""                        # Target
-feat string = ""                        # Effect
-fsat string = ""                        # Special
-fmat string = ""                        # Missile Art
-flig string = ""                        # Lightning
-ftac int = 0                            # Target Attachments
-
+fnam string = "Cleaver Wound"
+ftip string = "Cleaver Wound"
+fube string = "Movement impaired. Speed Scroll cannot grant haste while wounded."
+fart string = "ReplaceableTextures\\CommandButtons\\BTNMundoCleaver.blp"
+ftat string = ""
+feat string = ""
+fsat string = ""
+fmat string = ""
+flig string = ""
+ftac int = 0
