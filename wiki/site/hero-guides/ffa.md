@@ -1,6 +1,6 @@
 # FFA hero spells
 
-Installed build: FFA Foots Hero Roster.w3x. SHA256: `3e4368594d0e7e5a04ad5370099e797b9e16e9b8ec8976ab71a261fbc0907f82`.
+Installed build: FFA Foots Akama and Summons.w3x. SHA256: `d2968f47fbc5ed62c728c5612e76e53ed7821f0a6b288b4f30361642a598e644`.
 
 All three maps have the same 89 eligible normal starting heroes. Twisted Fate is archived in development. His hero, spells and debug command have been removed from these builds. These descriptions were extracted from the packed map. Summons that copy caster or army stats are described by their scaling rules. Verification is static.
 
@@ -11,34 +11,28 @@ Normal starting STR / AGI / INT: 20 / 20 / 18. Growth per level: +2.2 / +2 / +1.
 ### Shadow Step (ASHS)
 
 **Rank 1**  
-Teleports Akama to the target point up to 750 distance away. Akama can then use the Return ability for up to 3 seconds afterwards to return to his original position.  
-  
-Mana 70  •  Cooldown (s) 10  •  Cast range 1e+05
+Blink up to 900 range. Return is available for up to 5 seconds. Both landings grant vision and detect invisible units within 562.5 for 2 seconds, even if Akama moves away.  
+Mana 70  •  Cooldown 10s.
 
 **Rank 2**  
-Teleports Akama to the target point up to 850 distance away. Akama can then use the Return ability for up to 3 seconds afterwards to return to his original position.  
-  
-Mana 80  •  Cooldown (s) 9  •  Cast range 1e+05
+Blink up to 1000 range. Return is available for up to 5 seconds. Both landings grant vision and detect invisible units within 562.5 for 2 seconds, even if Akama moves away.  
+Mana 80  •  Cooldown 9s.
 
 **Rank 3**  
-Teleports Akama to the target point up to 950 distance away. Akama can then use the Return ability for up to 3 seconds afterwards to return to his original position.  
-  
-Mana 50  •  Cooldown (s) 8  •  Cast range 1e+05
+Blink up to 1100 range. Return is available for up to 5 seconds. Both landings grant vision and detect invisible units within 562.5 for 2 seconds, even if Akama moves away.  
+Mana 50  •  Cooldown 8s.
 
 **Rank 4**  
-Teleports Akama to the target point up to 1000 distance away. Akama can then use the Return ability for up to 3 seconds afterwards to return to his original position.  
-  
-Mana 40  •  Cooldown (s) 7  •  Cast range 1e+05
+Blink up to 1250 range. Return is available for up to 5 seconds. Both landings grant vision and detect invisible units within 562.5 for 2 seconds, even if Akama moves away.  
+Mana 40  •  Cooldown 7s.
 
 **Rank 5**  
-Teleports Akama to the target point up to 1100 distance away. Akama can then use the Return ability for up to 3 seconds afterwards to return to his original position.  
-  
-Mana 30  •  Cooldown (s) 6  •  Cast range 1e+05
+Blink up to 1400 range. Return is available for up to 5 seconds. Both landings grant vision and detect invisible units within 562.5 for 2 seconds, even if Akama moves away.  
+Mana 30  •  Cooldown 6s.
 
 **Rank 6**  
-Teleports Akama to the target point up to 1200 distance away. Akama can then use the Return ability for up to 3 seconds afterwards to return to his original position.  
-  
-Mana 25  •  Cooldown (s) 5  •  Cast range 1e+05
+Blink up to 1500 range. Return is available for up to 5 seconds. Both landings grant vision and detect invisible units within 562.5 for 2 seconds, even if Akama moves away.  
+Mana 25  •  Cooldown 5s.
 
 ### Shadow Strike (A0LH)
 
@@ -75,51 +69,48 @@ Mana 90  •  Cooldown (s) 8  •  Cast range 650
 ### Life Drain (ALDR)
 
 **Rank 1**  
-Drains 7 life every &lt;ALDR,DataC1,.&gt; seconds from an enemy while channeling. Lasts 5 seconds or 4 against heroes. Akama gains 20% extra healing from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.  
+Drains 7 life every 0.1 seconds from an enemy while channeling. Lasts 5 seconds or 4 against heroes. Akama gains 20% extra healing from life stolen.  
   
 Mana 75  •  Cooldown (s) 9  •  Cast range 600
 
 **Rank 2**  
-Drains 11 life every &lt;ALDR,DataC2,.&gt; seconds from an enemy while channeling. Lasts 5 seconds or 4 against heroes. Akama gains 20% extra healing from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.  
+Drains 11 life every 0.1 seconds from an enemy while channeling. Lasts 5 seconds or 4 against heroes. Akama gains 20% extra healing from life stolen.  
   
 Mana 70  •  Cooldown (s) 9  •  Cast range 650
 
 **Rank 3**  
-Drains 16 life every &lt;ALDR,DataC3,.&gt; seconds from an enemy while channeling. Lasts 5 seconds or 5 against heroes. Akama gains 20% extra healing from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.  
+Drains 16 life every 0.1 seconds from an enemy while channeling. Lasts 5 seconds or 5 against heroes. Akama gains 20% extra healing from life stolen.  
   
 Mana 65  •  Cooldown (s) 8  •  Cast range 675
 
 **Rank 4**  
-Drains 24 life every &lt;ALDR,DataC4,.&gt; seconds from an enemy while channeling. Lasts 5 seconds or 5 against heroes. Akama gains 20% extra healing from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.  
+Drains 24 life every 0.1 seconds from an enemy while channeling. Lasts 5 seconds or 5 against heroes. Akama gains 20% extra healing from life stolen.  
   
 Mana 60  •  Cooldown (s) 8  •  Cast range 700
 
 **Rank 5**  
-Drains 29 life every &lt;ALDR,DataC5,.&gt; seconds from an enemy while channeling. Lasts 5 seconds or 5 against heroes. Akama gains 20% extra healing from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.  
+Drains 29 life every 0.1 seconds from an enemy while channeling. Lasts 5 seconds or 5 against heroes. Akama gains 20% extra healing from life stolen.  
   
 Mana 55  •  Cooldown (s) 8  •  Cast range 725
 
 **Rank 6**  
-Drains 36 life every &lt;ALDR,DataC6,.&gt; seconds from an enemy while channeling. Lasts 5 seconds or 5 against heroes. Akama gains 20% extra healing from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.  
+Drains 36 life every 0.1 seconds from an enemy while channeling. Lasts 5 seconds or 5 against heroes. Akama gains 20% extra healing from life stolen.  
   
 Mana 50  •  Cooldown (s) 8  •  Cast range 750
 
-### Shadow Clone (A00Q)
+### Veil of Silence (AkSv)
 
 **Rank 1**  
-Summons a shadow clone of Akama, an uncontrollable and invulnerable unit. The clone will follow Akama and mimic his ability usage with it&#x27;s own set of skills up to level 2. Additionally, the clone will deal 10 damage to a random nearby enemy unit every second. Lasts 14 seconds.  
-  
-Mana 50  •  Cooldown (s) 180
+For 15 seconds a veil follows Akama. Enemy units and heroes within 500 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.  
+Mana 150  •  Cooldown 220s.
 
 **Rank 2**  
-Summons a shadow clone of Akama, an uncontrollable and invulnerable unit. The clone will follow Akama and mimic his ability usage with it&#x27;s own set of skills up to level 3. Additionally, the clone will deal 20 damage to a random nearby enemy unit every second. Lasts 16 seconds.  
-  
-Mana 50  •  Cooldown (s) 180
+For 15 seconds a veil follows Akama. Enemy units and heroes within 600 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.  
+Mana 150  •  Cooldown 210s.
 
 **Rank 3**  
-Summons a shadow clone of Akama, an uncontrollable and invulnerable unit. The clone will follow Akama and mimic his ability usage with it&#x27;s own set of skills up to level 6. Additionally, the clone will deal 30 damage to a random nearby enemy unit every second. Lasts 18 seconds.  
-  
-Mana 50  •  Cooldown (s) 180
+For 15 seconds a veil follows Akama. Enemy units and heroes within 700 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.  
+Mana 150  •  Cooldown 200s.
 
 ## Alchemist (N01C)
 
@@ -1170,21 +1161,15 @@ Slow Aura · Rank 6 of 6
 ### Terror Wolf (A03F)
 
 **Rank 1**  
-Transforms the hero into a powerful Wolf with chaos damage for 60 seconds with a different set of abilities:  
-Blink, Critical Strike, Feedback, Permanent Immolation, Spell Immunity  
-  
+Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 3000 HP, 15 armor and 98–113 chaos attack damage. Attack range 150, interval 1s. Abilities: Blink, Critical Strike, Feedback, Permanent Immolation, Spell Immunity.  
 Cooldown (s) 220
 
 **Rank 2**  
-Transforms the hero into a powerful Wolf with chaos damage for 60 seconds with a different set of abilities:  
-Blink, Critical Strike, Spell Immunity, Permanent Invisibility  
-  
+Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4000 HP, 20 armor and 131–132 chaos attack damage. Attack range 150, interval 0.9s. Abilities: Blink, Critical Strike, Spell Immunity, Permanent Invisibility.  
 Cooldown (s) 250
 
 **Rank 3**  
-Transforms the hero into a powerful Wolf with chaos damage for 60 seconds with a different set of abilities:  
-Blink, Critical Strike, Spell Immunity, Permanent Invisibility, Cleaving Attack  
-  
+Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 5000 HP, 25 armor and 177–183 chaos attack damage. Attack range 150, interval 0.8s. Abilities: Blink, Spell Immunity, Critical Strike, Cleaving Attack, Permanent Invisibility.  
 Cooldown (s) 280
 
 ## Archangel (H03U)
@@ -1438,46 +1423,28 @@ Normal starting STR / AGI / INT: 19 / 18 / 20. Growth per level: +2 / +1.6 / +2.
 ### Recruit (A0AF)
 
 **Rank 1**  
-Summons 2 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 70  •  Cooldown (s) 10  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 2 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 70  •  Cooldown (s) 10  •  Cast range 800
 
 **Rank 2**  
-Summons 3 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 60  •  Cooldown (s) 10  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 3 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 60  •  Cooldown (s) 10  •  Cast range 800
 
 **Rank 3**  
-Summons 4 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 50  •  Cooldown (s) 9  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 3 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 50  •  Cooldown (s) 9  •  Cast range 800
 
 **Rank 4**  
-Summons 4 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 40  •  Cooldown (s) 8  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 3 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 40  •  Cooldown (s) 8  •  Cast range 800
 
 **Rank 5**  
-Summons 5 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 30  •  Cooldown (s) 8  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 4 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 30  •  Cooldown (s) 8  •  Cast range 800
 
 **Rank 6**  
-Summons 5 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 20  •  Cooldown (s) 7  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 4 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 20  •  Cooldown (s) 7  •  Cast range 800
 
 ### Tower Defense (A0IH)
 
@@ -1606,21 +1573,15 @@ Mana 50  •  Cooldown (s) 12
 ### Raise Morale (A0HB)
 
 **Rank 1**  
-Creates an immobile Standard that lasts for 45 seconds.  
-The Standard has Morale Aura, which increases the armor of friendly units within 900 range by 3.  
-  
+Plants a stationary standard for 60 seconds with 750 HP and 5 armor. Morale Aura gives +3 armor within 900. Its other auras grant +10% movement speed, +15% attack speed, +15% attack damage and +2 HP regeneration per second within 900.  
 Mana 150  •  Cooldown (s) 180  •  Cast range 350
 
 **Rank 2**  
-Creates an immobile Standard that lasts for 45 seconds.  
-The Standard has Morale Aura, which increases the armor of friendly units within 1000 range by 5.  
-  
+Plants a stationary standard for 60 seconds with 1000 HP and 10 armor. Morale Aura gives +5 armor within 1000. Its other auras grant +15% movement speed, +25% attack speed, +25% attack damage and +3 HP regeneration per second within 1000.  
 Mana 150  •  Cooldown (s) 180  •  Cast range 350
 
 **Rank 3**  
-Creates an immobile Standard that lasts for 45 seconds.  
-The Standard has Morale Aura, which increases the armor of friendly units within 1200 range by 7.  
-  
+Plants a stationary standard for 60 seconds with 1500 HP and 15 armor. Morale Aura gives +7 armor within 1200. Its other auras grant +20% movement speed, +35% attack speed, +35% attack damage and +4 HP regeneration per second within 1100.  
 Mana 150  •  Cooldown (s) 180  •  Cast range 350
 
 ## Architect (N05M)
@@ -1628,46 +1589,28 @@ Mana 150  •  Cooldown (s) 180  •  Cast range 350
 ### Recruit (A0AF)
 
 **Rank 1**  
-Summons 2 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 70  •  Cooldown (s) 10  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 2 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 70  •  Cooldown (s) 10  •  Cast range 800
 
 **Rank 2**  
-Summons 3 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 60  •  Cooldown (s) 10  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 3 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 60  •  Cooldown (s) 10  •  Cast range 800
 
 **Rank 3**  
-Summons 4 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 50  •  Cooldown (s) 9  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 3 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 50  •  Cooldown (s) 9  •  Cast range 800
 
 **Rank 4**  
-Summons 4 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 40  •  Cooldown (s) 8  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 3 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 40  •  Cooldown (s) 8  •  Cast range 800
 
 **Rank 5**  
-Summons 5 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 30  •  Cooldown (s) 8  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 4 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 30  •  Cooldown (s) 8  •  Cast range 800
 
 **Rank 6**  
-Summons 5 copies of a unit. Cannot be used on creeps.   
-Lasts 80 seconds.  
-  
-Mana 20  •  Cooldown (s) 7  •  Cast range 800  
-Recruits that use army stats take their HP, armor and base damage from the troop values for that base.
+Recruits 4 copies of a living army troop for 60 seconds. They start at full HP. HP, armor and weapon damage use the troop table and the caster&#x27;s applicable upgrades. Attack dice, attack cooldown and gold bounty use the troop&#x27;s army settings.  
+Mana 20  •  Cooldown (s) 7  •  Cast range 800
 
 ### Tower Defense (A0IH)
 
@@ -1796,21 +1739,15 @@ Mana 50  •  Cooldown (s) 12
 ### Raise Morale (A0HB)
 
 **Rank 1**  
-Creates an immobile Standard that lasts for 45 seconds.  
-The Standard has Morale Aura, which increases the armor of friendly units within 900 range by 3.  
-  
+Plants a stationary standard for 60 seconds with 750 HP and 5 armor. Morale Aura gives +3 armor within 900. Its other auras grant +10% movement speed, +15% attack speed, +15% attack damage and +2 HP regeneration per second within 900.  
 Mana 150  •  Cooldown (s) 180  •  Cast range 350
 
 **Rank 2**  
-Creates an immobile Standard that lasts for 45 seconds.  
-The Standard has Morale Aura, which increases the armor of friendly units within 1000 range by 5.  
-  
+Plants a stationary standard for 60 seconds with 1000 HP and 10 armor. Morale Aura gives +5 armor within 1000. Its other auras grant +15% movement speed, +25% attack speed, +25% attack damage and +3 HP regeneration per second within 1000.  
 Mana 150  •  Cooldown (s) 180  •  Cast range 350
 
 **Rank 3**  
-Creates an immobile Standard that lasts for 45 seconds.  
-The Standard has Morale Aura, which increases the armor of friendly units within 1200 range by 7.  
-  
+Plants a stationary standard for 60 seconds with 1500 HP and 15 armor. Morale Aura gives +7 armor within 1200. Its other auras grant +20% movement speed, +35% attack speed, +35% attack damage and +4 HP regeneration per second within 1100.  
 Mana 150  •  Cooldown (s) 180  •  Cast range 350
 
 ## Archmage (H008)
@@ -2820,21 +2757,15 @@ Cast range 1500
 ### Storm, Earth, And Fire (ANef)
 
 **Rank 1**  
-Splits the Pandaren Brewmaster into elements, forming 3 Storm Warriors.  
-If any of the summoned units survive the full duration of 50 seconds, the Brewmaster is reborn.  
-  
+Splits into 3 Storm warriors for 50 seconds. The hero returns if a form survives. Each form has 1250 HP, 8 armor and 52–58 normal attack damage. Attack range 600, interval 1.1s. Abilities: Spell Immunity, Resistant Skin, Feedback, Sphere. Devour Magic range 1000.  
 Mana 200  •  Cooldown (s) 260
 
 **Rank 2**  
-Splits the Pandaren Brewmaster into elements, forming 3 Earth Warriors.  
-If any of the summoned units survive the full duration of 50 seconds, the Brewmaster is reborn.  
-  
+Splits into 3 Earth warriors for 50 seconds. The hero returns if a form survives. Each form has 2500 HP, 13 armor and 67–73 hero attack damage. Attack range 250, interval 1.2s. Abilities: Devour Magic, Taunt, Spell Immunity, Permanent Immolation, Pulverize,Pulverize, Resistant Skin. Devour Magic range 900.  
 Mana 200  •  Cooldown (s) 260
 
 **Rank 3**  
-Splits the Pandaren Brewmaster into elements, forming 3 Fire Warriors.  
-If any of the summoned units survive the full duration of 50 seconds, the Brewmaster is reborn.  
-  
+Splits into 3 Fire warriors for 50 seconds. The hero returns if a form survives. Each form has 3000 HP, 18 armor and 98–110 hero attack damage. Attack range 300, interval 1.1s. Abilities: Taunt, Devour Magic, Pulverize,Pulverize, Cleaving Attack, Resistant Skin, Permanent Immolation, Spell Immunity. Devour Magic range 900.  
 Mana 200  •  Cooldown (s) 260
 
 ## Brewmaster (N02F)
@@ -2956,21 +2887,15 @@ Cast range 1500
 ### Storm, Earth, And Fire (ANef)
 
 **Rank 1**  
-Splits the Pandaren Brewmaster into elements, forming 3 Storm Warriors.  
-If any of the summoned units survive the full duration of 50 seconds, the Brewmaster is reborn.  
-  
+Splits into 3 Storm warriors for 50 seconds. The hero returns if a form survives. Each form has 1250 HP, 8 armor and 52–58 normal attack damage. Attack range 600, interval 1.1s. Abilities: Spell Immunity, Resistant Skin, Feedback, Sphere. Devour Magic range 1000.  
 Mana 200  •  Cooldown (s) 260
 
 **Rank 2**  
-Splits the Pandaren Brewmaster into elements, forming 3 Earth Warriors.  
-If any of the summoned units survive the full duration of 50 seconds, the Brewmaster is reborn.  
-  
+Splits into 3 Earth warriors for 50 seconds. The hero returns if a form survives. Each form has 2500 HP, 13 armor and 67–73 hero attack damage. Attack range 250, interval 1.2s. Abilities: Devour Magic, Taunt, Spell Immunity, Permanent Immolation, Pulverize,Pulverize, Resistant Skin. Devour Magic range 900.  
 Mana 200  •  Cooldown (s) 260
 
 **Rank 3**  
-Splits the Pandaren Brewmaster into elements, forming 3 Fire Warriors.  
-If any of the summoned units survive the full duration of 50 seconds, the Brewmaster is reborn.  
-  
+Splits into 3 Fire warriors for 50 seconds. The hero returns if a form survives. Each form has 3000 HP, 18 armor and 98–110 hero attack damage. Attack range 300, interval 1.1s. Abilities: Taunt, Devour Magic, Pulverize,Pulverize, Cleaving Attack, Resistant Skin, Permanent Immolation, Spell Immunity. Devour Magic range 900.  
 Mana 200  •  Cooldown (s) 260
 
 ## Brewmaster (Npbm)
@@ -3092,21 +3017,15 @@ Cast range 1500
 ### Storm, Earth, And Fire (ANef)
 
 **Rank 1**  
-Splits the Pandaren Brewmaster into elements, forming 3 Storm Warriors.  
-If any of the summoned units survive the full duration of 50 seconds, the Brewmaster is reborn.  
-  
+Splits into 3 Storm warriors for 50 seconds. The hero returns if a form survives. Each form has 1250 HP, 8 armor and 52–58 normal attack damage. Attack range 600, interval 1.1s. Abilities: Spell Immunity, Resistant Skin, Feedback, Sphere. Devour Magic range 1000.  
 Mana 200  •  Cooldown (s) 260
 
 **Rank 2**  
-Splits the Pandaren Brewmaster into elements, forming 3 Earth Warriors.  
-If any of the summoned units survive the full duration of 50 seconds, the Brewmaster is reborn.  
-  
+Splits into 3 Earth warriors for 50 seconds. The hero returns if a form survives. Each form has 2500 HP, 13 armor and 67–73 hero attack damage. Attack range 250, interval 1.2s. Abilities: Devour Magic, Taunt, Spell Immunity, Permanent Immolation, Pulverize,Pulverize, Resistant Skin. Devour Magic range 900.  
 Mana 200  •  Cooldown (s) 260
 
 **Rank 3**  
-Splits the Pandaren Brewmaster into elements, forming 3 Fire Warriors.  
-If any of the summoned units survive the full duration of 50 seconds, the Brewmaster is reborn.  
-  
+Splits into 3 Fire warriors for 50 seconds. The hero returns if a form survives. Each form has 3000 HP, 18 armor and 98–110 hero attack damage. Attack range 300, interval 1.1s. Abilities: Taunt, Devour Magic, Pulverize,Pulverize, Cleaving Attack, Resistant Skin, Permanent Immolation, Spell Immunity. Devour Magic range 900.  
 Mana 200  •  Cooldown (s) 260
 
 ## CattleBruiser (N00N)
@@ -3348,21 +3267,15 @@ Normal starting STR / AGI / INT: 17 / 20 / 16. Growth per level: +2 / +2.2 / +1.
 ### Ancestral Spirit (A0W2)
 
 **Rank 1**  
-Transforms the hero into a powerful Wolf with chaos damage for 60 seconds with a different set of abilities:  
-Pounce, Critical Strike, Permanent Immolation, Spell Immunity &amp; Vampiric Aura  
-  
+Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.  
 Mana 200  •  Cooldown (s) 290
 
 **Rank 2**  
-Transforms the hero into a powerful Wolf with chaos damage for 60 seconds with a different set of abilities:  
-Pounce, Critical Strike, Permanent Immolation, Spell Immunity &amp; Vampiric Aura  
-  
+Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.  
 Mana 225  •  Cooldown (s) 290
 
 **Rank 3**  
-Transforms the hero into a powerful Wolf with chaos damage for 60 seconds with a different set of abilities:  
-Pounce, Critical Strike, Permanent Immolation, Spell Immunity &amp; Vampiric Aura  
-  
+Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.  
 Mana 250  •  Cooldown (s) 290
 
 ### Feral Spirit (A0VA)
@@ -4089,7 +4002,8 @@ Attack 15–17 magic every 1.4s, range 600
 Lifetime 65s  
 Movement 300  
 Abilities: Death Pact, Feedback  
-Mana 100  •  Cooldown (s) 30
+Mana 100  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 1 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 2**  
 Summons reinforcements.  
@@ -4100,7 +4014,8 @@ Attack 22–26 pierce every 1.5s, range 600
 Lifetime 40s  
 Movement 300  
 Abilities: Orb of Annihilation, Death Pact  
-Mana 100  •  Cooldown (s) 30
+Mana 100  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 2 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 3**  
 Summons reinforcements.  
@@ -4111,7 +4026,8 @@ Attack 36–42 pierce every 1.4s, range 700
 Lifetime 45s  
 Movement 310  
 Abilities: Devour Magic (skeletons), Death Pact, Orb of Annihilation  
-Mana 100  •  Cooldown (s) 30
+Mana 100  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 3 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 4**  
 Summons reinforcements.  
@@ -4122,7 +4038,8 @@ Attack 45–51 pierce every 1.4s, range 750
 Lifetime 45s  
 Movement 320  
 Abilities: Devour Magic (skeletons), Death Pact, Orb of Annihilation  
-Mana 100  •  Cooldown (s) 30
+Mana 100  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 4 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 5**  
 Summons reinforcements.  
@@ -4133,7 +4050,8 @@ Attack 54–62 pierce every 1.4s, range 775
 Lifetime 45s  
 Movement 340  
 Abilities: Devour Magic (skeletons), Death Pact, Orb of Annihilation  
-Mana 125  •  Cooldown (s) 30
+Mana 125  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 5 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 6**  
 Summons reinforcements.  
@@ -4144,7 +4062,8 @@ Attack 70–78 pierce every 1.4s, range 800
 Lifetime 45s  
 Movement 350  
 Abilities: Devour Magic (skeletons), Death Pact, Orb of Annihilation, Spell Immunity  
-Mana 155  •  Cooldown (s) 30
+Mana 155  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 6 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 ### Corrupted Attack (A0I7)
 
@@ -4224,7 +4143,8 @@ Attack 21–23 normal every 1.4s, range 140
 Lifetime 60s  
 Movement 330  
 Abilities: Death Pact, Cleaving Attack, Bash  
-Mana 110  •  Cooldown (s) 31
+Mana 110  •  Cooldown (s) 31  
+After 0.5 seconds, Death Pact is set to rank 1 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 2**  
 Summons reinforcements.  
@@ -4235,7 +4155,8 @@ Attack 26–28 normal every 1.5s, range 140
 Lifetime 60s  
 Movement 340  
 Abilities: Death Pact, Cleaving Attack, Bash  
-Mana 110  •  Cooldown (s) 31
+Mana 110  •  Cooldown (s) 31  
+After 0.5 seconds, Death Pact is set to rank 2 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 3**  
 Summons reinforcements.  
@@ -4246,7 +4167,8 @@ Attack 36–38 normal every 1.4s, range 140
 Lifetime 60s  
 Movement 370  
 Abilities: Plate Armor, Death Pact, Cleaving Attack, Bash  
-Mana 120  •  Cooldown (s) 30
+Mana 120  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 3 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 4**  
 Summons reinforcements.  
@@ -4257,7 +4179,8 @@ Attack 47–57 normal every 1.4s, range 140
 Lifetime 60s  
 Movement 370  
 Abilities: Plate Armor, Death Pact, Cleaving Attack, Bash  
-Mana 130  •  Cooldown (s) 30
+Mana 130  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 4 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 5**  
 Summons reinforcements.  
@@ -4268,7 +4191,8 @@ Attack 54–64 normal every 1.3s, range 140
 Lifetime 60s  
 Movement 370  
 Abilities: Plate Armor, Death Pact, Frost Attack, Lion Skin, Cleaving Attack, Bash  
-Mana 140  •  Cooldown (s) 30
+Mana 140  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 5 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 **Rank 6**  
 Summons reinforcements.  
@@ -4279,7 +4203,8 @@ Attack 92–102 chaos every 1.2s, range 150
 Lifetime 60s  
 Movement 375  
 Abilities: Plate Armor, Death Pact, Lion Skin, Spell Immunity, Cleaving Attack, Resistant Skin, Bash  
-Mana 150  •  Cooldown (s) 30
+Mana 150  •  Cooldown (s) 30  
+After 0.5 seconds, Death Pact is set to rank 6 on this skeleton. The cast also refreshes Death Pact on units that have it within 800 of the caster, using each unit&#x27;s own stored rank.
 
 ## Dark Ranger (N05H)
 
@@ -4592,32 +4517,38 @@ Mana 125  •  Cooldown (s) 11
 **Rank 1**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 50 HP. Base gold bounty 5.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 550
+Mana 75  •  Cooldown (s) 11  •  Cast range 550  
+On placement, Thunder Clap deals 5 damage within 450. The ward&#x27;s slow aura reduces movement by 5% and attack speed by 5% within 450.
 
 **Rank 2**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 100 HP. Base gold bounty 8.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 550
+Mana 75  •  Cooldown (s) 11  •  Cast range 550  
+On placement, Thunder Clap deals 10 damage within 475. The ward&#x27;s slow aura reduces movement by 10% and attack speed by 10% within 475.
 
 **Rank 3**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 125 HP. Base gold bounty 12.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 600
+Mana 75  •  Cooldown (s) 11  •  Cast range 600  
+On placement, Thunder Clap deals 30 damage within 500. The ward&#x27;s slow aura reduces movement by 15% and attack speed by 15% within 500.
 
 **Rank 4**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 175 HP. Base gold bounty 15.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 650
+Mana 75  •  Cooldown (s) 11  •  Cast range 650  
+On placement, Thunder Clap deals 40 damage within 525. The ward&#x27;s slow aura reduces movement by 20% and attack speed by 17% within 525.
 
 **Rank 5**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 200 HP. Base gold bounty 17.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 675
+Mana 75  •  Cooldown (s) 11  •  Cast range 675  
+On placement, Thunder Clap deals 60 damage within 550. The ward&#x27;s slow aura reduces movement by 25% and attack speed by 20% within 550.
 
 **Rank 6**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 250 HP. Base gold bounty 20.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 700
+Mana 75  •  Cooldown (s) 11  •  Cast range 700  
+On placement, Thunder Clap deals 75 damage within 600. The ward&#x27;s slow aura reduces movement by 30% and attack speed by 30% within 600.
 
 ### Inferno (AUin)
 
@@ -4713,32 +4644,38 @@ Mana 125  •  Cooldown (s) 11
 **Rank 1**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 50 HP. Base gold bounty 5.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 550
+Mana 75  •  Cooldown (s) 11  •  Cast range 550  
+On placement, Thunder Clap deals 5 damage within 450. The ward&#x27;s slow aura reduces movement by 5% and attack speed by 5% within 450.
 
 **Rank 2**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 100 HP. Base gold bounty 8.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 550
+Mana 75  •  Cooldown (s) 11  •  Cast range 550  
+On placement, Thunder Clap deals 10 damage within 475. The ward&#x27;s slow aura reduces movement by 10% and attack speed by 10% within 475.
 
 **Rank 3**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 125 HP. Base gold bounty 12.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 600
+Mana 75  •  Cooldown (s) 11  •  Cast range 600  
+On placement, Thunder Clap deals 30 damage within 500. The ward&#x27;s slow aura reduces movement by 15% and attack speed by 15% within 500.
 
 **Rank 4**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 175 HP. Base gold bounty 15.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 650
+Mana 75  •  Cooldown (s) 11  •  Cast range 650  
+On placement, Thunder Clap deals 40 damage within 525. The ward&#x27;s slow aura reduces movement by 20% and attack speed by 17% within 525.
 
 **Rank 5**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 200 HP. Base gold bounty 17.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 675
+Mana 75  •  Cooldown (s) 11  •  Cast range 675  
+On placement, Thunder Clap deals 60 damage within 550. The ward&#x27;s slow aura reduces movement by 25% and attack speed by 20% within 550.
 
 **Rank 6**  
 Places an immovable ward that drains nearby enemy non-mechanical units. It lasts 8.5 seconds and has 250 HP. Base gold bounty 20.  
   
-Mana 75  •  Cooldown (s) 11  •  Cast range 700
+Mana 75  •  Cooldown (s) 11  •  Cast range 700  
+On placement, Thunder Clap deals 75 damage within 600. The ward&#x27;s slow aura reduces movement by 30% and attack speed by 30% within 600.
 
 ### Inferno (AUin)
 
@@ -6458,7 +6395,8 @@ Attack 57–69 normal every 1.5s, range 600
 Lifetime 100s  
 Movement 300  
 Abilities: Burning Oil, Breath of Fire, Spell Immunity, Change State  
-Mana 200  •  Cooldown (s) 180
+Mana 200  •  Cooldown (s) 180  
+After changing form, the owner&#x27;s converted Deathwings have Breath of Fire and Permanent Immolation set to the owner&#x27;s current Deathwing summon rank after 3 seconds.
 
 **Rank 2**  
 Summons Deathwing. After 0.5 seconds its Breath of Fire is set to rank 2 (150 initial damage).  
@@ -6469,7 +6407,8 @@ Attack 82–96 normal every 1.4s, range 700
 Lifetime 100s  
 Movement 340  
 Abilities: Burning Oil, Breath of Fire, Spell Immunity, Change State  
-Mana 225  •  Cooldown (s) 165
+Mana 225  •  Cooldown (s) 165  
+After changing form, the owner&#x27;s converted Deathwings have Breath of Fire and Permanent Immolation set to the owner&#x27;s current Deathwing summon rank after 3 seconds.
 
 **Rank 3**  
 Summons Deathwing. After 0.5 seconds its Breath of Fire is set to rank 3 (200 initial damage).  
@@ -6480,7 +6419,8 @@ Attack 106–112 normal every 1.4s, range 800
 Lifetime 100s  
 Movement 350  
 Abilities: Burning Oil, Breath of Fire, Spell Immunity, Change State  
-Mana 250  •  Cooldown (s) 155
+Mana 250  •  Cooldown (s) 155  
+After changing form, the owner&#x27;s converted Deathwings have Breath of Fire and Permanent Immolation set to the owner&#x27;s current Deathwing summon rank after 3 seconds.
 
 ### Summon Elemental Dragons (A09D)
 
@@ -6877,37 +6817,37 @@ Mana 100  •  Cooldown (s) 12  •  Cast range 900
 ### Summon Brewers (A0F2)
 
 **Rank 1**  
-Summons 2 brewers for 50 seconds. After 0.5 seconds each has 800 HP, 3 armor and 16–19 attack damage. Attack range 140. Movement 330. Base gold bounty 20.  
+Summons 2 brewers for 50 seconds. After 0.5 seconds each has 800 HP, 3 armor and 16–19 attack damage. Primary attack interval 1.3s. Attack range 140. Movement 330. Base gold bounty 20.  
 Abilities: Cleaving Attack.  
   
 Mana 75  •  Cooldown (s) 30
 
 **Rank 2**  
-Summons 2 brewers for 50 seconds. After 0.5 seconds each has 1100 HP, 5 armor and 29–32 attack damage. Attack range 140. Movement 330. Base gold bounty 25.  
+Summons 2 brewers for 50 seconds. After 0.5 seconds each has 1100 HP, 5 armor and 29–32 attack damage. Primary attack interval 1.3s. Attack range 140. Movement 330. Base gold bounty 25.  
 Abilities: Cleaving Attack.  
   
 Mana 75  •  Cooldown (s) 30
 
 **Rank 3**  
-Summons 2 brewers for 50 seconds. After 0.5 seconds each has 1700 HP, 6 armor and 45–48 attack damage. Attack range 140. Movement 330. Base gold bounty 30.  
+Summons 2 brewers for 50 seconds. After 0.5 seconds each has 1700 HP, 6 armor and 45–48 attack damage. Primary attack interval 1.3s. Attack range 140. Movement 330. Base gold bounty 30.  
 Abilities: Cleaving Attack, Permanent Immolation, Plate Armor.  
   
 Mana 75  •  Cooldown (s) 30
 
 **Rank 4**  
-Summons 2 brewers for 50 seconds. After 0.5 seconds each has 2250 HP, 9 armor and 56–59 attack damage. Attack range 140. Movement 330. Base gold bounty 40.  
+Summons 2 brewers for 50 seconds. After 0.5 seconds each has 2250 HP, 9 armor and 56–59 attack damage. Primary attack interval 1.3s. Attack range 140. Movement 330. Base gold bounty 40.  
 Abilities: Cleaving Attack, Permanent Immolation, Taunt, Plate Armor.  
   
 Mana 75  •  Cooldown (s) 30
 
 **Rank 5**  
-Summons 2 brewers for 50 seconds. After 0.5 seconds each has 2850 HP, 10 armor and 73–76 attack damage. Attack range 140. Movement 330. Base gold bounty 50.  
+Summons 2 brewers for 50 seconds. After 0.5 seconds each has 2850 HP, 10 armor and 73–76 attack damage. Primary attack interval 1.3s. Attack range 140. Movement 330. Base gold bounty 50.  
 Abilities: Cleaving Attack, Permanent Immolation, Taunt, Plate Armor.  
   
 Mana 90  •  Cooldown (s) 30
 
 **Rank 6**  
-Summons 2 brewers for 50 seconds. After 0.5 seconds each has 3250 HP, 13 armor and 106–109 attack damage. Attack range 140. Movement 330. Base gold bounty 60.  
+Summons 2 brewers for 50 seconds. After 0.5 seconds each has 3250 HP, 13 armor and 106–109 attack damage. Primary attack interval 1.3s. Attack range 140. Movement 330. Base gold bounty 60.  
 Abilities: Cleaving Attack, Permanent Immolation, Taunt, Spell Immunity, Plate Armor.  
   
 Mana 100  •  Cooldown (s) 30
@@ -14904,33 +14844,15 @@ First hit 180, Total targets 1  •  Mana 10  •  Cooldown (s) 7  •  Cast ran
 ### Tentacles (A0E0)
 
 **Rank 1**  
-Summons reinforcements.  
-  
-Tentacle  ×3  
-Each: 1200 HP, 5 armor  
-Attack 58–73 normal every 1.2s, range 750  
-Lifetime 12s  
-Abilities: Mass Entangling Roots, Hardened Skin, Slow Poison, Spell Immunity  
+Summons 3 tentacles for 12 seconds. After 0.5 seconds all of your tentacles of this type have 1000/1000 HP, 7 armor, 50–58 attack damage. Mass Entangling Roots uses rank 1. Attack range 750, interval 1.2s. Also has Hardened Skin, Slow Poison and Spell Immunity.  
 Mana 200  •  Cooldown (s) 260  •  Cast range 500
 
 **Rank 2**  
-Summons reinforcements.  
-  
-Tentacle  ×3  
-Each: 1200 HP, 5 armor  
-Attack 58–73 normal every 1.2s, range 750  
-Lifetime 14s  
-Abilities: Mass Entangling Roots, Hardened Skin, Slow Poison, Spell Immunity  
+Summons 3 tentacles for 14 seconds. After 0.5 seconds all of your tentacles of this type have 1500/1500 HP, 12 armor, 75–80 attack damage. Mass Entangling Roots uses rank 2. Attack range 750, interval 1.2s. Also has Hardened Skin, Slow Poison and Spell Immunity.  
 Mana 225  •  Cooldown (s) 260  •  Cast range 500
 
 **Rank 3**  
-Summons reinforcements.  
-  
-Tentacle  ×3  
-Each: 1200 HP, 5 armor  
-Attack 58–73 normal every 1.2s, range 750  
-Lifetime 16s  
-Abilities: Mass Entangling Roots, Hardened Skin, Slow Poison, Spell Immunity  
+Summons 3 tentacles for 16 seconds. After 0.5 seconds all of your tentacles of this type have 2000/2000 HP, 15 armor, 81–91 attack damage. Mass Entangling Roots uses rank 3. Attack range 750, interval 1.2s. Also has Hardened Skin, Slow Poison and Spell Immunity.  
 Mana 250  •  Cooldown (s) 260  •  Cast range 500
 
 ## Sea Witch (N00C)
@@ -16006,63 +15928,27 @@ Normal starting STR / AGI / INT: 19 / 15 / 19. Growth per level: +2.1 / +1.5 / +
 ### Healing Ward (A0B6)
 
 **Rank 1**  
-Summons an immovable ward that heals 1.5% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 500
 
 **Rank 2**  
-Summons an immovable ward that heals 2.8% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 500
 
 **Rank 3**  
-Summons an immovable ward that heals 5% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 550
 
 **Rank 4**  
-Summons an immovable ward that heals 6% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 600
 
 **Rank 5**  
-Summons an immovable ward that heals 6.5% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 650
 
 **Rank 6**  
-Summons an immovable ward that heals 7% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 700
 
 ### Ensnare (A0AD)
@@ -16151,63 +16037,27 @@ Waves 3, Damage per wave 250, Radius 325  •  Mana 150  •  Cooldown (s) 180  
 ### Healing Ward (A0B6)
 
 **Rank 1**  
-Summons an immovable ward that heals 1.5% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 500
 
 **Rank 2**  
-Summons an immovable ward that heals 2.8% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 500
 
 **Rank 3**  
-Summons an immovable ward that heals 5% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 550
 
 **Rank 4**  
-Summons an immovable ward that heals 6% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 600
 
 **Rank 5**  
-Summons an immovable ward that heals 6.5% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 650
 
 **Rank 6**  
-Summons an immovable ward that heals 7% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 12  •  Cast range 700
 
 ### Ensnare (A0AD)
@@ -17082,7 +16932,8 @@ Each: 500 HP, 1 armor
 Attack 23–31 pierce every 1.3s, range 600  
 Lifetime 35s  
 Movement 320  
-Mana 90  •  Cooldown (s) 25
+Mana 90  •  Cooldown (s) 25  
+These marines have no Throw Grenade ability. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 1.
 
 **Rank 2**  
 Summons reinforcements.  
@@ -17092,7 +16943,8 @@ Each: 550 HP, 1 armor
 Attack 39–47 pierce every 1.2s, range 650  
 Lifetime 45s  
 Movement 320  
-Mana 90  •  Cooldown (s) 25
+Mana 90  •  Cooldown (s) 25  
+These marines have no Throw Grenade ability. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 2.
 
 **Rank 3**  
 Summons reinforcements.  
@@ -17103,7 +16955,8 @@ Attack 50–58 pierce every 1.2s, range 700
 Lifetime 50s  
 Movement 320  
 Abilities: Throw Grenade, Berserk  
-Mana 95  •  Cooldown (s) 25
+Mana 95  •  Cooldown (s) 25  
+These marines have rank 3 Throw Grenade. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 3.
 
 **Rank 4**  
 Summons reinforcements.  
@@ -17114,7 +16967,8 @@ Attack 41–49 chaos every 1.3s, range 750
 Lifetime 50s  
 Movement 320  
 Abilities: Throw Grenade, Berserk  
-Mana 100  •  Cooldown (s) 25
+Mana 100  •  Cooldown (s) 25  
+These marines have rank 4 Throw Grenade. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 4.
 
 **Rank 5**  
 Summons reinforcements.  
@@ -17125,7 +16979,8 @@ Attack 49–57 chaos every 1.3s, range 800
 Lifetime 50s  
 Movement 330  
 Abilities: Throw Grenade, Berserk  
-Mana 110  •  Cooldown (s) 25
+Mana 110  •  Cooldown (s) 25  
+These marines have rank 5 Throw Grenade. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 5.
 
 **Rank 6**  
 Summons reinforcements.  
@@ -17136,7 +16991,8 @@ Attack 62–70 chaos every 1.2s, range 850
 Lifetime 50s  
 Movement 330  
 Abilities: Throw Grenade, Berserk  
-Mana 125  •  Cooldown (s) 25
+Mana 125  •  Cooldown (s) 25  
+These marines have rank 6 Throw Grenade. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 6.
 
 ### Summon Mauroder (A0DK)
 
@@ -17237,7 +17093,8 @@ Each: 500 HP, 1 armor
 Attack 23–31 pierce every 1.3s, range 600  
 Lifetime 35s  
 Movement 320  
-Mana 90  •  Cooldown (s) 25
+Mana 90  •  Cooldown (s) 25  
+These marines have no Throw Grenade ability. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 1.
 
 **Rank 2**  
 Summons reinforcements.  
@@ -17247,7 +17104,8 @@ Each: 550 HP, 1 armor
 Attack 39–47 pierce every 1.2s, range 650  
 Lifetime 45s  
 Movement 320  
-Mana 90  •  Cooldown (s) 25
+Mana 90  •  Cooldown (s) 25  
+These marines have no Throw Grenade ability. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 2.
 
 **Rank 3**  
 Summons reinforcements.  
@@ -17258,7 +17116,8 @@ Attack 50–58 pierce every 1.2s, range 700
 Lifetime 50s  
 Movement 320  
 Abilities: Throw Grenade, Berserk  
-Mana 95  •  Cooldown (s) 25
+Mana 95  •  Cooldown (s) 25  
+These marines have rank 3 Throw Grenade. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 3.
 
 **Rank 4**  
 Summons reinforcements.  
@@ -17269,7 +17128,8 @@ Attack 41–49 chaos every 1.3s, range 750
 Lifetime 50s  
 Movement 320  
 Abilities: Throw Grenade, Berserk  
-Mana 100  •  Cooldown (s) 25
+Mana 100  •  Cooldown (s) 25  
+These marines have rank 4 Throw Grenade. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 4.
 
 **Rank 5**  
 Summons reinforcements.  
@@ -17280,7 +17140,8 @@ Attack 49–57 chaos every 1.3s, range 800
 Lifetime 50s  
 Movement 330  
 Abilities: Throw Grenade, Berserk  
-Mana 110  •  Cooldown (s) 25
+Mana 110  •  Cooldown (s) 25  
+These marines have rank 5 Throw Grenade. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 5.
 
 **Rank 6**  
 Summons reinforcements.  
@@ -17291,7 +17152,8 @@ Attack 62–70 chaos every 1.2s, range 850
 Lifetime 50s  
 Movement 330  
 Abilities: Throw Grenade, Berserk  
-Mana 125  •  Cooldown (s) 25
+Mana 125  •  Cooldown (s) 25  
+These marines have rank 6 Throw Grenade. After 0.5 seconds, your other summons that already have Throw Grenade are also set to rank 6.
 
 ### Summon Mauroder (A0DK)
 
@@ -20042,17 +19904,20 @@ Mana 50  •  Cooldown (s) 11  •  Cast range 700
 **Rank 1**  
 Creates a duplicate for 20 seconds with 75% of the caster&#x27;s maximum HP (rounded down), the same maximum mana and armor, and full starting HP and mana. Its attack deals the caster&#x27;s base weapon damage plus 6–12 (6d2). Energy Ball and Charge use rank 1.  
   
-Mana 200  •  Cooldown (s) 240  •  Cast range 800
+Mana 200  •  Cooldown (s) 240  •  Cast range 800  
+The trigger copies the caster&#x27;s second weapon cooldown to the duplicate&#x27;s second weapon slot.
 
 **Rank 2**  
 Creates a duplicate for 25 seconds with 75% of the caster&#x27;s maximum HP (rounded down), the same maximum mana and armor, and full starting HP and mana. Its attack deals the caster&#x27;s base weapon damage plus 6–12 (6d2). Energy Ball and Charge use rank 2.  
   
-Mana 200  •  Cooldown (s) 220  •  Cast range 800
+Mana 200  •  Cooldown (s) 220  •  Cast range 800  
+The trigger copies the caster&#x27;s second weapon cooldown to the duplicate&#x27;s second weapon slot.
 
 **Rank 3**  
 Creates a duplicate for 25 seconds with 75% of the caster&#x27;s maximum HP (rounded down), the same maximum mana and armor, and full starting HP and mana. Its attack deals the caster&#x27;s base weapon damage plus 6–12 (6d2). Energy Ball and Charge use rank 3.  
   
-Mana 200  •  Cooldown (s) 200  •  Cast range 800
+Mana 200  •  Cooldown (s) 200  •  Cast range 800  
+The trigger copies the caster&#x27;s second weapon cooldown to the duplicate&#x27;s second weapon slot.
 
 ## Witch Doctor (H04Y)
 
@@ -20325,63 +20190,27 @@ Mana 110  •  Cooldown (s) 12  •  Cast range 900
 ### Healing Ward (A0M2)
 
 **Rank 1**  
-Summons an immovable ward that heals 1.5% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 15s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 15 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 11  •  Cast range 500
 
 **Rank 2**  
-Summons an immovable ward that heals 2.8% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 17s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 17 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 10  •  Cast range 500
 
 **Rank 3**  
-Summons an immovable ward that heals 5% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 20s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 20 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 9  •  Cast range 550
 
 **Rank 4**  
-Summons an immovable ward that heals 6% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 25s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 25 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 8  •  Cast range 600
 
 **Rank 5**  
-Summons an immovable ward that heals 6.5% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 30s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 30 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 7  •  Cast range 650
 
 **Rank 6**  
-Summons an immovable ward that heals 7% of nearby friendly non-mechanical units&#x27; hit points per second.   
-Lasts 15 seconds.  
-  
-Healing Ward  
-Each: 50 HP, 0 armor  
-Lifetime 35s  
-Abilities: Healing Ward Aura  
+Places a stationary ward with 50 HP and 0 armor for 35 seconds. Its aura heals friendly and neutral organic units within 500 for 1.5% of maximum HP per second.  
 Mana 75  •  Cooldown (s) 7  •  Cast range 700
 
 ### Serpent Ward (A0EN)
