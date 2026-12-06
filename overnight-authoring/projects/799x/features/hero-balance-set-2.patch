@@ -1,0 +1,433 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -3907,7 +3907,7 @@
+ Nic5.4.5 unreal = 330                   # Death Damage Half Area
+ Nic5.5.5 unreal = 380                   # Death Damage Half Area
+ Nic5.6.5 unreal = 450                   # Death Damage Half Area
+-Nic3.2.3 unreal = 150                   # Death Damage Full Area
++Nic3.2.3 unreal = 130                   # Death Damage Full Area
+ Nic1.3.1 unreal = 6                     # Bonus Damage Multiplier
+ Nic1.1.1 unreal = 1.5                   # Bonus Damage Multiplier
+ aare.1.0 unreal = 10 @0                 # Area of Effect
+@@ -3933,7 +3933,7 @@
+ ahdu.1.0 unreal = 4                     # Duration - Hero
+ Nic5.1.5 unreal = 200                   # Death Damage Half Area
+ Nic3.1.3 unreal = 100                   # Death Damage Full Area
+-Nic2.2.2 unreal = 55                    # Death Damage Full Amount
++Nic2.2.2 unreal = 50                    # Death Damage Full Amount
+ Nic4.1.4 unreal = 20                    # Death Damage Half Amount
+ atar.5.0 string = "enemy,neutral,organic,nonancient" @0 # Targets Allowed
+ atar.6.0 string = "enemy,neutral,organic,nonancient" @0 # Targets Allowed
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -1069,6 +1069,9 @@
+ ubdi int = 3                            # Gold Bounty Awarded - Number of Dice
+ ubba int = 28                           # Gold Bounty Awarded - Base
+ ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
++ua1b int = 10                           # Attack 1 - Damage Base
++ua1d int = 3                            # Attack 1 - Damage Number of Dice
++ua1s int = 8                            # Attack 1 - Damage Sides per Die
+ 
+ [nlv2]
+ end = base
+@@ -1079,6 +1082,9 @@
+ udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
+ ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
+ ua1r int = 500                          # Attack 1 - Range
++ua1b int = 19                           # Attack 1 - Damage Base
++ua1d int = 1                            # Attack 1 - Damage Number of Dice
++ua1s int = 24                           # Attack 1 - Damage Sides per Die
+ 
+ [nlv3]
+ end = base
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -1156,6 +1156,10 @@
+ unit array udg_Akama_SC_Clone
+ integer udg_Akama_CV= 0
+ integer array udg_Akama_Integer
++trigger array AkamaDrainWatch
++unit array AkamaDrainHero
++real array AkamaDrainPulse
++boolean array AkamaDrainTick
+ group udg_Akama_SC_Hero_Group= null
+ integer array udg_Akama_SC_Update
+ unit array udg_Akama_SC_Hero
+@@ -39596,6 +39600,79 @@
+     call TriggerAddAction(gg_trg_Akama_Shadow_Clone_Loop, function Trig_Akama_Shadow_Clone_Loop_Actions)
+ endfunction
+ 
++function AkamaDrainClear takes unit caster returns nothing
++    local integer i = GetUnitUserData(caster)
++    if AkamaDrainWatch[i] != null then
++        call DestroyTrigger(AkamaDrainWatch[i])
++        set AkamaDrainWatch[i] = null
++        set AkamaDrainHero[i] = null
++        set AkamaDrainTick[i] = false
++    endif
++endfunction
++
++function AkamaDrainDamage takes nothing returns nothing
++    local unit caster = GetEventDamageSource()
++    local integer i = GetUnitUserData(caster)
++    local unit target = GetTriggerUnit()
++    local unit hero = AkamaDrainHero[i]
++    local real amount = GetEventDamage()
++    local real hp
++    // Two channels can watch the same target. Only its own caster may claim this hit.
++    if GetTriggeringTrigger() == AkamaDrainWatch[i] and not BlzGetEventIsAttack() and BlzGetEventDamageType() == DAMAGE_TYPE_MAGIC and BlzGetEventAttackType() == ATTACK_TYPE_NORMAL then
++        if GetTriggerEventId() == EVENT_UNIT_DAMAGING then
++            // Match the native ALDR pulse before resistance or shields change its size.
++            set AkamaDrainTick[i] = RAbsBJ(amount - AkamaDrainPulse[i]) < 0.001 or RAbsBJ(amount - RMinBJ(AkamaDrainPulse[i], GetWidgetLife(target))) < 0.001
++        elseif AkamaDrainTick[i] then
++            set AkamaDrainTick[i] = false
++            set hp = GetWidgetLife(hero)
++            if amount > 0.0 and hp > 0.405 and hp < GetUnitState(hero, UNIT_STATE_MAX_LIFE) and IsUnitEnemy(target, GetOwningPlayer(caster)) then
++                // Pay only the extra healing here. The clone loop still forwards its native life once.
++                call SetWidgetLife(hero, RMinBJ(GetUnitState(hero, UNIT_STATE_MAX_LIFE), hp + 0.20 * RMinBJ(amount, GetWidgetLife(target))))
++            endif
++        endif
++    endif
++    set caster = null
++    set hero = null
++    set target = null
++endfunction
++
++function AkamaDrainCast takes nothing returns nothing
++    local unit caster = GetTriggerUnit()
++    local integer i = GetUnitUserData(caster)
++    local unit target = GetSpellTargetUnit()
++    local unit hero = caster
++    if GetSpellAbilityId() == 'ALDR' and i > 0 then
++        call AkamaDrainClear(caster)
++        if GetTriggerEventId() == EVENT_PLAYER_UNIT_SPELL_EFFECT and target != null and IsUnitEnemy(target, GetOwningPlayer(caster)) then
++            if GetUnitTypeId(caster) == 'hSHC' then
++                set hero = udg_Akama_SC_Hero[i]
++                if hero == null or udg_Akama_SC_Clone[GetUnitUserData(hero)] != caster then
++                    set hero = null
++                endif
++            endif
++            if GetUnitTypeId(hero) == 'E00Z' then
++                set AkamaDrainHero[i] = hero
++                set AkamaDrainPulse[i] = BlzGetAbilityRealLevelField(BlzGetUnitAbility(caster, 'ALDR'), ABILITY_RLF_HIT_POINTS_DRAINED, GetUnitAbilityLevel(caster, 'ALDR') - 1)
++                set AkamaDrainWatch[i] = CreateTrigger()
++                call TriggerRegisterUnitEvent(AkamaDrainWatch[i], target, EVENT_UNIT_DAMAGING)
++                call TriggerRegisterUnitEvent(AkamaDrainWatch[i], target, EVENT_UNIT_DAMAGED)
++                call TriggerAddAction(AkamaDrainWatch[i], function AkamaDrainDamage)
++            endif
++        endif
++    endif
++    set target = null
++    set caster = null
++    set hero = null
++endfunction
++
++function InitAkamaDrain takes nothing returns nothing
++    local trigger t = CreateTrigger()
++    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SPELL_EFFECT)
++    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SPELL_ENDCAST)
++    call TriggerAddAction(t, function AkamaDrainCast)
++    set t = null
++endfunction
++
+ function Trig_Akama_Shadow_Clone_Mimic_Start_Func014C takes nothing returns boolean
+     if ( ( GetSpellAbilityId() == 'ASHS' ) ) then
+         return true
+@@ -39613,7 +39690,7 @@
+     if ( not ( GetUnitTypeId(GetTriggerUnit()) == 'E00Z' ) ) then
+         return false
+     endif
+-    if ( not ( GetUnitTypeId(udg_Akama_SC_Clone[udg_Akama_CV]) != 0 ) ) then
++    if ( not ( GetUnitTypeId(udg_Akama_SC_Clone[GetUnitUserData(GetTriggerUnit())]) != 0 ) ) then
+         return false
+     endif
+     if ( not Trig_Akama_Shadow_Clone_Mimic_Start_Func014C() ) then
+@@ -39758,6 +39835,7 @@
+     else
+     endif
+     //                                                                                                          
++    call AkamaDrainClear(udg_Akama_SC_Clone[udg_Akama_CV])
+     call RemoveUnit(udg_Akama_SC_Clone[udg_Akama_CV])
+ endfunction
+ 
+@@ -58944,6 +59022,7 @@
+     call InitTrig_Pounce_Loop()
+     call InitTrig_Staff_of_the_River()
+     call InitTrig_Staff_of_the_River_OnHit()
++    call InitAkamaDrain()
+     call InitTrig_Akama_Shadow_Clone_Cast()
+     call InitTrig_Akama_Shadow_Clone_Loop()
+     call InitTrig_Akama_Shadow_Clone_Mimic_Start()
+diff --git a/projects/799x/src/war3map.wts b/projects/799x/src/war3map.wts
+--- a/projects/799x/src/war3map.wts
++++ b/projects/799x/src/war3map.wts
+@@ -6442,13 +6442,7 @@
+ STRING 1049
+ // Abilities: ANlm (Summon Lava Spawn), Researchubertip (Tooltip - Learn - Extended)
+ {
+-Summons Lava Spawns that last for 70 seconds. As a Lava Spawn deals damage, it consumes the flesh of its target, eventually splitting into two healthy Lava Spawns.|n
+-|cff808080Level 1 -|r |cffffff00Spawns|r <ANlm,DataA1> | |cffffff00HP:|r <nlv1,realHP> | |cffffff00DMG|r 11 - 27
+-|cff808080Level 2 -|r |cffffff00Spawns|r <ANlm,DataA2> | |cffffff00HP:|r <nlv2,realHP> | |cffffff00DMG|r 21 - 45
+-|cff808080Level 3 -|r |cffffff00Spawns|r <ANlm,DataA3> | |cffffff00HP:|r 700 | |cffffff00DMG|r 32 - 56
+-|cff808080Level 4 -|r |cffffff00Spawns|r <ANlm,DataA4> | |cffffff00HP:|r 850 | |cffffff00DMG|r 41 - 65
+-|cff808080Level 5 -|r |cffffff00Spawns|r <ANlm,DataA5> | |cffffff00HP:|r 850 | |cffffff00DMG|r 41 - 65
+-|cff808080Level 6 -|r |cffffff00Spawns|r <ANlm,DataA6> | |cffffff00HP:|r 950 | |cffffff00DMG|r 56 - 80
++Summons Lava Spawns. A spawn that lands enough attacks splits into two healthy spawns.|n|nLevel 1 - <ANlm,DataA1> spawn(s), <nlv1,realHP> HP, |cffff8979<nlv1,mindmg1> - <nlv1,maxdmg1>|r damage, <ANlm,Dur1> seconds.|nLevel 2 - <ANlm,DataA2> spawn(s), <nlv2,realHP> HP, |cffff8979<nlv2,mindmg1> - <nlv2,maxdmg1>|r damage, <ANlm,Dur2> seconds.|nLevel 3 - <ANlm,DataA3> spawn(s), <nlv3,realHP> HP, |cffff8979<nlv3,mindmg1> - <nlv3,maxdmg1>|r damage, <ANlm,Dur3> seconds.|nLevel 4 - <ANlm,DataA4> spawn(s), <n01E,realHP> HP, |cffff8979<n01E,mindmg1> - <n01E,maxdmg1>|r damage, <ANlm,Dur4> seconds.|nLevel 5 - <ANlm,DataA5> spawn(s), <n01E,realHP> HP, |cffff8979<n01E,mindmg1> - <n01E,maxdmg1>|r damage, <ANlm,Dur5> seconds.|nLevel 6 - <ANlm,DataA6> spawn(s), <n01F,realHP> HP, |cffff8979<n01F,mindmg1> - <n01F,maxdmg1>|r damage, <ANlm,Dur6> seconds.
+ }
+ 
+ STRING 1050
+@@ -6466,7 +6460,7 @@
+ STRING 1052
+ // Abilities: ANlm (Summon Lava Spawn), Ubertip (Tooltip - Normal - Extended)
+ {
+-Summons <ANlm,DataA2> Lava Spawns. As a Lava Spawn deals damage, it consumes the flesh of its target, thereby fueling its fires and eventually splitting into two healthy Lava Spawns.|n|nHas <nlv2,realHP> hit points and deals <nlv2,mindmg1> - <nlv2,maxdmg1> damage.|nLasts 70 seconds.
++Summons <ANlm,DataA2> Lava Spawns for <ANlm,Dur2> seconds. Each has <nlv2,realHP> hit points and deals |cffff8979<nlv2,mindmg1> - <nlv2,maxdmg1>|r damage. A spawn that lands enough attacks splits into two healthy spawns.
+ }
+ 
+ STRING 1053
+@@ -6478,7 +6472,7 @@
+ STRING 1054
+ // Abilities: ANlm (Summon Lava Spawn), Ubertip (Tooltip - Normal - Extended)
+ {
+-Summons a Lava Spawn. As a Lava Spawn deals damage, it consumes the flesh of its target, thereby fueling its fires and eventually splitting into two healthy Lava Spawns.|n|nHas <nlv1,realHP> hit points and deals <nlv1,mindmg1> - <nlv1,maxdmg1> damage.|nLasts 70 seconds.
++Summons <ANlm,DataA1> Lava Spawn for <ANlm,Dur1> seconds. Each has <nlv1,realHP> hit points and deals |cffff8979<nlv1,mindmg1> - <nlv1,maxdmg1>|r damage. A spawn that lands enough attacks splits into two healthy spawns.
+ }
+ 
+ STRING 1055
+@@ -8019,7 +8013,7 @@
+ STRING 1293
+ // Abilities: ANlm (Summon Lava Spawn), Ubertip (Tooltip - Normal - Extended)
+ {
+-Summons <ANlm,DataA3> Lava Spawns. As a Lava Spawn deals damage, it consumes the flesh of its target, thereby fueling its fires and eventually splitting into two healthy Lava Spawns.|n|nHas <nlv3,realHP> hit points and deals <nlv3,mindmg1> - <nlv3,maxdmg1> damage.|nLasts 70 seconds.
++Summons <ANlm,DataA3> Lava Spawns for <ANlm,Dur3> seconds. Each has <nlv3,realHP> hit points and deals |cffff8979<nlv3,mindmg1> - <nlv3,maxdmg1>|r damage. A spawn that lands enough attacks splits into two healthy spawns.
+ }
+ 
+ STRING 1294
+@@ -8505,19 +8499,19 @@
+ STRING 1374
+ // Abilities: ANlm (Summon Lava Spawn), Ubertip (Tooltip - Normal - Extended)
+ {
+-Summons <ANlm,DataA4> Lava Spawns. As a Lava Spawn deals damage, it consumes the flesh of its target, thereby fueling its fires and eventually splitting into two healthy Lava Spawns.|n|nHas <n01E,realHP> hit points and deals <n01E,mindmg1> - <n01E,maxdmg1> damage.|nLasts 70 seconds.
++Summons <ANlm,DataA4> Lava Spawns for <ANlm,Dur4> seconds. Each has <n01E,realHP> hit points and deals |cffff8979<n01E,mindmg1> - <n01E,maxdmg1>|r damage. A spawn that lands enough attacks splits into two healthy spawns.
+ }
+ 
+ STRING 1375
+ // Abilities: ANlm (Summon Lava Spawn), Ubertip (Tooltip - Normal - Extended)
+ {
+-Summons <ANlm,DataA5> Lava Spawns. As a Lava Spawn deals damage, it consumes the flesh of its target, thereby fueling its fires and eventually splitting into two healthy Lava Spawns.|n|nHas <n01E,realHP> hit points and deals <n01E,mindmg1> - <n01E,maxdmg1> damage.|nLasts 70 seconds.
++Summons <ANlm,DataA5> Lava Spawns for <ANlm,Dur5> seconds. Each has <n01E,realHP> hit points and deals |cffff8979<n01E,mindmg1> - <n01E,maxdmg1>|r damage. A spawn that lands enough attacks splits into two healthy spawns.
+ }
+ 
+ STRING 1376
+ // Abilities: ANlm (Summon Lava Spawn), Ubertip (Tooltip - Normal - Extended)
+ {
+-Summons <ANlm,DataA6> Lava Spawns. As a Lava Spawn deals damage, it consumes the flesh of its target, thereby fueling its fires and eventually splitting into two healthy Lava Spawns.|n|nHas <n01F,realHP> hit points and deals <n01F,mindmg1> - <n01F,maxdmg1> damage.|nLasts 70 seconds.
++Summons <ANlm,DataA6> Lava Spawns for <ANlm,Dur6> seconds. Each has <n01F,realHP> hit points and deals |cffff8979<n01F,mindmg1> - <n01F,maxdmg1>|r damage. A spawn that lands enough attacks splits into two healthy spawns.
+ }
+ 
+ STRING 1377
+@@ -75451,13 +75445,13 @@
+ STRING 12099
+ // Abilities: ALDR (Life Drain), Ubertip (Tooltip - Normal - Extended)
+ {
+-Steals 80 life per second from an enemy unit while channeling for up to 8 (5) seconds. Akama's |cff808080Shadow Clone|r will transfer it's stolen life to Akama.
++Drains |cffff8979<ALDR,DataA1>|r life every <ALDR,DataC1,.> seconds from an enemy while channeling. Lasts <ALDR,Dur1> seconds or <ALDR,HeroDur1> against heroes. Akama gains |cff86e99d20% extra healing|r from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.
+ }
+ 
+ STRING 12100
+ // Abilities: ALDR (Life Drain), Ubertip (Tooltip - Normal - Extended)
+ {
+-Steals 130 life per second from an enemy unit while channeling for up to 8 (5) seconds. Akama's |cff808080Shadow Clone|r will transfer it's stolen life to Akama.
++Drains |cffff8979<ALDR,DataA2>|r life every <ALDR,DataC2,.> seconds from an enemy while channeling. Lasts <ALDR,Dur2> seconds or <ALDR,HeroDur2> against heroes. Akama gains |cff86e99d20% extra healing|r from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.
+ }
+ 
+ STRING 12101
+@@ -76447,7 +76441,7 @@
+ STRING 12261
+ // Abilities: ALDR (Life Drain), Researchubertip (Tooltip - Learn - Extended)
+ {
+-Steals life per second from an enemy unit while channeling for up to 8 seconds. Duration is slightly less against heroes. Akama's |cff808080Shadow Clone|r will transfer it's stolen life to Akama.|n|n|cff808080Level 1 - |r|cffffff00Life Drained|r 80/s|n|cff808080Level 2 - |r|cffffff00Life Drained|r 150/s|n|cff808080Level 3 - |r|cffffff00Life Drained|r 190/s|n|cff808080Level 4 - |r|cffffff00Life Drained|r 240/s|n|cff808080Level 5 - |r|cffffff00Life Drained|r 320/s|n|cff808080Level 6 - |r|cffffff00Life Drained|r 370/s
++Channels on an enemy to steal life every 0.1 seconds. Akama gains |cff86e99d20% extra healing|r from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.|n|nLevel 1 - |cffff8979<ALDR,DataA1>|r life per tick.|nLevel 2 - |cffff8979<ALDR,DataA2>|r life per tick.|nLevel 3 - |cffff8979<ALDR,DataA3>|r life per tick.|nLevel 4 - |cffff8979<ALDR,DataA4>|r life per tick.|nLevel 5 - |cffff8979<ALDR,DataA5>|r life per tick.|nLevel 6 - |cffff8979<ALDR,DataA6>|r life per tick.
+ }
+ 
+ STRING 12262
+@@ -80177,20 +80171,13 @@
+ STRING 12815
+ // Abilities: ANic (Incinerate), Researchubertip (Tooltip - Learn - Extended)
+ {
+-Adds bonus damage to the hero's attacks each time the hero attacks the same target. If an enemy dies within 4 seconds of being attacked, they explode and deal damage to nearby enemies.
+-
+-|cff808080Level 1 -|r |cffffff00Bonus|r 1.5x | |cffffff00AoE DMG|r 25 | |cffffff00AoE|r 90/180
+-|cff808080Level 2 -|r |cffffff00Bonus|r 2.0x | |cffffff00AoE DMG|r 45 | |cffffff00AoE|r 150/230
+-|cff808080Level 3 -|r |cffffff00Bonus|r 6.0x | |cffffff00AoE DMG|r 125 | |cffffff00AoE|r 200/280
+-|cff808080Level 4 -|r |cffffff00Bonus|r 9.0x | |cffffff00AoE DMG|r 200 | |cffffff00AoE|r 250/330
+-|cff808080Level 5 -|r |cffffff00Bonus|r 12.0x | |cffffff00AoE DMG|r 275 | |cffffff00AoE|r 300/380
+-|cff808080Level 6 -|r |cffffff00Bonus|r 20.0x | |cffffff00AoE DMG|r 350 | |cffffff00AoE|r 400/480
++Repeated attacks on the same target add damage. Enemies that die under Incinerate explode.|n|nLevel 1 - |cffff8979<ANic,DataA1,.>|r per hit. |cffff8979<ANic,DataB1>|r in <ANic,DataC1> radius, |cffff8979<ANic,DataD1>|r out to <ANic,DataE1>.|nLevel 2 - |cffff8979<ANic,DataA2,.>|r per hit. |cffff8979<ANic,DataB2>|r in <ANic,DataC2> radius, |cffff8979<ANic,DataD2>|r out to <ANic,DataE2>.|nLevel 3 - |cffff8979<ANic,DataA3,.>|r per hit. |cffff8979<ANic,DataB3>|r in <ANic,DataC3> radius, |cffff8979<ANic,DataD3>|r out to <ANic,DataE3>.|nLevel 4 - |cffff8979<ANic,DataA4,.>|r per hit. |cffff8979<ANic,DataB4>|r in <ANic,DataC4> radius, |cffff8979<ANic,DataD4>|r out to <ANic,DataE4>.|nLevel 5 - |cffff8979<ANic,DataA5,.>|r per hit. |cffff8979<ANic,DataB5>|r in <ANic,DataC5> radius, |cffff8979<ANic,DataD5>|r out to <ANic,DataE5>.|nLevel 6 - |cffff8979<ANic,DataA6,.>|r per hit. |cffff8979<ANic,DataB6>|r in <ANic,DataC6> radius, |cffff8979<ANic,DataD6>|r out to <ANic,DataE6>.
+ }
+ 
+ STRING 12816
+ // Abilities: ANic (Incinerate), Ubertip (Tooltip - Normal - Extended)
+ {
+-Adds <ANic,DataA2> damage to the hero's attacks for each time the hero attacked the same target. If an enemy dies within 4 seconds of being attacked, they explode and deal <ANic,DataB2> damage to other nearby targets.
++Each successive attack on the same target adds |cffff8979<ANic,DataA2,.>|r damage. If the target dies under Incinerate, the explosion deals |cffff8979<ANic,DataB2>|r damage within <ANic,DataC2> radius and |cffff8979<ANic,DataD2>|r out to <ANic,DataE2>.
+ }
+ 
+ STRING 12817
+@@ -80202,7 +80189,7 @@
+ STRING 12818
+ // Abilities: ANic (Incinerate), Ubertip (Tooltip - Normal - Extended)
+ {
+-Adds <ANic,DataA1> damage to the hero's attacks for each time the hero attacked the same target. If an enemy dies within 4 seconds of being attacked, they explode and deal <ANic,DataB1> damage to other nearby targets.
++Each successive attack on the same target adds |cffff8979<ANic,DataA1,.>|r damage. If the target dies under Incinerate, the explosion deals |cffff8979<ANic,DataB1>|r damage within <ANic,DataC1> radius and |cffff8979<ANic,DataD1>|r out to <ANic,DataE1>.
+ }
+ 
+ STRING 12819
+@@ -84985,13 +84972,13 @@
+ STRING 13561
+ // Abilities: ALDR (Life Drain), Ubertip (Tooltip - Normal - Extended)
+ {
+-Steals 250 life per second from an enemy unit while channeling for up to 8 (6) seconds. Akama's |cff808080Shadow Clone|r will transfer it's stolen life to Akama.
++Drains |cffff8979<ALDR,DataA4>|r life every <ALDR,DataC4,.> seconds from an enemy while channeling. Lasts <ALDR,Dur4> seconds or <ALDR,HeroDur4> against heroes. Akama gains |cff86e99d20% extra healing|r from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.
+ }
+ 
+ STRING 13562
+ // Abilities: ALDR (Life Drain), Ubertip (Tooltip - Normal - Extended)
+ {
+-Steals 350 life per second from an enemy unit while channeling for up to 8 (6) seconds. Akama's |cff808080Shadow Clone|r will transfer it's stolen life to Akama.
++Drains |cffff8979<ALDR,DataA5>|r life every <ALDR,DataC5,.> seconds from an enemy while channeling. Lasts <ALDR,Dur5> seconds or <ALDR,HeroDur5> against heroes. Akama gains |cff86e99d20% extra healing|r from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.
+ }
+ 
+ STRING 13563
+@@ -87278,7 +87265,7 @@
+ STRING 13919
+ // Abilities: ALDR (Life Drain), Ubertip (Tooltip - Normal - Extended)
+ {
+-Steals 380 life per second from an enemy unit while channeling for up to 8 (6) seconds. Akama's |cff808080Shadow Clone|r will transfer it's stolen life to Akama.
++Drains |cffff8979<ALDR,DataA6>|r life every <ALDR,DataC6,.> seconds from an enemy while channeling. Lasts <ALDR,Dur6> seconds or <ALDR,HeroDur6> against heroes. Akama gains |cff86e99d20% extra healing|r from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.
+ }
+ 
+ STRING 13920
+@@ -87290,7 +87277,7 @@
+ STRING 13921
+ // Abilities: ALDR (Life Drain), Ubertip (Tooltip - Normal - Extended)
+ {
+-Steals 200 life per second from an enemy unit while channeling for up to 8 (6) seconds. Akama's |cff808080Shadow Clone|r will transfer it's stolen life to Akama.
++Drains |cffff8979<ALDR,DataA3>|r life every <ALDR,DataC3,.> seconds from an enemy while channeling. Lasts <ALDR,Dur3> seconds or <ALDR,HeroDur3> against heroes. Akama gains |cff86e99d20% extra healing|r from life stolen. His Shadow Clone sends its stolen life and the same bonus to Akama once.
+ }
+ 
+ STRING 13922
+diff --git a/shared/duplicates-baseline.json b/shared/duplicates-baseline.json
+--- a/shared/duplicates-baseline.json
++++ b/shared/duplicates-baseline.json
+@@ -1,4 +1,4 @@
+ {
+-  "copied": 2139,
+-  "in_all": 2139
++  "copied": 2137,
++  "in_all": 2137
+ }
+diff --git a/tests/simulation/scenarios/799x_akama_drain.lua b/tests/simulation/scenarios/799x_akama_drain.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_akama_drain.lua
+@@ -0,0 +1,78 @@
++-- Native inputs are supplied here. The built map registers the watches and handles the damage events.
++T.lobby()
++T.boot()
++-- Supply an empty table for the unrelated global Refuse Death listener in this fixture.
++DK_Hash = DK_Hash or InitHashtable()
++T.unitType("E00Z", {life=500})
++local hero, clone, other = T.unit(1,"E00Z"), T.unit(1,"hSHC"), T.unit(2,"E00Z")
++local enemy, second, ally = T.unit(4,"hfoo"), T.unit(4,"hfoo"), T.unit(1,"hfoo")
++SetUnitUserData(hero, 7101)
++SetUnitUserData(clone, 7102)
++SetUnitUserData(other, 7103)
++udg_Akama_SC_Clone[7101], udg_Akama_SC_Hero[7102] = clone, hero
++local function channel(c,t,ev)
++    local u,s,v,e,f = GetTriggerUnit,GetSpellAbilityId,GetSpellTargetUnit,GetTriggerEventId,BlzGetAbilityRealLevelField
++    GetTriggerUnit,GetSpellAbilityId,GetSpellTargetUnit,GetTriggerEventId = function() return c end,function() return FourCC("ALDR") end,function() return t end,function() return ev or EVENT_PLAYER_UNIT_SPELL_EFFECT end
++    BlzGetAbilityRealLevelField = function() return 7 end
++    AkamaDrainCast()
++    GetTriggerUnit,GetSpellAbilityId,GetSpellTargetUnit,GetTriggerEventId,BlzGetAbilityRealLevelField = u,s,v,e,f
++end
++local kind, attack = DAMAGE_TYPE_MAGIC, false
++BlzGetEventIsAttack = function() return attack end
++BlzGetEventAttackType = function() return ATTACK_TYPE_NORMAL end
++BlzGetEventDamageType = function() return kind end
++local function hp(u, expected, msg) T.ok(math.abs(GetWidgetLife(u)-expected) < 0.00001, msg) end
++T.check("Akama and clone each earn one bonus, even on the same target", function()
++    SetWidgetLife(hero,100)
++    SetWidgetLife(clone,1)
++    channel(hero,enemy)
++    channel(clone,enemy)
++    T.damage(hero,enemy,7)
++    hp(hero,101.4,"hero bonus")
++    T.damage(clone,enemy,7)
++    hp(hero,102.8,"exactly one clone bonus")
++    hp(clone,1,"no bonus in the clone transfer pool")
++    -- Model the native receipt, then run the existing clone transfer twice.
++    SetWidgetLife(clone,8)
++    udg_Akama_SC_Duration[7101], udg_Akama_SC_Update[7101] = 15,10
++    local en,order=GetEnumUnit,GetUnitCurrentOrder
++    GetEnumUnit,GetUnitCurrentOrder=function() return hero end,function() return String2OrderIdBJ("drain") end
++    Trig_Akama_Shadow_Clone_Loop_Func001A()
++    Trig_Akama_Shadow_Clone_Loop_Func001A()
++    GetEnumUnit,GetUnitCurrentOrder=en,order
++    hp(hero,109.8,"native clone transfer counted once")
++    hp(clone,1,"native transfer pool emptied")
++end)
++T.check("Life Drain ignores other hits, allied transfers and interrupted channels",function()
++    SetWidgetLife(hero,100)
++    T.damage(other,enemy,7)
++    T.damage(hero,second,7)
++    T.damage(hero,enemy,20)
++    kind=DAMAGE_TYPE_SHADOW_STRIKE
++    T.damage(hero,enemy,7)
++    kind,attack=DAMAGE_TYPE_MAGIC,true
++    T.damage(hero,enemy,7)
++    attack=false
++    channel(hero,nil,EVENT_PLAYER_UNIT_SPELL_ENDCAST)
++    T.damage(hero,enemy,7)
++    channel(hero,ally)
++    T.damage(hero,ally,7)
++    hp(hero,100,"no unrelated healing")
++end)
++T.check("Life Drain uses final damage, remaining target life and the owning hero's health cap",function()
++    channel(other,second)
++    SetWidgetLife(other,100)
++    local shield=CreateTrigger()
++    TriggerRegisterUnitEvent(shield,second,EVENT_UNIT_DAMAGING)
++    TriggerAddAction(shield,function() BlzSetEventDamage(2.5) end)
++    T.damage(other,second,7)
++    hp(other,100.5,"shield reduced healing")
++    DestroyTrigger(shield)
++    SetWidgetLife(second,3)
++    T.damage(other,second,7)
++    hp(other,101.1,"overkill capped")
++    SetWidgetLife(other,499.8)
++    T.damage(other,second,7)
++    hp(other,500,"no over-heal")
++    hp(hero,100,"other Akama owns its own bonus")
++end)
+diff --git a/tests/test_799x_firelord.py b/tests/test_799x_firelord.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_799x_firelord.py
+@@ -0,0 +1,13 @@
++import unittest
++from tests.test_799x_hero_balance import cells
++
++class FirelordEarlyRanks(unittest.TestCase):
++    def test_incinerate_rank_two(self):
++        spell = cells("war3map.w3a.txt")["ANic"]
++        self.assertEqual([spell[key, 2] for key in ("Nic2","Nic3","Nic4","Nic5")], [50,130,40,230])
++
++    def test_lava_spawn_attack(self):
++        units = cells("war3map.w3u.txt")
++        for code, bounds in (("nlv1", (13,34)), ("nlv2", (20,43))):
++            base, dice, sides = (units[code][key, 0] for key in ("ua1b","ua1d","ua1s"))
++            self.assertEqual((base+dice, base+dice*sides), bounds)

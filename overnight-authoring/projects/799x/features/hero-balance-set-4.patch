@@ -1,0 +1,619 @@
+diff --git a/projects/799x/hotkeys.csv b/projects/799x/hotkeys.csv
+--- a/projects/799x/hotkeys.csv
++++ b/projects/799x/hotkeys.csv
+@@ -2626,6 +2626,8 @@
+ A,Afra,abpx,1
+ A,Afzy,ahky,Z
+ A,Afzy,auhk,Z
++A,Agh4,ahky,X
++A,Agh4,arhk,W
+ A,Ahea,abpx,3
+ A,Ahea,ahky,V
+ A,Ahea,aubx,3
+@@ -2697,6 +2699,7 @@
+ A,Asid,abpy,2
+ A,Aslo,ahky,Z
+ A,Aslo,auhk,Z
++A,Asp4,ahky,Z
+ A,Aspl,abpx,3
+ A,Aspl,ahky,V
+ A,Aspl,aubx,3
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -19601,8 +19601,8 @@
+ Oeq2.3.2 unreal = 0 @base               # Damage per Second to Buildings
+ acdn.2.0 unreal = 300 @base             # Cooldown
+ acdn.3.0 unreal = 300 @base             # Cooldown
+-amcs.2.0 int = 200 @base                # Mana Cost
+-amcs.3.0 int = 200 @base                # Mana Cost
++amcs.2.0 int = 150 @base                # Mana Cost
++amcs.3.0 int = 150 @base                # Mana Cost
+ Oeq3.2.3 unreal = 0 @base               # Units Slowed (%)
+ Oeq3.3.3 unreal = 0 @base               # Units Slowed (%)
+ aare.1.0 unreal = 400 @base             # Area of Effect
+@@ -19640,7 +19640,7 @@
+ aeff.2.0 string = ""                    # Effects
+ aeff.3.0 string = ""                    # Effects
+ aeff.4.0 string = ""                    # Effects
+-amcs.1.0 int = 200                      # Mana Cost
++amcs.1.0 int = 150                      # Mana Cost
+ amcs.4.0 int = 65                       # Mana Cost
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+@@ -19768,12 +19768,12 @@
+ acdn.6.0 unreal = 12                    # Cooldown
+ Ucs3.2.3 unreal = 1150                  # Distance
+ Ucs3.1.3 unreal = 700                   # Distance
+-amcs.6.0 int = 100                      # Mana Cost
+-amcs.5.0 int = 100                      # Mana Cost
+-amcs.4.0 int = 100                      # Mana Cost
+-amcs.3.0 int = 100                      # Mana Cost
+-amcs.1.0 int = 100                      # Mana Cost
+-amcs.2.0 int = 100                      # Mana Cost
++amcs.6.0 int = 75                       # Mana Cost
++amcs.5.0 int = 75                       # Mana Cost
++amcs.4.0 int = 75                       # Mana Cost
++amcs.3.0 int = 75                       # Mana Cost
++amcs.1.0 int = 75                       # Mana Cost
++amcs.2.0 int = 75                       # Mana Cost
+ atar.5.0 string = "ground,air,organic"  # Targets Allowed
+ atar.6.0 string = "ground,air,organic"  # Targets Allowed
+ aare.5.0 unreal = 100                   # Area of Effect
+@@ -20021,12 +20021,12 @@
+ adur.4.0 unreal = 75                    # Duration - Normal
+ adur.5.0 unreal = 85                    # Duration - Normal
+ adur.6.0 unreal = 95                    # Duration - Normal
+-amcs.1.0 int = 75                       # Mana Cost
+-amcs.2.0 int = 75                       # Mana Cost
+-amcs.3.0 int = 75                       # Mana Cost
+-amcs.4.0 int = 75                       # Mana Cost
+-amcs.5.0 int = 75                       # Mana Cost
+-amcs.6.0 int = 75                       # Mana Cost
++amcs.1.0 int = 55                       # Mana Cost
++amcs.2.0 int = 55                       # Mana Cost
++amcs.3.0 int = 55                       # Mana Cost
++amcs.4.0 int = 55                       # Mana Cost
++amcs.5.0 int = 55                       # Mana Cost
++amcs.6.0 int = 55                       # Mana Cost
+ atar.2.0 string = "air,allies,friend,ground,self" # Targets Allowed
+ atar.3.0 string = "air,allies,friend,ground,self" # Targets Allowed
+ atar.4.0 string = "air,allies,friend,ground,self" # Targets Allowed
+@@ -31868,8 +31868,8 @@
+ aare.5.0 unreal = 170                   # Area of Effect
+ aran.5.0 unreal = 800                   # Cast Range
+ aran.6.0 unreal = 800                   # Cast Range
+-amcs.6.0 int = 100                      # Mana Cost
+-amcs.5.0 int = 100                      # Mana Cost
++amcs.6.0 int = 50                       # Mana Cost
++amcs.5.0 int = 50                       # Mana Cost
+ aare.2.0 unreal = 150                   # Area of Effect
+ aare.3.0 unreal = 160                   # Area of Effect
+ aare.4.0 unreal = 165                   # Area of Effect
+@@ -31879,10 +31879,10 @@
+ aran.2.0 unreal = 750                   # Cast Range
+ aran.3.0 unreal = 800                   # Cast Range
+ aran.4.0 unreal = 800                   # Cast Range
+-amcs.1.0 int = 100                      # Mana Cost
+-amcs.2.0 int = 100 @0                   # Mana Cost
+-amcs.3.0 int = 100 @0                   # Mana Cost
+-amcs.4.0 int = 100 @0                   # Mana Cost
++amcs.1.0 int = 50                       # Mana Cost
++amcs.2.0 int = 50 @0                    # Mana Cost
++amcs.3.0 int = 50 @0                    # Mana Cost
++amcs.4.0 int = 50 @0                    # Mana Cost
+ aare.1.0 unreal = 140                   # Area of Effect
+ Ocl1.1.1 unreal = 80                    # Damage per Target
+ aran.1.0 unreal = 750                   # Cast Range
+@@ -34535,7 +34535,7 @@
+ 
+ [A0DT : Advm]
+ dvm5.1.5 unreal = 500 @base             # Summoned Unit Damage
+-aran.1.0 unreal = 800 @base             # Cast Range
++aran.1.0 unreal = 900 @base             # Cast Range
+ dvm2.1.2 unreal = 100                   # Mana Per Unit
+ dvm1.1.1 unreal = 60                    # Life Per Unit
+ aare.1.0 unreal = 250                   # Area of Effect
+@@ -34543,7 +34543,7 @@
+ 
+ [A0DU : Advm]
+ dvm5.1.5 unreal = 650 @base             # Summoned Unit Damage
+-aran.1.0 unreal = 800 @base             # Cast Range
++aran.1.0 unreal = 900 @base             # Cast Range
+ dvm2.1.2 unreal = 100                   # Mana Per Unit
+ dvm1.1.1 unreal = 65                    # Life Per Unit
+ aare.1.0 unreal = 275                   # Area of Effect
+@@ -47649,3 +47649,60 @@
+ abuf.5.0 string = "BNdh" @0             # Buffs
+ abuf.6.0 string = "BNdh" @0             # Buffs
+ Nsi3.5.3 unreal = 0.5 @0                # Movement Speed Modifier
++
++[Agh4 : ANht]
++end = base
++alsk.0.0 int = 3                        # Level Skip Requirement
++alev.0.0 int = 6                        # Levels
++aare.2.0 unreal = 700                   # Area of Effect
++aare.3.0 unreal = 900                   # Area of Effect
++aare.4.0 unreal = 900                   # Area of Effect
++aare.5.0 unreal = 950                   # Area of Effect
++aare.6.0 unreal = 1000                  # Area of Effect
++Roa2.5.2 int = 8                        # Defense Increase
++Roa2.6.2 int = 10                       # Defense Increase
++ahdu.6.0 unreal = 7                     # Duration - Hero
++ahdu.5.0 unreal = 7                     # Duration - Hero
++adur.6.0 unreal = 7                     # Duration - Normal
++adur.5.0 unreal = 7                     # Duration - Normal
++Roa2.1.2 int = 2                        # Defense Increase
++Roa2.2.2 int = 3                        # Defense Increase
++Roa2.3.2 int = 4                        # Defense Increase
++Roa2.4.2 int = 6                        # Defense Increase
++Roa1.2.1 unreal = 0.2                   # Damage Increase (%)
++ahdu.2.0 unreal = 7                     # Duration - Hero
++ahdu.3.0 unreal = 7                     # Duration - Hero
++ahdu.4.0 unreal = 7                     # Duration - Hero
++adur.1.0 unreal = 7                     # Duration - Normal
++adur.2.0 unreal = 7                     # Duration - Normal
++adur.3.0 unreal = 7                     # Duration - Normal
++adur.4.0 unreal = 7                     # Duration - Normal
++Roa1.3.1 unreal = 0.3                   # Damage Increase (%)
++Roa1.4.1 unreal = 0.4                   # Damage Increase (%)
++Roa1.1.1 unreal = 0.15 @0               # Damage Increase (%)
++Roa1.6.1 unreal = 0.5 @0                # Damage Increase (%)
++ahdu.1.0 unreal = 7 @0                  # Duration - Hero
++acdn.1.0 unreal = 10                    # Cooldown
++acdn.2.0 unreal = 10                    # Cooldown
++aare.1.0 unreal = 600                   # Area of Effect
++acdn.3.0 unreal = 11                    # Cooldown
++acdn.4.0 unreal = 11                    # Cooldown
++acdn.5.0 unreal = 11                    # Cooldown
++acdn.6.0 unreal = 11                    # Cooldown
++amcs.6.0 int = 100                      # Mana Cost
++amcs.5.0 int = 90                       # Mana Cost
++amcs.4.0 int = 80                       # Mana Cost
++amcs.3.0 int = 70                       # Mana Cost
++amcs.2.0 int = 60                       # Mana Cost
++amcs.1.0 int = 50                       # Mana Cost
++atar.5.0 string = "air,ground,enemy,neutral" @0 # Targets Allowed
++atar.6.0 string = "air,ground,enemy,neutral" @0 # Targets Allowed
++abuf.5.0 string = "BNht" @0             # Buffs
++abuf.6.0 string = "BNht" @0             # Buffs
++Roa1.5.1 unreal = 0.45 @0               # Damage Increase (%)
++
++[Asp4 : Advm]
++end = base
++dvm5.1.5 unreal = 450                   # Summoned Unit Damage
++aran.1.0 unreal = 1000                  # Cast Range
++dvm3.1.3 unreal = 25                    # Life Per Buff
+diff --git a/projects/799x/objects/war3map.w3t.txt b/projects/799x/objects/war3map.w3t.txt
+--- a/projects/799x/objects/war3map.w3t.txt
++++ b/projects/799x/objects/war3map.w3t.txt
+@@ -536,7 +536,7 @@
+ 
+ [I002 : ram4]
+ iabi string = "A02E,Avul,A01G"          # Abilities
+-igol int = 30000                        # Gold Cost
++igol int = 50000                        # Gold Cost
+ istr int = 0                            # Stock Replenish Interval
+ 
+ [I003 : ratf]
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -2624,7 +2624,7 @@
+ udef int = 13                           # Defense Base
+ ulev int = 7                            # Level
+ umvs int = 350                          # Speed Base
+-ua1r int = 200                          # Attack 1 - Range
++ua1r int = 250                          # Attack 1 - Range
+ umvr unreal = 0.63                      # Turn Rate
+ ucpt unreal = 0.2                       # Animation - Cast Point
+ ucbs unreal = 0.2                       # Animation - Cast Backswing
+@@ -2639,11 +2639,11 @@
+ ubba int = 100                          # Gold Bounty Awarded - Base
+ udef int = 8                            # Defense Base
+ uhpr unreal = 2                         # Hit Points Regeneration Rate
+-uabi string = "ACmi,ACrk,A02V,Advm"     # Normal
++uabi string = "ACmi,ACrk,A02V,Asp4"     # Normal
+ ua1t string = "normal"                  # Attack 1 - Attack Type
+ udty string = "hero"                    # Defense Type
+ ulev int = 5                            # Level
+-ua1r int = 550                          # Attack 1 - Range
++ua1r int = 600                          # Attack 1 - Range
+ umvs int = 330                          # Speed Base
+ umvr unreal = 0.7                       # Turn Rate
+ ucpt unreal = 0.2                       # Animation - Cast Point
+@@ -4225,7 +4225,7 @@
+ ulev int = 10                           # Level
+ ua1d int = 3                            # Attack 1 - Damage Number of Dice
+ ua1s int = 5                            # Attack 1 - Damage Sides per Die
+-ua1r int = 250                          # Attack 1 - Range
++ua1r int = 300                          # Attack 1 - Range
+ ua1g string = "ground,structure,debris,item,ward" # Attack 1 - Targets Allowed
+ ucpt unreal = 0.2                       # Animation - Cast Point
+ ucbs unreal = 0.2                       # Animation - Cast Backswing
+@@ -10322,7 +10322,7 @@
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ustp unreal = 2
+-uhab string = "A0GU,ANht,A0H8,A0GL"
++uhab string = "A0GU,Agh4,A0H8,A0GL"
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ upgr string = ""                        # Upgrades Used
+ urac string = "other"                   # Race
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17838,3 +17838,24 @@
+ abpy.0.0 int = 2                        # Button Position - Normal (Y)
+ arpx.0.0 int = 2                        # Button Position - Research (X)
+ arpy.0.0 int = 0                        # Button Position - Research (Y)
++
++[Agh4 : ANht]
++end = base
++atp1.4.0 string = "TRIGSTR_240" @0      # Tooltip - Normal
++atp1.5.0 string = "TRIGSTR_241" @0      # Tooltip - Normal
++atp1.6.0 string = "TRIGSTR_242" @0      # Tooltip - Normal
++aub1.4.0 string = "TRIGSTR_18068" @0    # Tooltip - Normal - Extended
++aub1.5.0 string = "TRIGSTR_18069" @0    # Tooltip - Normal - Extended
++aub1.6.0 string = "TRIGSTR_18070" @0    # Tooltip - Normal - Extended
++arut.0.0 string = "TRIGSTR_18071"       # Tooltip - Learn - Extended
++aub1.1.0 string = "TRIGSTR_18065"       # Tooltip - Normal - Extended
++aub1.2.0 string = "TRIGSTR_18066"       # Tooltip - Normal - Extended
++aub1.3.0 string = "TRIGSTR_18067"       # Tooltip - Normal - Extended
++ahky.0.0 string = "TRIGSTR_3717"        # Hotkey - Normal
++arhk.0.0 string = "TRIGSTR_3704"        # Hotkey - Learn
++ansf.0.0 string = "TRIGSTR_8551"        # Editor Suffix
++
++[Asp4 : Advm]
++end = base
++ahky.0.0 string = "TRIGSTR_3645"        # Hotkey - Normal
++aub1.1.0 string = "TRIGSTR_18072"       # Tooltip - Normal - Extended
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -4912,7 +4912,7 @@
+ uabs string = ""                        # Normal Skin
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNDeadProphetStaff.blp" # Icon - Game Interface
+ umdl string = "GreaterShadowWard.mdl"   # Model File
+-usca real = 0.8                         # Scaling Value
++usca real = 1                           # Scaling Value
+ upor string = ""                        # Portrait Model File
+ 
+ [E00Y : Efur]
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -47266,6 +47266,8 @@
+ endfunction
+ 
+ function Trig_HERO_Death_Wards_Actions takes nothing returns nothing
++    local unit ward
++    local effect marker
+     // SET BASE VARIABLE
+     set udg_temp_unit=GetTriggerUnit()
+     set udg_temp_player=GetOwningPlayer(udg_temp_unit)
+@@ -47288,6 +47290,8 @@
+     call CreateNUnitsAtLocFacingLocBJ(1, 'o011', udg_temp_player, udg_temp_point, udg_temp_point)
+     call PlaySoundAtPointBJ(gg_snd_PlaceAncestralGuardian, 100, udg_temp_point, 0)
+     set udg_deathward[udg_temp_playernumber]=GetLastCreatedUnit()
++    set ward = udg_deathward[udg_temp_playernumber]
++    set marker = AddSpecialEffectTarget("Abilities\\Spells\\Undead\\UnholyAura\\UnholyAura.mdl", ward, "origin")
+     call SetUnitAbilityLevelSwapped('A0IP', udg_deathward[udg_temp_playernumber], udg_abilitylevel)
+     call SetUnitAbilityLevelSwapped('A0F6', udg_deathward[udg_temp_playernumber], udg_abilitylevel)
+     call SetUnitAbilityLevelSwapped('A0F0', udg_deathward[udg_temp_playernumber], udg_abilitylevel)
+@@ -47302,6 +47306,13 @@
+     call IssueImmediateOrderBJ(udg_deathward_clap[udg_temp_playernumber], "thunderclap")
+     call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_deathward_clap[udg_temp_playernumber])
+     call RemoveLocation(udg_temp_point)
++    loop
++        exitwhen GetUnitTypeId(ward) == 0 or GetWidgetLife(ward) <= 0.405
++        call TriggerSleepAction(0.25)
++    endloop
++    call DestroyEffect(marker)
++    set marker = null
++    set ward = null
+ endfunction
+ 
+ function InitTrig_HERO_Death_Wards takes nothing returns nothing
+diff --git a/projects/799x/src/war3map.wts b/projects/799x/src/war3map.wts
+--- a/projects/799x/src/war3map.wts
++++ b/projects/799x/src/war3map.wts
+@@ -30720,7 +30720,7 @@
+ STRING 4979
+ // Abilities: A0H8 (Invisibility), Ubertip (Tooltip - Normal - Extended)
+ {
+-Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur1> (<A0H8,HeroDur1>) seconds.
++Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur1> (<A0H8,HeroDur1>) seconds.|nMana cost 55.
+ }
+ 
+ STRING 4980
+@@ -44514,7 +44514,7 @@
+ |cff808080Level 4 - |r|cffffff00DMG|r <A0GX,DataA4> | |cffffff00Range|r <A0GU,Rng4>
+ |cff808080Level 5 - |r|cffffff00DMG|r <A0GX,DataA5> | |cffffff00Range|r <A0GU,Rng5>
+ |cff808080Level 6 - |r|cffffff00DMG|r <A0GX,DataA6> | |cffffff00Range|r <A0GU,Rng6>
+-
++|nMana cost 75/75/75/75/75/75.
+ }
+ 
+ STRING 7205
+@@ -68250,28 +68250,28 @@
+ // Abilities: A0GU (Justice Hook), Ubertip (Tooltip - Normal - Extended)
+ {
+ Sends out a hook towards a target or location. If the hook grabs a target within a <A0GU,Rng1> range it will rip the target towards the hero and deal <A0GX,DataA1> damage upon return to the heros location.
+-
++|nMana cost 75.
+ }
+ 
+ STRING 10945
+ // Abilities: A0GU (Justice Hook), Ubertip (Tooltip - Normal - Extended)
+ {
+ Sends out a hook towards a target or location. If the hook grabs a target within a <A0GU,Rng2> range it will rip the target towards the hero and deal <A0GX,DataA2> damage upon return to the heros location.
+-
++|nMana cost 75.
+ }
+ 
+ STRING 10946
+ // Abilities: A0GU (Justice Hook), Ubertip (Tooltip - Normal - Extended)
+ {
+ Sends out a hook towards a target or location. If the hook grabs a target within a <A0GU,Rng3> range it will rip the target towards the hero and deal <A0GX,DataA3> damage upon return to the heros location.
+-
++|nMana cost 75.
+ }
+ 
+ STRING 10947
+ // Abilities: A0GU (Justice Hook), Ubertip (Tooltip - Normal - Extended)
+ {
+ Sends out a hook towards a target or location. If the hook grabs a target within a <A0GU,Rng4> range it will rip the target towards the hero and deal <A0GX,DataA4> damage upon return to the heros location.
+-
++|nMana cost 75.
+ }
+ 
+ STRING 10948
+@@ -68289,7 +68289,7 @@
+ STRING 10950
+ // Abilities: A0DT (Devour Magic), Ubertip (Tooltip - Normal - Extended)
+ {
+-Removes magical buffs from units in an area and deals <Advm,DataE1> damage to summoned units. For each unit affected, the caster gains <Advm,DataA1> health and <Advm,DataB1> mana.
++Removes magical buffs from units in an area and deals <A0DT,DataE1> damage to summoned units. For each unit affected, the caster gains <A0DT,DataA1> health and <A0DT,DataB1> mana.|nCast range 900.
+ }
+ 
+ STRING 10951
+@@ -68297,7 +68297,7 @@
+ {
+ The Guard constructs four prison walls around the targeted area locking up all targeted units. 
+ Locked up units lose <A0GW,DataA1,%>% of their maximum life per second.
+-|cffff0000be careful with placement! if too close to a wall or building the walls might not fully enclose the units inside!|r
++|cffff0000be careful with placement! if too close to a wall or building the walls might not fully enclose the units inside!|r|nMana cost 150.
+ }
+ 
+ STRING 10952
+@@ -68305,7 +68305,7 @@
+ {
+ The Guard constructs four prison walls around the targeted area locking up all targeted units. 
+ Locked up units lose <A0GW,DataA2,%>% of their maximum life per second.
+-|cffff0000be careful with placement! if too close to a wall or building the walls might not fully enclose the units inside!|r
++|cffff0000be careful with placement! if too close to a wall or building the walls might not fully enclose the units inside!|r|nMana cost 150.
+ }
+ 
+ STRING 10953
+@@ -68313,7 +68313,7 @@
+ {
+ The Guard constructs four prison walls around the targeted area locking up all targeted units. 
+ Locked up units lose <A0GW,DataA3,%>% of their maximum life per second.
+-|cffff0000be careful with placement! if too close to a wall or building the walls might not fully enclose the units inside!|r
++|cffff0000be careful with placement! if too close to a wall or building the walls might not fully enclose the units inside!|r|nMana cost 150.
+ }
+ 
+ STRING 10954
+@@ -68340,14 +68340,14 @@
+ // Abilities: A0GU (Justice Hook), Ubertip (Tooltip - Normal - Extended)
+ {
+ Sends out a hook towards a target or location. If the hook grabs a target within a <A0GU,Rng5> range it will rip the target towards the hero and deal <A0GX,DataA5> damage upon return to the heros location.
+-
++|nMana cost 75.
+ }
+ 
+ STRING 10959
+ // Abilities: A0GU (Justice Hook), Ubertip (Tooltip - Normal - Extended)
+ {
+ Sends out a hook towards a target or location. If the hook grabs a target within a <A0GU,Rng6> range it will rip the target towards the hero and deal <A0GX,DataA6> damage upon return to the heros location.
+-
++|nMana cost 75.
+ }
+ 
+ STRING 10960
+@@ -68870,31 +68870,31 @@
+ STRING 11044
+ // Abilities: A0H8 (Invisibility), Ubertip (Tooltip - Normal - Extended)
+ {
+-Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur2> (<A0H8,HeroDur2>) seconds.
++Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur2> (<A0H8,HeroDur2>) seconds.|nMana cost 55.
+ }
+ 
+ STRING 11045
+ // Abilities: A0H8 (Invisibility), Ubertip (Tooltip - Normal - Extended)
+ {
+-Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur3> (<A0H8,HeroDur3>) seconds.
++Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur3> (<A0H8,HeroDur3>) seconds.|nMana cost 55.
+ }
+ 
+ STRING 11046
+ // Abilities: A0H8 (Invisibility), Ubertip (Tooltip - Normal - Extended)
+ {
+-Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur4> (<A0H8,HeroDur4>) seconds.
++Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur4> (<A0H8,HeroDur4>) seconds.|nMana cost 55.
+ }
+ 
+ STRING 11047
+ // Abilities: A0H8 (Invisibility), Ubertip (Tooltip - Normal - Extended)
+ {
+-Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur5> (<A0H8,HeroDur5>) seconds.
++Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur5> (<A0H8,HeroDur5>) seconds.|nMana cost 55.
+ }
+ 
+ STRING 11048
+ // Abilities: A0H8 (Invisibility), Ubertip (Tooltip - Normal - Extended)
+ {
+-Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur6> (<A0H8,HeroDur6>) seconds.
++Makes a unit invisible. If the unit attacks, uses an ability or casts a spell, it will become visible. |nLasts <A0H8,Dur6> (<A0H8,HeroDur6>) seconds.|nMana cost 55.
+ }
+ 
+ STRING 11049
+@@ -68907,7 +68907,7 @@
+ |cff808080Level 3 -|r |cffffff00Range|r <A0H8,Rng3> | |cffffff00CD|r <A0H8,Cool3>s | |cffffff00Duration|r <A0H8,Dur1> (<A0H8,HeroDur3>)s
+ |cff808080Level 4 -|r |cffffff00Range|r <A0H8,Rng4> | |cffffff00CD|r <A0H8,Cool4>s | |cffffff00Duration|r <A0H8,Dur1> (<A0H8,HeroDur4>)s
+ |cff808080Level 5 -|r |cffffff00Range|r <A0H8,Rng5> | |cffffff00CD|r <A0H8,Cool5>s | |cffffff00Duration|r <A0H8,Dur1> (<A0H8,HeroDur5>)s
+-|cff808080Level 6 -|r |cffffff00Range|r <A0H8,Rng6> | |cffffff00CD|r <A0H8,Cool6>s | |cffffff00Duration|r <A0H8,Dur1> (<A0H8,HeroDur6>)s
++|cff808080Level 6 -|r |cffffff00Range|r <A0H8,Rng6> | |cffffff00CD|r <A0H8,Cool6>s | |cffffff00Duration|r <A0H8,Dur1> (<A0H8,HeroDur6>)s|nMana cost 55/55/55/55/55/55.
+ }
+ 
+ STRING 11050
+@@ -70100,7 +70100,7 @@
+ STRING 11245
+ // Abilities: A0DU (Devour Magic), Ubertip (Tooltip - Normal - Extended)
+ {
+-Removes magical buffs from units in an area and deals <Advm,DataE1> damage to summoned units. For each unit affected, the caster gains <Advm,DataA1> health and <Advm,DataB1> mana.
++Removes magical buffs from units in an area and deals <A0DU,DataE1> damage to summoned units. For each unit affected, the caster gains <A0DU,DataA1> health and <A0DU,DataB1> mana.|nCast range 900.
+ }
+ 
+ STRING 11246
+@@ -81685,7 +81685,7 @@
+ |cff808080Level 2 - |r |cffffff00DMG|r <A0GW,DataA2,%>% of max unit HP/s | |cffffff00Wall HP|r 500
+ |cff808080Level 3 - |r |cffffff00DMG|r <A0GW,DataA3,%>% of max unit HP/s | |cffffff00Wall HP|r 700
+ 
+-|cffff0000be careful with placement! if too close to a wall or building the walls might not fully enclose the units inside!|r
++|cffff0000be careful with placement! if too close to a wall or building the walls might not fully enclose the units inside!|r|nMana cost 150/150/150.
+ }
+ 
+ STRING 13042
+@@ -98644,19 +98644,19 @@
+ STRING 15684
+ // Abilities: A0SA (Forked Bolt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Deals 235 damage to up to 3 non-mechanical targets.
++Strikes non-mechanical targets with forked lightning. |cffff8979<A0SA,DataA4>|r damage to up to <A0SA,DataB4> targets.|nMana cost 50.
+ }
+ 
+ STRING 15685
+ // Abilities: A0SA (Forked Bolt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Deals 300 damage to up to 3 non-mechanical targets.
++Strikes non-mechanical targets with forked lightning. |cffff8979<A0SA,DataA5>|r damage to up to <A0SA,DataB5> targets.|nMana cost 50.
+ }
+ 
+ STRING 15686
+ // Abilities: A0SA (Forked Bolt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Deals 460 damage to up to 3 non-mechanical targets.
++Strikes non-mechanical targets with forked lightning. |cffff8979<A0SA,DataA6>|r damage to up to <A0SA,DataB6> targets.|nMana cost 50.
+ }
+ 
+ STRING 15687
+@@ -98668,19 +98668,19 @@
+ STRING 15688
+ // Abilities: A0SA (Forked Bolt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Deals 75 damage to up to 3 non-mechanical targets.
++Strikes non-mechanical targets with forked lightning. |cffff8979<A0SA,DataA1>|r damage to up to <A0SA,DataB1> targets.|nMana cost 50.
+ }
+ 
+ STRING 15689
+ // Abilities: A0SA (Forked Bolt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Deals 120 damage to up to 3 non-mechanical targets.
++Strikes non-mechanical targets with forked lightning. |cffff8979<A0SA,DataA2>|r damage to up to <A0SA,DataB2> targets.|nMana cost 50.
+ }
+ 
+ STRING 15690
+ // Abilities: A0SA (Forked Bolt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Deals 180 damage to up to 3 non-mechanical targets.
++Strikes non-mechanical targets with forked lightning. |cffff8979<A0SA,DataA3>|r damage to up to <A0SA,DataB3> targets.|nMana cost 50.
+ }
+ 
+ STRING 15691
+@@ -101884,7 +101884,7 @@
+ STRING 16720
+ // Abilities: A0SA (Forked Bolt), Researchubertip (Tooltip - Learn - Extended)
+ {
+-Damages a single non-mechanical target and additional nearby targets.|n|n|cff808080Level 1 -|r |cffffff00DMG|r 75 | |cffffff00Number of Targets|r 3|n|cff808080Level 2 -|r |cffffff00DMG|r 120 | |cffffff00Number of Targets|r 3|n|cff808080Level 3 -|r |cffffff00DMG|r 160 | |cffffff00Number of Targets|r 3|n|cff808080Level 4 -|r |cffffff00DMG|r 220 | |cffffff00Number of Targets|r 3|n|cff808080Level 5 -|r |cffffff00DMG|r 300 | |cffffff00Number of Targets|r 3|n|cff808080Level 6 -|r |cffffff00DMG|r 460 | |cffffff00Number of Targets|r 3
++Strikes non-mechanical targets with forked lightning. |nLevel 1 - |cffff8979<A0SA,DataA1>|r damage to up to <A0SA,DataB1> targets.|nLevel 2 - |cffff8979<A0SA,DataA2>|r damage to up to <A0SA,DataB2> targets.|nLevel 3 - |cffff8979<A0SA,DataA3>|r damage to up to <A0SA,DataB3> targets.|nLevel 4 - |cffff8979<A0SA,DataA4>|r damage to up to <A0SA,DataB4> targets.|nLevel 5 - |cffff8979<A0SA,DataA5>|r damage to up to <A0SA,DataB5> targets.|nLevel 6 - |cffff8979<A0SA,DataA6>|r damage to up to <A0SA,DataB6> targets.|nMana cost 50.
+ }
+ 
+ STRING 16721
+@@ -105708,3 +105708,51 @@
+ {
+ Inflicts a target and other nearby non-mechanical targets with Drunken Haze.|nUnits affected have reduced movement speed, and a chance to miss attacks. They will also take additional damage over time from Breath of Fire.|n|n|cff808080Level 1 - |r|cffffff00Slow|r -<AChz,DataC1,%>% | |cffffff00Miss|r <AChz,DataB1,%>% | |cffffff00AoE|r <AChz,Area1> | |cffffff00DUR|r <AChz,Dur1> (<AChz,HeroDur1>)s|n|cff808080Level 2 - |r|cffffff00Slow|r -<AChz,DataC2,%>% | |cffffff00Miss|r <AChz,DataB2,%>% | |cffffff00AoE|r <AChz,Area2> | |cffffff00DUR|r <AChz,Dur2> (<AChz,HeroDur2>)s|n|cff808080Level 3 - |r|cffffff00Slow|r -<AChz,DataC3,%>% | |cffffff00Miss|r <AChz,DataB3,%>% | |cffffff00AoE|r <AChz,Area3> | |cffffff00DUR|r <AChz,Dur3> (<AChz,HeroDur3>)s|n|cff808080Level 4 - |r|cffffff00Slow|r -<AChz,DataC4,%>% | |cffffff00Miss|r <AChz,DataB4,%>% | |cffffff00AoE|r <AChz,Area4> | |cffffff00DUR|r <AChz,Dur4> (<AChz,HeroDur4>)s|n|cff808080Level 5 - |r|cffffff00Slow|r -<AChz,DataC5,%>% | |cffffff00Miss|r <AChz,DataB5,%>% | |cffffff00AoE|r <AChz,Area5> | |cffffff00DUR|r <AChz,Dur5> (<AChz,HeroDur5>)s|n|cff808080Level 6 - |r|cffffff00Slow|r -<AChz,DataC6,%>% | |cffffff00Miss|r <AChz,DataB6,%>% | |cffffff00AoE|r <AChz,Area6> | |cffffff00DUR|r <AChz,Dur6> (<AChz,HeroDur6>)s
+ }
++
++STRING 18065
++{
++Reduces the attack damage of nearby enemies by <Agh4,DataA1,%>% and reduces their armour by <Agh4,DataB1> for <Agh4,Dur1> (<Agh4,HeroDur1>) seconds.|nMana cost 50.
++}
++
++STRING 18066
++{
++Reduces the attack damage of nearby enemies by <Agh4,DataA2,%>% and reduces their armour by <Agh4,DataB2> for <Agh4,Dur2> (<Agh4,HeroDur2>) seconds.|nMana cost 60.
++}
++
++STRING 18067
++{
++Reduces the attack damage of nearby enemies by <Agh4,DataA3,%>% and reduces their armour by <Agh4,DataB3> for <Agh4,Dur3> (<Agh4,HeroDur3>) seconds.|nMana cost 70.
++}
++
++STRING 18068
++{
++Reduces the attack damage of nearby enemies by <Agh4,DataA4,%>% and reduces their armour by <Agh4,DataB4> for <Agh4,Dur4> (<Agh4,HeroDur4>) seconds.|nMana cost 80.
++}
++
++STRING 18069
++{
++Reduces the attack damage of nearby enemies by <Agh4,DataA5,%>% and reduces their armour by <Agh4,DataB5> for <Agh4,Dur5> (<Agh4,HeroDur5>) seconds.|nMana cost 90.
++}
++
++STRING 18070
++{
++Reduces the attack damage of nearby enemies by <Agh4,DataA6,%>% and reduces their armour by <Agh4,DataB6> for <Agh4,Dur6> (<Agh4,HeroDur6>) seconds.|nMana cost 100.
++}
++
++STRING 18071
++{
++Reduces the attack damage and armor of nearby enemies for a set duration.
++Closeby enemies will also be slowed.
++
++|cff808080Level 1 -|r |cffffff00DMG|r -<Agh4,DataA1,%>% | |cffffff00Armor|r -<Agh4,DataB1> | |cffffff00DUR|r <Agh4,Dur1> (<Agh4,HeroDur1>)s | |cffffff00AoE|r <Agh4,Area1>
++|cff808080Level 2 -|r |cffffff00DMG|r -<Agh4,DataA2,%>% | |cffffff00Armor|r -<Agh4,DataB2> | |cffffff00DUR|r <Agh4,Dur2> (<Agh4,HeroDur2>)s | |cffffff00AoE|r <Agh4,Area2>
++|cff808080Level 3 -|r |cffffff00DMG|r -<Agh4,DataA3,%>% | |cffffff00Armor|r -<Agh4,DataB3> | |cffffff00DUR|r <Agh4,Dur3> (<Agh4,HeroDur3>)s | |cffffff00AoE|r <Agh4,Area3>
++|cff808080Level 4 -|r |cffffff00DMG|r -<Agh4,DataA4,%>% | |cffffff00Armor|r -<Agh4,DataB4> | |cffffff00DUR|r <Agh4,Dur4> (<Agh4,HeroDur4>)s | |cffffff00AoE|r <Agh4,Area4>
++|cff808080Level 5 -|r |cffffff00DMG|r -<Agh4,DataA5,%>% | |cffffff00Armor|r -<Agh4,DataB5> | |cffffff00DUR|r <Agh4,Dur5> (<Agh4,HeroDur5>)s | |cffffff00AoE|r <Agh4,Area5>
++|cff808080Level 6 -|r |cffffff00DMG|r -<Agh4,DataA6,%>% | |cffffff00Armor|r -<Agh4,DataB6> | |cffffff00DUR|r <Agh4,Dur6> (<Agh4,HeroDur6>)s | |cffffff00AoE|r <Agh4,Area6>|nMana cost 50/60/70/80/90/100.
++}
++
++STRING 18072
++{
++Removes magical buffs from units in an area and deals <Asp4,DataE1> damage to summoned units. For each unit affected, the caster gains <Asp4,DataA1> health and <Asp4,DataB1> mana.|nCast range 1000.
++}
+diff --git a/tests/test_799x_guard_panda.py b/tests/test_799x_guard_panda.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_799x_guard_panda.py
+@@ -0,0 +1,19 @@
++from tests.test_799x_hero_balance import cells
++from unittest import TestCase
++
++class GuardPandaShop(TestCase):
++    def test_abilities(self):
++        a=cells("war3map.w3a.txt")
++        for code, costs in {"A0GU":[75]*6,"Agh4":[50,60,70,80,90,100],"A0H8":[55]*6,"A0GL":[150]*3,"A0SA":[50]*6}.items():
++            self.assertEqual([a[code]["amcs",l] for l in range(1,len(costs)+1)],costs)
++        for code,r in (("Asp4",1000),("A0DT",900),("A0DU",900),("Advm",900)):
++            self.assertEqual(a[code]["aran",1],r)
++        self.assertEqual(cells("war3map.w3t.txt")["I002"]["igol",0],50000)
++    def test_units(self):
++        u=cells("war3map.w3u.txt")
++        for code,x in (("n00L",600),("n00J",250),("n00Y",300)):
++            self.assertEqual(u[code]["ua1r",0],x)
++        self.assertIn("Asp4",u["n00L"]["uabi",0].split(","))
++        self.assertIn("Agh4",u["E010"]["uhab",0].split(","))
++        self.assertIn("ANht",u["O010"]["uhab",0].split(","))
++        self.assertEqual(cells("war3mapSkin.w3u.txt")["o011"]["usca",0],1)

@@ -1,0 +1,12 @@
+799X Hero Balance Set 3
+
+Firelord now starts with 17 intelligence, 20 agility and 18 strength. His
+per-level gains remain 1.7 intelligence, 2.4 agility and 1.9 strength.
+The tavern tooltip shows these values.
+
+Lava Spawn rank 1 now has 700 HP, down from 800. Rank 2 now has 750 HP,
+down from 851. Their attack damage remains 13–34 and 20–43 respectively.
+Later summon ranks and Incinerate are unchanged from Set 2.
+
+Apply hero-balance-set-3.patch after the two patches listed in
+hero-balance-set-2.txt. Run ff check from the patched checkout.
