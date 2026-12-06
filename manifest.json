@@ -1,0 +1,52 @@
+[
+  {
+    "name": "war3mapImported/Marine-SC2.mdx",
+    "sha256": "a4deddab626e1d7f0d296720b73dc51141d134648dff227d67aa3802e0e8c1b1",
+    "size": 91058
+  },
+  {
+    "name": "war3mapImported/Marine-SC2_Portrait.mdx",
+    "sha256": "73c10b2788323779bb6d490b559e0bbfb483989501588d0af7de52d934dda95a",
+    "size": 45702
+  },
+  {
+    "name": "MarineNew.blp",
+    "sha256": "513f61a3bc310b0d78bc11715f8eb0a4e09bcb2ecc4b7ae00e2022d43f601884",
+    "size": 76741
+  },
+  {
+    "name": "ReplaceableTextures/CommandButtons/BTNSC2-Marine.blp",
+    "sha256": "1faf0530e868ce5f57766596f38ae728e68dfa0e7abf295f37719b28785b9ed8",
+    "size": 6300
+  },
+  {
+    "name": "ReplaceableTextures/CommandButtonsDisabled/DISBTNSC2-Marine.blp",
+    "sha256": "90e05fd83ece9cfef6300cfd850405bf3f8f8bca8e33f5a2541b2a2a1b81a7c7",
+    "size": 6300
+  },
+  {
+    "name": "war3map.imp",
+    "sha256": "e8e69fab015e305f06ec2a9bfe23fc38cf260ea7050ea7a21d43d4fe76072077",
+    "size": 67181
+  },
+  {
+    "name": "ReplaceableTextures/CommandButtons/BTNRxOriannaAttackRed.blp",
+    "sha256": "2fca226f7802d54f7caea3de8cedda80b7e3ddff02b0f0b4fc7c38cbe497bc34",
+    "size": 6641
+  },
+  {
+    "name": "ReplaceableTextures/CommandButtons/BTNRxOriannaShockwave.blp",
+    "sha256": "736fff63d0a57077e1d1733fc95049f19e6baf905b4f7913d81d598c839140ec",
+    "size": 6641
+  },
+  {
+    "name": "ReplaceableTextures/CommandButtonsDisabled/DISBTNRxOriannaAttackRed.blp",
+    "sha256": "feb1b99b31abf74c67df2bc7edac92386dc74b5c08cc2db3f0eb7cbb179e7fc7",
+    "size": 6641
+  },
+  {
+    "name": "ReplaceableTextures/CommandButtonsDisabled/DISBTNRxOriannaShockwave.blp",
+    "sha256": "650cf4b9aae783c388705a7c901266f079bb301fac5803930ba80d3311b9d76f",
+    "size": 6641
+  }
+]
