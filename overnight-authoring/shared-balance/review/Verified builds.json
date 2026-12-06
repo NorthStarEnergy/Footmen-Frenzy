@@ -1,0 +1,20 @@
+{
+  "799x": {
+    "previous": "799X RC6 Pooling.w3x",
+    "previous_sha256": "1707d4198251301f6d7c3b2b170667f39fc137daf93f0138e0c27b89d4b28c14",
+    "test": "799X Shared Balance.w3x",
+    "sha256": "022c69382f76fab97b0b809a2b07a3d1126519d61089a58e67cc23b1238489ee"
+  },
+  "solo": {
+    "previous": "Solo Foots Hero Trigger Fixes.w3x",
+    "previous_sha256": "8a6f7509f5384eaf96a27449ae7ce5acb038f40806bb9921d685a2f007dbac48",
+    "test": "Solo Foots Shared Balance.w3x",
+    "sha256": "e5db67647d84d562350ca96ed7a0ddc0f99c54e0e9a4434768ea138989108aa8"
+  },
+  "ffa": {
+    "previous": "FFA Foots Hero Trigger Fixes.w3x",
+    "previous_sha256": "7bfa52f15f9e45e30b09ffd1ff0450e26ee5f0a6622e5fa2788391a376350ff1",
+    "test": "FFA Foots Shared Balance.w3x",
+    "sha256": "f6e8c2d29dd8c63d7bfac7b16a59d61f3b2b23f2655f3e8a0ca833672116a4c2"
+  }
+}

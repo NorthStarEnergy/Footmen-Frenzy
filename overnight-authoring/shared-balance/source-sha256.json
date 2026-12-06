@@ -1,0 +1,19 @@
+{
+  "tools/stage_shared_balance.py": "28d27631685660d9e17f81a1aed64c5e71ab7b97f28e3b2db2ffd538a655635a",
+  "tools/verify_shared_balance.py": "7a9cd85937b37c1acc353badf0d8773dd7bfec0c279bb4f91ad35c7f67febc50",
+  "tools/sync_799x_editor.py": "da9e24a66378c42badcbcf02b5627e242ded3b1f9957d3b3d1c2f5657c4a63bc",
+  "tools/restore_rc6_item_text.py": "cead48a21d07ac1aaadaf3feb78c6f97fe14dfbc9ee4ef6fb5667c299f263021",
+  "tools/map_archive.py": "d1a3e25b6822f274e61c0a67b2ba4fce15fd3f96f7011f38e7125c4896275af3",
+  "tools/build_map.py": "ba341b1fa1302f09b282db8d3c79e4135cc55677687ea197c5bb80b15f38db44",
+  "tools/Install-Wc3Map.ps1": "35f34308c07d126a195675183cb17c7092d5e9975c989d52cbc7aac020be4ac3",
+  "Build-Map.ps1": "43667a49c5c3ff1cfd4c920681d1553721b6e181fe6a3c7570a1fba2321f4fce",
+  "projects/shared/hero-balance-parity/port.py": "7107e6a70f8698a0f7b70d66faf9d5cf09769b4390d86850a1dae5c8ef9bc094",
+  "projects/shared/hero-balance-parity/dependencies.json": "4c27ad715110780789857d4c978c736de8346e294b08f02aa2aa271c68aa178a",
+  "projects/shared/combat-hero-sync/heroes.py": "2c42d10417eff5d27d8bb3ff5d8ac65b3105cac19e9d57b220ed946a6271e50a",
+  "projects/shared/combat-hero-sync/objects.py": "e58733134691ec2004af56d634bc0d535456eb6605c0a33c07fb9e687c1ce81c",
+  "projects/shared/combat-hero-sync/combat.py": "70deac6ee3c0f8f77f55eec91abc5401bd2800709560beeda55218e51d609665",
+  "projects/shared/shared-balance/predecessors.json": "4fa5fd3a8366997d41edec262439dfdc4672e680bf38139ef0ea8ecbdee5b517",
+  "projects/799x/project.json": "0a92da3509914c775fdc60a00cabcf24577dd44e7fbb45c6b5f1e3f95ee75f48",
+  "projects/solo/project.json": "56bab9f9348eddfdcca8c718e2987e010c301f3176dd4b891cdc6eed33b95608",
+  "projects/ffa/project.json": "8c676ad4eac0538909b6ad41bb34fb005b686cf64c6967e97a76cda9c9d91bca"
+}

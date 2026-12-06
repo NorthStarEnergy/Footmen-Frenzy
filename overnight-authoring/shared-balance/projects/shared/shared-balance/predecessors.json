@@ -1,0 +1,14 @@
+{
+  "799x": {
+    "filename": "799X RC6 Pooling.w3x",
+    "sha256": "1707d4198251301f6d7c3b2b170667f39fc137daf93f0138e0c27b89d4b28c14"
+  },
+  "solo": {
+    "filename": "Solo Foots Hero Trigger Fixes.w3x",
+    "sha256": "8a6f7509f5384eaf96a27449ae7ce5acb038f40806bb9921d685a2f007dbac48"
+  },
+  "ffa": {
+    "filename": "FFA Foots Hero Trigger Fixes.w3x",
+    "sha256": "7bfa52f15f9e45e30b09ffd1ff0450e26ee5f0a6622e5fa2788391a376350ff1"
+  }
+}
