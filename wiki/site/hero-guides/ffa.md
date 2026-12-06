@@ -1,6 +1,6 @@
 # FFA hero spells
 
-Installed build FFA Foots Hero Tooltips.w3x. SHA256 `382f64b05252fab4c836c7be5b98615ad259907bbabf54735f651bf6516595bc`.
+Installed build FFA Foots Hero Trigger Fixes.w3x. SHA256 `7bfa52f15f9e45e30b09ffd1ff0450e26ee5f0a6622e5fa2788391a376350ff1`.
 
 [Search the 89 starting heroes and their spells](https://foots.northstarenergy.ca/hero-guides/roster). Pick stats use the normal hero setup. Rank text includes scripted tooltip overrides. Other stored forms are marked separately. Verification was static.
 
@@ -1152,22 +1152,22 @@ Avalanche  •  Carry  •  Hard<br>Craggy Exterior  •  Toss  •  Trample<br>
 ### Craggy Exterior (ACRA)
 
 **Rank 1**<br>
-Gain 4 armor. Attacks have a 20% chance to trigger retaliation for 30 damage against melee attackers or 15 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1s.
+Gain 4 armor. Attacks have a 20% chance to trigger retaliation for 30 damage against melee attackers or 15 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1s.
 
 **Rank 2**<br>
-Gain 5 armor. Attacks have a 20% chance to trigger retaliation for 60 damage against melee attackers or 30 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1s.
+Gain 5 armor. Attacks have a 20% chance to trigger retaliation for 60 damage against melee attackers or 30 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1s.
 
 **Rank 3**<br>
-Gain 4.5 armor. Attacks have a 20% chance to trigger retaliation for 90 damage against melee attackers or 45 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1s.
+Gain 4.5 armor. Attacks have a 20% chance to trigger retaliation for 90 damage against melee attackers or 45 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1s.
 
 **Rank 4**<br>
-Gain 8 armor. Attacks have a 20% chance to trigger retaliation for 120 damage against melee attackers or 60 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1s.
+Gain 8 armor. Attacks have a 20% chance to trigger retaliation for 120 damage against melee attackers or 60 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1s.
 
 **Rank 5**<br>
-Gain 10 armor. Attacks have a 20% chance to trigger retaliation for 150 damage against melee attackers or 75 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1.25s.
+Gain 10 armor. Attacks have a 20% chance to trigger retaliation for 150 damage against melee attackers or 75 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1.25s.
 
 **Rank 6**<br>
-Gain 12 armor. Attacks have a 20% chance to trigger retaliation for 180 damage against melee attackers or 90 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1.5s.
+Gain 12 armor. Attacks have a 20% chance to trigger retaliation for 180 damage against melee attackers or 90 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1.5s.
 
 ### Toss (ATSS)
 
@@ -1212,7 +1212,7 @@ Charge up to 780. Enemies within 185 take 380 charge damage once per cast. Each 
 ### Fury Dive (AHCR)
 
 **Rank 1**<br>
-Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 375. Pounce can change rank 1 damage to 75, 100 or 175.<br>Mana 200  •  Cooldown (s) 270  •  Cast range 700
+Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 375.<br>Mana 200  •  Cooldown (s) 270  •  Cast range 700
 
 **Rank 2**<br>
 Leap to the target area. On landing, knock enemies into the air and deal 325 damage within 450.<br>Mana 225  •  Cooldown (s) 250  •  Cast range 800
@@ -1913,13 +1913,13 @@ Chieftan&#x27;s Companion  •  Lead Caster  •  Medium<br>Feral Spirit  •  F
 ### Ancestral Spirit (A0W2)
 
 **Rank 1**<br>
-Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290
+Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (75 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 75 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 110  •  Cooldown (s) 10  •  Cast range 450
 
 **Rank 2**<br>
-Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290
+Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (100 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 100 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 150  •  Cooldown (s) 9  •  Cast range 650
 
 **Rank 3**<br>
-Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290
+Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce (175 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 175 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 175  •  Cooldown (s) 8  •  Cast range 800
 
 ### Feral Spirit (A0VA)
 
@@ -7230,7 +7230,7 @@ Attacks have a 20% critical chance for +15 damage and a ×4 multiplier. Evades 4
 ### Fury Dive (AHCR)
 
 **Rank 1**<br>
-Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 375. Pounce can change rank 1 damage to 75, 100 or 175.<br>Mana 200  •  Cooldown (s) 270  •  Cast range 700
+Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 375.<br>Mana 200  •  Cooldown (s) 270  •  Cast range 700
 
 **Rank 2**<br>
 Leap to the target area. On landing, knock enemies into the air and deal 325 damage within 450.<br>Mana 225  •  Cooldown (s) 250  •  Cast range 800

@@ -18,9 +18,9 @@ dl{margin:0}dt{font-weight:650}dd{margin:.2rem 0 1rem}input:focus-visible,summar
 <a href="../current-builds.html">Footmen Frenzy · Current builds</a>
 <h1>Starting heroes</h1>
 <p>799X, Solo and FFA share these 89 hero kits. Open a hero for normal starting attributes, growth and attack targets. Open a spell for its values at each rank.</p>
-<details><summary>What changed in the Hero Tooltips builds?</summary>
-<p>After Akama’s update, all 88 other pick cards and 1,542 ranks across 293 distinct spells were checked in each map. The update refreshed 182 spell descriptions and six rank labels. Balance stayed unchanged. Checks used the map archives and triggers. Warcraft III was not run.</p>
-<p>Two unusual trigger rules remain. Craggy Exterior retaliates against ranged attackers farther than 400 away. Pounce can change Fury Dive’s first-rank damage from 225 to 75, 100 or 175.</p></details>
+<details><summary>What changed in the Hero Trigger Fixes builds?</summary>
+<p>Avalanche’s Craggy Exterior has a 20% chance to retaliate against a ranged attacker up to and including 400 units away. Melee retaliation is unchanged.</p>
+<p>Fury Dive deals 225, 325 or 425 base damage by rank. Each wolf’s Pounce deals 75, 100 or 175 damage in a 225 radius, depending on the form. The spells now track their casters separately, so Pounce cannot alter Fury Dive’s damage. Verification used the map files. Warcraft III was not run.</p></details>
 <label for="search">Find a hero or spell</label>
 <input id="search" type="search" placeholder="Try Archangel or Holy Light">
 <p class="muted" id="count" aria-live="polite">89 heroes</p>
@@ -212,12 +212,12 @@ dl{margin:0}dt{font-weight:650}dd{margin:.2rem 0 1rem}input:focus-visible,summar
 <a href="#H008">Link to this hero</a></div></details>
 <details class="hero" id="N00O"><summary>Avalanche<span>Craggy Exterior · Toss · Trample · Fury Dive</span></summary><div class="inside"><p>Avalanche  •  Carry  •  Hard<br>Craggy Exterior  •  Toss  •  Trample<br>Ultimate  Fury Dive<br>Normal start and growth per level<br>STR  20  +2.6  (primary)<br>AGI  18  +1.8<br>INT  18  +1.8<br>Attacks ground units.<br>Suggested first skill  •  Trample</p>
 <details class="spell"><summary>Craggy Exterior</summary><dl>
-<dt>Rank 1</dt><dd>Gain 4 armor. Attacks have a 20% chance to trigger retaliation for 30 damage against melee attackers or 15 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1s.</dd>
-<dt>Rank 2</dt><dd>Gain 5 armor. Attacks have a 20% chance to trigger retaliation for 60 damage against melee attackers or 30 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1s.</dd>
-<dt>Rank 3</dt><dd>Gain 4.5 armor. Attacks have a 20% chance to trigger retaliation for 90 damage against melee attackers or 45 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1s.</dd>
-<dt>Rank 4</dt><dd>Gain 8 armor. Attacks have a 20% chance to trigger retaliation for 120 damage against melee attackers or 60 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1s.</dd>
-<dt>Rank 5</dt><dd>Gain 10 armor. Attacks have a 20% chance to trigger retaliation for 150 damage against melee attackers or 75 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1.25s.</dd>
-<dt>Rank 6</dt><dd>Gain 12 armor. Attacks have a 20% chance to trigger retaliation for 180 damage against melee attackers or 90 against ranged attackers farther than 400 away. The stun deals 1 extra damage and lasts 1.5s.</dd>
+<dt>Rank 1</dt><dd>Gain 4 armor. Attacks have a 20% chance to trigger retaliation for 30 damage against melee attackers or 15 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1s.</dd>
+<dt>Rank 2</dt><dd>Gain 5 armor. Attacks have a 20% chance to trigger retaliation for 60 damage against melee attackers or 30 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1s.</dd>
+<dt>Rank 3</dt><dd>Gain 4.5 armor. Attacks have a 20% chance to trigger retaliation for 90 damage against melee attackers or 45 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1s.</dd>
+<dt>Rank 4</dt><dd>Gain 8 armor. Attacks have a 20% chance to trigger retaliation for 120 damage against melee attackers or 60 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1s.</dd>
+<dt>Rank 5</dt><dd>Gain 10 armor. Attacks have a 20% chance to trigger retaliation for 150 damage against melee attackers or 75 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1.25s.</dd>
+<dt>Rank 6</dt><dd>Gain 12 armor. Attacks have a 20% chance to trigger retaliation for 180 damage against melee attackers or 90 against ranged attackers within 400 range. The stun deals 1 extra damage and lasts 1.5s.</dd>
 </dl></details>
 <details class="spell"><summary>Toss</summary><dl>
 <dt>Rank 1</dt><dd>Throws the closest non-hero unit within 400 range of Avalanche towards the target unit, damaging nearby enemy units upon impact and reducing their movement speed and attack rate for 3.00 seconds.<br>Level 1 - Damage 85  | Slow 10%<br>Mana 80  •  Cooldown (s) 9  •  Cast range 750</dd>
@@ -236,7 +236,7 @@ dl{margin:0}dt{font-weight:650}dd{margin:.2rem 0 1rem}input:focus-visible,summar
 <dt>Rank 6</dt><dd>Charge up to 780. Enemies within 185 take 380 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 3s.<br>Mana 150  •  Cooldown (s) 12  •  Cast range 1100</dd>
 </dl></details>
 <details class="spell"><summary>Fury Dive · Ultimate</summary><dl>
-<dt>Rank 1</dt><dd>Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 375. Pounce can change rank 1 damage to 75, 100 or 175.<br>Mana 200  •  Cooldown (s) 270  •  Cast range 700</dd>
+<dt>Rank 1</dt><dd>Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 375.<br>Mana 200  •  Cooldown (s) 270  •  Cast range 700</dd>
 <dt>Rank 2</dt><dd>Leap to the target area. On landing, knock enemies into the air and deal 325 damage within 450.<br>Mana 225  •  Cooldown (s) 250  •  Cast range 800</dd>
 <dt>Rank 3</dt><dd>Leap to the target area. On landing, knock enemies into the air and deal 425 damage within 550.<br>Mana 250  •  Cooldown (s) 230  •  Cast range 900</dd>
 </dl></details>
@@ -396,7 +396,7 @@ dl{margin:0}dt{font-weight:650}dd{margin:.2rem 0 1rem}input:focus-visible,summar
 <dt>Rank 3</dt><dd>A memetastic blast of spoonerism that deals 3000 damage to a single non-mechanical target. If a non-hero target dies from this ability, even the corpse is destroyed.<br>Mana 250  •  Cooldown (s) 325  •  Cast range 600</dd>
 </dl></details>
 <a href="#N00N">Link to this hero</a></div></details>
-<details class="hero" id="H04F"><summary>Chieftan&#x27;s Companion<span>Feral Spirit · Fetch · Vampiric Aura · Ancestral Spirit</span></summary><div class="inside"><p>Chieftan&#x27;s Companion  •  Lead Caster  •  Medium<br>Feral Spirit  •  Fetch  •  Vampiric Aura<br>Ultimate  Ancestral Spirit<br>Normal start and growth per level<br>STR  17  +2<br>AGI  20  +2.2  (primary)<br>INT  16  +1.6<br>Attacks ground and air units.<br>Suggested first skill  •  Vampiric Aura</p>
+<details class="hero" id="H04F"><summary>Chieftan&#x27;s Companion<span>Feral Spirit · Fetch · Vampiric Aura · Ancestral Spirit (Pounce)</span></summary><div class="inside"><p>Chieftan&#x27;s Companion  •  Lead Caster  •  Medium<br>Feral Spirit  •  Fetch  •  Vampiric Aura<br>Ultimate  Ancestral Spirit<br>Normal start and growth per level<br>STR  17  +2<br>AGI  20  +2.2  (primary)<br>INT  16  +1.6<br>Attacks ground and air units.<br>Suggested first skill  •  Vampiric Aura</p>
 <details class="spell"><summary>Feral Spirit</summary><dl>
 <dt>Rank 1</dt><dd>Summons reinforcements.<br>Dire Wolf  ×2<br>Each: 600 HP, 5 armor<br>Attack 21–22 magic every 1s, range 100<br>Lifetime 60s<br>Movement 350<br>Abilities: Critical Strike, Evasion<br>Mana 75  •  Cooldown (s) 20  •  Cast range 800</dd>
 <dt>Rank 2</dt><dd>Summons reinforcements.<br>Shadow Wolf  ×3<br>Each: 800 HP, 7 armor<br>Attack 36–37 normal every 1s, range 125<br>Lifetime 60s<br>Movement 350<br>Abilities: Critical Strike, Permanent Invisibility, Evasion<br>Mana 75  •  Cooldown (s) 20  •  Cast range 800</dd>
@@ -422,9 +422,9 @@ dl{margin:0}dt{font-weight:650}dd{margin:.2rem 0 1rem}input:focus-visible,summar
 <dt>Rank 6</dt><dd>Allied melee units within 1250 recover 75% of their attack damage as life.</dd>
 </dl></details>
 <details class="spell"><summary>Ancestral Spirit · Ultimate</summary><dl>
-<dt>Rank 1</dt><dd>Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290</dd>
-<dt>Rank 2</dt><dd>Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290</dd>
-<dt>Rank 3</dt><dd>Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290</dd>
+<dt>Rank 1</dt><dd>Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (75 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 75 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 110  •  Cooldown (s) 10  •  Cast range 450</dd>
+<dt>Rank 2</dt><dd>Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (100 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 100 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 150  •  Cooldown (s) 9  •  Cast range 650</dd>
+<dt>Rank 3</dt><dd>Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce (175 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 175 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 175  •  Cooldown (s) 8  •  Cast range 800</dd>
 </dl></details>
 <a href="#H04F">Link to this hero</a></div></details>
 <details class="hero" id="H015"><summary>Corruptor<span>Defile · Corruption · Corrupted Attack · Transmute</span></summary><div class="inside"><p>Corruptor  •  Transmute<br>Defile  •  Corruption  •  Corrupted Attack<br>Ultimate  Transmute<br>Normal start and growth per level<br>STR  18  +2<br>AGI  18  +2<br>INT  18  +2  (primary)<br>Attacks ground and air units.<br>Suggested first skill  •  Corruption</p>
@@ -1507,7 +1507,7 @@ dl{margin:0}dt{font-weight:650}dd{margin:.2rem 0 1rem}input:focus-visible,summar
 <dt>Rank 6</dt><dd>Attacks have a 20% critical chance for +15 damage and a ×4 multiplier. Evades 45% of incoming attacks.</dd>
 </dl></details>
 <details class="spell"><summary>Fury Dive · Ultimate</summary><dl>
-<dt>Rank 1</dt><dd>Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 375. Pounce can change rank 1 damage to 75, 100 or 175.<br>Mana 200  •  Cooldown (s) 270  •  Cast range 700</dd>
+<dt>Rank 1</dt><dd>Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 375.<br>Mana 200  •  Cooldown (s) 270  •  Cast range 700</dd>
 <dt>Rank 2</dt><dd>Leap to the target area. On landing, knock enemies into the air and deal 325 damage within 450.<br>Mana 225  •  Cooldown (s) 250  •  Cast range 800</dd>
 <dt>Rank 3</dt><dd>Leap to the target area. On landing, knock enemies into the air and deal 425 damage within 550.<br>Mana 250  •  Cooldown (s) 230  •  Cast range 900</dd>
 </dl></details>

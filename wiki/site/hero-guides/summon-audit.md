@@ -1,6 +1,6 @@
 # Hero summon stats
 
-Rank values below come from the three Hero Tooltips builds. HP is shown as current / maximum where the trigger sets them separately. Weapon damage includes dice. Army upgrades and copied caster stats are described as formulas; no fixed number applies. This audit covers hero spells, summoned units and forms, excluding ordinary troop production, items, and neutral map events.
+Rank values below come from the three Hero Trigger Fixes builds. HP is shown as current / maximum where the trigger sets them separately. Weapon damage includes dice. Army upgrades and copied caster stats are described as formulas; no fixed number applies. This audit covers hero spells, summoned units and forms, excluding ordinary troop production, items, and neutral map events.
 ## Trigger overrides
 
 | Summon | What the code sets |
@@ -24,7 +24,7 @@ Rank values below come from the three Hero Tooltips builds. HP is shown as curre
 
 ### 799X
 
-Installed map SHA256 `4dd4c60db1be3da1fa2d56abc56c42b9d79ae3680d12654e97539faae2d2ea2a`.
+Installed map SHA256 `655e18ddbcd3e414270a05178dc5d37973f9ab821f6b8477b940c4ade62fdae7`.
 
 #### Tentacles (A0E0)
 
@@ -142,9 +142,9 @@ Installed map SHA256 `4dd4c60db1be3da1fa2d56abc56c42b9d79ae3680d12654e97539faae2
 
 #### Ancestral Spirit (A0W2)
 
-- **Rank 1.** Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290
-- **Rank 2.** Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290
-- **Rank 3.** Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290
+- **Rank 1.** Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (75 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 75 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 110  •  Cooldown (s) 10  •  Cast range 450
+- **Rank 2.** Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (100 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 100 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 150  •  Cooldown (s) 9  •  Cast range 650
+- **Rank 3.** Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce (175 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 175 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 175  •  Cooldown (s) 8  •  Cast range 800
 
 #### Healing Ward (Aw7h)
 
@@ -289,7 +289,7 @@ Installed map SHA256 `4dd4c60db1be3da1fa2d56abc56c42b9d79ae3680d12654e97539faae2
 
 ### SOLO
 
-Installed map SHA256 `4809344ab69125fc8d05508d51023bfa7c04415ec5232344a42dee433816157a`.
+Installed map SHA256 `8a6f7509f5384eaf96a27449ae7ce5acb038f40806bb9921d685a2f007dbac48`.
 
 #### Tentacles (A0E0)
 
@@ -407,9 +407,9 @@ Installed map SHA256 `4809344ab69125fc8d05508d51023bfa7c04415ec5232344a42dee4338
 
 #### Ancestral Spirit (A0W2)
 
-- **Rank 1.** Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290
-- **Rank 2.** Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290
-- **Rank 3.** Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290
+- **Rank 1.** Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (75 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 75 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 110  •  Cooldown (s) 10  •  Cast range 450
+- **Rank 2.** Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (100 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 100 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 150  •  Cooldown (s) 9  •  Cast range 650
+- **Rank 3.** Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce (175 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 175 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 175  •  Cooldown (s) 8  •  Cast range 800
 
 #### Healing Ward (Aw7h)
 
@@ -554,7 +554,7 @@ Installed map SHA256 `4809344ab69125fc8d05508d51023bfa7c04415ec5232344a42dee4338
 
 ### FFA
 
-Installed map SHA256 `382f64b05252fab4c836c7be5b98615ad259907bbabf54735f651bf6516595bc`.
+Installed map SHA256 `7bfa52f15f9e45e30b09ffd1ff0450e26ee5f0a6622e5fa2788391a376350ff1`.
 
 #### Tentacles (A0E0)
 
@@ -672,9 +672,9 @@ Installed map SHA256 `382f64b05252fab4c836c7be5b98615ad259907bbabf54735f651bf651
 
 #### Ancestral Spirit (A0W2)
 
-- **Rank 1.** Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290
-- **Rank 2.** Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290
-- **Rank 3.** Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce, Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290
+- **Rank 1.** Takes wolf form for 45 seconds. The hero returns if a form survives. Each form has 2750 HP, 14 armor and 62–70 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (75 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 200  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 75 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 110  •  Cooldown (s) 10  •  Cast range 450
+- **Rank 2.** Takes wolf form for 50 seconds. The hero returns if a form survives. Each form has 3750 HP, 16 armor and 87–95 chaos attack damage. Attack range 150, interval 1s. Abilities: Evasion, Vampiric Aura, Pounce (100 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 225  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 100 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 150  •  Cooldown (s) 9  •  Cast range 650
+- **Rank 3.** Takes wolf form for 60 seconds. The hero returns if a form survives. Each form has 4750 HP, 18 armor and 138–159 chaos attack damage. Attack range 175, interval 0.9s. Abilities: Evasion, Vampiric Aura, Pounce (175 damage, 225 radius), Critical Strike, Spell Immunity, Permanent Immolation.<br>Mana 250  •  Cooldown (s) 290<br><strong>Wolf form · Pounce</strong><br>Leap to the target area. On landing, deal 175 damage to enemies within 225 range and knock them into the air for 1 second.<br>Mana 175  •  Cooldown (s) 8  •  Cast range 800
 
 #### Healing Ward (Aw7h)
 
