@@ -1,10 +1,12 @@
 # Solo hero spells
 
-Installed build: Solo Foots Hero Setup.w3x. SHA256: `2583cd8eccaf7d10a4f58bd4b1c7bba6fbea1731b79a6182f899c5353bc668a8`.
+Installed build: Solo Foots Hero Roster.w3x. SHA256: `1cccadc38fae481f7be48e244926244132d9a5b0a092b82bf57d03826e0688e1`.
 
-All three maps have the same 89 eligible normal starting heroes. Twisted Fate is outside the normal pick pool. These descriptions were extracted from the packed map. Summons that copy caster or army stats are described by their scaling rules. Verification is static.
+All three maps have the same 89 eligible normal starting heroes. Twisted Fate is archived in development. His hero, spells and debug command have been removed from these builds. These descriptions were extracted from the packed map. Summons that copy caster or army stats are described by their scaling rules. Verification is static.
 
 ## Akama (E00Z)
+
+Normal starting STR / AGI / INT: 20 / 20 / 18. Growth per level: +2.2 / +2 / +1.8.
 
 ### Shadow Step (ASHS)
 
@@ -120,6 +122,8 @@ Summons a shadow clone of Akama, an uncontrollable and invulnerable unit. The cl
 Mana 50  •  Cooldown (s) 180
 
 ## Alchemist (N01C)
+
+Normal starting STR / AGI / INT: 18 / 17 / 17. Growth per level: +2.2 / +1.8 / +2.
 
 ### Healing Spray (ANhs)
 
@@ -1065,6 +1069,8 @@ Mana 225  •  Cooldown (s) 120  •  Cast range 450
 
 ## Angel of Doom (E00V)
 
+Normal starting STR / AGI / INT: 20 / 20 / 1. Growth per level: +2.5 / +2.5 / +1.
+
 ### Tichmeh Armorz Aura (A012)
 
 **Rank 1**  
@@ -1182,6 +1188,8 @@ Blink, Critical Strike, Spell Immunity, Permanent Invisibility, Cleaving Attack
 Cooldown (s) 280
 
 ## Archangel (H03U)
+
+Normal starting STR / AGI / INT: 19 / 17 / 17. Growth per level: +2.2 / +2 / +1.8.
 
 ### Divine Smite (A0EE)
 
@@ -1424,6 +1432,8 @@ Nearby friendly non-mechanical melee units regain 75% of their damage with basic
 Vampiric Aura · Rank 6 of 6
 
 ## Architect (N035)
+
+Normal starting STR / AGI / INT: 19 / 18 / 20. Growth per level: +2 / +1.6 / +2.4.
 
 ### Recruit (A0AF)
 
@@ -1805,6 +1815,8 @@ Mana 150  •  Cooldown (s) 180  •  Cast range 350
 
 ## Archmage (H008)
 
+Normal starting STR / AGI / INT: 17 / 17 / 19. Growth per level: +1.7 / +1.7 / +2.5.
+
 ### Blizzard (AHbz)
 
 **Rank 1**  
@@ -1962,6 +1974,8 @@ Mana 50  •  Cooldown (s) 60  •  Cast range 1e+05
 
 ## Avalanche (N00O)
 
+Normal starting STR / AGI / INT: 20 / 18 / 18. Growth per level: +2.6 / +1.8 / +1.8.
+
 ### Craggy Exterior (ACRA)
 
 **Rank 1**  
@@ -2115,6 +2129,8 @@ Cooldown 230 seconds.
 Mana 250  •  Cooldown (s) 230  •  Cast range 900
 
 ## Beastmaster (N00D)
+
+Normal starting STR / AGI / INT: 20 / 15 / 17. Growth per level: +2.4 / +1.6 / +1.8.
 
 ### Summon Bear (ANsg)
 
@@ -2337,6 +2353,8 @@ Mana 250  •  Cooldown (s) 180  •  Cast range 500
 
 ## Blademaster (O003)
 
+Normal starting STR / AGI / INT: 18 / 22 / 17. Growth per level: +2 / +2.5 / +1.6.
+
 ### Wind Walk (AOwk)
 
 **Rank 1**  
@@ -2460,6 +2478,8 @@ Lasts 7 seconds.
 Mana 225  •  Cooldown (s) 180
 
 ## Blood Mage (H009)
+
+Normal starting STR / AGI / INT: 18 / 18 / 18. Growth per level: +2.1 / +2.1 / +2.1.
 
 ### Flame Strike (AHfs)
 
@@ -2680,6 +2700,8 @@ Hurls a poisoned dagger at a target enemy unit, dealing 225 initial damage, and 
 Mana 65  •  Cooldown (s) 8  •  Cast range 300
 
 ## Brewmaster (N00I)
+
+Normal starting STR / AGI / INT: 22 / 18 / 18. Growth per level: +2.5 / +1.7 / +1.8.
 
 ### Breath of Fire (ANbf)
 
@@ -3089,6 +3111,8 @@ Mana 200  •  Cooldown (s) 260
 
 ## CattleBruiser (N00N)
 
+Normal starting STR / AGI / INT: 18 / 16 / 17. Growth per level: +2.3 / +2 / +1.5.
+
 ### Death Coil (AUdc)
 
 **Rank 1**  
@@ -3319,6 +3343,8 @@ Mana 250  •  Cooldown (s) 325  •  Cast range 600
 
 ## Chieftan's Companion (H04F)
 
+Normal starting STR / AGI / INT: 17 / 20 / 16. Growth per level: +2 / +2.2 / +1.6.
+
 ### Ancestral Spirit (A0W2)
 
 **Rank 1**  
@@ -3472,6 +3498,8 @@ Nearby friendly non-mechanical melee units regain 75% of their damage with basic
 Vampiric Aura · Rank 6 of 6
 
 ## Corruptor (H015)
+
+Normal starting STR / AGI / INT: 18 / 18 / 18. Growth per level: +2 / +2 / +2.
 
 ### Defile (A0G8)
 
@@ -3741,6 +3769,8 @@ Mana 150  •  Cooldown (s) 220  •  Cast range 800
 Doom Lord (base stats): 4200 HP, 20 armor, 121–128 attack damage.
 
 ## Crypt Lord (U005)
+
+Normal starting STR / AGI / INT: 21 / 16 / 17. Growth per level: +2.5 / +1.6 / +1.7.
 
 ### Impale (AUim)
 
@@ -4046,6 +4076,8 @@ Mana 225  •  Cooldown (s) 180
 
 ## Dark Necromancer (H01R)
 
+Normal starting STR / AGI / INT: 18 / 17 / 19. Growth per level: +2.1 / +1.7 / +2.1.
+
 ### Summon Skeleton Archers (A0C5)
 
 **Rank 1**  
@@ -4250,6 +4282,8 @@ Abilities: Plate Armor, Death Pact, Lion Skin, Spell Immunity, Cleaving Attack, 
 Mana 150  •  Cooldown (s) 30
 
 ## Dark Ranger (N05H)
+
+Normal starting STR / AGI / INT: 18 / 22 / 19. Growth per level: +1.8 / +2.4 / +1.9.
 
 ### Silence (ANsi)
 
@@ -4486,6 +4520,8 @@ Charm cannot be used on Heroes, or creeps above level 9.
 Mana 25  •  Cooldown (s) 3  •  Cast range 600
 
 ## Dark Sorceress (O010)
+
+Normal starting STR / AGI / INT: 17 / 16 / 19. Growth per level: +1.8 / +1.7 / +2.2.
 
 ### Healing Wave (AOhw)
 
@@ -4729,6 +4765,8 @@ Infernal (base stats): 4000 HP, 12 armor, 101–112 attack damage.
 
 ## Deadeye (H04W)
 
+Normal starting STR / AGI / INT: 17 / 21 / 17. Growth per level: +1.9 / +2.5 / +1.5.
+
 ### Crippling Wave (A0Q4)
 
 **Rank 1**  
@@ -4873,6 +4911,8 @@ Level 3 - DMG 450 | Stun 4.5s
 Mana 250  •  Cooldown (s) 210  •  Cast range 950
 
 ## Death Knight (U002)
+
+Normal starting STR / AGI / INT: 20 / 16 / 17. Growth per level: +2.7 / +1.5 / +1.8.
 
 ### Death Coil (AUdc)
 
@@ -5645,6 +5685,8 @@ Mana 100  •  Cooldown (s) 180
 
 ## Demon Hunter (E00F)
 
+Normal starting STR / AGI / INT: 19 / 21 / 18. Growth per level: +1.9 / +2.5 / +1.7.
+
 ### Mana Burn (AEmb)
 
 **Rank 1**  
@@ -6036,6 +6078,8 @@ Mana: 200. Cooldown: 120 sec.
 
 ## Dino Din (O00D)
 
+Normal starting STR / AGI / INT: 18 / 20 / 18. Growth per level: +2 / +2 / +2.
+
 ### Unholy Aura (A005)
 
 **Rank 1**  
@@ -6319,6 +6363,8 @@ Mana: 0. Cooldown: 75 sec.
 
 ## Dragon Tamer (H03I)
 
+Normal starting STR / AGI / INT: 18 / 18 / 18. Growth per level: +2 / +2 / +2.
+
 ### Swift Aura (A0JK)
 
 **Rank 1**  
@@ -6505,6 +6551,8 @@ DMG 68-80 HP 1500 Abilities Frost Armor, Frost Breath, AoE Attack, Spell Immunit
 Mana 150  •  Cooldown (s) 35
 
 ## Dread Lord (U004)
+
+Normal starting STR / AGI / INT: 19 / 17 / 17. Growth per level: +2.4 / +1.8 / +1.8.
 
 ### Vampiric Aura (AUav)
 
@@ -6748,6 +6796,8 @@ Infernal (base stats): 4000 HP, 12 armor, 101–112 attack damage.
 
 ## Drunken Templar (E00Y)
 
+Normal starting STR / AGI / INT: 19 / 17 / 21. Growth per level: +1.9 / +1.6 / +2.3.
+
 ### Healing Wave (AOhw)
 
 **Rank 1**  
@@ -6880,6 +6930,8 @@ Attempts to shield each friendly unit within 600 of the target point. The shell 
 Mana 100  •  Cooldown (s) 150  •  Cast range 900
 
 ## Edge (E007)
+
+Normal starting STR / AGI / INT: 17 / 16 / 18. Growth per level: +1.6 / +2 / +2.
 
 ### Electric Backstab (A01V)
 
@@ -7252,6 +7304,8 @@ Cooldown (s) 240
 
 ## Elemental Spirit (O00I)
 
+Normal starting STR / AGI / INT: 21 / 20 / 19. Growth per level: +2 / +2 / +2.
+
 ### Chaotic Frost (A04A)
 
 **Rank 1**  
@@ -7373,6 +7427,8 @@ Mana 225  •  Cooldown (s) 200
 
 ## Expohate (H01U)
 
+Normal starting STR / AGI / INT: 20 / 16 / 18. Growth per level: +2.3 / +1.7 / +2.
+
 ### No Pool/No Share (A07Q)
 
 **Rank 1**  
@@ -7487,6 +7543,8 @@ Deals 515 damage to land units in a lineand creates fires that last for 5 second
 Mana 120  •  Cooldown (s) 13  •  Cast range 850
 
 ## Falcon (E00E)
+
+Normal starting STR / AGI / INT: 18 / 18 / 17. Growth per level: +2.2 / +1.9 / +1.8.
 
 ### Summon Bear (Af5b)
 
@@ -7829,6 +7887,8 @@ Mana 250  •  Cooldown (s) 180  •  Cast range 500
 
 ## Far Seer (O004)
 
+Normal starting STR / AGI / INT: 18 / 18 / 20. Growth per level: +1.8 / +1.7 / +2.4.
+
 ### Silence (A001)
 
 **Rank 1**  
@@ -8137,6 +8197,8 @@ Mana 130  •  Cooldown (s) 70  •  Cast range 1150
 
 ## Firelord (N01D)
 
+Normal starting STR / AGI / INT: 18 / 20 / 17. Growth per level: +1.9 / +2.4 / +1.7.
+
 ### Soul Burn (ANso)
 
 **Rank 1**  
@@ -8444,6 +8506,8 @@ Channels to create a volcano that shoots fiery projectiles out every 2 seconds, 
 Mana 150  •  Cooldown (s) 180  •  Cast range 1600
 
 ## Footgirl (H01F)
+
+Normal starting STR / AGI / INT: 19 / 18 / 19. Growth per level: +2.1 / +1.8 / +1.9.
 
 ### Interchange (AINC)
 
@@ -8931,6 +8995,8 @@ Mana 250  •  Cooldown (s) 420
 
 ## Fox (O008)
 
+Normal starting STR / AGI / INT: 21 / 18 / 17. Growth per level: +2.5 / +1.9 / +1.7.
+
 ### War Stomp (A003)
 
 **Rank 1**  
@@ -9045,6 +9111,8 @@ Transforms the Hero for 35 seconds. While in Demon Form, his attacks deal chaos 
 Mana 250  •  Cooldown (s) 420
 
 ## Gragas (HGr1)
+
+Normal starting STR / AGI / INT: 22 / 18 / 17. Growth per level: +2.6 / +1.7 / +1.8.
 
 ### Barrel Roll (AGr1)
 
@@ -9161,6 +9229,8 @@ Mana 200  •  Cooldown (s) 200  •  Cast range 1000
 
 ## Guardian (H043)
 
+Normal starting STR / AGI / INT: 18 / 18 / 21. Growth per level: +2 / +1.5 / +2.5.
+
 ### Time Warp (A0DL)
 
 **Rank 1**  
@@ -9275,6 +9345,8 @@ For 15s, nearby allies gain 100 HP and 15 mana each second. Enemies are slowed, 
 Cooldown (s) 160
 
 ## Gul'dan (HOr1)
+
+Normal starting STR / AGI / INT: 17 / 17 / 22. Growth per level: +1.7 / +1.6 / +2.5.
 
 ### Felbolt (AOz1)
 
@@ -9645,6 +9717,8 @@ Cast range 750
 
 ## HatoUP (N015)
 
+Normal starting STR / AGI / INT: 18 / 20 / 17. Growth per level: +1.9 / +2.2 / +1.8.
+
 ### Frost Arrows (A0DZ)
 
 **Rank 1**  
@@ -9759,6 +9833,8 @@ Calls exploding thunder lizards while chanelling for up to 30 seconds. The lizar
 Mana 250  •  Cooldown (s) 180  •  Cast range 500
 
 ## Heavenly Death Healer (E00T)
+
+Normal starting STR / AGI / INT: 17 / 16 / 18. Growth per level: +1.8 / +1.8 / +2.2.
 
 ### Holy Light (AHhb)
 
@@ -9995,6 +10071,8 @@ AoE: 350
 Mana 150  •  Cooldown (s) 160  •  Cast range 800
 
 ## Hydralisk (H01H)
+
+Normal starting STR / AGI / INT: 17 / 18 / 17. Growth per level: +1.9 / +2.4 / +1.7.
 
 ### Impale (AUim)
 
@@ -10304,6 +10382,8 @@ Mana 200  •  Cooldown (s) 215
 
 ## Jaina (H01I)
 
+Normal starting STR / AGI / INT: 17 / 17 / 19. Growth per level: +1.7 / +1.7 / +2.3.
+
 ### Breath of Frost (A046)
 
 **Rank 1**  
@@ -10443,6 +10523,8 @@ Waves 1, Damage per wave 1, Radius 350  •  Mana 150  •  Cooldown (s) 180  �
 
 ## Jaood (E00A)
 
+Normal starting STR / AGI / INT: 20 / 21 / 17. Growth per level: +1.8 / +2.4 / +1.7.
+
 ### Wind Walk (AOwk)
 
 **Rank 1**  
@@ -10572,6 +10654,8 @@ Due to the power of the impact, the targeted unit is being pushed back away from
 Damage 900, Hero stun (s) 2.5  •  Mana 150  •  Cooldown (s) 170  •  Cast range 150
 
 ## Keeper of the Grove (E002)
+
+Normal starting STR / AGI / INT: 17 / 18 / 21. Growth per level: +1.8 / +1.8 / +2.3.
 
 ### Entangling Roots (AEer)
 
@@ -10871,6 +10955,8 @@ Mana 70  •  Cooldown (s) 60
 
 ## Lawyer (O00O)
 
+Normal starting STR / AGI / INT: 18 / 18 / 21. Growth per level: +2 / +1.5 / +2.5.
+
 ### Student Debt (ANs2)
 
 **Rank 1**  
@@ -11066,6 +11152,8 @@ AoE: 500 | HP: 450 | MP: 300  | +DMG: 30% | Armor: 4
 Mana 150  •  Cooldown (s) 120  •  Cast range 800
 
 ## Lich (U003)
+
+Normal starting STR / AGI / INT: 17 / 17 / 22. Growth per level: +1.7 / +1.6 / +2.5.
 
 ### Frost Nova (A00P)
 
@@ -11302,6 +11390,8 @@ Lasts 15 seconds.
 Mana 250  •  Cooldown (s) 160  •  Cast range 1350
 
 ## Mad Wizard (N027)
+
+Normal starting STR / AGI / INT: 18 / 15 / 22. Growth per level: +1.8 / +1.5 / +2.5.
 
 ### Healing Wave (AOhw)
 
@@ -11551,6 +11641,8 @@ Mana 150  •  Cooldown (s) 120  •  Cast range 800
 
 ## Man's Best Friend (H03Q)
 
+Normal starting STR / AGI / INT: 14 / 13 / 1. Growth per level: +2 / +2 / +1.
+
 ### Holy Dog Aura (A0CA)
 
 **Rank 1**  
@@ -11786,6 +11878,8 @@ Level 3 - Attack +0% | Duration 1s
 Mana 400  •  Cooldown (s) 260
 
 ## Medivh (H04U)
+
+Normal starting STR / AGI / INT: 16 / 17 / 22. Growth per level: +1.9 / +1.5 / +2.4.
 
 ### Gust (ATOR)
 
@@ -12065,6 +12159,8 @@ Mana 150  •  Cooldown (s) 180  •  Cast range 950
 
 ## Monkey King (O01B)
 
+Normal starting STR / AGI / INT: 19 / 17 / 16. Growth per level: +2 / +2.1 / +2.
+
 ### Staff of the Jungle (A0LO)
 
 **Rank 1**  
@@ -12231,6 +12327,8 @@ Mana 250  •  Cooldown (s) 230  •  Cast range 900
 
 ## Mountain King (H00A)
 
+Normal starting STR / AGI / INT: 22 / 18 / 17. Growth per level: +2.7 / +2 / +1.6.
+
 ### Thunder Clap (A0G9)
 
 **Rank 1**  
@@ -12348,6 +12446,8 @@ Lasts 50 seconds.
 Mana 200  •  Cooldown (s) 240
 
 ## Myrmidon Warrior (N02O)
+
+Normal starting STR / AGI / INT: 19 / 16 / 17. Growth per level: +2.5 / +1.7 / +1.8.
 
 ### Water Blast (A05X)
 
@@ -12493,6 +12593,8 @@ Pulls nearby enemy units to a targetted point, and then deals 800 damage in an a
 Mana 250  •  Cooldown (s) 220  •  Cast range 700
 
 ## Nerubian Queen (H04X)
+
+Normal starting STR / AGI / INT: 18 / 20 / 18. Growth per level: +1.8 / +2 / +2.
 
 ### Web (A0LB)
 
@@ -12670,6 +12772,8 @@ Cooldown 200 seconds.
 Mana 200  •  Cooldown (s) 200  •  Cast range 850
 
 ## Paladin (H005)
+
+Normal starting STR / AGI / INT: 18 / 13 / 15. Growth per level: +2.5 / +1.5 / +1.8.
 
 ### Holy Light (AHhb)
 
@@ -13016,6 +13120,8 @@ Devotion Aura · Rank 6 of 6
 
 ## Pander Prospero (H02J)
 
+Normal starting STR / AGI / INT: 17 / 17 / 17. Growth per level: +1.7 / +2.1 / +1.9.
+
 ### Bloodlust (A00X)
 
 **Rank 1**  
@@ -13152,6 +13258,8 @@ Mana 225  •  Cooldown (s) 120  •  Cast range 450
 
 ## Pirate (H02G)
 
+Normal starting STR / AGI / INT: 17 / 17 / 17. Growth per level: +1.7 / +2 / +1.8.
+
 ### Cripple (S003)
 
 **Rank 1**  
@@ -13275,6 +13383,8 @@ Mana 225   Cooldown 120s   Cast range 450
 Mana 225  •  Cooldown (s) 120  •  Cast range 450
 
 ## Pit Lord (N00P)
+
+Normal starting STR / AGI / INT: 22 / 20 / 18. Growth per level: +2.6 / +1.8 / +1.8.
 
 ### Rain of Fire (ANrf)
 
@@ -13408,6 +13518,8 @@ Mana 150  •  Cooldown (s) 220  •  Cast range 800
 Doom Lord (base stats): 4200 HP, 20 armor, 121–128 attack damage.
 
 ## Priestess of the Moon (E003)
+
+Normal starting STR / AGI / INT: 17 / 20 / 17. Growth per level: +1.8 / +2.4 / +1.8.
 
 ### Scout (AEst)
 
@@ -13564,6 +13676,8 @@ While channeling, nearby enemy units 175 damage every 1.25 seconds. Deals 90% le
 Mana 250  •  Cooldown (s) 200
 
 ## Ranger (H02D)
+
+Normal starting STR / AGI / INT: 17 / 21 / 16. Growth per level: +1.9 / +2.3 / +1.6.
 
 ### Summon Hawk (A0I9)
 
@@ -13865,6 +13979,8 @@ Cooldown (s) 1.8  •  Cast range 650
 
 ## Ratling Gunner (E011)
 
+Normal starting STR / AGI / INT: 17 / 21 / 18. Growth per level: +1.8 / +2.4 / +1.8.
+
 ### Spirit Link (A0KE)
 
 **Rank 1**  
@@ -14005,6 +14121,8 @@ Mana cost: 5.
 Mana 5  •  Cooldown (s) 4  •  Cast range 725
 
 ## Ravage (O000)
+
+Normal starting STR / AGI / INT: 16 / 16 / 20. Growth per level: +1.8 / +2 / +2.
 
 ### Entangling Roots (AEer)
 
@@ -14236,6 +14354,8 @@ Mana 250  •  Cooldown (s) 200  •  Cast range 500
 
 ## Reaper (U00R)
 
+Normal starting STR / AGI / INT: 17 / 17 / 19. Growth per level: +2 / +1.8 / +2.2.
+
 ### Scythe (A0KN)
 
 **Rank 1**  
@@ -14384,6 +14504,8 @@ Abilities: Spell Immunity, Cleaving Attack, Evasion
 Mana 150  •  Cooldown (s) 40
 
 ## Reptile (O00T)
+
+Normal starting STR / AGI / INT: 18 / 20 / 18. Growth per level: +1.9 / +2.5 / +1.8.
 
 ### Acid Bomb (A09J)
 
@@ -14645,6 +14767,8 @@ Mana 250  •  Cooldown (s) 180  •  Cast range 300
 
 ## Sea Giant (O01L)
 
+Normal starting STR / AGI / INT: 18 / 17 / 15. Growth per level: +2.5 / +1.8 / +1.7.
+
 ### Unholy Frenzy (A05E)
 
 **Rank 1**  
@@ -14810,6 +14934,8 @@ Abilities: Mass Entangling Roots, Hardened Skin, Slow Poison, Spell Immunity
 Mana 250  •  Cooldown (s) 260  •  Cast range 500
 
 ## Sea Witch (N00C)
+
+Normal starting STR / AGI / INT: 17 / 20 / 21. Growth per level: +1.7 / +2 / +2.4.
 
 ### Forked Lightning (ANfl)
 
@@ -15241,6 +15367,8 @@ Mana 200  •  Cooldown (s) 120  •  Cast range 1000
 
 ## Shadow (E00O)
 
+Normal starting STR / AGI / INT: 17 / 19 / 17. Growth per level: +1.8 / +2.5 / +1.7.
+
 ### Moon Walk (A019)
 
 **Rank 1**  
@@ -15355,6 +15483,8 @@ The caster is set to 1% of his maximum life.
 Mana 450  •  Cooldown (s) 330  •  Cast range 650
 
 ## Shadow Hunter (O006)
+
+Normal starting STR / AGI / INT: 17 / 20 / 20. Growth per level: +1.9 / +2.1 / +2.
 
 ### Healing Wave (AOhw)
 
@@ -15664,6 +15794,8 @@ Mana 50  •  Cooldown (s) 120
 
 ## Shadow Shifter (N01L)
 
+Normal starting STR / AGI / INT: 21 / 22 / 17. Growth per level: +2.1 / +2.1 / +1.9.
+
 ### Mana Burn (A0M0)
 
 **Rank 1**  
@@ -15868,6 +16000,8 @@ Places an invisible, immobile trap for 55 seconds. An enemy within 450 triggers 
 Mana 80  •  Cooldown 30s  •  Cast range 800.
 
 ## Ship's Doctor (E00P)
+
+Normal starting STR / AGI / INT: 19 / 15 / 19. Growth per level: +2.1 / +1.5 / +2.
 
 ### Healing Ward (A0B6)
 
@@ -16159,6 +16293,8 @@ Waves 3, Damage per wave 250, Radius 325  •  Mana 150  •  Cooldown (s) 180  
 
 ## Shredder (E018)
 
+Normal starting STR / AGI / INT: 18 / 18 / 18. Growth per level: +2.2 / +2 / +2.
+
 ### Force Of Nature (A007)
 
 **Rank 1**  
@@ -16347,6 +16483,8 @@ Mana 80  •  Cooldown 30s  •  Cast range 800.
 
 ## Soviet Sniper (H036)
 
+Normal starting STR / AGI / INT: 16 / 19 / 16. Growth per level: +1.7 / +2.5 / +1.8.
+
 ### Reposition (AREW)
 
 **Rank 1**  
@@ -16491,6 +16629,8 @@ After a moment of aiming, fire a precise round which instantly shreds through en
 Mana 250  •  Cooldown (s) 300  •  Cast range 1300
 
 ## Strongest Man Ever (H00T)
+
+Normal starting STR / AGI / INT: 20 / 20 / 1. Growth per level: +2.5 / +2.5 / +0.
 
 ### Vigor Aura (A013)
 
@@ -16722,6 +16862,8 @@ Command Aura · Rank 6 of 6
 
 ## Sylvanus (N00H)
 
+Normal starting STR / AGI / INT: 17 / 20 / 17. Growth per level: +1.8 / +2.2 / +1.9.
+
 ### Dark Binding (A03B)
 
 **Rank 1**  
@@ -16863,6 +17005,8 @@ Nearby allied ranged units gain +60% bonus damage.
 Trueshot Aura · Rank 6 of 6
 
 ## Tactician (H02Z)
+
+Normal starting STR / AGI / INT: 17 / 16 / 20. Growth per level: +1.8 / +1.7 / +2.2.
 
 ### Healing Wave (AOhw)
 
@@ -17174,6 +17318,8 @@ Mauroder (base stats): 2500 HP, 10 armor, 77–81 attack damage.
 
 ## Tauren Chieftain (O005)
 
+Normal starting STR / AGI / INT: 22 / 18 / 17. Growth per level: +2.6 / +1.7 / +1.8.
+
 ### Shockwave (AOsh)
 
 **Rank 1**  
@@ -17410,6 +17556,8 @@ Mana 150  •  Cooldown (s) 11
 
 ## The Craziest Cat Ever (E00U)
 
+Normal starting STR / AGI / INT: 17 / 17 / 16. Growth per level: +1.8 / +1.8 / +2.
+
 ### Moon Walk (A019)
 
 **Rank 1**  
@@ -17536,6 +17684,8 @@ Level 3 - Cooldown 280s | Revive Delay 2s
 Cooldown (s) 280
 
 ## The Guard (E010)
+
+Normal starting STR / AGI / INT: 20 / 17 / 19. Growth per level: +2.4 / +1.6 / +1.8.
 
 ### Justice Hook (A0GU)
 
@@ -17811,6 +17961,8 @@ Lasts &lt;Oww1,Dur3&gt; seconds.
 Mana 175  •  Cooldown (s) 180
 
 ## The Summoner (H02E)
+
+Normal starting STR / AGI / INT: 18 / 16 / 16. Growth per level: +2.3 / +1.8 / +1.7.
 
 ### Entangling Roots (AEer)
 
@@ -18142,6 +18294,8 @@ Mana 225  •  Cooldown (s) 200
 
 ## Thor (H048)
 
+Normal starting STR / AGI / INT: 21 / 17 / 18. Growth per level: +2.5 / +1.6 / +1.6.
+
 ### Throw Mjölnir (A0EC)
 
 **Rank 1**  
@@ -18259,6 +18413,8 @@ Due to the power of the impact, the targeted unit is being pushed back away from
 Damage 900, Hero stun (s) 2.5  •  Mana 150  •  Cooldown (s) 170  •  Cast range 150
 
 ## Thrall (H02C)
+
+Normal starting STR / AGI / INT: 18 / 17 / 19. Growth per level: +2.5 / +1.5 / +1.8.
 
 ### Command Aura (A0VM)
 
@@ -18555,6 +18711,8 @@ Places an invisible, immobile trap for 55 seconds. An enemy within 450 triggers 
 Mana 80  •  Cooldown 30s  •  Cast range 800.
 
 ## Tinker (N00Z)
+
+Normal starting STR / AGI / INT: 21 / 17 / 19. Growth per level: +2 / +1.8 / +2.2.
 
 ### Pocket Factory (ANs1)
 
@@ -18942,6 +19100,8 @@ Mana 200  •  Cooldown (s) 240
 
 ## Troll (O016)
 
+Normal starting STR / AGI / INT: 17 / 19 / 17. Growth per level: +2 / +2.4 / +1.6.
+
 ### Thunder Axe (A0L0)
 
 **Rank 1**  
@@ -19097,267 +19257,6 @@ Mana 175  •  Cooldown (s) 180  •  Cast range 300
 Portal (base stats): 2500 HP, 5 armor.  
 Dark Troll (base stats): 800 HP, 3 armor, 53–77 attack damage.
 
-## Twisted Fate (HTf1)
-
-Debug-only extra hero in Solo. Twisted Fate is excluded from normal starting picks and altar stock.
-
-### Wild Cards (ATf1)
-
-**Rank 1**  
-Throw three piercing cards. Each enemy takes 90 damage once per cast.  
-  
-Mana 60  •  Cooldown (s) 6  •  Cast range 1450
-
-**Rank 2**  
-Throw three piercing cards. Each enemy takes 175 damage once per cast.  
-  
-Mana 70  •  Cooldown (s) 6  •  Cast range 1500
-
-**Rank 3**  
-Throw three piercing cards. Each enemy takes 225 damage once per cast.  
-  
-Mana 80  •  Cooldown (s) 6  •  Cast range 1550
-
-**Rank 4**  
-Throw three piercing cards. Each enemy takes 300 damage once per cast.  
-  
-Mana 90  •  Cooldown (s) 6  •  Cast range 1600
-
-**Rank 5**  
-Throw three piercing cards. Each enemy takes 400 damage once per cast.  
-  
-Mana 100  •  Cooldown (s) 6  •  Cast range 1650
-
-**Rank 6**  
-Throw three piercing cards. Each enemy takes 550 damage once per cast.  
-  
-Mana 110  •  Cooldown (s) 6  •  Cast range 1700
-
-### Pick a Card (ATf2)
-
-**Rank 1**  
-Press X to cycle Red &gt; Gold &gt; Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.  
-  
-Red: 150 damage; 75 splash to other enemies within 250  
-Gold: 125 damage; 1 sec stun  
-Blue: 80 damage; heal 50 HP to allied heroes / 25 to organic nonheroes within 300 of caster  
-Selection: 0.6 sec per color; 5 sec to choose, then the cards expire  
-Throw window: 10 sec  
-Range: 700  
-Mana and cooldown begin on throw.  
-  
-Mana: 60   Cooldown: 9 sec  
-  
-A locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.  
-  
-Cooldown (s) 9  •  Cast range 1
-
-**Rank 2**  
-Press X to cycle Red &gt; Gold &gt; Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.  
-  
-Red: 210 damage; 105 splash to other enemies within 250  
-Gold: 175 damage; 1.2 sec stun  
-Blue: 120 damage; heal 70 HP to allied heroes / 35 to organic nonheroes within 300 of caster  
-Selection: 0.6 sec per color; 5 sec to choose, then the cards expire  
-Throw window: 10 sec  
-Range: 750  
-Mana and cooldown begin on throw.  
-  
-Mana: 70   Cooldown: 9 sec  
-  
-A locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.  
-  
-Cooldown (s) 9  •  Cast range 1
-
-**Rank 3**  
-Press X to cycle Red &gt; Gold &gt; Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.  
-  
-Red: 270 damage; 135 splash to other enemies within 250  
-Gold: 225 damage; 1.4 sec stun  
-Blue: 160 damage; heal 90 HP to allied heroes / 45 to organic nonheroes within 300 of caster  
-Selection: 0.6 sec per color; 5 sec to choose, then the cards expire  
-Throw window: 10 sec  
-Range: 800  
-Mana and cooldown begin on throw.  
-  
-Mana: 80   Cooldown: 9 sec  
-  
-A locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.  
-  
-Cooldown (s) 9  •  Cast range 1
-
-**Rank 4**  
-Press X to cycle Red &gt; Gold &gt; Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.  
-  
-Red: 330 damage; 165 splash to other enemies within 250  
-Gold: 275 damage; 1.6 sec stun  
-Blue: 200 damage; heal 110 HP to allied heroes / 55 to organic nonheroes within 300 of caster  
-Selection: 0.6 sec per color; 5 sec to choose, then the cards expire  
-Throw window: 10 sec  
-Range: 850  
-Mana and cooldown begin on throw.  
-  
-Mana: 90   Cooldown: 9 sec  
-  
-A locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.  
-  
-Cooldown (s) 9  •  Cast range 1
-
-**Rank 5**  
-Press X to cycle Red &gt; Gold &gt; Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.  
-  
-Red: 390 damage; 195 splash to other enemies within 250  
-Gold: 325 damage; 1.8 sec stun  
-Blue: 240 damage; heal 130 HP to allied heroes / 65 to organic nonheroes within 300 of caster  
-Selection: 0.6 sec per color; 5 sec to choose, then the cards expire  
-Throw window: 10 sec  
-Range: 900  
-Mana and cooldown begin on throw.  
-  
-Mana: 100   Cooldown: 9 sec  
-  
-A locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.  
-  
-Cooldown (s) 9  •  Cast range 1
-
-**Rank 6**  
-Press X to cycle Red &gt; Gold &gt; Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.  
-  
-Red: 450 damage; 225 splash to other enemies within 250  
-Gold: 375 damage; 2 sec stun  
-Blue: 280 damage; heal 150 HP to allied heroes / 75 to organic nonheroes within 300 of caster  
-Selection: 0.6 sec per color; 5 sec to choose, then the cards expire  
-Throw window: 10 sec  
-Range: 950  
-Mana and cooldown begin on throw.  
-  
-Mana: 110   Cooldown: 9 sec  
-  
-A locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.  
-  
-Cooldown (s) 9  •  Cast range 1
-
-### Loaded Dice (ATfg)
-
-**Rank 1**  
-Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.  
-  
-Stake: 50 gold required  
-Win: Gain 50 gold  
-Loss: Lose 50 gold; split among opposing players with living non-illusion heroes  
-If no opponents qualify, lost gold is removed.  
-Win chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)  
-Maximum chance: 70%  
-  
-Mana: 0   Cooldown: 60 sec  
-  
-Cooldown (s) 60
-
-**Rank 2**  
-Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.  
-  
-Stake: 50 gold required  
-Win: Gain 50 gold  
-Loss: Lose 50 gold; split among opposing players with living non-illusion heroes  
-If no opponents qualify, lost gold is removed.  
-Win chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)  
-Maximum chance: 70%  
-  
-Mana: 0   Cooldown: 60 sec  
-  
-Cooldown (s) 60
-
-**Rank 3**  
-Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.  
-  
-Stake: 50 gold required  
-Win: Gain 50 gold  
-Loss: Lose 50 gold; split among opposing players with living non-illusion heroes  
-If no opponents qualify, lost gold is removed.  
-Win chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)  
-Maximum chance: 70%  
-  
-Mana: 0   Cooldown: 60 sec  
-  
-Cooldown (s) 60
-
-**Rank 4**  
-Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.  
-  
-Stake: 50 gold required  
-Win: Gain 50 gold  
-Loss: Lose 50 gold; split among opposing players with living non-illusion heroes  
-If no opponents qualify, lost gold is removed.  
-Win chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)  
-Maximum chance: 70%  
-  
-Mana: 0   Cooldown: 60 sec  
-  
-Cooldown (s) 60
-
-**Rank 5**  
-Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.  
-  
-Stake: 50 gold required  
-Win: Gain 50 gold  
-Loss: Lose 50 gold; split among opposing players with living non-illusion heroes  
-If no opponents qualify, lost gold is removed.  
-Win chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)  
-Maximum chance: 70%  
-  
-Mana: 0   Cooldown: 60 sec  
-  
-Cooldown (s) 60
-
-**Rank 6**  
-Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.  
-  
-Stake: 50 gold required  
-Win: Gain 50 gold  
-Loss: Lose 50 gold; split among opposing players with living non-illusion heroes  
-If no opponents qualify, lost gold is removed.  
-Win chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)  
-Maximum chance: 70%  
-  
-Mana: 0   Cooldown: 60 sec  
-  
-Cooldown (s) 60
-
-### Destiny (ATfb)
-
-**Rank 1**  
-Reveal the entire map and invisible units. Press V again over the destination to Gate once; teleporting does not end the reveal.  
-  
-Reveal: 10 sec  
-Gate channel: 0.67 sec  
-Gate range: 5500  
-  
-Mana: 150   Cooldown: 150 sec  
-  
-Mana 150  •  Cooldown (s) 150  •  Cast range 1
-
-**Rank 2**  
-Reveal the entire map and invisible units. Press V again over the destination to Gate once; teleporting does not end the reveal.  
-  
-Reveal: 13 sec  
-Gate channel: 0.67 sec  
-Gate range: 5500  
-  
-Mana: 175   Cooldown: 135 sec  
-  
-Mana 175  •  Cooldown (s) 135  •  Cast range 1
-
-**Rank 3**  
-Reveal the entire map and invisible units. Press V again over the destination to Gate once; teleporting does not end the reveal.  
-  
-Reveal: 15 sec  
-Gate channel: 0.67 sec  
-Gate range: 5500  
-  
-Mana: 200   Cooldown: 120 sec  
-  
-Mana 200  •  Cooldown (s) 120  •  Cast range 1
-
 ## Veigar (HVg1)
 
 ### Baleful Strike (AVgq)
@@ -19495,6 +19394,8 @@ Mana: 250 | Cooldown: 70 sec | Range: 850.
 Baleful Strike (Z) kills permanently add +1 ultimate damage per enemy unit or +5 per enemy hero. Other kills do not add ultimate stacks. Stacks persist through death and ability upgrades. The live bonus appears on this ability.
 
 ## W-a-r-l-o-c-k (H02R)
+
+Normal starting STR / AGI / INT: 18 / 17 / 20. Growth per level: +1.9 / +1.9 / +2.2.
 
 ### Forked Lightning (A07Z)
 
@@ -19647,6 +19548,8 @@ Mana 200  •  Cooldown (s) 220
 
 ## Warden (E005)
 
+Normal starting STR / AGI / INT: 18 / 18 / 17. Growth per level: +1.8 / +2.2 / +2.
+
 ### Fan of Knives (AEfk)
 
 **Rank 1**  
@@ -19767,6 +19670,8 @@ Mana 130  •  Cooldown (s) 160
 Avatar of Vengeance (base stats): 1200 HP, 2 armor, 25–36 attack damage.
 
 ## Warrior Mage (H01B)
+
+Normal starting STR / AGI / INT: 18 / 17 / 18. Growth per level: +2.2 / +1.6 / +2.
 
 ### Firestorm (A051)
 
@@ -20010,6 +19915,8 @@ Mana 75  •  Cooldown (s) 13  •  Cast range 900
 
 ## Wheelchair Warlock (N03B)
 
+Normal starting STR / AGI / INT: 17 / 17 / 18. Growth per level: +2 / +1.9 / +2.2.
+
 ### Energy Ball (A0AL)
 
 **Rank 1**  
@@ -20148,6 +20055,8 @@ Creates a duplicate for 25 seconds with 75% of the caster&#x27;s maximum HP (rou
 Mana 200  •  Cooldown (s) 200  •  Cast range 800
 
 ## Witch Doctor (H04Y)
+
+Normal starting STR / AGI / INT: 18 / 16 / 20. Growth per level: +2 / +1.4 / +2.2.
 
 ### Healing Ward (Aw7h)
 
@@ -20553,6 +20462,8 @@ Mana 80  •  Cooldown 30s  •  Cast range 800.
 
 ## WooJ (H03N)
 
+Normal starting STR / AGI / INT: 19 / 17 / 18. Growth per level: +1.8 / +1.7 / +2.3.
+
 ### Shock (A0QF)
 
 **Rank 1**  
@@ -20698,6 +20609,8 @@ Cooldown (s) 160
 
 ## YETI (H02I)
 
+Normal starting STR / AGI / INT: 22 / 19 / 17. Growth per level: +2.3 / +2.2 / +1.6.
+
 ### Hibernate (A08S)
 
 **Rank 1**  
@@ -20815,6 +20728,8 @@ Basic attacks deal 75% secondary damage to eligible enemies within 300 of the ta
 Secondary damage (%) 75, Radius 300
 
 ## Zeus (H04T)
+
+Normal starting STR / AGI / INT: 17 / 16 / 19. Growth per level: +1.8 / +1.6 / +2.4.
 
 ### Brilliance Aura (A0LG)
 
