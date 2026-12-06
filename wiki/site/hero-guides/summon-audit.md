@@ -24,7 +24,7 @@ Rank values below come from the three Hero Trigger Fixes builds. HP is shown as 
 
 ### 799X
 
-Installed map SHA256 `655e18ddbcd3e414270a05178dc5d37973f9ab821f6b8477b940c4ade62fdae7`.
+Verified map 799X Ghoul Attack.w3x. SHA256 `c5e7839f911af5248897724682658154a3555142049ccf0306dd494361f592b0`.
 
 #### Tentacles (A0E0)
 
