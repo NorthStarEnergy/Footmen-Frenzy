@@ -1,6 +1,6 @@
 # FFA hero spells
 
-Installed build: FFA Foots Trigger Spell Guide.w3x. SHA256: `c0bbcff02d81c4c6b0af0cbaa47ce0c37b90abfed5177e64eca957c4b034fd0a`.
+Installed build: FFA Foots Shere-Khan Balance.w3x. SHA256: `163dfd29932a7bdaa9bc53353c026e77c2e27fe0e89e2c176b9cdd6dcd5d177b`.
 
 These descriptions were extracted from the packed map. Summons that copy caster or army stats are described by their scaling rules. Verification is static.
 
@@ -15244,34 +15244,28 @@ Mana 200  •  Cooldown (s) 120  •  Cast range 1000
 ### Moon Walk (A019)
 
 **Rank 1**  
-Allows the hero to become invisible, and move 20% faster for 16 seconds. If the hero attacks a unit to break invisibility, the attack will do 75 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 8
+Become invisible for 15 seconds and move 20% faster. Breaking invisibility with an attack deals 75 bonus damage.  
+Mana 90  •  Cooldown 8s.
 
 **Rank 2**  
-Allows the hero to become invisible, and move 25% faster for 20 seconds. If the hero attacks a unit to break invisibility, the attack will do 140 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 9
+Become invisible for 16 seconds and move 25% faster. Breaking invisibility with an attack deals 140 bonus damage.  
+Mana 90  •  Cooldown 9s.
 
 **Rank 3**  
-Allows the hero to become invisible, and move 30% faster for 22 seconds. If the hero attacks a unit to break invisibility, the attack will do 200 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 17 seconds and move 30% faster. Breaking invisibility with an attack deals 200 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 **Rank 4**  
-Allows the hero to become invisible, and move 40% faster for 25 seconds. If the hero attacks a unit to break invisibility, the attack will do 250 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 18 seconds and move 40% faster. Breaking invisibility with an attack deals 250 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 **Rank 5**  
-Allows the hero to become invisible, and move 45% faster for 27 seconds. If the hero attacks a unit to break invisibility, the attack will do 350 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 19 seconds and move 45% faster. Breaking invisibility with an attack deals 350 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 **Rank 6**  
-Allows the hero to become invisible, and move 60% faster for 30 seconds. If the hero attacks a unit to break invisibility, the attack will do 500 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 20 seconds and move 60% faster. Breaking invisibility with an attack deals 450 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 ### Firebolt (A04Z)
 
@@ -15785,107 +15779,79 @@ Mana 50  •  Cooldown (s) 6  •  Cast range 1e+05
 
 ## Shere-Khan (O00X)
 
+Starting attributes: 17 Strength, 19 Agility, 14 Intelligence. Per level: +2.0 Strength, +2.5 Agility, +1.5 Intelligence.
+
 ### Moon Walk (A019)
 
 **Rank 1**  
-Allows the hero to become invisible, and move 20% faster for 16 seconds. If the hero attacks a unit to break invisibility, the attack will do 75 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 8
+Become invisible for 15 seconds and move 20% faster. Breaking invisibility with an attack deals 75 bonus damage.  
+Mana 90  •  Cooldown 8s.
 
 **Rank 2**  
-Allows the hero to become invisible, and move 25% faster for 20 seconds. If the hero attacks a unit to break invisibility, the attack will do 140 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 9
+Become invisible for 16 seconds and move 25% faster. Breaking invisibility with an attack deals 140 bonus damage.  
+Mana 90  •  Cooldown 9s.
 
 **Rank 3**  
-Allows the hero to become invisible, and move 30% faster for 22 seconds. If the hero attacks a unit to break invisibility, the attack will do 200 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 17 seconds and move 30% faster. Breaking invisibility with an attack deals 200 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 **Rank 4**  
-Allows the hero to become invisible, and move 40% faster for 25 seconds. If the hero attacks a unit to break invisibility, the attack will do 250 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 18 seconds and move 40% faster. Breaking invisibility with an attack deals 250 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 **Rank 5**  
-Allows the hero to become invisible, and move 45% faster for 27 seconds. If the hero attacks a unit to break invisibility, the attack will do 350 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 19 seconds and move 45% faster. Breaking invisibility with an attack deals 350 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 **Rank 6**  
-Allows the hero to become invisible, and move 60% faster for 30 seconds. If the hero attacks a unit to break invisibility, the attack will do 500 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 20 seconds and move 60% faster. Breaking invisibility with an attack deals 450 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 ### Tiger Strike (A0CT)
 
 **Rank 1**  
-Gives a 10% chance to deal +5 then x2 damage on attacks.  
-Gives a 10% chance when attacked to take no damage.  
-  
-Cast range 1500
+Attacks have a 10% critical chance for +5 then ×2 damage. Evades 10% of incoming attacks.
 
 **Rank 2**  
-Gives a 12% chance to deal +7.5 then x3 damage on attacks.  
-Gives a 20% chance when attacked to take no damage.  
-  
-Cast range 1500
+Attacks have a 12% critical chance for +7.5 then ×2.5 damage. Evades 20% of incoming attacks.
 
 **Rank 3**  
-Gives a 14% chance to deal +10 then x4 damage on attacks.  
-Gives a 30% chance when attacked to take no damage.  
-  
-Cast range 1500
+Attacks have a 14% critical chance for +10 then ×3 damage. Evades 25% of incoming attacks.
 
 **Rank 4**  
-Gives a 16% chance to deal +12.5 then x5.5 damage on attacks.  
-Gives a 40% chance when attacked to take no damage.  
-  
-Cast range 1500
+Attacks have a 16% critical chance for +12.5 then ×4 damage. Evades 30% of incoming attacks.
 
 **Rank 5**  
-Gives a 18% chance to deal +15 then x6 damage on attacks.  
-Gives a 50% chance when attacked to take no damage.  
-  
-Cast range 1500
+Attacks have a 18% critical chance for +15 then ×5 damage. Evades 40% of incoming attacks.
 
 **Rank 6**  
-Gives a 20% chance to deal +20 then x6.5 damage on attacks.  
-Gives a 60% chance when attacked to take no damage.  
-  
-Cast range 1500
+Attacks have a 20% critical chance for +20 then ×6 damage. Evades 50% of incoming attacks.
 
 ### Tiger Swipe (A0DG)
 
 **Rank 1**  
-Instantly deals 95 damage to nearby non-mechanical enemies.  
-  
-Mana 100  •  Cooldown (s) 10
+Deals 95 damage to each nearby non-mechanical enemy within 300 radius, up to 1000 total damage.  
+Mana 100  •  Cooldown 10s.
 
 **Rank 2**  
-Instantly deals 155 damage to nearby non-mechanical enemies.  
-  
-Mana 100  •  Cooldown (s) 10
+Deals 155 damage to each nearby non-mechanical enemy within 300 radius, up to 1600 total damage.  
+Mana 110  •  Cooldown 10s.
 
 **Rank 3**  
-Instantly deals 230 damage to nearby non-mechanical enemies.  
-  
-Mana 100  •  Cooldown (s) 11
+Deals 230 damage to each nearby non-mechanical enemy within 350 radius, up to 2500 total damage.  
+Mana 125  •  Cooldown 11s.
 
 **Rank 4**  
-Instantly deals 300 damage to nearby non-mechanical enemies.  
-  
-Mana 100  •  Cooldown (s) 11
+Deals 300 damage to each nearby non-mechanical enemy within 350 radius, up to 3200 total damage.  
+Mana 135  •  Cooldown 11s.
 
 **Rank 5**  
-Instantly deals 375 damage to nearby non-mechanical enemies.  
-  
-Mana 100  •  Cooldown (s) 11
+Deals 375 damage to each nearby non-mechanical enemy within 375 radius, up to 4400 total damage.  
+Mana 150  •  Cooldown 11s.
 
 **Rank 6**  
-Instantly deals 575 damage to nearby non-mechanical enemies.  
-  
-Mana 100  •  Cooldown (s) 11
+Deals 575 damage to each nearby non-mechanical enemy within 400 radius, up to 7500 total damage.  
+Mana 150  •  Cooldown 11s.
 
 ### Stasis Trap (A062)
 
@@ -17459,34 +17425,28 @@ Mana 150  •  Cooldown (s) 11
 ### Moon Walk (A019)
 
 **Rank 1**  
-Allows the hero to become invisible, and move 20% faster for 16 seconds. If the hero attacks a unit to break invisibility, the attack will do 75 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 8
+Become invisible for 15 seconds and move 20% faster. Breaking invisibility with an attack deals 75 bonus damage.  
+Mana 90  •  Cooldown 8s.
 
 **Rank 2**  
-Allows the hero to become invisible, and move 25% faster for 20 seconds. If the hero attacks a unit to break invisibility, the attack will do 140 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 9
+Become invisible for 16 seconds and move 25% faster. Breaking invisibility with an attack deals 140 bonus damage.  
+Mana 90  •  Cooldown 9s.
 
 **Rank 3**  
-Allows the hero to become invisible, and move 30% faster for 22 seconds. If the hero attacks a unit to break invisibility, the attack will do 200 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 17 seconds and move 30% faster. Breaking invisibility with an attack deals 200 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 **Rank 4**  
-Allows the hero to become invisible, and move 40% faster for 25 seconds. If the hero attacks a unit to break invisibility, the attack will do 250 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 18 seconds and move 40% faster. Breaking invisibility with an attack deals 250 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 **Rank 5**  
-Allows the hero to become invisible, and move 45% faster for 27 seconds. If the hero attacks a unit to break invisibility, the attack will do 350 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 19 seconds and move 45% faster. Breaking invisibility with an attack deals 350 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 **Rank 6**  
-Allows the hero to become invisible, and move 60% faster for 30 seconds. If the hero attacks a unit to break invisibility, the attack will do 500 bonus damage. Sadly, you don&#x27;t walk backwards during this time.  
-  
-Mana 90  •  Cooldown (s) 10
+Become invisible for 20 seconds and move 60% faster. Breaking invisibility with an attack deals 450 bonus damage.  
+Mana 90  •  Cooldown 10s.
 
 ### Thunder Clap (AHtc)
 
