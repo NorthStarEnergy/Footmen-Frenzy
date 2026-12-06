@@ -4,7 +4,7 @@ import re, json, struct,sys
 import stage_shared_balance as b
 from restore_rc6_item_text import strings
 def verify():
-    out={}
+    out={};troops={};hero_stats={}
     for k,f in b.families.items():
         p=b.stage/'build'/k/(f+' Shared Balance.w3x')
         with b.ar(p) as a:
@@ -12,6 +12,10 @@ def verify():
             for (u,field,i),v in b.damage.items():
                 found=[x for (n,xu,xf,xi),(_,x) in D.items()if (xu,xf,xi)==(u,field,i)]
                 assert found and all(x==v for x in found),(k,u,field,i,v,found)
+            source=gold['Trig_set_spawn_variables_Actions']+ ('\n'+gold['FFGS_SchedulerStart'] if k=='799x' else '')
+            troops[k]={(field,int(i)):v for field,i,v in re.findall(r"(?m)^[ \t]*set udg_(unit_\w+|base_type|spawn_unit)\[(\d+)\]\s*=\s*([-\d.]+|'[A-Za-z0-9]{4}')",source)}
+            registered=b.hp.reg(b.hp.decode(a.read('war3map.j')))
+            hero_stats[k]={(registered.get(int(i),i),field):float(v)for field,i,v in re.findall(r'set udg_hero_(\w+)\[(\d+)\]\s*=\s*([-\d.]+)',gold['Trig_set_hero_stats_Actions']) if field.startswith(('INT','AGI','STR','move','turnrate'))}
             for n in ('Trig_set_spawn_variables_Actions','Trig_MODE_set_bounties_Actions','Trig_Bounty_Timer_1_Actions','FFGS_SchedulerStart'):
                 if n not in gold:continue
                 assert b.bounty(gold[n])==gold[n],(k,n)
@@ -34,5 +38,7 @@ def verify():
             assert all(D['war3map.w3a','AOcl','Ocl1',i][1]==v for i,v in [(4,275),(5,350),(6,580)])
             print(k,'verified',len(stats),'registered hero records,',len(b.damage),'spell fields, 10 production buildings, gold and Marine assets')
     for k in ('solo','ffa'):
+        assert troops[k]==troops['799x'] and len(troops[k])==728,(k,'all 56 production slots')
+        assert hero_stats[k]==hero_stats['799x'],(k,'registered hero stats')
         assert out[k]==out['799x'],(k,[u for u in out[k].keys()|out['799x'].keys() if out[k].get(u)!=out['799x'].get(u)][:25])
 if __name__=='__main__':verify()
