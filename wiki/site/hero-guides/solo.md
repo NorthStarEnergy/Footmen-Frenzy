@@ -1,6 +1,6 @@
 # Solo hero spells
 
-Installed build: Solo Foots Shere-Khan Balance.w3x. SHA256: `01bc06e705b37a6734996a19da189dddd50d89e8e60af0b2cbacaff239ac75e6`.
+Installed build: Solo Foots Spell Parity.w3x. SHA256: `889cc689e6ad0ea79b84e9dc024056c985bfb50931b53f6a58b6805bf06d9d05`.
 
 These descriptions were extracted from the packed map. Summons that copy caster or army stats are described by their scaling rules. Verification is static.
 
@@ -6022,23 +6022,17 @@ Cooldown (s) 2
 **Rank 1**  
 Transform for 15 sec: magic immunity, 3% maximum health regeneration/sec, 60% attack speed, 25% movement speed, and 40% cleave in 250 radius. Become larger and crimson.  
 Grants Refuse Death: lethal damage triggers a final 10 sec of life, keeping at least 1 HP against damage. This timer cannot refresh; when it ends you die even if healed.  
-Mana: 150. Cooldown: 180 sec.  
-  
-Mana 150  •  Cooldown (s) 180
+Mana: 150. Cooldown: 180 sec.
 
 **Rank 2**  
 Transform for 18 sec: magic immunity, 4% maximum health regeneration/sec, 80% attack speed, 30% movement speed, and 50% cleave in 250 radius. Become larger and crimson.  
 Grants Refuse Death: lethal damage triggers a final 10 sec of life, keeping at least 1 HP against damage. This timer cannot refresh; when it ends you die even if healed.  
-Mana: 175. Cooldown: 150 sec.  
-  
-Mana 175  •  Cooldown (s) 150
+Mana: 175. Cooldown: 150 sec.
 
 **Rank 3**  
 Transform for 21 sec: magic immunity, 5% maximum health regeneration/sec, 100% attack speed, 35% movement speed, and 60% cleave in 250 radius. Become larger and crimson.  
 Grants Refuse Death: lethal damage triggers a final 10 sec of life, keeping at least 1 HP against damage. This timer cannot refresh; when it ends you die even if healed.  
-Mana: 200. Cooldown: 120 sec.  
-  
-Mana 200  •  Cooldown (s) 120
+Mana: 200. Cooldown: 120 sec.
 
 ## Dino Din (O00D)
 
@@ -6311,23 +6305,17 @@ Cooldown (s) 20  •  Cast range 250
 **Rank 1**  
 Pay 20% of current health to become Undying for 15 sec: magic immunity, 3% maximum health regeneration/sec, 60% attack speed, 25% movement speed, and 40% cleave in 250 radius. Grow larger and turn crimson.  
 Refuse Death: lethal damage starts a final 10 sec of life, keeping at least 1 HP against damage. Cannot refresh. You die when these 10 sec end, even if healed.  
-Mana: 0. Cooldown: 75 sec.  
-  
-Cooldown (s) 75
+Mana: 0. Cooldown: 75 sec.
 
 **Rank 2**  
 Pay 20% of current health to become Undying for 18 sec: magic immunity, 4% maximum health regeneration/sec, 80% attack speed, 30% movement speed, and 50% cleave in 250 radius. Grow larger and turn crimson.  
 Refuse Death: lethal damage starts a final 10 sec of life, keeping at least 1 HP against damage. Cannot refresh. You die when these 10 sec end, even if healed.  
-Mana: 0. Cooldown: 75 sec.  
-  
-Cooldown (s) 75
+Mana: 0. Cooldown: 75 sec.
 
 **Rank 3**  
 Pay 20% of current health to become Undying for 21 sec: magic immunity, 5% maximum health regeneration/sec, 100% attack speed, 35% movement speed, and 60% cleave in 250 radius. Grow larger and turn crimson.  
 Refuse Death: lethal damage starts a final 10 sec of life, keeping at least 1 HP against damage. Cannot refresh. You die when these 10 sec end, even if healed.  
-Mana: 0. Cooldown: 75 sec.  
-  
-Cooldown (s) 75
+Mana: 0. Cooldown: 75 sec.
 
 ## Dragon Tamer (H03I)
 
@@ -15868,22 +15856,16 @@ Mana 150  •  Cooldown 11s.
 ### Stasis Trap (A062)
 
 **Rank 1**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 500 range for &lt;A062,D1,.&gt;(&lt;A062,HeroDur1,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 700
+Places an invisible, immobile trap for 45 seconds. An enemy within 350 triggers it and nearby traps. Enemies within 500 are stunned for 2 seconds (non-heroes) or 2 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 700.
 
 **Rank 2**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 550 range for &lt;A062,D2,.&gt;(&lt;A062,HeroDur2,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 800
+Places an invisible, immobile trap for 50 seconds. An enemy within 400 triggers it and nearby traps. Enemies within 550 are stunned for 3 seconds (non-heroes) or 2.5 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 800.
 
 **Rank 3**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 600 range for &lt;A062,D3,.&gt;(&lt;A062,HeroDur3,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 30  •  Cast range 800
+Places an invisible, immobile trap for 55 seconds. An enemy within 450 triggers it and nearby traps. Enemies within 600 are stunned for 4 seconds (non-heroes) or 3.5 seconds (heroes).  
+Mana 80  •  Cooldown 30s  •  Cast range 800.
 
 ## Ship's Doctor (E00P)
 
@@ -16352,22 +16334,16 @@ Mana 50  •  Cooldown (s) 12
 ### Stasis Trap (A062)
 
 **Rank 1**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 500 range for &lt;A062,D1,.&gt;(&lt;A062,HeroDur1,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 700
+Places an invisible, immobile trap for 45 seconds. An enemy within 350 triggers it and nearby traps. Enemies within 500 are stunned for 2 seconds (non-heroes) or 2 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 700.
 
 **Rank 2**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 550 range for &lt;A062,D2,.&gt;(&lt;A062,HeroDur2,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 800
+Places an invisible, immobile trap for 50 seconds. An enemy within 400 triggers it and nearby traps. Enemies within 550 are stunned for 3 seconds (non-heroes) or 2.5 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 800.
 
 **Rank 3**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 600 range for &lt;A062,D3,.&gt;(&lt;A062,HeroDur3,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 30  •  Cast range 800
+Places an invisible, immobile trap for 55 seconds. An enemy within 450 triggers it and nearby traps. Enemies within 600 are stunned for 4 seconds (non-heroes) or 3.5 seconds (heroes).  
+Mana 80  •  Cooldown 30s  •  Cast range 800.
 
 ## Soviet Sniper (H036)
 
@@ -18419,22 +18395,16 @@ Mana 75  •  Cooldown (s) 30  •  Cast range 800
 ### Stasis Trap (A062)
 
 **Rank 1**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 500 range for &lt;A062,D1,.&gt;(&lt;A062,HeroDur1,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 700
+Places an invisible, immobile trap for 45 seconds. An enemy within 350 triggers it and nearby traps. Enemies within 500 are stunned for 2 seconds (non-heroes) or 2 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 700.
 
 **Rank 2**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 550 range for &lt;A062,D2,.&gt;(&lt;A062,HeroDur2,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 800
+Places an invisible, immobile trap for 50 seconds. An enemy within 400 triggers it and nearby traps. Enemies within 550 are stunned for 3 seconds (non-heroes) or 2.5 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 800.
 
 **Rank 3**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 600 range for &lt;A062,D3,.&gt;(&lt;A062,HeroDur3,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 30  •  Cast range 800
+Places an invisible, immobile trap for 55 seconds. An enemy within 450 triggers it and nearby traps. Enemies within 600 are stunned for 4 seconds (non-heroes) or 3.5 seconds (heroes).  
+Mana 80  •  Cooldown 30s  •  Cast range 800.
 
 ## Thrall (H052)
 
@@ -18573,22 +18543,16 @@ Mana 75  •  Cooldown (s) 30  •  Cast range 800
 ### Stasis Trap (A062)
 
 **Rank 1**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 500 range for &lt;A062,D1,.&gt;(&lt;A062,HeroDur1,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 700
+Places an invisible, immobile trap for 45 seconds. An enemy within 350 triggers it and nearby traps. Enemies within 500 are stunned for 2 seconds (non-heroes) or 2 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 700.
 
 **Rank 2**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 550 range for &lt;A062,D2,.&gt;(&lt;A062,HeroDur2,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 800
+Places an invisible, immobile trap for 50 seconds. An enemy within 400 triggers it and nearby traps. Enemies within 550 are stunned for 3 seconds (non-heroes) or 2.5 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 800.
 
 **Rank 3**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 600 range for &lt;A062,D3,.&gt;(&lt;A062,HeroDur3,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 30  •  Cast range 800
+Places an invisible, immobile trap for 55 seconds. An enemy within 450 triggers it and nearby traps. Enemies within 600 are stunned for 4 seconds (non-heroes) or 3.5 seconds (heroes).  
+Mana 80  •  Cooldown 30s  •  Cast range 800.
 
 ## Tinker (N00Z)
 
@@ -19432,49 +19396,37 @@ Mana 90  •  Cooldown (s) 5  •  Cast range 900
 After 1.25 seconds, a dark meteor deals 190 + 1.0 x Intelligence magic damage at the rim of a 225-radius shockwave, increasing to 150% at the center. Damage snapshots when cast.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 80 | Cooldown: 12 sec | Range: 1100.  
-  
-Mana 80  •  Cooldown (s) 12  •  Cast range 1100
+Mana: 80 | Cooldown: 12 sec | Range: 1100.
 
 **Rank 2**  
 After 1.25 seconds, a dark meteor deals 280 + 1.0 x Intelligence magic damage at the rim of a 225-radius shockwave, increasing to 150% at the center. Damage snapshots when cast.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 90 | Cooldown: 12 sec | Range: 1100.  
-  
-Mana 90  •  Cooldown (s) 12  •  Cast range 1100
+Mana: 90 | Cooldown: 12 sec | Range: 1100.
 
 **Rank 3**  
 After 1.25 seconds, a dark meteor deals 370 + 1.0 x Intelligence magic damage at the rim of a 225-radius shockwave, increasing to 150% at the center. Damage snapshots when cast.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 100 | Cooldown: 11.5 sec | Range: 1100.  
-  
-Mana 100  •  Cooldown (s) 11.5  •  Cast range 1100
+Mana: 100 | Cooldown: 11.5 sec | Range: 1100.
 
 **Rank 4**  
 After 1.25 seconds, a dark meteor deals 460 + 1.0 x Intelligence magic damage at the rim of a 225-radius shockwave, increasing to 150% at the center. Damage snapshots when cast.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 110 | Cooldown: 11 sec | Range: 1100.  
-  
-Mana 110  •  Cooldown (s) 11  •  Cast range 1100
+Mana: 110 | Cooldown: 11 sec | Range: 1100.
 
 **Rank 5**  
 After 1.25 seconds, a dark meteor deals 550 + 1.0 x Intelligence magic damage at the rim of a 225-radius shockwave, increasing to 150% at the center. Damage snapshots when cast.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 125 | Cooldown: 10.5 sec | Range: 1100.  
-  
-Mana 125  •  Cooldown (s) 10.5  •  Cast range 1100
+Mana: 125 | Cooldown: 10.5 sec | Range: 1100.
 
 **Rank 6**  
 After 1.25 seconds, a dark meteor deals 640 + 1.0 x Intelligence magic damage at the rim of a 225-radius shockwave, increasing to 150% at the center. Damage snapshots when cast.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 140 | Cooldown: 10 sec | Range: 1100.  
-  
-Mana 140  •  Cooldown (s) 10  •  Cast range 1100
+Mana: 140 | Cooldown: 10 sec | Range: 1100.
 
 ### Event Horizon (AVge)
 
@@ -19482,49 +19434,37 @@ Mana 140  •  Cooldown (s) 10  •  Cast range 1100
 Instantly creates a pentagonal cage for 3 seconds, 300 radius to its corners. Touching or crossing an edge stuns for 1.5 seconds, once per cage. Units inside can move freely. Deals no damage.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 80 | Cooldown: 22 sec | Range: 1100.  
-  
-Mana 80  •  Cooldown (s) 22  •  Cast range 1100
+Mana: 80 | Cooldown: 22 sec | Range: 1100.
 
 **Rank 2**  
 Instantly creates a pentagonal cage for 3 seconds, 300 radius to its corners. Touching or crossing an edge stuns for 1.75 seconds, once per cage. Units inside can move freely. Deals no damage.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 85 | Cooldown: 21 sec | Range: 1100.  
-  
-Mana 85  •  Cooldown (s) 21  •  Cast range 1100
+Mana: 85 | Cooldown: 21 sec | Range: 1100.
 
 **Rank 3**  
 Instantly creates a pentagonal cage for 3 seconds, 300 radius to its corners. Touching or crossing an edge stuns for 2 seconds, once per cage. Units inside can move freely. Deals no damage.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 90 | Cooldown: 20 sec | Range: 1100.  
-  
-Mana 90  •  Cooldown (s) 20  •  Cast range 1100
+Mana: 90 | Cooldown: 20 sec | Range: 1100.
 
 **Rank 4**  
 Instantly creates a pentagonal cage for 3 seconds, 300 radius to its corners. Touching or crossing an edge stuns for 2.25 seconds, once per cage. Units inside can move freely. Deals no damage.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 95 | Cooldown: 19 sec | Range: 1100.  
-  
-Mana 95  •  Cooldown (s) 19  •  Cast range 1100
+Mana: 95 | Cooldown: 19 sec | Range: 1100.
 
 **Rank 5**  
 Instantly creates a pentagonal cage for 3 seconds, 300 radius to its corners. Touching or crossing an edge stuns for 2.5 seconds, once per cage. Units inside can move freely. Deals no damage.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 100 | Cooldown: 18 sec | Range: 1100.  
-  
-Mana 100  •  Cooldown (s) 18  •  Cast range 1100
+Mana: 100 | Cooldown: 18 sec | Range: 1100.
 
 **Rank 6**  
 Instantly creates a pentagonal cage for 3 seconds, 300 radius to its corners. Touching or crossing an edge stuns for 2.75 seconds, once per cage. Units inside can move freely. Deals no damage.  
   
 Excludes buildings and magic-immune targets.  
-Mana: 110 | Cooldown: 17 sec | Range: 1100.  
-  
-Mana 110  •  Cooldown (s) 17  •  Cast range 1100
+Mana: 110 | Cooldown: 17 sec | Range: 1100.
 
 ### Primordial Burst (AVgr)
 
@@ -19534,9 +19474,7 @@ Blasts an enemy hero for 550 + 1.2 x your Intelligence + 0.8 x target Intelligen
 Excludes buildings and magic-immune targets.  
 Mana: 150 | Cooldown: 100 sec | Range: 850.  
   
-Baleful Strike (Z) kills permanently add +1 ultimate damage per enemy unit or +5 per enemy hero. Other kills do not add ultimate stacks. Stacks persist through death and ability upgrades. The live bonus appears on this ability.  
-  
-Mana 150  •  Cooldown (s) 100  •  Cast range 850
+Baleful Strike (Z) kills permanently add +1 ultimate damage per enemy unit or +5 per enemy hero. Other kills do not add ultimate stacks. Stacks persist through death and ability upgrades. The live bonus appears on this ability.
 
 **Rank 2**  
 Blasts an enemy hero for 850 + 1.2 x your Intelligence + 0.8 x target Intelligence magic damage. Classic anti-mage burst; damage does not depend on missing health.  
@@ -19544,9 +19482,7 @@ Blasts an enemy hero for 850 + 1.2 x your Intelligence + 0.8 x target Intelligen
 Excludes buildings and magic-immune targets.  
 Mana: 200 | Cooldown: 85 sec | Range: 850.  
   
-Baleful Strike (Z) kills permanently add +1 ultimate damage per enemy unit or +5 per enemy hero. Other kills do not add ultimate stacks. Stacks persist through death and ability upgrades. The live bonus appears on this ability.  
-  
-Mana 200  •  Cooldown (s) 85  •  Cast range 850
+Baleful Strike (Z) kills permanently add +1 ultimate damage per enemy unit or +5 per enemy hero. Other kills do not add ultimate stacks. Stacks persist through death and ability upgrades. The live bonus appears on this ability.
 
 **Rank 3**  
 Blasts an enemy hero for 1150 + 1.2 x your Intelligence + 0.8 x target Intelligence magic damage. Classic anti-mage burst; damage does not depend on missing health.  
@@ -19554,9 +19490,7 @@ Blasts an enemy hero for 1150 + 1.2 x your Intelligence + 0.8 x target Intellige
 Excludes buildings and magic-immune targets.  
 Mana: 250 | Cooldown: 70 sec | Range: 850.  
   
-Baleful Strike (Z) kills permanently add +1 ultimate damage per enemy unit or +5 per enemy hero. Other kills do not add ultimate stacks. Stacks persist through death and ability upgrades. The live bonus appears on this ability.  
-  
-Mana 250  •  Cooldown (s) 70  •  Cast range 850
+Baleful Strike (Z) kills permanently add +1 ultimate damage per enemy unit or +5 per enemy hero. Other kills do not add ultimate stacks. Stacks persist through death and ability upgrades. The live bonus appears on this ability.
 
 ## W-a-r-l-o-c-k (H02R)
 
@@ -20549,7 +20483,7 @@ Each: 75 HP, 0 armor
 Attack 26–28 pierce every 1.5s, range 600  
 Lifetime 20s  
 Abilities: Spell Immunity  
-Mana 40  •  Cooldown (s) 9  •  Cast range 500
+Mana 40  •  Cooldown (s) 10  •  Cast range 500
 
 **Rank 2**  
 Summons reinforcements.  
@@ -20559,7 +20493,7 @@ Each: 75 HP, 0 armor
 Attack 26–28 pierce every 1.5s, range 600  
 Lifetime 22.5s  
 Abilities: Spell Immunity  
-Mana 45  •  Cooldown (s) 9  •  Cast range 525
+Mana 45  •  Cooldown (s) 10  •  Cast range 525
 
 **Rank 3**  
 Summons reinforcements.  
@@ -20569,7 +20503,7 @@ Each: 150 HP, 1 armor
 Attack 51–56 pierce every 1.3s, range 725  
 Lifetime 25s  
 Abilities: Slow Poison, Spell Immunity  
-Mana 50  •  Cooldown (s) 7  •  Cast range 550
+Mana 50  •  Cooldown (s) 8  •  Cast range 550
 
 **Rank 4**  
 Summons reinforcements.  
@@ -20579,7 +20513,7 @@ Each: 175 HP, 2 armor
 Attack 61–65 pierce every 1.3s, range 750  
 Lifetime 25s  
 Abilities: Slow Poison, Spell Immunity  
-Mana 55  •  Cooldown (s) 7  •  Cast range 575
+Mana 55  •  Cooldown (s) 8  •  Cast range 575
 
 **Rank 5**  
 Summons reinforcements.  
@@ -20589,7 +20523,7 @@ Each: 225 HP, 2 armor
 Attack 71–76 pierce every 1.3s, range 800  
 Lifetime 25s  
 Abilities: Slow Poison, Spell Immunity  
-Mana 60  •  Cooldown (s) 6  •  Cast range 600
+Mana 60  •  Cooldown (s) 7  •  Cast range 600
 
 **Rank 6**  
 Summons reinforcements.  
@@ -20599,27 +20533,21 @@ Each: 225 HP, 2 armor
 Attack 71–76 pierce every 1.3s, range 800  
 Lifetime 30s  
 Abilities: Slow Poison, Spell Immunity  
-Mana 65  •  Cooldown (s) 6  •  Cast range 650
+Mana 65  •  Cooldown (s) 7  •  Cast range 650
 
 ### Stasis Trap (A062)
 
 **Rank 1**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 500 range for &lt;A062,D1,.&gt;(&lt;A062,HeroDur1,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 700
+Places an invisible, immobile trap for 45 seconds. An enemy within 350 triggers it and nearby traps. Enemies within 500 are stunned for 2 seconds (non-heroes) or 2 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 700.
 
 **Rank 2**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 550 range for &lt;A062,D2,.&gt;(&lt;A062,HeroDur2,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 35  •  Cast range 800
+Places an invisible, immobile trap for 50 seconds. An enemy within 400 triggers it and nearby traps. Enemies within 550 are stunned for 3 seconds (non-heroes) or 2.5 seconds (heroes).  
+Mana 80  •  Cooldown 35s  •  Cast range 800.
 
 **Rank 3**  
-Summons an invisible, immobile Stasis Trap.  
-The trap triggers itself and other nearby traps when an enemy moves near, stunning enemies within 600 range for &lt;A062,D3,.&gt;(&lt;A062,HeroDur3,.&gt;) seconds.  
-  
-Mana 80  •  Cooldown (s) 30  •  Cast range 800
+Places an invisible, immobile trap for 55 seconds. An enemy within 450 triggers it and nearby traps. Enemies within 600 are stunned for 4 seconds (non-heroes) or 3.5 seconds (heroes).  
+Mana 80  •  Cooldown 30s  •  Cast range 800.
 
 ## WooJ (H03N)
 
