@@ -1,8 +1,8 @@
 # Solo hero spells
 
-Installed build: Solo Foots Spell Parity.w3x. SHA256: `889cc689e6ad0ea79b84e9dc024056c985bfb50931b53f6a58b6805bf06d9d05`.
+Installed build: Solo Foots Hero Setup.w3x. SHA256: `2583cd8eccaf7d10a4f58bd4b1c7bba6fbea1731b79a6182f899c5353bc668a8`.
 
-These descriptions were extracted from the packed map. Summons that copy caster or army stats are described by their scaling rules. Verification is static.
+All three maps have the same 89 eligible normal starting heroes. Twisted Fate is outside the normal pick pool. These descriptions were extracted from the packed map. Summons that copy caster or army stats are described by their scaling rules. Verification is static.
 
 ## Akama (E00Z)
 
@@ -15779,7 +15779,7 @@ Mana 50  •  Cooldown (s) 6  •  Cast range 1e+05
 
 ## Shere-Khan (O00X)
 
-Starting attributes: 17 Strength, 19 Agility, 14 Intelligence. Per level: +2.0 Strength, +2.5 Agility, +1.5 Intelligence.
+Starting attributes: 17 Strength, 19 Agility, 14 Intelligence. Per level: +2.0 Strength, +2.5 Agility, +1.5 Intelligence. The hero setup table uses these same values.
 
 ### Moon Walk (A019)
 
@@ -19098,6 +19098,8 @@ Portal (base stats): 2500 HP, 5 armor.
 Dark Troll (base stats): 800 HP, 3 armor, 53–77 attack damage.
 
 ## Twisted Fate (HTf1)
+
+Debug-only extra hero in Solo. Twisted Fate is excluded from normal starting picks and altar stock.
 
 ### Wild Cards (ATf1)
 
