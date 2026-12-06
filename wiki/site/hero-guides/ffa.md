@@ -1,8 +1,8 @@
 # FFA hero spells
 
-Installed build: FFA Foots Spell Parity.w3x. SHA256: `68d28da3b517e79e084b0b7d77605ddd4bc5cdabf2554f17b5f0dc06e8232c96`.
+Installed build: FFA Foots Hero Setup.w3x. SHA256: `dea70da2094a94bd626eaaa2441555d9146c4e3add1f125b6a70405910a3c392`.
 
-These descriptions were extracted from the packed map. Summons that copy caster or army stats are described by their scaling rules. Verification is static.
+All three maps have the same 89 eligible normal starting heroes. Twisted Fate is outside the normal pick pool. These descriptions were extracted from the packed map. Summons that copy caster or army stats are described by their scaling rules. Verification is static.
 
 ## Akama (E00Z)
 
@@ -15779,7 +15779,7 @@ Mana 50  •  Cooldown (s) 6  •  Cast range 1e+05
 
 ## Shere-Khan (O00X)
 
-Starting attributes: 17 Strength, 19 Agility, 14 Intelligence. Per level: +2.0 Strength, +2.5 Agility, +1.5 Intelligence.
+Starting attributes: 17 Strength, 19 Agility, 14 Intelligence. Per level: +2.0 Strength, +2.5 Agility, +1.5 Intelligence. The hero setup table uses these same values.
 
 ### Moon Walk (A019)
 
