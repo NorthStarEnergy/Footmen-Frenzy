@@ -48,5 +48,10 @@
     "name": "ReplaceableTextures/CommandButtonsDisabled/DISBTNRxOriannaShockwave.blp",
     "sha256": "650cf4b9aae783c388705a7c901266f079bb301fac5803930ba80d3311b9d76f",
     "size": 6641
+  },
+  {
+    "name": "solo/war3map.imp",
+    "sha256": "076214ccc5b39ad232189944e4ed13aff618e76e07deeb02ce4a2d914cfe400a",
+    "size": 67623
   }
 ]
