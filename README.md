@@ -1,0 +1,1 @@
+Private test candidate for [PR #19](https://github.com/CptBeefheart42/footmen-frenzy/pull/19) at f3a36e6. Download both HTML files into one folder and open either in a browser. The wiki hashes in verification.json cover the embedded JSON data.

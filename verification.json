@@ -1,0 +1,14 @@
+{
+  "799x": {
+    "map": "799X League RC6 Gold.w3x",
+    "map_sha256": "b3e7809756bf589746e7eb80c29ceec11a0c034cfe068db9e7ffd83b1f6af5c6",
+    "wiki_sha256": "76a2ff608c1d6badc161c1837f75343ee30a78c4f4e3931b03c4783360dad805",
+    "catalog_entries": 1698
+  },
+  "solo": {
+    "map": "Solo Foots League RC6 Gold.w3x",
+    "map_sha256": "40f4b376ef043a64e470b77786dd842d4078dc16cb91316d05b33b5ccd3e7eea",
+    "wiki_sha256": "e9df1ef856131c0d79f135033301f81d928d79e90123894b8062e166594a5740",
+    "catalog_entries": 1785
+  }
+}
