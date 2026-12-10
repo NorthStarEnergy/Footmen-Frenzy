@@ -1,0 +1,83 @@
+{
+  "output": "799X RC6 Mass Cannibalize v5.w3x",
+  "sha256": "a894a4d2833e9e668df7eab4f358d18ab41a53e25f6ec73564a9a926af579554",
+  "predecessor_sha256": "932b849a627b4ecfcf0238a086c41af0bbc175e99cb6f26101321d16f7c7e44b",
+  "unit_slots": {
+    "uabo": {
+      "existing": {
+        "A017": {
+          "x": 1,
+          "y": 2
+        },
+        "A00L": {
+          "x": 0,
+          "y": 2,
+          "key": "Z"
+        },
+        "A071": {
+          "y": 2
+        },
+        "A0A2": {
+          "x": 2,
+          "y": 1,
+          "key": "K"
+        },
+        "A0HI": {
+          "x": 2,
+          "y": 1
+        }
+      },
+      "first_free": {
+        "x": 2,
+        "y": 2,
+        "key": "C"
+      }
+    },
+    "u009": {
+      "existing": {
+        "A0GQ": {
+          "x": 2,
+          "y": 1
+        },
+        "A00L": {
+          "x": 0,
+          "y": 2,
+          "key": "Z"
+        },
+        "A0A3": {
+          "x": 2,
+          "y": 1,
+          "key": "K"
+        },
+        "A03T": {
+          "y": 1
+        },
+        "Aap1": {
+          "x": 1,
+          "y": 2
+        }
+      },
+      "first_free": {
+        "x": 2,
+        "y": 2,
+        "key": "C"
+      }
+    }
+  },
+  "ability": "AcAb",
+  "native_parent": "Acan",
+  "heal_per_second": 48,
+  "duration_seconds": 25,
+  "maximum_heal": 1200,
+  "requires_corpse": true,
+  "changed_payloads": [
+    "war3mapSkin.w3u",
+    "war3map.w3u",
+    "war3map.w3i",
+    "war3map.w3a",
+    "war3mapSkin.w3a"
+  ],
+  "original_entries_checked": 1424,
+  "jass_unchanged": true,
+  "live_game_test": false
+}

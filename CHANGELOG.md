@@ -41,3 +41,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed Solo Foots Peasant Hotkeys v4.w3x, SHA256 81b8c26ecb485e920fd74526616586e9b263fc37a1464229dc52c9a4a3abf29b, to Solo Shared Balance and archived Spell Fixes v3. Matched full 799X worker Blink exactly: Z, bottom-left. Moved the native neutral Build command to X, second bottom-row slot, and clarified the recruitable Peasant tooltip. Repair remains C. Checked Arcane Tower of Terror: Reveal Q, Frostbolt D, Nuke X and Dispel C occupy distinct slots, upgrade F; no tower edits. All 1416 predecessor payloads accounted for; executable JASS and gameplay object data unchanged. Source overlay and verification at projects/shared/solo-peasant-build-command. Packed-data verification completed.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-10T17:18:58+00:00 · Source checkpoint
+
+Installed 799X RC6 Mass Cannibalize v5.w3x (SHA256 a894a4d2833e9e668df7eab4f358d18ab41a53e25f6ec73564a9a926af579554) to both Shared Balance locations. Added a dedicated native Cannibalize to Abomination and Dark Abomination: C, first free bottom-row slot; consumes a nearby corpse to heal 48 HP/sec for 25 seconds, capped at 1200. Updated unit and four production-base tooltips. Existing Cannibalize users, projectile/other unit values and executable JASS preserved. Checked 1424 predecessor entries, matching installed hashes, prior v4 copies archived. Source overlay and evidence: projects/shared/799x-abomination-cannibalize. No live game test.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
