@@ -20,7 +20,7 @@ FAMILIES = ("799x", "solo", "ffa")
 LOG = ROOT / "CHANGELOG.md"
 TOP = (".gitattributes", ".gitignore", "AGENTS.md", "README.md", "Build-Map.ps1",
        "tools.local.example.json", "tools/build_map.py", "tools/map_archive.py",
-       "tools/Install-Wc3Map.ps1", "tools/iteration_backup.py")
+       "tools/Install-Wc3Map.ps1", "tools/iteration_backup.py", "HANDOFF.md")
 
 
 def digest(path):
