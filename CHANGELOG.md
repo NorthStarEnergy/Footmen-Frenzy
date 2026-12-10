@@ -35,3 +35,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X RC6 Mass Tooltip Review v4.w3x, SHA256 932b849a627b4ecfcf0238a086c41af0bbc175e99cb6f26101321d16f7c7e44b. Supersedes v3: the earlier parser read 9.5s as 9; corrected the decimal parser, rebuilt from clean Archer Regen v2 and preserved Ravage Roots original 8.5/9.5-second wording. 66 verified text edits versus v2, including all 51 production base panels, Burning Archer and Unholy Frenzy, Tiger Swipe and Tiger Strike learn text, and Reposition ranks 1–3. All 4102 recognized cast claims match. JASS and non-tooltip data unchanged, both map copies and archived versions verified. No live game test.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-10T15:30:25+00:00 · Source checkpoint
+
+Installed Solo Foots Peasant Hotkeys v4.w3x, SHA256 81b8c26ecb485e920fd74526616586e9b263fc37a1464229dc52c9a4a3abf29b, to Solo Shared Balance and archived Spell Fixes v3. Matched full 799X worker Blink exactly: Z, bottom-left. Moved the native neutral Build command to X, second bottom-row slot, and clarified the recruitable Peasant tooltip. Repair remains C. Checked Arcane Tower of Terror: Reveal Q, Frostbolt D, Nuke X and Dispel C occupy distinct slots, upgrade F; no tower edits. All 1416 predecessor payloads accounted for; executable JASS and gameplay object data unchanged. Source overlay and verification at projects/shared/solo-peasant-build-command. Packed-data verification completed.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

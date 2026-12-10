@@ -1,0 +1,78 @@
+{
+  "full_blink": {
+    "x": 0,
+    "y": 2,
+    "key": "Z"
+  },
+  "solo_repair": {
+    "x": 2,
+    "y": 2,
+    "key": "C"
+  },
+  "build_race": "Other (native neutral command)",
+  "peasant_builds": [
+    "hhou"
+  ],
+  "tower_commands": {
+    "A09X": {
+      "x": 1,
+      "y": 2,
+      "key": "X"
+    },
+    "ACmi": {
+      "x": 3,
+      "y": 0
+    },
+    "Awfb": {
+      "x": 2,
+      "y": 1,
+      "key": "D"
+    },
+    "A0AV": {
+      "x": 2,
+      "y": 2,
+      "key": "C"
+    },
+    "A059": {},
+    "AHta": {
+      "x": 0,
+      "y": 0,
+      "key": "Q"
+    },
+    "Adts": {
+      "x": 2,
+      "y": 0
+    }
+  },
+  "tower_upgrade_key": "F",
+  "scout_tower_downgrade": {
+    "classic_key": null,
+    "default_position": [
+      0,
+      2
+    ]
+  },
+  "native_data_version": "3.0.1.24371",
+  "output": "Solo Foots Peasant Hotkeys v4.w3x",
+  "sha256": "81b8c26ecb485e920fd74526616586e9b263fc37a1464229dc52c9a4a3abf29b",
+  "baseline_sha256": "3d5929834fd7c2c050bebf6736bd181ae6ad4fc9ac99e61ec9e79070aabd28b3",
+  "blink_reference_sha256": "932b849a627b4ecfcf0238a086c41af0bbc175e99cb6f26101321d16f7c7e44b",
+  "prior_archive_entries_checked": 1416,
+  "changed_existing_payloads": [
+    "war3mapSkin.w3u",
+    "war3map.w3i",
+    "war3map.imp"
+  ],
+  "added_payloads": [
+    "Units\\CommandFunc.txt",
+    "Units\\CommandStrings.txt",
+    "Units\\NeutralAbilityFunc.txt"
+  ],
+  "native_build": {
+    "key": "X",
+    "x": 1,
+    "y": 2
+  },
+  "gameplay_script_unchanged": true,
+  "verified": true
+}
