@@ -1,0 +1,1293 @@
+diff --git a/projects/799x/hotkeys.csv b/projects/799x/hotkeys.csv
+index d4f323c..7ea0bbf 100644
+--- a/projects/799x/hotkeys.csv
++++ b/projects/799x/hotkeys.csv
+@@ -2013,6 +2013,12 @@ A,ACff,ahky,C
+ A,ACff,aubx,2
+ A,ACff,auhk,C
+ A,ACfn,ahky,Z
++A,AChz,abpx,2
++A,AChz,abpy,2
++A,AChz,ahky,C
++A,AChz,arhk,E
++A,AChz,arpx,2
++A,AChz,arpy,0
+ A,ACim,ahky,X
+ A,ACim,auhk,X
+ A,ACls,ahky,X
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index 56dc5ea..2541ba4 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -2803,23 +2803,23 @@ nca1.6.1 unreal = 0.8 @0                # Distributed Damage Factor
+ end = base
+ alsk.0.0 int = 5                        # Level Skip Requirement
+ alev.0.0 int = 3                        # Levels
+-Ndo3.2.3 unreal = 70                    # Summoned Unit Duration (seconds)
+-Ndo3.3.3 unreal = 70                    # Summoned Unit Duration (seconds)
++Ndo3.2.3 unreal = 65                    # Summoned Unit Duration (seconds)
++Ndo3.3.3 unreal = 65                    # Summoned Unit Duration (seconds)
+ Ndo1.2.1 unreal = 75                    # Damage Per Second
+ Ndo1.3.1 unreal = 75                    # Damage Per Second
+ amcs.2.0 int = 150                      # Mana Cost
+ amcs.3.0 int = 150                      # Mana Cost
+ aran.2.0 unreal = 750                   # Cast Range
+ aran.3.0 unreal = 800                   # Cast Range
+-Ndo3.1.3 unreal = 70                    # Summoned Unit Duration (seconds)
+-acdn.2.0 unreal = 170                   # Cooldown
+-acdn.3.0 unreal = 160                   # Cooldown
++Ndo3.1.3 unreal = 65                    # Summoned Unit Duration (seconds)
++acdn.2.0 unreal = 220                   # Cooldown
++acdn.3.0 unreal = 220                   # Cooldown
+ atar.1.0 string = "air,ground,nonancient,nonhero,organic" # Targets Allowed
+ atar.2.0 string = "air,ground,nonancient,nonhero,organic" @0 # Targets Allowed
+ atar.3.0 string = "air,ground,nonancient,nonhero,organic" @0 # Targets Allowed
+ Ndo4.2.4 int = 5 @0                     # Maximum Creep Level
+ Ndo4.3.4 int = 5 @0                     # Maximum Creep Level
+-acdn.1.0 unreal = 180 @0                # Cooldown
++acdn.1.0 unreal = 220 @0                # Cooldown
+ Ndou.2.0 string = "test"                # Summoned Unit Type
+ Ndou.3.0 string = "n04P"                # Summoned Unit Type
+ Ndo2.1.2 int = 2                        # Number of Summoned Units
+@@ -6014,6 +6014,7 @@ atar.5.0 string = "ground,enemy,air,neutral,organic" # Targets Allowed
+ atar.6.0 string = "ground,enemy,air,neutral,organic" # Targets Allowed
+ abuf.5.0 string = "Bfro"                # Buffs
+ abuf.6.0 string = "Bfro"                # Buffs
++aare.1.0 unreal = 200                   # Area of Effect
+ 
+ [A00R : Asd3]
+ Dda2.1.2 unreal = 125                   # Full Damage Amount
+@@ -11831,9 +11832,9 @@ aare.2.0 unreal = 525                   # Area of Effect
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+ alev.0.0 int = 6 @base                  # Levels
+ Osh1.4.1 unreal = 0 @base               # Damage
+-aran.6.0 unreal = 1200 @base            # Cast Range
++aran.6.0 unreal = 1100 @base            # Cast Range
+ amcs.6.0 int = 150 @base                # Mana Cost
+-aran.5.0 unreal = 1200 @base            # Cast Range
++aran.5.0 unreal = 1100 @base            # Cast Range
+ acdn.5.0 unreal = 14 @base              # Cooldown
+ amcs.5.0 int = 125 @base                # Mana Cost
+ Osh3.2.3 unreal = 0 @base               # Distance
+@@ -11843,9 +11844,9 @@ acdn.6.0 unreal = 14 @base              # Cooldown
+ Osh4.2.4 unreal = 0 @base               # Final Area
+ Osh4.3.4 unreal = 0 @base               # Final Area
+ Osh4.4.4 unreal = 0 @base               # Final Area
+-aran.2.0 unreal = 1100 @base            # Cast Range
+-aran.3.0 unreal = 1100 @base            # Cast Range
+-aran.4.0 unreal = 1200 @base            # Cast Range
++aran.2.0 unreal = 1000 @base            # Cast Range
++aran.3.0 unreal = 1000 @base            # Cast Range
++aran.4.0 unreal = 1100 @base            # Cast Range
+ aare.2.0 unreal = 0 @base               # Area of Effect
+ aare.3.0 unreal = 0 @base               # Area of Effect
+ aare.4.0 unreal = 0 @base               # Area of Effect
+@@ -11871,7 +11872,7 @@ abuf.1.0 string = ""                    # Buffs
+ abuf.2.0 string = ""                    # Buffs
+ abuf.3.0 string = ""                    # Buffs
+ abuf.4.0 string = ""                    # Buffs
+-aran.1.0 unreal = 1100                  # Cast Range
++aran.1.0 unreal = 1000                  # Cast Range
+ amsp.0.0 int = 0                        # Missile Speed
+ atar.1.0 string = "none"                # Targets Allowed
+ atar.2.0 string = "none"                # Targets Allowed
+@@ -14297,9 +14298,9 @@ Htb1.1.1 unreal = 180 @0                # Damage
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+ alev.0.0 int = 6 @base                  # Levels
+ Osh1.4.1 unreal = 0 @base               # Damage
+-aran.6.0 unreal = 1200 @base            # Cast Range
++aran.6.0 unreal = 1100 @base            # Cast Range
+ amcs.6.0 int = 160 @base                # Mana Cost
+-aran.5.0 unreal = 1200 @base            # Cast Range
++aran.5.0 unreal = 1100 @base            # Cast Range
+ acdn.5.0 unreal = 10 @base              # Cooldown
+ amcs.5.0 int = 150 @base                # Mana Cost
+ Osh3.2.3 unreal = 0 @base               # Distance
+@@ -14309,9 +14310,9 @@ acdn.6.0 unreal = 10 @base              # Cooldown
+ Osh4.2.4 unreal = 0 @base               # Final Area
+ Osh4.3.4 unreal = 0 @base               # Final Area
+ Osh4.4.4 unreal = 0 @base               # Final Area
+-aran.2.0 unreal = 1100 @base            # Cast Range
+-aran.3.0 unreal = 1100 @base            # Cast Range
+-aran.4.0 unreal = 1200 @base            # Cast Range
++aran.2.0 unreal = 1000 @base            # Cast Range
++aran.3.0 unreal = 1000 @base            # Cast Range
++aran.4.0 unreal = 1100 @base            # Cast Range
+ aare.2.0 unreal = 0 @base               # Area of Effect
+ aare.3.0 unreal = 0 @base               # Area of Effect
+ aare.4.0 unreal = 0 @base               # Area of Effect
+@@ -14337,7 +14338,7 @@ abuf.1.0 string = ""                    # Buffs
+ abuf.2.0 string = ""                    # Buffs
+ abuf.3.0 string = ""                    # Buffs
+ abuf.4.0 string = ""                    # Buffs
+-aran.1.0 unreal = 1100                  # Cast Range
++aran.1.0 unreal = 1000                  # Cast Range
+ amsp.0.0 int = 0                        # Missile Speed
+ atar.1.0 string = "none"                # Targets Allowed
+ atar.2.0 string = "none"                # Targets Allowed
+@@ -15712,7 +15713,7 @@ aran.1.0 unreal = 800                   # Cast Range
+ [veng : SCc1]
+ 
+ [A0CC : ACt2]
+-acdn.1.0 unreal = 200                   # Cooldown
++acdn.1.0 unreal = 220                   # Cooldown
+ ahdu.1.0 unreal = 0                     # Duration - Hero
+ adur.1.0 unreal = 0                     # Duration - Normal
+ amcs.1.0 int = 175                      # Mana Cost
+@@ -15728,8 +15729,8 @@ arlv.0.0 int = 6                        # Required Level
+ atar.1.0 string = "ground,neutral"      # Targets Allowed
+ atar.2.0 string = "ground,neutral"      # Targets Allowed
+ atar.3.0 string = "ground,neutral"      # Targets Allowed
+-acdn.2.0 unreal = 190                   # Cooldown
+-acdn.3.0 unreal = 180                   # Cooldown
++acdn.2.0 unreal = 210                   # Cooldown
++acdn.3.0 unreal = 200                   # Cooldown
+ amcs.2.0 int = 200                      # Mana Cost
+ amcs.3.0 int = 225                      # Mana Cost
+ 
+@@ -15747,7 +15748,7 @@ Hfs5.5.5 unreal = 0.1 @base             # Building Reduction
+ Hfs5.6.5 unreal = 0.1 @base             # Building Reduction
+ aran.5.0 unreal = 900 @base             # Cast Range
+ aran.6.0 unreal = 925 @base             # Cast Range
+-aare.3.0 unreal = 275 @base             # Area of Effect
++aare.3.0 unreal = 247.5 @base           # Area of Effect
+ aare.4.0 unreal = 290 @base             # Area of Effect
+ aran.2.0 unreal = 9999 @base            # Cast Range
+ aran.3.0 unreal = 9999 @base            # Cast Range
+@@ -15764,7 +15765,7 @@ Hfs6.2.6 unreal = 0 @base               # Maximum Damage
+ Hfs6.3.6 unreal = 0 @base               # Maximum Damage
+ Hfs6.4.6 unreal = 0 @base               # Maximum Damage
+ Hfs1.3.1 unreal = 25 @base              # Full Damage Dealt
+-aare.2.0 unreal = 250 @base             # Area of Effect
++aare.2.0 unreal = 225 @base             # Area of Effect
+ Hfs6.1.6 unreal = 0 @base               # Maximum Damage
+ Hfs2.1.2 unreal = 0.1 @base             # Full Damage Interval
+ Hfs2.2.2 unreal = 0.1                   # Full Damage Interval
+@@ -15810,7 +15811,7 @@ acdn.2.0 unreal = 0                     # Cooldown
+ acdn.3.0 unreal = 0                     # Cooldown
+ Hfs1.1.1 unreal = 12                    # Full Damage Dealt
+ Hfs3.3.3 unreal = 9                     # Half Damage Dealt
+-aare.1.0 unreal = 225                   # Area of Effect
++aare.1.0 unreal = 202.5                 # Area of Effect
+ 
+ [A0CE : Apsh]
+ end = base
+@@ -25004,7 +25005,7 @@ Ihpg.6.1 int = 300                      # Hit Points Gained
+ 
+ [A0LB : Aweb]
+ amcs.1.0 int = 75 @base                 # Mana Cost
+-aran.1.0 unreal = 700 @base             # Cast Range
++aran.1.0 unreal = 650 @base             # Cast Range
+ ahdu.1.0 unreal = 2.5 @base             # Duration - Hero
+ adur.1.0 unreal = 3 @base               # Duration - Normal
+ achd.0.0 int = 0 @base                  # Check Dependencies
+@@ -25030,11 +25031,11 @@ Ens3.3.3 unreal = 128                   # Melee Attack Range
+ Ens3.4.3 unreal = 128                   # Melee Attack Range
+ Ens3.5.3 unreal = 128                   # Melee Attack Range
+ Ens3.6.3 unreal = 128                   # Melee Attack Range
+-aran.2.0 unreal = 800                   # Cast Range
+-aran.3.0 unreal = 800                   # Cast Range
+-aran.4.0 unreal = 825                   # Cast Range
+-aran.5.0 unreal = 850                   # Cast Range
+-aran.6.0 unreal = 900                   # Cast Range
++aran.2.0 unreal = 750                   # Cast Range
++aran.3.0 unreal = 750                   # Cast Range
++aran.4.0 unreal = 775                   # Cast Range
++aran.5.0 unreal = 800                   # Cast Range
++aran.6.0 unreal = 850                   # Cast Range
+ acdn.2.0 unreal = 10                    # Cooldown
+ acdn.3.0 unreal = 10                    # Cooldown
+ acdn.5.0 unreal = 10                    # Cooldown
+@@ -26993,7 +26994,7 @@ atar.1.0 string = "ground,friend,air,invulnerable,vulnerable" # Targets Allowed
+ [A0NF : ACsi]
+ amcs.1.0 int = 150 @base                # Mana Cost
+ ahdu.1.0 unreal = 0.01 @base            # Duration - Hero
+-acdn.1.0 unreal = 200                   # Cooldown
++acdn.1.0 unreal = 220                   # Cooldown
+ adur.1.0 unreal = 0.01                  # Duration - Normal
+ alev.0.0 int = 3                        # Levels
+ aher.0.0 int = 1                        # Hero Ability
+@@ -27001,9 +27002,9 @@ alsk.0.0 int = 5                        # Level Skip Requirement
+ arlv.0.0 int = 6                        # Required Level
+ aran.2.0 unreal = 800                   # Cast Range
+ aran.3.0 unreal = 850                   # Cast Range
+-aare.1.0 unreal = 250                   # Area of Effect
+-aare.2.0 unreal = 300                   # Area of Effect
+-aare.3.0 unreal = 350                   # Area of Effect
++aare.1.0 unreal = 200                   # Area of Effect
++aare.2.0 unreal = 225                   # Area of Effect
++aare.3.0 unreal = 250                   # Area of Effect
+ atar.2.0 string = "ground"              # Targets Allowed
+ atar.3.0 string = "ground"              # Targets Allowed
+ abuf.1.0 string = ""                    # Buffs
+@@ -27041,8 +27042,8 @@ aord.0.0 string = ""                    # Order String - Use/Turn On
+ Nsi1.1.1 int = 0                        # Attacks Prevented
+ Nsi1.4.1 int = 4                        # Attacks Prevented
+ aran.1.0 unreal = 750                   # Cast Range
+-acdn.2.0 unreal = 190                   # Cooldown
+-acdn.3.0 unreal = 180                   # Cooldown
++acdn.2.0 unreal = 210                   # Cooldown
++acdn.3.0 unreal = 200                   # Cooldown
+ 
+ [A0NG : Abgs]
+ aare.1.0 unreal = 300                   # Area of Effect
+@@ -29801,9 +29802,9 @@ Ncl2.2.2 int = 2                        # Target Type
+ Ncl2.3.2 int = 2                        # Target Type
+ Ncl2.4.2 int = 2                        # Target Type
+ Ncl2.5.2 int = 2                        # Target Type
+-aare.1.0 unreal = 400                   # Area of Effect
+-aare.2.0 unreal = 500                   # Area of Effect
+-aare.3.0 unreal = 600                   # Area of Effect
++aare.1.0 unreal = 375                   # Area of Effect
++aare.2.0 unreal = 450                   # Area of Effect
++aare.3.0 unreal = 550                   # Area of Effect
+ aare.4.0 unreal = 250                   # Area of Effect
+ aare.5.0 unreal = 250                   # Area of Effect
+ aran.1.0 unreal = 700                   # Cast Range
+@@ -29811,9 +29812,9 @@ aran.2.0 unreal = 800                   # Cast Range
+ aran.3.0 unreal = 900                   # Cast Range
+ aran.4.0 unreal = 1000                  # Cast Range
+ aran.5.0 unreal = 1000                  # Cast Range
+-acdn.1.0 unreal = 260                   # Cooldown
+-acdn.2.0 unreal = 240                   # Cooldown
+-acdn.3.0 unreal = 220                   # Cooldown
++acdn.1.0 unreal = 270                   # Cooldown
++acdn.2.0 unreal = 250                   # Cooldown
++acdn.3.0 unreal = 230                   # Cooldown
+ acdn.4.0 unreal = 0.5                   # Cooldown
+ acdn.5.0 unreal = 0.5                   # Cooldown
+ Ncl4.6.4 unreal = 0.01                  # Art Duration
+@@ -29924,11 +29925,11 @@ Ucs4.2.4 unreal = 0                     # Final Area
+ Ucs4.3.4 unreal = 0                     # Final Area
+ Ucs4.4.4 unreal = 0                     # Final Area
+ Ucs1.4.1 unreal = 0 @base               # Damage
+-aran.5.0 unreal = 1100 @base            # Cast Range
+-aran.6.0 unreal = 1100 @base            # Cast Range
+-aran.2.0 unreal = 1100 @base            # Cast Range
+-aran.3.0 unreal = 1100 @base            # Cast Range
+-aran.4.0 unreal = 1100 @base            # Cast Range
++aran.5.0 unreal = 1050 @base            # Cast Range
++aran.6.0 unreal = 1050 @base            # Cast Range
++aran.2.0 unreal = 1050 @base            # Cast Range
++aran.3.0 unreal = 1050 @base            # Cast Range
++aran.4.0 unreal = 1050 @base            # Cast Range
+ Ucs2.4.2 unreal = 0 @base               # Max Damage
+ Ucs2.1.2 unreal = 0 @base               # Max Damage
+ Ucs2.2.2 unreal = 0 @base               # Max Damage
+@@ -29944,7 +29945,7 @@ abuf.1.0 string = ""                    # Buffs
+ abuf.2.0 string = ""                    # Buffs
+ abuf.3.0 string = ""                    # Buffs
+ abuf.4.0 string = ""                    # Buffs
+-aran.1.0 unreal = 1100                  # Cast Range
++aran.1.0 unreal = 1050                  # Cast Range
+ Ucs3.1.3 unreal = 900                   # Distance
+ Ucs3.2.3 unreal = 900                   # Distance
+ Ucs3.3.3 unreal = 900                   # Distance
+@@ -31007,9 +31008,9 @@ aite.0.0 int = 0                        # Item Ability
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+ alev.0.0 int = 6 @base                  # Levels
+ Osh1.4.1 unreal = 0 @base               # Damage
+-aran.6.0 unreal = 1200 @base            # Cast Range
++aran.6.0 unreal = 1100 @base            # Cast Range
+ amcs.6.0 int = 150 @base                # Mana Cost
+-aran.5.0 unreal = 1200 @base            # Cast Range
++aran.5.0 unreal = 1100 @base            # Cast Range
+ acdn.5.0 unreal = 12 @base              # Cooldown
+ amcs.5.0 int = 145 @base                # Mana Cost
+ Osh3.2.3 unreal = 0 @base               # Distance
+@@ -31019,9 +31020,9 @@ acdn.6.0 unreal = 12 @base              # Cooldown
+ Osh4.2.4 unreal = 0 @base               # Final Area
+ Osh4.3.4 unreal = 0 @base               # Final Area
+ Osh4.4.4 unreal = 0 @base               # Final Area
+-aran.2.0 unreal = 1100 @base            # Cast Range
+-aran.3.0 unreal = 1100 @base            # Cast Range
+-aran.4.0 unreal = 1200 @base            # Cast Range
++aran.2.0 unreal = 1000 @base            # Cast Range
++aran.3.0 unreal = 1000 @base            # Cast Range
++aran.4.0 unreal = 1100 @base            # Cast Range
+ aare.2.0 unreal = 0 @base               # Area of Effect
+ aare.3.0 unreal = 0 @base               # Area of Effect
+ aare.4.0 unreal = 0 @base               # Area of Effect
+@@ -31046,7 +31047,7 @@ abuf.1.0 string = ""                    # Buffs
+ abuf.2.0 string = ""                    # Buffs
+ abuf.3.0 string = ""                    # Buffs
+ abuf.4.0 string = ""                    # Buffs
+-aran.1.0 unreal = 1100                  # Cast Range
++aran.1.0 unreal = 1000                  # Cast Range
+ amsp.0.0 int = 0                        # Missile Speed
+ atar.1.0 string = "none"                # Targets Allowed
+ atar.2.0 string = "none"                # Targets Allowed
+@@ -47594,3 +47595,57 @@ adur.5.0 unreal = 2.1599998             # Duration - Normal
+ ahdu.5.0 unreal = 2.1599998             # Duration - Hero
+ adur.6.0 unreal = 2.4                   # Duration - Normal
+ ahdu.6.0 unreal = 2.4                   # Duration - Hero
++
++[AChz : ANdh]
++end = base
++alsk.0.0 int = 3                        # Level Skip Requirement
++alev.0.0 int = 6                        # Levels
++Nsi2.4.2 unreal = 0.4                   # Chance To Miss (%)
++Nsi2.6.2 unreal = 0.6                   # Chance To Miss (%)
++Nsi3.6.3 unreal = 0.6                   # Movement Speed Modifier
++aare.6.0 unreal = 550                   # Area of Effect
++aare.5.0 unreal = 500                   # Area of Effect
++aran.5.0 unreal = 850                   # Cast Range
++aran.6.0 unreal = 900                   # Cast Range
++adur.5.0 unreal = 9                     # Duration - Normal
++aare.2.0 unreal = 350                   # Area of Effect
++aare.3.0 unreal = 400                   # Area of Effect
++aare.4.0 unreal = 450                   # Area of Effect
++amcs.5.0 int = 100                      # Mana Cost
++amcs.6.0 int = 100                      # Mana Cost
++aran.2.0 unreal = 750                   # Cast Range
++aran.3.0 unreal = 800                   # Cast Range
++aran.4.0 unreal = 825                   # Cast Range
++Nsi3.4.3 unreal = 0.4                   # Movement Speed Modifier
++adur.1.0 unreal = 7                     # Duration - Normal
++adur.2.0 unreal = 8                     # Duration - Normal
++adur.3.0 unreal = 9                     # Duration - Normal
++adur.4.0 unreal = 9                     # Duration - Normal
++acdn.1.0 unreal = 10                    # Cooldown
++acdn.2.0 unreal = 11 @0                 # Cooldown
++aare.1.0 unreal = 250                   # Area of Effect
++amcs.1.0 int = 90                       # Mana Cost
++amcs.2.0 int = 90 @0                    # Mana Cost
++amcs.3.0 int = 90 @0                    # Mana Cost
++amcs.4.0 int = 90 @0                    # Mana Cost
++Nsi2.1.2 unreal = 0.1                   # Chance To Miss (%)
++Nsi2.2.2 unreal = 0.2                   # Chance To Miss (%)
++Nsi2.3.2 unreal = 0.3                   # Chance To Miss (%)
++Nsi3.3.3 unreal = 0.3                   # Movement Speed Modifier
++Nsi3.2.3 unreal = 0.2                   # Movement Speed Modifier
++Nsi3.1.3 unreal = 0.1                   # Movement Speed Modifier
++Nsi2.5.2 unreal = 0.5                   # Chance To Miss (%)
++ahdu.2.0 unreal = 5.5 @0                # Duration - Hero
++ahdu.3.0 unreal = 6 @0                  # Duration - Hero
++ahdu.4.0 unreal = 6.5 @0                # Duration - Hero
++ahdu.5.0 unreal = 7 @0                  # Duration - Hero
++ahdu.6.0 unreal = 7.5 @0                # Duration - Hero
++adur.6.0 unreal = 9 @0                  # Duration - Normal
++aran.1.0 unreal = 600 @0                # Cast Range
++atar.5.0 string = "air,ground,enemy,organic,neutral" @0 # Targets Allowed
++atar.6.0 string = "air,ground,enemy,organic,neutral" @0 # Targets Allowed
++acdn.5.0 unreal = 12 @0                 # Cooldown
++acdn.6.0 unreal = 12 @0                 # Cooldown
++abuf.5.0 string = "BNdh" @0             # Buffs
++abuf.6.0 string = "BNdh" @0             # Buffs
++Nsi3.5.3 unreal = 0.5 @0                # Movement Speed Modifier
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index ce3f9d3..d795f78 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -2684,7 +2684,7 @@ ustp unreal = 8
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+-ustr int = 20
++ustr int = 19
+ uagi int = 1
+ umpi int = 1                            # Mana Initial Amount
+ ulum int = 0                            # Lumber Cost
+@@ -6827,7 +6827,7 @@ ucpt unreal = 0.2                       # Animation - Cast Point
+ 
+ [E00U : Emfr]
+ end = base
+-uhab string = "A019,AHtc,ANca,A0TN"
++uhab string = "A019,AHtc,AChz,A0TN"
+ utyp string = "sapper"                  # Unit Classification
+ umpr unreal = 1                         # Mana Regeneration
+ umpi int = 100                          # Mana Initial Amount
+@@ -12611,10 +12611,10 @@ ustr int = 21
+ uabi string = "AInv"                    # Normal
+ uint int = 14
+ umpi int = 100                          # Mana Initial Amount
+-ua1r int = 650                          # Attack 1 - Range
++ua1r int = 600                          # Attack 1 - Range
+ udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
+ ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
+-ua1c unreal = 1.8                       # Attack 1 - Cooldown Time
++ua1c unreal = 1.9                       # Attack 1 - Cooldown Time
+ ucbs unreal = 0.25                      # Animation - Cast Backswing
+ urun real = 125                         # Animation - Run Speed
+ uwal real = 150                         # Animation - Walk Speed
+@@ -12835,7 +12835,7 @@ uabi string = "" @base                  # Normal
+ uhpm int = 500 @base                    # Hit Points Maximum (Base)
+ udup int = 0 @base                      # Defense Upgrade Bonus
+ udaa string = ""                        # Default Active Ability
+-ua1b int = 17 @base                     # Attack 1 - Damage Base
++ua1b int = 16 @base                     # Attack 1 - Damage Base
+ udp1 unreal = 0.2 @base                 # Attack 1 - Animation Damage Point
+ ubs1 unreal = 0.2 @base                 # Attack 1 - Animation Backswing Point
+ ua1z int = 700                          # Attack 1 - Projectile Speed
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 4381def..09f2275 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17819,3 +17819,22 @@ anam.0.0 string = "TRIGSTR_14339"       # Name
+ atat.0.0 string = ""                    # Target
+ ata0.0.0 string = ""                    # Target Attachment Point 1
+ ansf.0.0 string = "TRIGSTR_7584"        # Editor Suffix
++
++[AChz : ANdh]
++atp1.4.0 string = "TRIGSTR_11606"       # Tooltip - Normal
++atp1.5.0 string = "TRIGSTR_11607"       # Tooltip - Normal
++atp1.6.0 string = "TRIGSTR_11608"       # Tooltip - Normal
++aub1.4.0 string = "TRIGSTR_18061"       # Tooltip - Normal - Extended
++aub1.5.0 string = "TRIGSTR_18062"       # Tooltip - Normal - Extended
++aub1.6.0 string = "TRIGSTR_18063"       # Tooltip - Normal - Extended
++arut.0.0 string = "TRIGSTR_18064" @base # Tooltip - Learn - Extended
++ahky.0.0 string = "C" @base             # Hotkey - Normal
++arhk.0.0 string = "E" @base             # Hotkey - Learn
++aub1.1.0 string = "TRIGSTR_18058" @base # Tooltip - Normal - Extended
++aub1.2.0 string = "TRIGSTR_18059" @base # Tooltip - Normal - Extended
++aub1.3.0 string = "TRIGSTR_18060" @base # Tooltip - Normal - Extended
++ansf.0.0 string = "TRIGSTR_11132"       # Editor Suffix
++abpx.0.0 int = 2                        # Button Position - Normal (X)
++abpy.0.0 int = 2                        # Button Position - Normal (Y)
++arpx.0.0 int = 2                        # Button Position - Research (X)
++arpy.0.0 int = 0                        # Button Position - Research (Y)
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+index f1c8a2d..0335702 100644
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -6918,6 +6918,7 @@ uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
+ [h01P : hkni]
+ 
+ [n038 : nfac]
++utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light." # Tooltip - Extended
+ unsf string = "TRIGSTR_7214"            # Name - Editor Suffix
+ 
+ [N00H : Nbrn]
+@@ -7463,15 +7464,19 @@ utip string = ""                        # Tooltip - Basic
+ utub string = ""                        # Tooltip - Extended
+ 
+ [n02F : nfa2]
++utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light, Abolish Magic and Brilliance Aura." # Tooltip - Extended
+ unsf string = "TRIGSTR_13185"           # Name - Editor Suffix
+ 
+ [n030 : nfa2]
++utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light, Abolish Magic, Brilliance Aura and Flaming Lasso." # Tooltip - Extended
+ unsf string = "TRIGSTR_13189"           # Name - Editor Suffix
+ 
+ [n031 : nfa1]
++utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light and Abolish Magic." # Tooltip - Extended
+ unsf string = "TRIGSTR_13358"           # Name - Editor Suffix
+ 
+ [n032 : nfa2]
++utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light, Abolish Magic and Brilliance Aura." # Tooltip - Extended
+ unsf string = "TRIGSTR_13450"           # Name - Editor Suffix
+ 
+ [n66A : ntav]
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index d9a2c58..0155fad 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -21923,7 +21923,7 @@ set udg_hero_turnrate[25]=0.6
+ 
+ //Avalanche
+ set udg_hero_category[26]=17
+-set udg_hero_STR_base[26]=21
++set udg_hero_STR_base[26]=20
+ set udg_hero_STR_inc[26]=2.6
+ set udg_hero_AGI_base[26]=18
+ set udg_hero_AGI_inc[26]=1.8
+@@ -38082,7 +38082,7 @@ function Trig_HERO_Queen_Spiderling_Swarm_Actions takes nothing returns nothing
+     set udg_temp_unit=GetTriggerUnit()
+     set udg_temp_player=GetOwningPlayer(udg_temp_unit)
+     set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
+-    set udg_temp_AoE=( 200.00 + ( 25.00 * I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())) ) )
++    set udg_temp_AoE=BlzGetAbilityRealLevelField(BlzGetUnitAbility(udg_temp_unit, GetSpellAbilityId()), ABILITY_RLF_AREA_OF_EFFECT, udg_abilitylevel - 1)
+     set udg_temp_point=GetSpellTargetLoc()
+     set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(udg_temp_AoE, udg_temp_point, Condition(function Trig_HERO_Queen_Spiderling_Swarm_Func006002003))
+     call PlaySoundOnUnitBJ(gg_snd_PossessionMissileLaunch1, 100, udg_temp_unit)
+@@ -38527,7 +38527,7 @@ function Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func006C takes
+ endfunction
+ 
+ function Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func007C takes nothing returns boolean
+-    if ( not ( DistanceBetweenPoints(udg_StaffJungle_start_location[udg_X], udg_StaffJungle_location[udg_X]) >= 950.00 ) ) then
++    if ( not ( DistanceBetweenPoints(udg_StaffJungle_start_location[udg_X], udg_StaffJungle_location[udg_X]) >= 900.00 ) ) then
+         return false
+     endif
+     return true
+@@ -39217,7 +39217,7 @@ function Trig_Staff_of_the_River_Actions takes nothing returns nothing
+     set udg_MissileStart=PolarProjectionBJ(jungleCastOrigin, 150.00, udg_Jungle_Angle)
+     call RemoveLocation(jungleCastOrigin)
+     set jungleCastOrigin=null
+-    set udg_MissileFinish=PolarProjectionBJ(udg_Jungle_Point[0], 1000.00, udg_Jungle_Angle)
++    set udg_MissileFinish=PolarProjectionBJ(udg_Jungle_Point[0], 950.00, udg_Jungle_Angle)
+     set udg_MissileOwner=GetOwningPlayer(udg_MissileSource)
+     set udg_MissileModel="war3mapImported\\Scepter of the Tides.mdx"
+     set udg_MissileScale=3.00
+@@ -40514,6 +40514,9 @@ function Trig_Avalanche_Trample_Loop_Actions takes nothing returns nothing
+         exitwhen udg_Avalanche_TR_Loop > udg_Avalanche_TR_Index
+         // Get the current and next position:
+         set udg_Avalanche_TR_Point[0]=GetUnitLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop])
++        if udg_Avalanche_TR_Duration[udg_Avalanche_TR_Loop] == 21 and udg_Avalanche_TR_Speed[udg_Avalanche_TR_Loop] == 36.00 then
++            set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Loop]=24.00
++        endif
+         set udg_Avalanche_TR_Point[1]=PolarProjectionBJ(udg_Avalanche_TR_Point[0], udg_Avalanche_TR_Speed[udg_Avalanche_TR_Loop], udg_Avalanche_TR_Angle[udg_Avalanche_TR_Loop])
+         //                                                                                                          
+         if ( Trig_Avalanche_Trample_Loop_Func001Func005C() ) then
+@@ -44484,6 +44487,9 @@ function Trig_Charge_Pos_2_and_Pos_3_Actions takes nothing returns nothing
+     else
+         call DoNothing()
+     endif
++    if GetSpellAbilityId() == 'A0ST' or GetSpellAbilityId() == 'A08G' or GetSpellAbilityId() == 'A0AP' then
++        set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]=36.00
++    endif
+     set udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Index]=CreateGroup()
+     //                                                                                                          
+     set udg_Avalanche_TR_Point[0]=GetUnitLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index])
+diff --git a/projects/799x/src/war3map.wts b/projects/799x/src/war3map.wts
+index a2bc185..a7191e3 100644
+--- a/projects/799x/src/war3map.wts
++++ b/projects/799x/src/war3map.wts
+@@ -1626,7 +1626,7 @@ Doom - [|cffffcc00Level 3|r]
+ STRING 267
+ // Abilities: ANdo (Doom), Ubertip (Tooltip - Normal - Extended)
+ {
+-Inflicts a non-hero, non-mechanical target with Doom.|nDoom prevents spell casting, deals <ANdo,DataA2> damage per second, cannot be dispelled, and lasts forever.|nWhen a target dies while under the effects of Doom, <ANdo,DataB2> Doomguards are summoned.
++Inflicts a non-hero, non-mechanical target with Doom.|nDoom prevents spell casting, deals <ANdo,DataA2> damage per second, cannot be dispelled, and lasts forever.|nWhen a target dies while under the effects of Doom, <ANdo,DataB2> Doomguards are summoned.|nSummoned Doomguards last 65 seconds.
+ }
+ 
+ STRING 268
+@@ -1650,13 +1650,13 @@ Summon |cffffcc00Blooddancer|r
+ STRING 271
+ // Abilities: ANdo (Doom), Ubertip (Tooltip - Normal - Extended)
+ {
+-Inflicts a non-hero, non-mechanical target with Doom.|nDoom prevents spell casting, deals <ANdo,DataA3> damage per second, cannot be dispelled, and lasts forever.|nWhen a target dies while under the effects of Doom, <ANdo,DataB3> Doomguards are summoned.
++Inflicts a non-hero, non-mechanical target with Doom.|nDoom prevents spell casting, deals <ANdo,DataA3> damage per second, cannot be dispelled, and lasts forever.|nWhen a target dies while under the effects of Doom, <ANdo,DataB3> Doomguards are summoned.|nSummoned Doomguards last 65 seconds.
+ }
+ 
+ STRING 272
+ // Abilities: ANdo (Doom), Researchubertip (Tooltip - Learn - Extended)
+ {
+-Inflicts a non-hero, non-mechanical target with Doom.|nDoom prevents spell casting, deals damage over time, cannot be dispelled, and lasts forever.|nWhen a target dies while under the effects of Doom, powerful Doomguards are summoned.|n|n|cff808080Level 1 - |r|cffffff00DMG|r <ANdo,DataA1>/s | |cffffff00Doomguards|r <ANdo,DataB1> | |cffffff00Cooldown|r <ANdo,Cool1>|n|cff808080Level 2 - |r|cffffff00DMG|r <ANdo,DataA2>/s | |cffffff00Doomguards|r <ANdo,DataB2> | |cffffff00Cooldown|r <ANdo,Cool2>|n|cff808080Level 3 - |r|cffffff00DMG|r <ANdo,DataA3>/s | |cffffff00Doomguards|r <ANdo,DataB3> | |cffffff00Cooldown|r <ANdo,Cool3>
++Inflicts a non-hero, non-mechanical target with Doom.|nDoom prevents spell casting, deals damage over time, cannot be dispelled, and lasts forever.|nWhen a target dies while under the effects of Doom, powerful Doomguards are summoned.|n|n|cff808080Level 1 - |r|cffffff00DMG|r <ANdo,DataA1>/s | |cffffff00Doomguards|r <ANdo,DataB1> | |cffffff00Cooldown|r <ANdo,Cool1>|n|cff808080Level 2 - |r|cffffff00DMG|r <ANdo,DataA2>/s | |cffffff00Doomguards|r <ANdo,DataB2> | |cffffff00Cooldown|r <ANdo,Cool2>|n|cff808080Level 3 - |r|cffffff00DMG|r <ANdo,DataA3>/s | |cffffff00Doomguards|r <ANdo,DataB3> | |cffffff00Cooldown|r <ANdo,Cool3>|nSummoned Doomguards last 65 seconds.
+ }
+ 
+ STRING 273
+@@ -1884,7 +1884,7 @@ While channeling, nearby friendly units are healed for <A009,DataA3> health per
+ STRING 310
+ // Abilities: ANdo (Doom), Ubertip (Tooltip - Normal - Extended)
+ {
+-Inflicts a non-hero, non-mechanical target with Doom.|nDoom prevents spell casting, deals <ANdo,DataA1> damage per second, cannot be dispelled, and lasts forever.|nWhen a target dies while under the effects of Doom, <ANdo,DataB1> Doomguards are summoned.
++Inflicts a non-hero, non-mechanical target with Doom.|nDoom prevents spell casting, deals <ANdo,DataA1> damage per second, cannot be dispelled, and lasts forever.|nWhen a target dies while under the effects of Doom, <ANdo,DataB1> Doomguards are summoned.|nSummoned Doomguards last 65 seconds.
+ }
+ 
+ STRING 311
+@@ -7203,8 +7203,7 @@ STRING 1167
+ // Abilities: AHCR (Fury Dive), Ubertip (Tooltip - Normal - Extended)
+ {
+ Caster jumps and dives to target area, when they land enemies around will be knocked into the air and damaged|n
+-|cff808080Level 2 - |r|cffffff00DMG|r 225 | |cffffff00AoE|r 500 
+-
++|cff808080Level 2 - |r|cffffff00DMG|r 225 | |cffffff00AoE|r 450|nCooldown 250 seconds.
+ }
+ 
+ STRING 1168
+@@ -7774,19 +7773,19 @@ Summon Druids - [|cffffcc00Level 3|r]
+ STRING 1256
+ // Abilities: A00P (Frost Nova), Ubertip (Tooltip - Normal - Extended)
+ {
+-Damages a single target for <A00P,DataB4>, then deals <A00P,DataA2> extra damage to the target and other units within <A00P,Area4> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur> (<A00P,HeroDur4>) seconds.
++Damages a single target for <A00P,DataB4>, then deals <A00P,DataA4> extra damage to the target and other units within <A00P,Area4> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur4> (<A00P,HeroDur4>) seconds.
+ }
+ 
+ STRING 1257
+ // Abilities: A00P (Frost Nova), Ubertip (Tooltip - Normal - Extended)
+ {
+-Damages a single target for <A00P,DataB5>, then deals <A00P,DataA2> extra damage to the target and other units within <A00P,Area5> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur> (<A00P,HeroDur5>) seconds.
++Damages a single target for <A00P,DataB5>, then deals <A00P,DataA5> extra damage to the target and other units within <A00P,Area5> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur5> (<A00P,HeroDur5>) seconds.
+ }
+ 
+ STRING 1258
+ // Abilities: A00P (Frost Nova), Ubertip (Tooltip - Normal - Extended)
+ {
+-Damages a single target for <A00P,DataB6>, then deals <A00P,DataA2> extra damage to the target and other units within <A00P,Area6> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur> (<A00P,HeroDur6>) seconds.
++Damages a single target for <A00P,DataB6>, then deals <A00P,DataA6> extra damage to the target and other units within <A00P,Area6> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur6> (<A00P,HeroDur6>) seconds.
+ }
+ 
+ STRING 1259
+@@ -7816,13 +7815,13 @@ Causes roots to burst from the ground, immobilizing and disarming a target enemy
+ STRING 1263
+ // Abilities: A00P (Frost Nova), Ubertip (Tooltip - Normal - Extended)
+ {
+-Damages a single target for <A00P,DataB1>, then deals <A00P,DataA2> extra damage to the target and other units within <A00P,Area1> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur> (<A00P,HeroDur1>) seconds.
++Damages a single target for <A00P,DataB1>, then deals <A00P,DataA1> extra damage to the target and other units within <A00P,Area1> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur1> (<A00P,HeroDur1>) seconds.
+ }
+ 
+ STRING 1264
+ // Abilities: A00P (Frost Nova), Ubertip (Tooltip - Normal - Extended)
+ {
+-Damages a single target for <A00P,DataB2>, then deals <A00P,DataA2> extra damage to the target and other units within <A00P,Area2> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur> (<A00P,HeroDur2>) seconds.
++Damages a single target for <A00P,DataB2>, then deals <A00P,DataA2> extra damage to the target and other units within <A00P,Area2> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur2> (<A00P,HeroDur2>) seconds.
+ }
+ 
+ STRING 1265
+@@ -7840,7 +7839,7 @@ W
+ STRING 1267
+ // Abilities: A00P (Frost Nova), Ubertip (Tooltip - Normal - Extended)
+ {
+-Damages a single target for <A00P,DataB3>, then deals <A00P,DataA2> extra damage to the target and other units within <A00P,Area3> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur> (<A00P,HeroDur3>) seconds.
++Damages a single target for <A00P,DataB3>, then deals <A00P,DataA3> extra damage to the target and other units within <A00P,Area3> range. All targets hit have their movement and attack rate reduced by 25% for <A00P,Dur3> (<A00P,HeroDur3>) seconds.
+ }
+ 
+ STRING 1268
+@@ -8530,7 +8529,7 @@ Kaboom!
+ STRING 1378
+ // Abilities: ANs2 (Student Debt), Researchubertip (Tooltip - Learn - Extended)
+ {
+-Creates a factory which automatically constructs Clockwerk Goblins a set duration.|nClockwerk Goblins attack enemy land units and explode on death.|n|n|cff808080Level 1 -|r |cffffff00Spawn Interval|r <ANs2,DataA1,.>s | |cffffff00Explode DMG|r <Asdg,DataB1> | |cffffff00DUR|r <ANs2,Dur1> |n|cff808080Level 2 -|r |cffffff00Spawn Interval|r <ANs2,DataA2,.>s | |cffffff00Explode DMG|r <Asdg,DataB1> | |cffffff00DUR|r <ANs2,Dur2>|n|cff808080Level 3 -|r |cffffff00Spawn Interval|r <ANs2,DataA3,.>s | |cffffff00Explode DMG|r <Asd2,DataB1> | |cffffff00DUR|r <ANs2,Dur3>|n|cff808080Level 4 -|r |cffffff00Spawn Interval|r <ANs2,DataA4,.>s | |cffffff00Explode DMG|r <Asd3,DataB1> | |cffffff00DUR|r <ANs2,Dur4>|n|cff808080Level 5 -|r |cffffff00Spawn Interval|r <ANs2,DataA5,.>s | |cffffff00Explode DMG|r <Asd3,DataB1> | |cffffff00DUR|r <ANs2,Dur5>|n|cff808080Level 6 -|r |cffffff00Spawn Interval|r <ANs2,DataA6,.>s | |cffffff00Explode DMG|r <Asd3,DataB1> | |cffffff00DUR|r <ANs2,Dur6>
++Creates a treasury that produces exploding Moneybags.|n|nRank 1 grants Holy Light. Rank 2 adds Abolish Magic. Ranks 3 and 4 add Brilliance Aura, and ranks 5 and 6 also grant Flaming Lasso.
+ }
+ 
+ STRING 1379
+@@ -8844,7 +8843,7 @@ Hibernation - [|cffffcc00Level 5|r]
+ STRING 1428
+ // Abilities: ANs2 (Student Debt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Creates a treasury which automatically Moneybags every <ANs2,DataA1,.> seconds and lasts for <ANs2,Dur1> seconds.|nMoneybags attack enemy land units and explode on death for <Asdg,DataB1> damage.
++Creates a treasury for <ANs2,Dur1> seconds. It produces a Moneybag every <ANs2,DataA1,.> seconds. Moneybags attack ground units and explode for <A0GR,DataB1> damage.|nTreasury abilities include Holy Light.
+ }
+ 
+ STRING 1429
+@@ -8940,7 +8939,7 @@ Learn Call of the Gods - [|cffffcc00Level %d|r]
+ STRING 1444
+ // Abilities: ANs2 (Student Debt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Creates a treasury which automatically Moneybags every <ANs2,DataA2,.> seconds and lasts for <ANs2,Dur2> seconds.|nMoneybags attack enemy land units and explode on death for <Asdg,DataB1> damage.
++Creates a treasury for <ANs2,Dur2> seconds. It produces a Moneybag every <ANs2,DataA2,.> seconds. Moneybags attack ground units and explode for <A0GR,DataB1> damage.|nTreasury abilities include Holy Light and Abolish Magic.
+ }
+ 
+ STRING 1445
+@@ -9391,7 +9390,7 @@ STRING 1519
+ // Abilities: AHCR (Fury Dive), Ubertip (Tooltip - Normal - Extended)
+ {
+ Caster jumps and dives to target area, when they land enemies around will be knocked into the air and damaged|n
+-|cff808080Level 3 - |r|cffffff00DMG|r 350 | |cffffff00AoE|r 600 
++|cff808080Level 3 - |r|cffffff00DMG|r 350 | |cffffff00AoE|r 550|nCooldown 230 seconds.
+ }
+ 
+ STRING 1520
+@@ -10188,13 +10187,13 @@ Animate |cffffcc00D|read - [|cffffcc00Level 3|r]
+ STRING 1652
+ // Abilities: ANs2 (Student Debt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Creates a treasury which automatically Moneybags every <ANs2,DataA3,.> seconds and lasts for <ANs2,Dur3> seconds.|nMoneybags attack enemy land units and explode on death for <Asd2,DataB1> damage.
++Creates a treasury for <ANs2,Dur3> seconds. It produces a Moneybag every <ANs2,DataA3,.> seconds. Moneybags attack ground units and explode for <A0GS,DataB1> damage.|nTreasury abilities include Holy Light, Abolish Magic and Brilliance Aura.
+ }
+ 
+ STRING 1653
+ // Abilities: ANs2 (Student Debt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Creates a treasury which automatically Moneybags every <ANs2,DataA4,.> seconds and lasts for <ANs2,Dur4> seconds.|nMoneybags attack enemy land units and explode on death for <Asd3,DataB1> damage.
++Creates a treasury for <ANs2,Dur4> seconds. It produces a Moneybag every <ANs2,DataA4,.> seconds. Moneybags attack ground units and explode for <A0GS,DataB1> damage.|nTreasury abilities include Holy Light, Abolish Magic and Brilliance Aura.
+ }
+ 
+ STRING 1654
+@@ -10206,13 +10205,13 @@ Animate |cffffcc00D|read - [|cffffcc00Level 1|r]
+ STRING 1655
+ // Abilities: ANs2 (Student Debt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Creates a treasury which automatically Moneybags every <ANs2,DataA5,.> seconds and lasts for <ANs2,Dur5> seconds.|nMoneybags attack enemy land units and explode on death for <Asd3,DataB1> damage.
++Creates a treasury for <ANs2,Dur5> seconds. It produces a Moneybag every <ANs2,DataA5,.> seconds. Moneybags attack ground units and explode for <A0GT,DataB1> damage.|nTreasury abilities include Holy Light, Abolish Magic, Brilliance Aura and Flaming Lasso.
+ }
+ 
+ STRING 1656
+ // Abilities: ANs2 (Student Debt), Ubertip (Tooltip - Normal - Extended)
+ {
+-Creates a treasury which automatically Moneybags every <ANs2,DataA6,.> seconds and lasts for <ANs2,Dur6> seconds.|nMoneybags attack enemy land units and explode on death for <Asd3,DataB1> damage.
++Creates a treasury for <ANs2,Dur6> seconds. It produces a Moneybag every <ANs2,DataA6,.> seconds. Moneybags attack ground units and explode for <A0GT,DataB1> damage.|nTreasury abilities include Holy Light, Abolish Magic, Brilliance Aura and Flaming Lasso.
+ }
+ 
+ STRING 1657
+@@ -32810,7 +32809,7 @@ STRING 5321
+ STRING 5322
+ // Abilities: A0AP (Charge), Researchubertip (Tooltip - Learn - Extended)
+ {
+-Gives the hero explosive speed doing damage to all units in the direct path. Stuns unists for 2(1) seconds.
++Gives the hero explosive speed doing damage to all units in the direct path. Stuns unists for 2(1) seconds.|nMaximum travel distance 780.
+ }
+ 
+ STRING 5323
+@@ -40859,8 +40858,7 @@ STRING 6622
+ {
+ Throw Staff of the River to a target location. If Staff of the River hits a unit an ally he teleports to their location healing units in an AoE of 300
+ 
+-|cff808080Level 4 -|r |cffffff00Heal|r 250
+-
++|cff808080Level 4 -|r |cffffff00Heal|r 250|nStaff reach 950.
+ }
+ 
+ STRING 6623
+@@ -47633,8 +47631,7 @@ STRING 7697
+ {
+ Throw Staff of the River to a target location. If Staff of the River hits a unit an ally he teleports to their location healing units in an AoE of 300
+ 
+-|cff808080Level 5 -|r |cffffff00Heal|r 325  
+-
++|cff808080Level 5 -|r |cffffff00Heal|r 325|nStaff reach 950.
+ }
+ 
+ STRING 7698
+@@ -47653,7 +47650,7 @@ Throw Staff of the River to a target location. If Staff of the River hits a unit
+ |cff808080Level 3 -|r |cffffff00Heal|r 190 
+ |cff808080Level 4 -|r |cffffff00Heal|r 250 
+ |cff808080Level 5 -|r |cffffff00Heal|r 325 
+-|cff808080Level 6 -|r |cffffff00Heal|r 450
++|cff808080Level 6 -|r |cffffff00Heal|r 450|nStaff reach 950.
+ }
+ 
+ STRING 7700
+@@ -47739,8 +47736,7 @@ STRING 7713
+ {
+ Throw Staff of the River to a target location. If Staff of the River hits a unit an ally he teleports to their location healing units in an AoE of 300
+ 
+-|cff808080Level 2 -|r |cffffff00Heal|r 130
+-
++|cff808080Level 2 -|r |cffffff00Heal|r 130|nStaff reach 950.
+ }
+ 
+ STRING 7714
+@@ -62739,7 +62735,7 @@ Build a temporary tower with Chaos damage and small Splash radius. The tower las
+ STRING 10095
+ // Units: E00U (The Craziest Cat Ever), Ubertip (Tooltip - Extended)
+ {
+-|cff808080Skills:|r |cffd45e19Moon Walk|r, |cffd45e19Thunder Clap|r, |cffd45e19Cleaving Attack|r
++|cff808080Skills:|r |cffd45e19Moon Walk|r, |cffd45e19Thunder Clap|r, |cffd45e19Drunken Haze|r
+ |cff808080Ultimate:|r |cffd45e19Reincarnation|r
+ 
+ |cffff0000STR:|r 17 + 1.75/lvl
+@@ -66301,8 +66297,7 @@ STRING 10628
+ {
+ Throw Staff of the River to a target location. If Staff of the River hits a unit an ally he teleports to their location healing units in an AoE of 300
+ 
+-|cff808080Level 3 -|r |cffffff00Heal|r 190 
+-
++|cff808080Level 3 -|r |cffffff00Heal|r 190|nStaff reach 950.
+ }
+ 
+ STRING 10629
+@@ -76854,7 +76849,7 @@ STRING 12323
+ STRING 12324
+ // Abilities: A0AP (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+-Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.75 seconds and deals 225 damage to nearby enemy units. A unit can only be damaged once per cast.
++Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.75 seconds and deals 225 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780.
+ }
+ 
+ STRING 12325
+@@ -76866,7 +76861,7 @@ STRING 12325
+ STRING 12326
+ // Abilities: A0AP (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+-Charges in the targeted direction, releasing 5 pulses over the duration which stun for 2 seconds and deals 270 damage to nearby enemy units. A unit can only be damaged once per cast.
++Charges in the targeted direction, releasing 5 pulses over the duration which stun for 2 seconds and deals 270 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780.
+ }
+ 
+ STRING 12327
+@@ -76878,7 +76873,7 @@ Charges in the targeted direction, releasing 5 pulses over the duration which st
+ STRING 12328
+ // Abilities: A0AP (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+-Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1 second and deals 90 damage to nearby enemy units. A unit can only be damaged once per cast.
++Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1 second and deals 90 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780.
+ }
+ 
+ STRING 12329
+@@ -76896,7 +76891,7 @@ Force Field
+ STRING 12331
+ // Abilities: A0AP (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+-Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.25 seconds and deals 135 damage to nearby enemy units. A unit can only be damaged once per cast.
++Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.25 seconds and deals 135 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780.
+ }
+ 
+ STRING 12332
+@@ -76926,7 +76921,7 @@ STRING 12335
+ STRING 12336
+ // Abilities: A0AP (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+-Charges in the targeted direction, releasing 5 pulses over the duration which stun for 2.5 seconds and deals 315 damage to nearby enemy units. A unit can only be damaged once per cast.
++Charges in the targeted direction, releasing 5 pulses over the duration which stun for 2.5 seconds and deals 315 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780.
+ }
+ 
+ STRING 12337
+@@ -76944,7 +76939,7 @@ Charges in the targeted direction, releasing 5 pulses over the duration which st
+ STRING 12339
+ // Abilities: A0AP (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+-Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.50 seconds and deals 180 damage to nearby enemy units. A unit can only be damaged once per cast.
++Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.50 seconds and deals 180 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780.
+ }
+ 
+ STRING 12340
+@@ -79397,8 +79392,7 @@ STRING 12694
+ // Abilities: A08G (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+ Charges in the targeted direction, releasing 5 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 4 -|r |cffffff00Damage:|r 205 | |cffffff00Stun:|r 2s
+-
++|cff808080Level 4 -|r |cffffff00Damage:|r 205 | |cffffff00Stun:|r 2s|nMaximum travel distance 780.
+ }
+ 
+ STRING 12695
+@@ -84452,8 +84446,7 @@ STRING 13477
+ // Abilities: A08G (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+ Charges in the targeted direction, releasing 5 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 5 -|r |cffffff00Damage:|r 245 | |cffffff00Stun:|r 2.25s
+-
++|cff808080Level 5 -|r |cffffff00Damage:|r 245 | |cffffff00Stun:|r 2.25s|nMaximum travel distance 780.
+ }
+ 
+ STRING 13478
+@@ -89496,7 +89489,7 @@ STRING 14282
+ Webs a unit in place in place and applies Faerie Fire for a duration.
+ 
+ |cff808080Level 1 -|r |cffffff00Web Duration:|r 4(2.5) |cffffff00Faerie Fire Dur:|r 4s
+-              |cffffff00Armor Reduction:|r 2   |cffffff00Cast Range:|r 700
++              |cffffff00Armor Reduction:|r 2   |cffffff00Cast Range:|r 650
+ 
+ }
+ 
+@@ -89506,7 +89499,7 @@ STRING 14283
+ Webs a unit in place in place and applies Faerie Fire for a duration.
+ 
+ |cff808080Level 2 -|r |cffffff00Web Duration:|r 5(3)    |cffffff00Faerie Fire Dur:|r 5s
+-              |cffffff00Armor Reduction:|r 3   |cffffff00Cast Range:|r 800
++              |cffffff00Armor Reduction:|r 3   |cffffff00Cast Range:|r 750
+ 
+ }
+ 
+@@ -89516,7 +89509,7 @@ STRING 14284
+ Webs a unit in place in place and applies Faerie Fire for a duration.
+ 
+ |cff808080Level 3 -|r |cffffff00Web Duration:|r 6(3.5) |cffffff00Faerie Fire Dur:|r 6s
+-              |cffffff00Armor Reduction:|r 5   |cffffff00Cast Range:|r 800
++              |cffffff00Armor Reduction:|r 5   |cffffff00Cast Range:|r 750
+ 
+ 
+ }
+@@ -89527,7 +89520,7 @@ STRING 14285
+ Webs a unit in place in place and applies Faerie Fire for a duration.
+ 
+ |cff808080Level 4 -|r |cffffff00Web Duration:|r 7(4)    |cffffff00Faerie Fire Dur:|r 7s
+-              |cffffff00Armor Reduction:|r 6   |cffffff00Cast Range:|r 825
++              |cffffff00Armor Reduction:|r 6   |cffffff00Cast Range:|r 775
+ 
+ 
+ }
+@@ -90757,7 +90750,7 @@ STRING 14469
+ Webs a unit in place in place and applies Faerie Fire for a duration.
+ 
+ |cff808080Level 5 -|r |cffffff00Web Duration:|r 6(5)    |cffffff00Faerie Fire Dur:|r 8s
+-              |cffffff00Armor Reduction:|r 8   |cffffff00Cast Range:|r 850
++              |cffffff00Armor Reduction:|r 8   |cffffff00Cast Range:|r 800
+ 
+ 
+ }
+@@ -93581,7 +93574,7 @@ STRING 14881
+ Webs a unit in place in place and applies Faerie Fire for a duration.
+ 
+ |cff808080Level 6 -|r |cffffff00Web Duration:|r 8(5.5) |cffffff00Faerie Fire Dur:|r 10s
+-              |cffffff00Armor Reduction:|r 9   |cffffff00Cast Range:|r 900
++              |cffffff00Armor Reduction:|r 9   |cffffff00Cast Range:|r 850
+ 
+ }
+ 
+@@ -93597,17 +93590,17 @@ STRING 14883
+ Webs a unit in place in place and applies Faerie Fire for a duration.
+ 
+ |cff808080Level 1 -|r |cffffff00Web Duration:|r 4(2.5) |cffffff00Faerie Fire Dur:|r 4s
+-              |cffffff00Armor Reduction:|r 2   |cffffff00Cast Range:|r 700
++              |cffffff00Armor Reduction:|r 2   |cffffff00Cast Range:|r 650
+ |cff808080Level 2 -|r |cffffff00Web Duration:|r 5(3)    |cffffff00Faerie Fire Dur:|r 5s
+-              |cffffff00Armor Reduction:|r 3   |cffffff00Cast Range:|r 800
++              |cffffff00Armor Reduction:|r 3   |cffffff00Cast Range:|r 750
+ |cff808080Level 3 -|r |cffffff00Web Duration:|r 6(3.5) |cffffff00Faerie Fire Dur:|r 6s
+-              |cffffff00Armor Reduction:|r 5   |cffffff00Cast Range:|r 800
++              |cffffff00Armor Reduction:|r 5   |cffffff00Cast Range:|r 750
+ |cff808080Level 4 -|r |cffffff00Web Duration:|r 7(4)    |cffffff00Faerie Fire Dur:|r 7s
+-              |cffffff00Armor Reduction:|r 6   |cffffff00Cast Range:|r 825
++              |cffffff00Armor Reduction:|r 6   |cffffff00Cast Range:|r 775
+ |cff808080Level 5 -|r |cffffff00Web Duration:|r 6(5)    |cffffff00Faerie Fire Dur:|r 8s
+-              |cffffff00Armor Reduction:|r 8   |cffffff00Cast Range:|r 850
++              |cffffff00Armor Reduction:|r 8   |cffffff00Cast Range:|r 800
+ |cff808080Level 6 -|r |cffffff00Web Duration:|r 8(5.5) |cffffff00Faerie Fire Dur:|r 10s
+-              |cffffff00Armor Reduction:|r 9   |cffffff00Cast Range:|r 900
++              |cffffff00Armor Reduction:|r 9   |cffffff00Cast Range:|r 850
+ 
+ }
+ 
+@@ -96972,7 +96965,7 @@ STRING 15412
+ // Abilities: A08G (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+ Charges in the targeted direction, releasing 5 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 6 -|r |cffffff00Damage:|r 285 | |cffffff00Stun:|r 2.5s
++|cff808080Level 6 -|r |cffffff00Damage:|r 285 | |cffffff00Stun:|r 2.5s|nMaximum travel distance 780.
+ }
+ 
+ STRING 15413
+@@ -96984,15 +96977,14 @@ Charges in the targeted direction, releasing 5 pulses over the duration which st
+ |cff808080Level 3 -|r |cffffff00Damage:|r 165 | |cffffff00Stun:|r 1.75s
+ |cff808080Level 4 -|r |cffffff00Damage:|r 205 | |cffffff00Stun:|r 2s
+ |cff808080Level 5 -|r |cffffff00Damage:|r 245 | |cffffff00Stun:|r 2.25s
+-|cff808080Level 6 -|r |cffffff00Damage:|r 285 | |cffffff00Stun:|r 2.5s
++|cff808080Level 6 -|r |cffffff00Damage:|r 285 | |cffffff00Stun:|r 2.5s|nMaximum travel distance 780.
+ }
+ 
+ STRING 15414
+ // Abilities: A08G (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+ Charges in the targeted direction, releasing 5 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 1 -|r |cffffff00Damage:|r  85  | |cffffff00Stun:|r 1.25s
+-
++|cff808080Level 1 -|r |cffffff00Damage:|r  85  | |cffffff00Stun:|r 1.25s|nMaximum travel distance 780.
+ }
+ 
+ STRING 15415
+@@ -97005,16 +96997,14 @@ STRING 15416
+ // Abilities: A08G (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+ Charges in the targeted direction, releasing 5 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 2 -|r |cffffff00Damage:|r 125 | |cffffff00Stun:|r 1.5s
+-
++|cff808080Level 2 -|r |cffffff00Damage:|r 125 | |cffffff00Stun:|r 1.5s|nMaximum travel distance 780.
+ }
+ 
+ STRING 15417
+ // Abilities: A08G (Charge), Ubertip (Tooltip - Normal - Extended)
+ {
+ Charges in the targeted direction, releasing 5 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 3 -|r |cffffff00Damage:|r 165 | |cffffff00Stun:|r 1.75s
+-
++|cff808080Level 3 -|r |cffffff00Damage:|r 165 | |cffffff00Stun:|r 1.75s|nMaximum travel distance 780.
+ }
+ 
+ STRING 15418
+@@ -100027,7 +100017,7 @@ STRING 16187
+ {
+ Throw Staff of the Jungle to a target location. If Staff of the Jungle hits a unit, caster teleports to the unit dealing damage and stunning units within an AoE
+ 
+-|cff808080Level 4 -|r |cffffff00DMG|r 220 | |cffffff00AoE|r 275  | |cffffff00Stun|r 1.6s
++|cff808080Level 4 -|r |cffffff00DMG|r 220 | |cffffff00AoE|r 275  | |cffffff00Stun|r 1.6s|nStaff reach 900.
+ }
+ 
+ STRING 16189
+@@ -101581,7 +101571,7 @@ STRING 16635
+ // Abilities: A0MO (Summon Nightmares), Researchubertip (Tooltip - Learn - Extended)
+ {
+ Summons Nightmares that gain new abilities and stats as they level|n
+-|cff808080Level 1 -|r |cffffff00DMG|r 13-17 | |cffffff00HP|r 500 | |cffffff00Range|r 600
++|cff808080Level 1 -|r |cffffff00DMG|r <n05K,mindmg1>-<n05K,maxdmg1> | |cffffff00HP|r 500 | |cffffff00Range|r 600
+ Abilties - |cffffff00Unholy Frenzy|r|n
+ |cff808080Level 2 -|r |cffffff00DMG|r 29-34 | |cffffff00HP|r 600 | |cffffff00Range|r 650
+ Abilties - |cffffff00Unholy Frenzy|r|n
+@@ -101747,9 +101737,7 @@ STRING 16675
+ // Abilities: A0LO (Staff of the Jungle), Ubertip (Tooltip - Normal - Extended)
+ {
+ Throw Staff of the Jungle to a target location. If Staff of the Jungle hits a unit, caster teleports to the unit dealing damage and stunning units within an AoE|n
+-|cff808080Level 5 -|r |cffffff00DMG|r 275 | |cffffff00AoE|r 300  | |cffffff00Stun|r 1.8s
+-
+-
++|cff808080Level 5 -|r |cffffff00DMG|r 275 | |cffffff00AoE|r 300  | |cffffff00Stun|r 1.8s|nStaff reach 900.
+ }
+ 
+ STRING 16676
+@@ -101757,7 +101745,7 @@ STRING 16676
+ {
+ Throw Staff of the Jungle to a target location. If Staff of the Jungle hits a unit, caster teleports to the unit dealing damage and stunning units within an AoE
+ 
+-|cff808080Level 6 -|r |cffffff00DMG|r 400 | |cffffff00AoE|r 325  | |cffffff00Stun|r 2s
++|cff808080Level 6 -|r |cffffff00DMG|r 400 | |cffffff00AoE|r 325  | |cffffff00Stun|r 2s|nStaff reach 900.
+ }
+ 
+ STRING 16679
+@@ -101805,7 +101793,7 @@ STRING 16693
+ // Abilities: A0MO (Summon Nightmares), Ubertip (Tooltip - Normal - Extended)
+ {
+ Summons Nightmares that gain new abilities and stats as they level|n
+-|cff808080Level 1 -|r |cffffff00DMG|r 13-17 | |cffffff00HP|r 500 | |cffffff00Range|r 600
++|cff808080Level 1 -|r |cffffff00DMG|r <n05K,mindmg1>-<n05K,maxdmg1> | |cffffff00HP|r 500 | |cffffff00Range|r 600
+ Abilties - |cffffff00Unholy Frenzy|r|n
+ 
+ }
+@@ -101814,8 +101802,7 @@ STRING 16698
+ // Abilities: AHCR (Fury Dive), Ubertip (Tooltip - Normal - Extended)
+ {
+ Caster jumps and dives to target area, when they land enemies around will be knocked into the air and damaged|n
+-|cff808080Level 1 - |r|cffffff00DMG|r 150 | |cffffff00AoE|r 400
+-
++|cff808080Level 1 - |r|cffffff00DMG|r 150 | |cffffff00AoE|r 375|nCooldown 270 seconds.
+ }
+ 
+ STRING 16699
+@@ -101840,7 +101827,7 @@ Throw Staff of the Jungle to a target location. If Staff of the Jungle hits a un
+ |cff808080Level 3 -|r |cffffff00DMG|r 160 | |cffffff00AoE|r 250  | |cffffff00Stun|r 1.4s
+ |cff808080Level 4 -|r |cffffff00DMG|r 220 | |cffffff00AoE|r 275  | |cffffff00Stun|r 1.6s
+ |cff808080Level 5 -|r |cffffff00DMG|r 275 | |cffffff00AoE|r 300  | |cffffff00Stun|r 1.8s
+-|cff808080Level 6 -|r |cffffff00DMG|r 400 | |cffffff00AoE|r 325  | |cffffff00Stun|r 2s
++|cff808080Level 6 -|r |cffffff00DMG|r 400 | |cffffff00AoE|r 325  | |cffffff00Stun|r 2s|nStaff reach 900.
+ }
+ 
+ STRING 16709
+@@ -101848,8 +101835,7 @@ STRING 16709
+ {
+ Throw Staff of the Jungle to a target location. If Staff of the Jungle hits a unit, caster teleports to the unit dealing damage and stunning units within an AoE
+ 
+-|cff808080Level 1 -|r |cffffff00DMG|r  75  | |cffffff00AoE|r 250  | |cffffff00Stun|r 1s
+-
++|cff808080Level 1 -|r |cffffff00DMG|r  75  | |cffffff00AoE|r 250  | |cffffff00Stun|r 1s|nStaff reach 900.
+ }
+ 
+ STRING 16710
+@@ -101857,8 +101843,7 @@ STRING 16710
+ {
+ Throw Staff of the Jungle to a target location. If Staff of the Jungle hits a unit, caster teleports to the unit dealing damage and stunning units within an AoE
+ 
+-|cff808080Level 2 -|r |cffffff00DMG|r 120 | |cffffff00AoE|r 250  | |cffffff00Stun|r 1.2s
+-
++|cff808080Level 2 -|r |cffffff00DMG|r 120 | |cffffff00AoE|r 250  | |cffffff00Stun|r 1.2s|nStaff reach 900.
+ }
+ 
+ STRING 16711
+@@ -101866,9 +101851,7 @@ STRING 16711
+ {
+ Throw Staff of the Jungle to a target location. If Staff of the Jungle hits a unit, caster teleports to the unit dealing damage and stunning units within an AoE
+ 
+-|cff808080Level 3 -|r |cffffff00DMG|r 160 | |cffffff00AoE|r 250  | |cffffff00Stun|r 1.4s
+-
+-
++|cff808080Level 3 -|r |cffffff00DMG|r 160 | |cffffff00AoE|r 250  | |cffffff00Stun|r 1.4s|nStaff reach 900.
+ }
+ 
+ STRING 16712
+@@ -102217,23 +102200,21 @@ STRING 16905
+ // Abilities: A0ST (Trample), Ubertip (Tooltip - Normal - Extended)
+ {
+ Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 4 -|r |cffffff00Damage:|r 235 | |cffffff00Stun:|r 1.75s
+-
++|cff808080Level 4 -|r |cffffff00Damage:|r 235 | |cffffff00Stun:|r 1.75s|nMaximum travel distance 780.
+ }
+ 
+ STRING 16906
+ // Abilities: A0ST (Trample), Ubertip (Tooltip - Normal - Extended)
+ {
+ Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 5 -|r |cffffff00Damage:|r 290 | |cffffff00Stun:|r 2.00s
+-
++|cff808080Level 5 -|r |cffffff00Damage:|r 290 | |cffffff00Stun:|r 2.00s|nMaximum travel distance 780.
+ }
+ 
+ STRING 16907
+ // Abilities: A0ST (Trample), Ubertip (Tooltip - Normal - Extended)
+ {
+ Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 6 -|r |cffffff00Damage:|r 345 | |cffffff00Stun:|r 2.25s
++|cff808080Level 6 -|r |cffffff00Damage:|r 345 | |cffffff00Stun:|r 2.25s|nMaximum travel distance 780.
+ }
+ 
+ STRING 16908
+@@ -102245,31 +102226,28 @@ Avalanche charges forward releasing 4 pulses over the duration which stun and da
+ |cff808080Level 3 -|r |cffffff00Damage:|r 180 | |cffffff00Stun:|r 1.50s
+ |cff808080Level 4 -|r |cffffff00Damage:|r 235 | |cffffff00Stun:|r 1.75s
+ |cff808080Level 5 -|r |cffffff00Damage:|r 290 | |cffffff00Stun:|r 2.00s
+-|cff808080Level 6 -|r |cffffff00Damage:|r 345 | |cffffff00Stun:|r 2.25s
++|cff808080Level 6 -|r |cffffff00Damage:|r 345 | |cffffff00Stun:|r 2.25s|nMaximum travel distance 780.
+ }
+ 
+ STRING 16909
+ // Abilities: A0ST (Trample), Ubertip (Tooltip - Normal - Extended)
+ {
+ Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 1 -|r |cffffff00Damage:|r 70 | |cffffff00Stun:|r 1.00s
+-
++|cff808080Level 1 -|r |cffffff00Damage:|r 70 | |cffffff00Stun:|r 1.00s|nMaximum travel distance 780.
+ }
+ 
+ STRING 16910
+ // Abilities: A0ST (Trample), Ubertip (Tooltip - Normal - Extended)
+ {
+ Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 2 -|r |cffffff00Damage:|r 115 | |cffffff00Stun:|r 1.25s
+-
++|cff808080Level 2 -|r |cffffff00Damage:|r 115 | |cffffff00Stun:|r 1.25s|nMaximum travel distance 780.
+ }
+ 
+ STRING 16911
+ // Abilities: A0ST (Trample), Ubertip (Tooltip - Normal - Extended)
+ {
+ Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
+-|cff808080Level 3 -|r |cffffff00Damage:|r 180 | |cffffff00Stun:|r 1.50s
+-
++|cff808080Level 3 -|r |cffffff00Damage:|r 180 | |cffffff00Stun:|r 1.50s|nMaximum travel distance 780.
+ }
+ 
+ STRING 16912
+@@ -103001,7 +102979,7 @@ STRING 17079
+ // Abilities: A0R7 (Staff of the River), Ubertip (Tooltip - Normal - Extended)
+ {
+ Throw Staff of the River to a target location. If Staff of the River hits a unit an ally he teleports to their location healing units in an AoE of 300|n
+-|cff808080Level 6 -|r |cffffff00Heal|r 450
++|cff808080Level 6 -|r |cffffff00Heal|r 450|nStaff reach 950.
+ }
+ 
+ STRING 17080
+@@ -103016,8 +102994,7 @@ STRING 17081
+ {
+ Throw Staff of the River to a target location. If Staff of the River hits a unit an ally he teleports to their location healing units in an AoE of 300
+ 
+-|cff808080Level 1 -|r |cffffff00Heal|r 80
+-
++|cff808080Level 1 -|r |cffffff00Heal|r 80|nStaff reach 950.
+ }
+ 
+ STRING 17084
+@@ -103212,9 +103189,7 @@ STRING 17180
+ {
+ Webs all enemies in an area, and summons a group of Spiderlings. Web AoE, duration, and spiderling strength increase each level.
+ 
+-|cff808080Level 1 - |r|cffffff00AoE|r 250 |cffffff00Web Duration|r 3(2.5)s |cffffff00Spiderlings|r 5
+-
+-
++|cff808080Level 1 - |r|cffffff00AoE|r 200 |cffffff00Web Duration|r 3(2.5)s |cffffff00Spiderlings|r 5|nCooldown 220 seconds.
+ }
+ 
+ STRING 17181
+@@ -104654,9 +104629,9 @@ STRING 17676
+ // Abilities: AHCR (Fury Dive), Researchubertip (Tooltip - Learn - Extended)
+ {
+ Caster jumps and dives to target area, when they land enemies around will be knocked into the air and damaged|n
+-|cff808080Level 1 - |r|cffffff00DMG|r 225 | |cffffff00AoE|r 400 
+-|cff808080Level 2 - |r|cffffff00DMG|r 325 | |cffffff00AoE|r 500 
+-|cff808080Level 3 - |r|cffffff00DMG|r 425 | |cffffff00AoE|r 600 
++|cff808080Level 1 - |r|cffffff00DMG|r 225 | |cffffff00AoE|r 375 
++|cff808080Level 2 - |r|cffffff00DMG|r 325 | |cffffff00AoE|r 450 
++|cff808080Level 3 - |r|cffffff00DMG|r 425 | |cffffff00AoE|r 550|nCooldown 270/250/230 seconds.
+ }
+ 
+ STRING 17694
+@@ -105498,8 +105473,7 @@ STRING 17926
+ {
+ Webs all enemies in an area, and summons a group of Spiderlings. Web AoE, duration, and spiderling strength increase each level.
+ 
+-|cff808080Level 2 - |r|cffffff00AoE|r 300 |cffffff00Web Duration|r 4(3)s |cffffff00Spiderlings|r 6
+-
++|cff808080Level 2 - |r|cffffff00AoE|r 225 |cffffff00Web Duration|r 4(3)s |cffffff00Spiderlings|r 6|nCooldown 210 seconds.
+ }
+ 
+ STRING 17927
+@@ -105507,7 +105481,7 @@ STRING 17927
+ {
+ Webs all enemies in an area, and summons a group of Spiderlings. Web AoE, duration, and spiderling strength increase each level.
+ 
+-|cff808080Level 3 - |r|cffffff00AoE|r 350 |cffffff00Web Duration|r 5(3.5)s |cffffff00Spiderlings|r 7
++|cff808080Level 3 - |r|cffffff00AoE|r 250 |cffffff00Web Duration|r 5(3.5)s |cffffff00Spiderlings|r 7|nCooldown 200 seconds.
+ }
+ 
+ STRING 17928
+@@ -105515,9 +105489,9 @@ STRING 17928
+ {
+ Webs all enemies in an area, and summons a group of Spiderlings. Web AoE, duration, and spiderling strength increase each level.
+ 
+-|cff808080Level 1 - |r|cffffff00AoE|r 250 |cffffff00Web Duration|r 3(2.5)s |cffffff00Spiderlings|r 5
+-|cff808080Level 2 - |r|cffffff00AoE|r 300 |cffffff00Web Duration|r 4(3)s    |cffffff00Spiderlings|r 6
+-|cff808080Level 3 - |r|cffffff00AoE|r 350 |cffffff00Web Duration|r 5(3.5)s |cffffff00Spiderlings|r 7
++|cff808080Level 1 - |r|cffffff00AoE|r 200 |cffffff00Web Duration|r 3(2.5)s |cffffff00Spiderlings|r 5
++|cff808080Level 2 - |r|cffffff00AoE|r 225 |cffffff00Web Duration|r 4(3)s    |cffffff00Spiderlings|r 6
++|cff808080Level 3 - |r|cffffff00AoE|r 250 |cffffff00Web Duration|r 5(3.5)s |cffffff00Spiderlings|r 7|nCooldown 220/210/200 seconds.
+ }
+ 
+ STRING 17930
+@@ -105712,3 +105686,38 @@ STRING 18057
+ (Sorc)
+ }
+ 
++
++STRING 18058
++{
++Inflicts a target and other non-mechanical targets within <AChz,Area1> range with Drunken Haze.|nUnits affected have <AChz,DataC1,%>% reduced movement speed, and <AChz,DataB1,%>% chance to miss attacks. They will also take additional damage over time from Breath of Fire.|nLasts <AChz,Dur1> (<AChz,HeroDur1>) seconds.
++}
++
++STRING 18059
++{
++Inflicts a target and other non-mechanical targets within <AChz,Area2> range with Drunken Haze.|nUnits affected have <AChz,DataC2,%>% reduced movement speed, and <AChz,DataB2,%>% chance to miss attacks. They will also take additional damage over time from Breath of Fire.|nLasts <AChz,Dur2> (<AChz,HeroDur2>) seconds.
++}
++
++STRING 18060
++{
++Inflicts a target and other non-mechanical targets within <AChz,Area3> range with Drunken Haze.|nUnits affected have <AChz,DataC3,%>% reduced movement speed, and <AChz,DataB3,%>% chance to miss attacks. They will also take additional damage over time from Breath of Fire.|nLasts <AChz,Dur3> (<AChz,HeroDur3>) seconds.
++}
++
++STRING 18061
++{
++Inflicts a target and other non-mechanical targets within <AChz,Area4> range with Drunken Haze.|nUnits affected have <AChz,DataC4,%>% reduced movement speed, and <AChz,DataB4,%>% chance to miss attacks. They will also take additional damage over time from Breath of Fire.|nLasts <AChz,Dur4> (<AChz,HeroDur4>) seconds.
++}
++
++STRING 18062
++{
++Inflicts a target and other non-mechanical targets within <AChz,Area5> range with Drunken Haze.|nUnits affected have <AChz,DataC5,%>% reduced movement speed, and <AChz,DataB5,%>% chance to miss attacks. They will also take additional damage over time from Breath of Fire.|nLasts <AChz,Dur5> (<AChz,HeroDur5>) seconds.
++}
++
++STRING 18063
++{
++Inflicts a target and other non-mechanical targets within <AChz,Area6> range with Drunken Haze.|nUnits affected have <AChz,DataC6,%>% reduced movement speed, and <AChz,DataB6,%>% chance to miss attacks. They will also take additional damage over time from Breath of Fire.|nLasts <AChz,Dur6> (<AChz,HeroDur6>) seconds.
++}
++
++STRING 18064
++{
++Inflicts a target and other nearby non-mechanical targets with Drunken Haze.|nUnits affected have reduced movement speed, and a chance to miss attacks. They will also take additional damage over time from Breath of Fire.|n|n|cff808080Level 1 - |r|cffffff00Slow|r -<AChz,DataC1,%>% | |cffffff00Miss|r <AChz,DataB1,%>% | |cffffff00AoE|r <AChz,Area1> | |cffffff00DUR|r <AChz,Dur1> (<AChz,HeroDur1>)s|n|cff808080Level 2 - |r|cffffff00Slow|r -<AChz,DataC2,%>% | |cffffff00Miss|r <AChz,DataB2,%>% | |cffffff00AoE|r <AChz,Area2> | |cffffff00DUR|r <AChz,Dur2> (<AChz,HeroDur2>)s|n|cff808080Level 3 - |r|cffffff00Slow|r -<AChz,DataC3,%>% | |cffffff00Miss|r <AChz,DataB3,%>% | |cffffff00AoE|r <AChz,Area3> | |cffffff00DUR|r <AChz,Dur3> (<AChz,HeroDur3>)s|n|cff808080Level 4 - |r|cffffff00Slow|r -<AChz,DataC4,%>% | |cffffff00Miss|r <AChz,DataB4,%>% | |cffffff00AoE|r <AChz,Area4> | |cffffff00DUR|r <AChz,Dur4> (<AChz,HeroDur4>)s|n|cff808080Level 5 - |r|cffffff00Slow|r -<AChz,DataC5,%>% | |cffffff00Miss|r <AChz,DataB5,%>% | |cffffff00AoE|r <AChz,Area5> | |cffffff00DUR|r <AChz,Dur5> (<AChz,HeroDur5>)s|n|cff808080Level 6 - |r|cffffff00Slow|r -<AChz,DataC6,%>% | |cffffff00Miss|r <AChz,DataB6,%>% | |cffffff00AoE|r <AChz,Area6> | |cffffff00DUR|r <AChz,Dur6> (<AChz,HeroDur6>)s
++}
+diff --git a/tests/test_799x_hero_balance.py b/tests/test_799x_hero_balance.py
+new file mode 100644
+index 0000000..9911b44
+--- /dev/null
++++ b/tests/test_799x_hero_balance.py
+@@ -0,0 +1,44 @@
++"""Verify the playable 799X loadouts and the ranks used by their triggers."""
++import sys
++import unittest
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "tools/ff"))
++import objectdata
++
++
++def cells(filename):
++    return {record.code: {(cell.field, cell.level): cell.value for cell in record.cells}
++            for record in objectdata.read(ROOT / "projects/799x/objects" / filename)}
++
++
++class HeroBalance(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.units = cells("war3map.w3u.txt")
++        cls.spells = cells("war3map.w3a.txt")
++        cls.skin = cells("war3mapSkin.w3a.txt")
++
++    def test_cat(self):
++        third = self.units["E00U"]["uhab", 0].split(",")[2]
++        self.assertEqual(self.spells[third], self.spells["A0IW"])
++        for field, value in {"abpx": 2, "arpx": 2, "ahky": "C", "arhk": "E"}.items():
++            self.assertEqual(self.skin[third][field, 0], value)
++
++    def test_ultimate_ranks(self):
++        for code, field, expected in [
++            ("ANdo", "Ndo3", [65, 65, 65]), ("ANdo", "acdn", [220]*3),
++            ("A0CC", "acdn", [220, 210, 200]), ("A0CD", "aare", [202.5, 225, 247.5]),
++            ("A0NF", "acdn", [220, 210, 200]), ("A0NF", "aare", [200, 225, 250]),
++            ("AHCR", "acdn", [270, 250, 230]), ("AHCR", "aare", [375, 450, 550]),
++            ("A0LB", "aran", [650, 750, 750, 775, 800, 850])]:
++            with self.subTest(spell=code, field=field):
++                self.assertEqual([self.spells[code][field, rank]
++                                  for rank in range(1, len(expected)+1)], expected)
++        for hero in ("O01B", "N00O"):
++            self.assertEqual(self.units[hero]["uhab", 0].split(",")[3], "AHCR")
++        self.assertEqual(self.spells["A00P"]["aare", 1], 200)
++        self.assertEqual(self.units["H04X"]["ua1r", 0], 600)
++        self.assertEqual(self.units["H04X"]["ua1c", 0], 1.9)
++        self.assertEqual(self.units["n05K"]["ua1b", 0], 16)

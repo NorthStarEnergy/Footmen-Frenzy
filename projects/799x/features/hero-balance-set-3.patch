@@ -1,0 +1,104 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -1064,7 +1064,7 @@
+ [nlv1]
+ end = base
+ udef int = 2                            # Defense Base
+-uhpm int = 800                          # Hit Points Maximum (Base)
++uhpm int = 700                          # Hit Points Maximum (Base)
+ ua1t string = "magic"                   # Attack 1 - Attack Type
+ ubdi int = 3                            # Gold Bounty Awarded - Number of Dice
+ ubba int = 28                           # Gold Bounty Awarded - Base
+@@ -1075,7 +1075,7 @@
+ 
+ [nlv2]
+ end = base
+-uhpm int = 851                          # Hit Points Maximum (Base)
++uhpm int = 750                          # Hit Points Maximum (Base)
+ ubba int = 31                           # Gold Bounty Awarded - Base
+ ubdi int = 3                            # Gold Bounty Awarded - Number of Dice
+ ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
+@@ -4378,12 +4378,12 @@
+ urq1 string = ""
+ urq2 string = ""
+ ustr int = 18
+-uagi int = 24
++uagi int = 20
+ uagp unreal = 1.75
+ ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
+ uhab string = "ANso,ANlm,ANic,ANvc"
+ uinp unreal = 2.25
+-uint int = 16
++uint int = 17
+ ucpt unreal = 0.3                       # Animation - Cast Point
+ ua1s int = 6                            # Attack 1 - Damage Sides per Die
+ ucbs unreal = 0.3                       # Animation - Cast Backswing
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -22015,11 +22015,11 @@
+ 
+ //Firelord
+ set udg_hero_category[34]=10
+-set udg_hero_STR_base[34]=19
++set udg_hero_STR_base[34]=18
+ set udg_hero_STR_inc[34]=1.9
+-set udg_hero_AGI_base[34]=21
++set udg_hero_AGI_base[34]=20
+ set udg_hero_AGI_inc[34]=2.4
+-set udg_hero_INT_base[34]=19
++set udg_hero_INT_base[34]=17
+ set udg_hero_INT_inc[34]=1.7
+ set udg_hero_move_base[34]=320
+ set udg_hero_turnrate[34]=0.7
+diff --git a/projects/799x/src/war3map.wts b/projects/799x/src/war3map.wts
+--- a/projects/799x/src/war3map.wts
++++ b/projects/799x/src/war3map.wts
+@@ -64664,9 +64664,9 @@
+ |cff808080Skills:|r |cffd45e19Soulburn|r, |cffd45e19Summon Lava Spawn|r, |cffd45e19Incinerate|r
+ |cff808080Ultimate:|r |cffd45e19Volcano|r
+ 
+-|cffff0000STR:|r 18 + 2/lvl
+-|cff00ff00AGI:|r 24 + 2.75/lvl (primary)
+-|cff8080ffINT:|r 16 + 1.25/lvl
++|cffff0000STR:|r 18 + 1.9/lvl
++|cff00ff00AGI:|r 20 + 2.4/lvl (primary)
++|cff8080ffINT:|r 17 + 1.7/lvl
+ 
+ |cff808080Skill level:|r Hard
+ |cff808080Category:|r Summoner
+diff --git a/tests/simulation/scenarios/799x_firelord_stats.lua b/tests/simulation/scenarios/799x_firelord_stats.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_firelord_stats.lua
+@@ -0,0 +1,17 @@
++-- Check the attributes the recruitment trigger copies to Firelord when picked.
++T.lobby()
++T.boot()
++T.advance(20)
++T.check("Firelord starts with the requested stats and keeps his growth", function()
++    local i = 0
++    for k = 1, udg_total_hero_count do
++        if udg_hero_type[k] == T.id("N01D") then i = k; break end
++    end
++    T.ok(i > 0, "Firelord is in the roster")
++    T.eq(udg_hero_INT_base[i], 17, "starting intelligence")
++    T.eq(udg_hero_AGI_base[i], 20, "starting agility")
++    T.eq(udg_hero_STR_base[i], 18, "starting strength")
++    T.eq(udg_hero_INT_inc[i], 1.7, "intelligence per level")
++    T.eq(udg_hero_AGI_inc[i], 2.4, "agility per level")
++    T.eq(udg_hero_STR_inc[i], 1.9, "strength per level")
++end)
+diff --git a/tests/test_799x_firelord.py b/tests/test_799x_firelord.py
+--- a/tests/test_799x_firelord.py
++++ b/tests/test_799x_firelord.py
+@@ -11,3 +11,8 @@
+         for code, bounds in (("nlv1", (13,34)), ("nlv2", (20,43))):
+             base, dice, sides = (units[code][key, 0] for key in ("ua1b","ua1d","ua1s"))
+             self.assertEqual((base+dice, base+dice*sides), bounds)
++
++    def test_lava_spawn_hit_points(self):
++        units = cells("war3map.w3u.txt")
++        for code, hp in (("nlv1", 700), ("nlv2", 750)):
++            self.assertEqual(units[code]["uhpm", 0], hp)

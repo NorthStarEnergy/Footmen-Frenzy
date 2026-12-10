@@ -1,0 +1,38 @@
+{
+  "799x": {
+    "source": "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\799X\\799X Mask 400 Roster.w3x",
+    "sha256": "3c29cd090225477aaa5dd40b86c262e2404619bc1ac760441913013e412432c1",
+    "output": "799X Sniper Balance v1.w3x",
+    "changed_entries": [
+      "war3map.w3a",
+      "war3mapSkin.w3a",
+      "war3map.w3u",
+      "war3map.j",
+      "war3map.w3i"
+    ]
+  },
+  "solo": {
+    "source": "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Solo Foots\\Solo Foots Mask 400 Roster.w3x",
+    "sha256": "3fb3ab0a36c115612974325f91e9a3bcce6da3c6741062d1f6e861745d60d8f9",
+    "output": "Solo Foots Sniper Balance v1.w3x",
+    "changed_entries": [
+      "war3map.w3a",
+      "war3mapSkin.w3a",
+      "war3map.w3u",
+      "war3map.j",
+      "war3map.w3i"
+    ]
+  },
+  "ffa": {
+    "source": "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\FFA Foots\\FFA Foots Mask 400 Roster.w3x",
+    "sha256": "d89756a42c341fc00230f4c538c76c3816e11187d3d08295ff32e7415349a0be",
+    "output": "FFA Foots Sniper Balance v1.w3x",
+    "changed_entries": [
+      "war3map.w3a",
+      "war3mapSkin.w3a",
+      "war3map.w3u",
+      "war3map.j",
+      "war3map.w3i"
+    ]
+  }
+}

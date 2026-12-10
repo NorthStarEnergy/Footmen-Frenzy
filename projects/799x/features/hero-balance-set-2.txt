@@ -1,0 +1,51 @@
+799X Hero Balance Set 2
+
+This 799X test adds Akama's healing and Firelord's early damage changes to
+Hero Balance Set 1. To reproduce the source, start at CptBeefheart42/footmen-frenzy
+commit 5aa49824dc4b79c6f0f332a3c68ab29d5a8db863, then apply
+hero-balance-set-1.patch followed by hero-balance-set-2.patch with git apply.
+The second patch includes the regression tests. Run ff check from that checkout.
+
+Akama
+
+Each enemy Life Drain tick grants the owning Akama an additional 20% of the
+life taken after mitigation, limited by the target's remaining life and Akama's
+missing health. A clone pays its bonus directly to Akama. Its ordinary stolen
+life still passes through the existing clone transfer. The new trigger leaves
+enemy damage and allied transfers unchanged. The simulation covers overlapping
+hero and clone channels, interruptions, unrelated hits, shields and overkill.
+
+Firelord in the first mass
+
+                             Level 1        Level 2
+Incinerate inner explosion   35 within 100  50 within 130
+Incinerate outer explosion   20 out to 200  40 out to 230
+Lava Spawn attack            13-34          20-43
+Lava Spawn health            800            851
+Lava Spawn attack interval   1.4 seconds    1.4 seconds
+Lava Spawn duration          60 seconds     60 seconds
+Summons per cast             1              2
+Hits needed to split         17             17
+
+The columns are spell ranks. The second rank becomes available at hero level 4.
+Both RC6 and the previous 799X build used 55 damage within 150 at rank 2 of
+Incinerate. Reducing the inner radius to 130 cuts its area by about 25%.
+The outer explosion and hit count needed to split remain unchanged.
+The first summon rolls 10 plus three eight-sided dice. The second rolls 19
+plus one 24-sided die, so each damage value from 20 through 43 is equally likely.
+
+The Firelord unit record starts at 18 strength, 24 agility and 16 intelligence.
+The standard recruitment trigger configures the following base and growth
+values. Levels 2-4 show cumulative growth before the game displays integers.
+These are source-derived figures, without items or buffs.
+
+Hero level   Strength   Agility   Intelligence
+1            19.0       21.0      19.0
+2            20.9       23.4      20.7
+3            22.8       25.8      22.4
+4            24.7       28.2      24.1
+
+Firelord's own stats, 600 attack range and 1.7-second base attack interval are
+unchanged. The level 4 mass is the most useful playtest because a player can
+invest in the second rank of one of these spells at that point. Check how many
+summons reach their first split before the opposing frontline falls.

@@ -1,0 +1,1421 @@
+{
+  "799x": {
+    "title": "799X Hero Balance Set 5",
+    "input": "799X Hero Balance Set 4.w3x",
+    "sha256": "6b4bfc79cab84065ecd3e452b94d6f458a4f193dce3981e79b65263f7a41c38c",
+    "units": {
+      "n02Q": {
+        "uhpm": 1000,
+        "umvs": 330,
+        "ua1b": 33,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 5,
+        "skills": "Cleaving Attack, Bash"
+      },
+      "n02R": {
+        "uhpm": 1500,
+        "umvs": 340,
+        "ua1b": 43,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 5,
+        "skills": "Plate Armor, Cleaving Attack, Bash, Blink"
+      },
+      "n02S": {
+        "uhpm": 2250,
+        "umvs": 310,
+        "ua1b": 50,
+        "ua1d": 2,
+        "ua1s": 6,
+        "udef": 7,
+        "skills": "Plate Armor, Cleaving Attack, Bash, Blink"
+      },
+      "n00E": {
+        "uhpm": 3500,
+        "umvs": 370,
+        "ua1b": 95,
+        "ua1d": 2,
+        "ua1s": 6,
+        "udef": 17,
+        "skills": "Plate Armor, Spell Immunity, Cleaving Attack, Resistant Skin, Bash, Blink"
+      },
+      "nqb1": {
+        "uhpm": 624,
+        "umvs": 300,
+        "ua1b": 14,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 3,
+        "skills": ""
+      },
+      "nqb2": {
+        "uhpm": 700,
+        "umvs": 300,
+        "ua1b": 26,
+        "ua1d": 2,
+        "ua1s": 3,
+        "udef": 1,
+        "skills": "Frenzy"
+      },
+      "n04A": {
+        "uhpm": 810,
+        "umvs": 300,
+        "ua1b": 42,
+        "ua1d": 3,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": "Frenzy"
+      },
+      "nqb3": {
+        "uhpm": 850,
+        "umvs": 300,
+        "ua1b": 45,
+        "ua1d": 3,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": "Frenzy"
+      },
+      "nqb4": {
+        "uhpm": 900,
+        "umvs": 300,
+        "ua1b": 58,
+        "ua1d": 4,
+        "ua1s": 3,
+        "udef": 5,
+        "skills": "Feedback, Frenzy"
+      },
+      "n00V": {
+        "uhpm": 1000,
+        "umvs": 300,
+        "ua1b": 62,
+        "ua1d": 4,
+        "ua1s": 3,
+        "udef": 6,
+        "skills": "Spell Immunity, Feedback, Frenzy"
+      },
+      "e00R": {
+        "uhpm": 585,
+        "umvs": 320,
+        "ua1b": 24,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 2,
+        "skills": ""
+      },
+      "e00M": {
+        "uhpm": 700,
+        "umvs": 350,
+        "ua1b": 30,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": ""
+      },
+      "e00N": {
+        "uhpm": 800,
+        "umvs": 375,
+        "ua1b": 40,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": "Plate Armor"
+      },
+      "e00C": {
+        "uhpm": 900,
+        "umvs": 375,
+        "ua1b": 48,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 4,
+        "skills": "Plate Armor"
+      },
+      "e006": {
+        "uhpm": 950,
+        "umvs": 380,
+        "ua1b": 53,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 6,
+        "skills": "Plate Armor"
+      },
+      "e00S": {
+        "uhpm": 1100,
+        "umvs": 380,
+        "ua1b": 60,
+        "ua1d": 2,
+        "ua1s": 3,
+        "udef": 10,
+        "skills": "Plate Armor, Spell Immunity"
+      },
+      "osw2": {
+        "uhpm": 550,
+        "umvs": 350,
+        "ua1b": 18,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 5,
+        "skills": "Critical Strike, Evasion"
+      },
+      "osw3": {
+        "uhpm": 750,
+        "umvs": 350,
+        "ua1b": 32,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 7,
+        "skills": "Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o015": {
+        "uhpm": 900,
+        "umvs": 360,
+        "ua1b": 35,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 5,
+        "skills": "Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o007": {
+        "uhpm": 950,
+        "umvs": 370,
+        "ua1b": 38,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 6,
+        "skills": "Feedback, Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o014": {
+        "uhpm": 975,
+        "umvs": 375,
+        "ua1b": 42,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 7,
+        "skills": "Feedback, Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o001": {
+        "uhpm": 1000,
+        "umvs": 380,
+        "ua1b": 45,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 8,
+        "skills": "Spell Immunity, Feedback, Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "u00Q": {
+        "uhpm": 1150,
+        "ua1b": 45,
+        "ua1d": 2,
+        "ua1s": 6,
+        "udef": 3,
+        "skills": "Spell Immunity, Frost Breath"
+      },
+      "u00P": {
+        "uhpm": 1400,
+        "ua1b": 75,
+        "ua1d": 3,
+        "ua1s": 7,
+        "udef": 1,
+        "skills": "Spell Immunity, Frost Breath"
+      },
+      "u00O": {
+        "uhpm": 1800,
+        "ua1b": 100,
+        "ua1d": 3,
+        "ua1s": 7,
+        "udef": 2,
+        "skills": "Spell Immunity, Frost Breath"
+      }
+    },
+    "abilities": {
+      "ANsg": {
+        "Hwe1": [
+          "n02Q",
+          "n02Q",
+          "n02R",
+          "n02S",
+          "n02S",
+          "n00E"
+        ],
+        "Hwe2": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          2
+        ],
+        "adur": [
+          70,
+          70,
+          70,
+          70,
+          70.0,
+          70.0
+        ]
+      },
+      "ANsq": {
+        "Hwe1": [
+          "nqb1",
+          "nqb2",
+          "n04A",
+          "nqb3",
+          "nqb4",
+          "n00V"
+        ],
+        "Hwe2": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          4
+        ],
+        "adur": [
+          50.0,
+          40.0,
+          45.0,
+          50.0,
+          55.0,
+          55.0
+        ]
+      },
+      "A007": {
+        "Osf1": [
+          "e00R",
+          "e00M",
+          "e00N",
+          "e00C",
+          "e006",
+          "e00S"
+        ],
+        "Osf2": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "adur": [
+          60,
+          60,
+          60,
+          60,
+          60.0,
+          60.0
+        ]
+      },
+      "AOsf": {
+        "Osf1": [
+          "osw2",
+          "osw3",
+          "o015",
+          "o007",
+          "o014",
+          "o001"
+        ],
+        "Osf2": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "adur": [
+          60,
+          60,
+          60,
+          60,
+          60.0,
+          60.0
+        ]
+      },
+      "A0II": {
+        "Osf1": [
+          "u00Q",
+          "u00P",
+          "u00O"
+        ]
+      },
+      "A0GC": {
+        "aare": [
+          500.0,
+          550.0,
+          600.0
+        ]
+      },
+      "AEim": {
+        "aare": [
+          210.0,
+          215.0,
+          225.0,
+          240.0,
+          260.0,
+          290.0
+        ]
+      },
+      "AOcl": {
+        "Ocl1": [
+          115.0,
+          155.0,
+          220.0,
+          265.0,
+          330.0,
+          575.0
+        ],
+        "Ocl2": [
+          5,
+          8,
+          9,
+          11,
+          13,
+          15
+        ],
+        "Ocl3": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.09000000357627869,
+          0.07000000029802322,
+          0.009999999776482582
+        ]
+      },
+      "A0BI": {
+        "Hbz1": [
+          3,
+          3,
+          3
+        ],
+        "Hbz2": [
+          145.0,
+          180.0,
+          250.0
+        ],
+        "aare": [
+          225.0,
+          275.0,
+          325.0
+        ]
+      },
+      "A00X": {
+        "Blo1": [
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.25,
+          1.5
+        ],
+        "Blo2": [
+          0.25,
+          0.4000000059604645,
+          0.550000011920929,
+          0.7000000476837158,
+          0.8500000238418579,
+          1.0
+        ],
+        "adur": [
+          30.0,
+          35.0,
+          40.0,
+          45.0,
+          50.0,
+          60.0
+        ]
+      },
+      "ADEC": {
+        "ahdu": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ]
+      },
+      "ANfb": {
+        "adur": [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          15.0
+        ],
+        "ahdu": [
+          2,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.5
+        ]
+      },
+      "A0F2": {
+        "adur": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ]
+      }
+    },
+    "wyrm_targets": "debris,ground,item,ward",
+    "bear_heroes": [
+      "E00E",
+      "E01G"
+    ],
+    "pitlord_shared": false,
+    "pit_kit": "ANrf,ANht,ANca,ANdo"
+  },
+  "solo": {
+    "title": "Solo Foots Hero Balance Set 5",
+    "input": "Solo Foots PR5 Wheel Zoom.w3x",
+    "sha256": "e28b3bb82b436b35dca28c9cc5b882a8f77e3f36cc976b93918348ef3ad73f2f",
+    "units": {
+      "n02Q": {
+        "uhpm": 1000,
+        "umvs": 330,
+        "ua1b": 33,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 5,
+        "skills": "Cleaving Attack, Bash"
+      },
+      "n02R": {
+        "uhpm": 1500,
+        "umvs": 340,
+        "ua1b": 43,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 5,
+        "skills": "Plate Armor, Cleaving Attack, Bash, Blink"
+      },
+      "n02S": {
+        "uhpm": 2250,
+        "umvs": 310,
+        "ua1b": 50,
+        "ua1d": 2,
+        "ua1s": 6,
+        "udef": 7,
+        "skills": "Plate Armor, Cleaving Attack, Bash, Blink"
+      },
+      "n00E": {
+        "uhpm": 3500,
+        "umvs": 370,
+        "ua1b": 95,
+        "ua1d": 2,
+        "ua1s": 6,
+        "udef": 17,
+        "skills": "Plate Armor, Spell Immunity, Cleaving Attack, Resistant Skin, Bash, Blink"
+      },
+      "nqb1": {
+        "uhpm": 624,
+        "umvs": 300,
+        "ua1b": 15,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 3,
+        "skills": ""
+      },
+      "nqb2": {
+        "uhpm": 700,
+        "umvs": 300,
+        "ua1b": 28,
+        "ua1d": 2,
+        "ua1s": 3,
+        "udef": 1,
+        "skills": "Frenzy"
+      },
+      "n04A": {
+        "uhpm": 810,
+        "umvs": 300,
+        "ua1b": 42,
+        "ua1d": 3,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": "Frenzy"
+      },
+      "nqb3": {
+        "uhpm": 850,
+        "umvs": 300,
+        "ua1b": 45,
+        "ua1d": 3,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": "Frenzy"
+      },
+      "nqb4": {
+        "uhpm": 900,
+        "umvs": 300,
+        "ua1b": 58,
+        "ua1d": 4,
+        "ua1s": 3,
+        "udef": 5,
+        "skills": "Feedback, Frenzy"
+      },
+      "n00V": {
+        "uhpm": 1000,
+        "umvs": 300,
+        "ua1b": 62,
+        "ua1d": 4,
+        "ua1s": 3,
+        "udef": 6,
+        "skills": "Spell Immunity, Feedback, Frenzy"
+      },
+      "e00R": {
+        "uhpm": 585,
+        "umvs": 320,
+        "ua1b": 24,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 2,
+        "skills": ""
+      },
+      "e00M": {
+        "uhpm": 700,
+        "umvs": 350,
+        "ua1b": 30,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": ""
+      },
+      "e00N": {
+        "uhpm": 900,
+        "umvs": 375,
+        "ua1b": 40,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": "Plate Armor"
+      },
+      "e00C": {
+        "uhpm": 900,
+        "umvs": 375,
+        "ua1b": 48,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 4,
+        "skills": "Plate Armor"
+      },
+      "e006": {
+        "uhpm": 975,
+        "umvs": 380,
+        "ua1b": 53,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 6,
+        "skills": "Plate Armor"
+      },
+      "e00S": {
+        "uhpm": 1200,
+        "umvs": 380,
+        "ua1b": 60,
+        "ua1d": 2,
+        "ua1s": 3,
+        "udef": 10,
+        "skills": "Plate Armor, Spell Immunity"
+      },
+      "osw2": {
+        "uhpm": 550,
+        "umvs": 350,
+        "ua1b": 18,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 5,
+        "skills": "Critical Strike, Evasion"
+      },
+      "osw3": {
+        "uhpm": 750,
+        "umvs": 350,
+        "ua1b": 32,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 7,
+        "skills": "Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o015": {
+        "uhpm": 900,
+        "umvs": 360,
+        "ua1b": 35,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 5,
+        "skills": "Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o007": {
+        "uhpm": 950,
+        "umvs": 370,
+        "ua1b": 38,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 6,
+        "skills": "Feedback, Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o014": {
+        "uhpm": 975,
+        "umvs": 375,
+        "ua1b": 42,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 7,
+        "skills": "Feedback, Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o001": {
+        "uhpm": 1000,
+        "umvs": 380,
+        "ua1b": 45,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 8,
+        "skills": "Spell Immunity, Feedback, Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "u00Q": {
+        "uhpm": 1150,
+        "ua1b": 45,
+        "ua1d": 2,
+        "ua1s": 6,
+        "udef": 3,
+        "skills": "Spell Immunity, Frost Breath"
+      },
+      "u00P": {
+        "uhpm": 1400,
+        "ua1b": 75,
+        "ua1d": 3,
+        "ua1s": 7,
+        "udef": 1,
+        "skills": "Spell Immunity, Frost Breath"
+      },
+      "u00O": {
+        "uhpm": 1800,
+        "ua1b": 100,
+        "ua1d": 3,
+        "ua1s": 7,
+        "udef": 2,
+        "skills": "Spell Immunity, Frost Breath"
+      }
+    },
+    "abilities": {
+      "ANsg": {
+        "Hwe1": [
+          "n02Q",
+          "n02Q",
+          "n02R",
+          "n02S",
+          "n02S",
+          "n00E"
+        ],
+        "Hwe2": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          2
+        ],
+        "adur": [
+          70,
+          70,
+          70,
+          70,
+          70.0,
+          70.0
+        ]
+      },
+      "ANsq": {
+        "Hwe1": [
+          "nqb1",
+          "nqb2",
+          "n04A",
+          "nqb3",
+          "nqb4",
+          "n00V"
+        ],
+        "Hwe2": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          4
+        ],
+        "adur": [
+          50.0,
+          40.0,
+          45.0,
+          50.0,
+          55.0,
+          55.0
+        ]
+      },
+      "A007": {
+        "Osf1": [
+          "e00R",
+          "e00M",
+          "e00N",
+          "e00C",
+          "e006",
+          "e00S"
+        ],
+        "Osf2": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "adur": [
+          60,
+          60,
+          60,
+          60,
+          60.0,
+          60.0
+        ]
+      },
+      "AOsf": {
+        "Osf1": [
+          "osw2",
+          "osw3",
+          "o015",
+          "o007",
+          "o014",
+          "o001"
+        ],
+        "Osf2": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "adur": [
+          60,
+          60,
+          60,
+          60,
+          60.0,
+          60.0
+        ]
+      },
+      "A0II": {
+        "Osf1": [
+          "u00Q",
+          "u00P",
+          "u00O"
+        ]
+      },
+      "A0GC": {
+        "aare": [
+          350.0,
+          400.0,
+          500.0
+        ]
+      },
+      "AEim": {
+        "aare": [
+          205.0,
+          210.0,
+          220.0,
+          230.0,
+          250.0,
+          275.0
+        ]
+      },
+      "AOcl": {
+        "Ocl1": [
+          115.0,
+          155.0,
+          220.0,
+          265.0,
+          330.0,
+          565.0
+        ],
+        "Ocl2": [
+          5,
+          8,
+          9,
+          11,
+          13,
+          15
+        ],
+        "Ocl3": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.09000000357627869,
+          0.07000000029802322,
+          0.009999999776482582
+        ]
+      },
+      "A0BI": {
+        "Hbz1": [
+          3,
+          3,
+          3
+        ],
+        "Hbz2": [
+          145.0,
+          180.0,
+          260.0
+        ],
+        "aare": [
+          225.0,
+          275.0,
+          325.0
+        ]
+      },
+      "A00X": {
+        "Blo1": [
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.25,
+          1.5
+        ],
+        "Blo2": [
+          0.25,
+          0.4000000059604645,
+          0.550000011920929,
+          0.7000000476837158,
+          0.8500000238418579,
+          1.0
+        ],
+        "adur": [
+          30.0,
+          35.0,
+          40.0,
+          45.0,
+          50.0,
+          60.0
+        ]
+      },
+      "ADEC": {
+        "ahdu": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ]
+      },
+      "ANfb": {
+        "adur": [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          15.0
+        ],
+        "ahdu": [
+          2,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.5
+        ]
+      },
+      "A0F2": {
+        "adur": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ]
+      }
+    },
+    "wyrm_targets": "debris,ground,item,ward",
+    "bear_heroes": [
+      "E00E",
+      "E01G"
+    ],
+    "pitlord_shared": true,
+    "pit_kit": "ANrf,ANht,ANca,ANdo"
+  },
+  "ffa": {
+    "title": "FFA Foots Hero Balance Set 5",
+    "input": "FFA Foots v110 Wheel Zoom.w3x",
+    "sha256": "eb6d33d873c8bebf7073a569e15a0398b691e8085c49f5b709a1637e1499f83f",
+    "units": {
+      "n02Q": {
+        "uhpm": 1000,
+        "umvs": 330,
+        "ua1b": 33,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 5,
+        "skills": "Cleaving Attack, Bash"
+      },
+      "n02R": {
+        "uhpm": 1500,
+        "umvs": 340,
+        "ua1b": 43,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 5,
+        "skills": "Plate Armor, Cleaving Attack, Bash, Blink"
+      },
+      "n02S": {
+        "uhpm": 2250,
+        "umvs": 310,
+        "ua1b": 50,
+        "ua1d": 2,
+        "ua1s": 6,
+        "udef": 7,
+        "skills": "Plate Armor, Cleaving Attack, Bash, Blink"
+      },
+      "n00E": {
+        "uhpm": 3500,
+        "umvs": 370,
+        "ua1b": 95,
+        "ua1d": 2,
+        "ua1s": 6,
+        "udef": 17,
+        "skills": "Plate Armor, Spell Immunity, Cleaving Attack, Resistant Skin, Bash, Blink"
+      },
+      "nqb1": {
+        "uhpm": 624,
+        "umvs": 300,
+        "ua1b": 15,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 3,
+        "skills": ""
+      },
+      "nqb2": {
+        "uhpm": 700,
+        "umvs": 300,
+        "ua1b": 28,
+        "ua1d": 2,
+        "ua1s": 3,
+        "udef": 1,
+        "skills": "Frenzy"
+      },
+      "n04A": {
+        "uhpm": 810,
+        "umvs": 300,
+        "ua1b": 42,
+        "ua1d": 3,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": "Frenzy"
+      },
+      "nqb3": {
+        "uhpm": 850,
+        "umvs": 300,
+        "ua1b": 45,
+        "ua1d": 3,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": "Frenzy"
+      },
+      "nqb4": {
+        "uhpm": 900,
+        "umvs": 300,
+        "ua1b": 58,
+        "ua1d": 4,
+        "ua1s": 3,
+        "udef": 5,
+        "skills": "Feedback, Frenzy"
+      },
+      "n00V": {
+        "uhpm": 1000,
+        "umvs": 300,
+        "ua1b": 62,
+        "ua1d": 4,
+        "ua1s": 3,
+        "udef": 6,
+        "skills": "Spell Immunity, Feedback, Frenzy"
+      },
+      "e00R": {
+        "uhpm": 585,
+        "umvs": 320,
+        "ua1b": 24,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 2,
+        "skills": ""
+      },
+      "e00M": {
+        "uhpm": 700,
+        "umvs": 350,
+        "ua1b": 30,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": ""
+      },
+      "e00N": {
+        "uhpm": 800,
+        "umvs": 375,
+        "ua1b": 40,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 3,
+        "skills": "Plate Armor"
+      },
+      "e00C": {
+        "uhpm": 900,
+        "umvs": 375,
+        "ua1b": 48,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 4,
+        "skills": "Plate Armor"
+      },
+      "e006": {
+        "uhpm": 950,
+        "umvs": 380,
+        "ua1b": 53,
+        "ua1d": 1,
+        "ua1s": 3,
+        "udef": 6,
+        "skills": "Plate Armor"
+      },
+      "e00S": {
+        "uhpm": 1100,
+        "umvs": 380,
+        "ua1b": 60,
+        "ua1d": 2,
+        "ua1s": 3,
+        "udef": 10,
+        "skills": "Plate Armor, Spell Immunity"
+      },
+      "osw2": {
+        "uhpm": 550,
+        "umvs": 350,
+        "ua1b": 18,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 5,
+        "skills": "Critical Strike, Evasion"
+      },
+      "osw3": {
+        "uhpm": 750,
+        "umvs": 350,
+        "ua1b": 32,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 7,
+        "skills": "Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o015": {
+        "uhpm": 900,
+        "umvs": 360,
+        "ua1b": 35,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 5,
+        "skills": "Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o007": {
+        "uhpm": 950,
+        "umvs": 370,
+        "ua1b": 38,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 6,
+        "skills": "Feedback, Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o014": {
+        "uhpm": 975,
+        "umvs": 375,
+        "ua1b": 42,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 7,
+        "skills": "Feedback, Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "o001": {
+        "uhpm": 1000,
+        "umvs": 380,
+        "ua1b": 45,
+        "ua1d": 1,
+        "ua1s": 2,
+        "udef": 8,
+        "skills": "Spell Immunity, Feedback, Critical Strike, Permanent Invisibility, Evasion"
+      },
+      "u00Q": {
+        "uhpm": 1150,
+        "ua1b": 45,
+        "ua1d": 2,
+        "ua1s": 6,
+        "udef": 3,
+        "skills": "Spell Immunity, Frost Breath"
+      },
+      "u00P": {
+        "uhpm": 1400,
+        "ua1b": 75,
+        "ua1d": 3,
+        "ua1s": 7,
+        "udef": 1,
+        "skills": "Spell Immunity, Frost Breath"
+      },
+      "u00O": {
+        "uhpm": 1800,
+        "ua1b": 100,
+        "ua1d": 3,
+        "ua1s": 7,
+        "udef": 2,
+        "skills": "Spell Immunity, Frost Breath"
+      }
+    },
+    "abilities": {
+      "ANsg": {
+        "Hwe1": [
+          "n02Q",
+          "n02Q",
+          "n02R",
+          "n02S",
+          "n02S",
+          "n00E"
+        ],
+        "Hwe2": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          2
+        ],
+        "adur": [
+          70,
+          70,
+          70,
+          70,
+          70.0,
+          70.0
+        ]
+      },
+      "ANsq": {
+        "Hwe1": [
+          "nqb1",
+          "nqb2",
+          "n04A",
+          "nqb3",
+          "nqb4",
+          "n00V"
+        ],
+        "Hwe2": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          4
+        ],
+        "adur": [
+          50.0,
+          40.0,
+          45.0,
+          50.0,
+          55.0,
+          55.0
+        ]
+      },
+      "A007": {
+        "Osf1": [
+          "e00R",
+          "e00M",
+          "e00N",
+          "e00C",
+          "e006",
+          "e00S"
+        ],
+        "Osf2": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "adur": [
+          60,
+          60,
+          60,
+          60,
+          60.0,
+          60.0
+        ]
+      },
+      "AOsf": {
+        "Osf1": [
+          "osw2",
+          "osw3",
+          "o015",
+          "o007",
+          "o014",
+          "o001"
+        ],
+        "Osf2": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "adur": [
+          60,
+          60,
+          60,
+          60,
+          60.0,
+          60.0
+        ]
+      },
+      "A0II": {
+        "Osf1": [
+          "u00Q",
+          "u00P",
+          "u00O"
+        ]
+      },
+      "A0GC": {
+        "aare": [
+          500.0,
+          550.0,
+          600.0
+        ]
+      },
+      "AEim": {
+        "aare": [
+          205.0,
+          210.0,
+          220.0,
+          230.0,
+          250.0,
+          275.0
+        ]
+      },
+      "AOcl": {
+        "Ocl1": [
+          115.0,
+          155.0,
+          220.0,
+          265.0,
+          330.0,
+          575.0
+        ],
+        "Ocl2": [
+          5,
+          8,
+          9,
+          11,
+          13,
+          15
+        ],
+        "Ocl3": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.09000000357627869,
+          0.07000000029802322,
+          0.009999999776482582
+        ]
+      },
+      "A0BI": {
+        "Hbz1": [
+          3,
+          3,
+          3
+        ],
+        "Hbz2": [
+          145.0,
+          180.0,
+          250.0
+        ],
+        "aare": [
+          225.0,
+          275.0,
+          325.0
+        ]
+      },
+      "A00X": {
+        "Blo1": [
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.25,
+          1.5
+        ],
+        "Blo2": [
+          0.25,
+          0.4000000059604645,
+          0.550000011920929,
+          0.7000000476837158,
+          0.8500000238418579,
+          1.0
+        ],
+        "adur": [
+          30.0,
+          35.0,
+          40.0,
+          45.0,
+          50.0,
+          60.0
+        ]
+      },
+      "ADEC": {
+        "ahdu": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ]
+      },
+      "ANfb": {
+        "adur": [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          15.0
+        ],
+        "ahdu": [
+          2,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.5
+        ]
+      },
+      "A0F2": {
+        "adur": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ]
+      }
+    },
+    "wyrm_targets": "debris,ground,item,ward",
+    "bear_heroes": [
+      "E00E",
+      "E01G"
+    ],
+    "pitlord_shared": true,
+    "pit_kit": "ANrf,ANht,ANca,ANdo"
+  }
+}
