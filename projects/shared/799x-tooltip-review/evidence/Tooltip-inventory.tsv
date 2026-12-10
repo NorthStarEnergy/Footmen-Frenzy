@@ -12180,12 +12180,12 @@ war3mapSkin.w3a	Asnf	arut	0	0	inventoried	0	Reveal an enemy and reduce its armor
 war3mapSkin.w3a	Arv2	atp1	4	0	inventoried	0	Entangling Roots - [|cffffcc00Level 4|r]
 war3mapSkin.w3a	Arv2	atp1	5	0	inventoried	0	Entangling Roots - [|cffffcc00Level 5|r]
 war3mapSkin.w3a	Arv2	atp1	6	0	inventoried	0	Entangling Roots - [|cffffcc00Level 6|r]
-war3mapSkin.w3a	Arv2	aub1	4	0	inventoried	0	Prevent an enemy from moving or attacking and deal 75 damage per second. Lasts 15s on units and 5s on heroes.|n|n|cffffff00Cast range:|r 700 | |cffffff00Cooldown:|r 9.5.5s
-war3mapSkin.w3a	Arv2	aub1	5	0	inventoried	0	Prevent an enemy from moving or attacking and deal 90 damage per second. Lasts 20s on units and 6s on heroes.|n|n|cffffff00Cast range:|r 750 | |cffffff00Cooldown:|r 9.5.5s
-war3mapSkin.w3a	Arv2	aub1	6	0	inventoried	0	Prevent an enemy from moving or attacking and deal 105 damage per second. Lasts 25s on units and 7s on heroes.|n|n|cffffff00Cast range:|r 800 | |cffffff00Cooldown:|r 9.5.5s
+war3mapSkin.w3a	Arv2	aub1	4	0	inventoried	0	Prevent an enemy from moving or attacking and deal 75 damage per second. Lasts 15s on units and 5s on heroes.|n|n|cffffff00Cast range:|r 700 | |cffffff00Cooldown:|r 9.5s
+war3mapSkin.w3a	Arv2	aub1	5	0	inventoried	0	Prevent an enemy from moving or attacking and deal 90 damage per second. Lasts 20s on units and 6s on heroes.|n|n|cffffff00Cast range:|r 750 | |cffffff00Cooldown:|r 9.5s
+war3mapSkin.w3a	Arv2	aub1	6	0	inventoried	0	Prevent an enemy from moving or attacking and deal 105 damage per second. Lasts 25s on units and 7s on heroes.|n|n|cffffff00Cast range:|r 800 | |cffffff00Cooldown:|r 9.5s
 war3mapSkin.w3a	Arv2	arut	0	0	inventoried	0	Roots an enemy, preventing movement and dealing damage over time.|n|n|cff808080Level 1 -|r Cast range: 600|n|cff808080Level 2 -|r Cast range: 625|n|cff808080Level 3 -|r Cast range: 650|n|cff808080Level 4 -|r Cast range: 700|n|cff808080Level 5 -|r Cast range: 750|n|cff808080Level 6 -|r Cast range: 800
 war3mapSkin.w3a	Arv2	aub1	1	0	inventoried	0	Prevent an enemy from moving or attacking and deal 35 damage per second. Lasts 7s on units and 2s on heroes.|n|n|cffffff00Cast range:|r 600 | |cffffff00Cooldown:|r 8s
-war3mapSkin.w3a	Arv2	aub1	2	0	inventoried	0	Prevent an enemy from moving or attacking and deal 45 damage per second. Lasts 10s on units and 3s on heroes.|n|n|cffffff00Cast range:|r 625 | |cffffff00Cooldown:|r 8.5.5s
+war3mapSkin.w3a	Arv2	aub1	2	0	inventoried	0	Prevent an enemy from moving or attacking and deal 45 damage per second. Lasts 10s on units and 3s on heroes.|n|n|cffffff00Cast range:|r 625 | |cffffff00Cooldown:|r 8.5s
 war3mapSkin.w3a	Arv2	aub1	3	0	inventoried	0	Prevent an enemy from moving or attacking and deal 60 damage per second. Lasts 12s on units and 4s on heroes.|n|n|cffffff00Cast range:|r 650 | |cffffff00Cooldown:|r 9s
 war3mapSkin.w3a	Arv2	atp1	1	0	inventoried	0	Entangling Roots - [|cffffcc00Level 1|r]
 war3mapSkin.w3a	Arv2	atp1	2	0	inventoried	0	Entangling Roots - [|cffffcc00Level 2|r]
@@ -13206,11 +13206,11 @@ war3map.w3a	Asnf	aub1	5	0	inventoried	0	Reveal an enemy and reduce its armor.|n|
 war3map.w3a	Asnf	atp1	6	0	inventoried	0	Faerie Fire - [|cffffcc00Level 6|r]
 war3map.w3a	Asnf	aub1	6	0	inventoried	0	Reveal an enemy and reduce its armor.|n|n|cffffff00Armor reduction:|r 10 | |cffffff00Hero duration:|r 15 seconds | |cffffff00Unit duration:|r 30 seconds|n|cffffff00Mana:|r 40 | |cffffff00Cooldown:|r 2 seconds | |cffffff00Cast range:|r 900
 war3map.w3a	Arv2	aub1	1	0	inventoried	0	Prevent an enemy from moving or attacking and deal 35 damage per second. Lasts 7s on units and 2s on heroes.|n|n|cffffff00Cast range:|r 600 | |cffffff00Cooldown:|r 8s
-war3map.w3a	Arv2	aub1	2	0	inventoried	0	Prevent an enemy from moving or attacking and deal 45 damage per second. Lasts 10s on units and 3s on heroes.|n|n|cffffff00Cast range:|r 625 | |cffffff00Cooldown:|r 8.5.5s
+war3map.w3a	Arv2	aub1	2	0	inventoried	0	Prevent an enemy from moving or attacking and deal 45 damage per second. Lasts 10s on units and 3s on heroes.|n|n|cffffff00Cast range:|r 625 | |cffffff00Cooldown:|r 8.5s
 war3map.w3a	Arv2	aub1	3	0	inventoried	0	Prevent an enemy from moving or attacking and deal 60 damage per second. Lasts 12s on units and 4s on heroes.|n|n|cffffff00Cast range:|r 650 | |cffffff00Cooldown:|r 9s
-war3map.w3a	Arv2	aub1	4	0	inventoried	0	Prevent an enemy from moving or attacking and deal 75 damage per second. Lasts 15s on units and 5s on heroes.|n|n|cffffff00Cast range:|r 700 | |cffffff00Cooldown:|r 9.5.5s
-war3map.w3a	Arv2	aub1	5	0	inventoried	0	Prevent an enemy from moving or attacking and deal 90 damage per second. Lasts 20s on units and 6s on heroes.|n|n|cffffff00Cast range:|r 750 | |cffffff00Cooldown:|r 9.5.5s
-war3map.w3a	Arv2	aub1	6	0	inventoried	0	Prevent an enemy from moving or attacking and deal 105 damage per second. Lasts 25s on units and 7s on heroes.|n|n|cffffff00Cast range:|r 800 | |cffffff00Cooldown:|r 9.5.5s
+war3map.w3a	Arv2	aub1	4	0	inventoried	0	Prevent an enemy from moving or attacking and deal 75 damage per second. Lasts 15s on units and 5s on heroes.|n|n|cffffff00Cast range:|r 700 | |cffffff00Cooldown:|r 9.5s
+war3map.w3a	Arv2	aub1	5	0	inventoried	0	Prevent an enemy from moving or attacking and deal 90 damage per second. Lasts 20s on units and 6s on heroes.|n|n|cffffff00Cast range:|r 750 | |cffffff00Cooldown:|r 9.5s
+war3map.w3a	Arv2	aub1	6	0	inventoried	0	Prevent an enemy from moving or attacking and deal 105 damage per second. Lasts 25s on units and 7s on heroes.|n|n|cffffff00Cast range:|r 800 | |cffffff00Cooldown:|r 9.5s
 war3map.w3a	Arv2	arut	0	0	inventoried	0	Roots an enemy, preventing movement and dealing damage over time.|n|n|cff808080Level 1 -|r Cast range: 600|n|cff808080Level 2 -|r Cast range: 625|n|cff808080Level 3 -|r Cast range: 650|n|cff808080Level 4 -|r Cast range: 700|n|cff808080Level 5 -|r Cast range: 750|n|cff808080Level 6 -|r Cast range: 800
 war3mapSkin.w3q	Rorb	gtp1	1	0	inventoried	0	Pub Mode
 war3mapSkin.w3q	Rorb	gub1	1	0	inventoried	0	Building only available in Pub mode

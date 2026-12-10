@@ -29,3 +29,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X RC6 Mass Tooltip Review v3.w3x, SHA256 738ed9811f315ba116fc59b7e4ce4bcc502efc5dd8573cac33903a952045cef7. Refreshed all 51 production base tooltip panels, Burning Archer and Unholy Frenzy tips, Tiger Swipe and Tiger Strike learn tips, and stale Reposition mana and Ravage root cooldown text (74 edits across object layers). Inventoried 12746 tooltip rows including literal runtime writes. The script and non-tooltip object data are byte-identical to Archer Regen v2. Verified both Shared Balance copies, last map archived. Source overlay and evidence: projects/shared/799x-tooltip-review. Static verification only; no live match.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-10T15:17:41+00:00 · Source checkpoint
+
+Installed 799X RC6 Mass Tooltip Review v4.w3x, SHA256 932b849a627b4ecfcf0238a086c41af0bbc175e99cb6f26101321d16f7c7e44b. Supersedes v3: the earlier parser read 9.5s as 9; corrected the decimal parser, rebuilt from clean Archer Regen v2 and preserved Ravage Roots original 8.5/9.5-second wording. 66 verified text edits versus v2, including all 51 production base panels, Burning Archer and Unholy Frenzy, Tiger Swipe and Tiger Strike learn text, and Reposition ranks 1–3. All 4102 recognized cast claims match. JASS and non-tooltip data unchanged, both map copies and archived versions verified. No live game test.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

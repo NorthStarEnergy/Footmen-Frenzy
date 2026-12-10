@@ -1,6 +1,6 @@
 {
-  "output": "799X RC6 Mass Tooltip Review v3.w3x",
-  "sha256": "738ed9811f315ba116fc59b7e4ce4bcc502efc5dd8573cac33903a952045cef7",
+  "output": "799X RC6 Mass Tooltip Review v4.w3x",
+  "sha256": "932b849a627b4ecfcf0238a086c41af0bbc175e99cb6f26101321d16f7c7e44b",
   "predecessor_sha256": "c3ba1eaf1d01e15eccce6cce15e1fed8859b2b74f5f418e6a1726252c2f734db",
   "archive_entries_checked": 1424,
   "changed_payloads": [
@@ -10,11 +10,11 @@
     "war3mapSkin.w3a"
   ],
   "inventory_rows": 12746,
-  "edits": 74,
+  "edits": 66,
   "categories": {
     "generated from actual production slot": 51,
     "targeted verified wording": 7,
-    "fixed verified cast resource or timing label": 14,
+    "fixed verified cast resource or timing label": 6,
     "added missing tooltip field": 2
   },
   "rewritten_production_bases": 51,

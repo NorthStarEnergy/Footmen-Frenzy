@@ -12,11 +12,13 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-STAGE = ROOT / "build/799x-tooltip-review-v3-final"
-TITLE = "799X RC6 Mass Tooltip Review v3"
+STAGE = ROOT / "build/799x-tooltip-review-v4"
+TITLE = "799X RC6 Mass Tooltip Review v4"
 FILENAME = TITLE + ".w3x"
 PREVIOUS = "799X RC6 Mass Archer Regen v2.w3x"
 PREVIOUS_SHA = "c3ba1eaf1d01e15eccce6cce15e1fed8859b2b74f5f418e6a1726252c2f734db"
+SUPERSEDED = "799X RC6 Mass Tooltip Review v3.w3x"
+SUPERSEDED_SHA = "738ed9811f315ba116fc59b7e4ce4bcc502efc5dd8573cac33903a952045cef7"
 MAPS = Path.home() / "Documents/Warcraft III/Maps"
 ACTIVE = MAPS / "Tests/799X/Shared Balance"
 BASE = HERE / "release" / PREVIOUS
@@ -38,10 +40,15 @@ LITERAL = re.compile(r"""(call BlzSetAbility(?:Research)?(?:Extended)?Tooltip\('
 TOK = re.compile(r"<(\w{4}),([^<>,]+)(,%){0,1}>")
 NUMERIC_CLAIMS = {
     label: re.compile(r"(?P<prefix>(?:^|\|n|[|•])\s*(?:\|c[0-9a-fA-F]{8})?"+label+
-                      r"(?:\s*\(s\))?\s*:?\s*(?:\|r)?\s*)(?P<number>\d+(?:\.\d+)?)\b",re.I)
+                      r"(?:\s*\(s\))?\s*:?\s*(?:\|r)?\s*)(?P<number>\d+(?:\.\d+)?)(?!\d|\.\d)(?=s\b|\W|$)",re.I)
     for label in ("Mana","Cooldown","Cast range")
 }
 CLAIM_FIELDS = {"Mana":"amcs","Cooldown":"acdn","Cast range":"aran"}
+for label, pattern in NUMERIC_CLAIMS.items():
+    assert pattern.search(f"{label}: 9.5s")["number"] == "9.5"
+    assert pattern.search(f"{label}: 9.5 seconds")["number"] == "9.5"
+    assert pattern.search(f"{label}: 9s")["number"] == "9"
+    assert pattern.search(f"{label}: 9.5.5s") is None
 TIP_FIELDS = {
     "units": {b"utip", b"utub"},
     "items": {b"utip", b"utub", b"ides", b"itip", b"iube"},
@@ -276,6 +283,7 @@ class Review:
                         note="button rank corrected to stored active rank"
                 self.inventory.append([entry,uid,field.decode(),rank,column,note,len(TOK.findall(text)),text])
                 if replacement is not None and replacement!=text:
+                    assert not re.search(r"\b\d+\.\d+\.\d+",replacement), (entry,uid,replacement)
                     self.changes.append([entry,uid,field.decode(),rank,column,note,text,replacement])
                     packed=replacement.encode("utf8")
                     assert len(packed)<1024
@@ -397,9 +405,10 @@ def verify_install():
         installed.append(str(active[0]))
     archived=[]
     for directory in (ACTIVE/"Test Archives",MAPS/"Archive/799X"):
-        matches=[p for p in directory.rglob(PREVIOUS)if sha(p)==PREVIOUS_SHA]
-        assert matches,directory
-        archived.append(str(matches[0]))
+        for name,digest in ((PREVIOUS,PREVIOUS_SHA),(SUPERSEDED,SUPERSEDED_SHA)):
+            matches=[p for p in directory.rglob(name)if sha(p)==digest]
+            assert matches,(directory,name)
+            archived.append(str(matches[0]))
     delivery=dict(installed=installed,sha256=expected,archived_predecessor=archived)
     (evidence/"Delivery.json").write_text(json.dumps(delivery,indent=2),encoding="utf8")
     print(json.dumps(delivery,indent=2))

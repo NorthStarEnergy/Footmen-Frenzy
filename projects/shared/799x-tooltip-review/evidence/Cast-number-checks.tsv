@@ -1138,11 +1138,17 @@ war3mapSkin.w3a	A010	aub1	2	Cooldown	9	9	matches object field
 war3mapSkin.w3a	A010	aub1	3	Mana	100	100	matches object field
 war3mapSkin.w3a	A010	aub1	3	Cooldown	10	10	matches object field
 war3mapSkin.w3a	A019	aub1	4	Mana	90	90	matches object field
+war3mapSkin.w3a	A019	aub1	4	Cooldown	10	10	matches object field
 war3mapSkin.w3a	A019	aub1	5	Mana	90	90	matches object field
+war3mapSkin.w3a	A019	aub1	5	Cooldown	10	10	matches object field
 war3mapSkin.w3a	A019	aub1	6	Mana	90	90	matches object field
+war3mapSkin.w3a	A019	aub1	6	Cooldown	10	10	matches object field
 war3mapSkin.w3a	A019	aub1	1	Mana	90	90	matches object field
+war3mapSkin.w3a	A019	aub1	1	Cooldown	8	8	matches object field
 war3mapSkin.w3a	A019	aub1	2	Mana	90	90	matches object field
+war3mapSkin.w3a	A019	aub1	2	Cooldown	9	9	matches object field
 war3mapSkin.w3a	A019	aub1	3	Mana	90	90	matches object field
+war3mapSkin.w3a	A019	aub1	3	Cooldown	10	10	matches object field
 war3mapSkin.w3a	A01V	aub1	4	Mana	135	135	matches object field
 war3mapSkin.w3a	A01V	aub1	4	Cooldown	12	12	matches object field
 war3mapSkin.w3a	A01V	aub1	4	Cast range	800	800	matches object field
@@ -1507,10 +1513,13 @@ war3mapSkin.w3a	A05Y	aub1	1	Mana	250	250	matches object field
 war3mapSkin.w3a	A05Y	aub1	1	Cooldown	240	240	matches object field
 war3mapSkin.w3a	A05Y	aub1	1	Cast range	700	700	matches object field
 war3mapSkin.w3a	A062	aub1	2	Mana	80	80	matches object field
+war3mapSkin.w3a	A062	aub1	2	Cooldown	35	35	matches object field
 war3mapSkin.w3a	A062	aub1	2	Cast range	800	800	matches object field
 war3mapSkin.w3a	A062	aub1	3	Mana	80	80	matches object field
+war3mapSkin.w3a	A062	aub1	3	Cooldown	30	30	matches object field
 war3mapSkin.w3a	A062	aub1	3	Cast range	800	800	matches object field
 war3mapSkin.w3a	A062	aub1	1	Mana	80	80	matches object field
+war3mapSkin.w3a	A062	aub1	1	Cooldown	35	35	matches object field
 war3mapSkin.w3a	A062	aub1	1	Cast range	700	700	matches object field
 war3mapSkin.w3a	A06C	aub1	1	Mana	150	150	matches object field
 war3mapSkin.w3a	A06C	aub1	1	Cooldown	220	220	matches object field
@@ -2143,11 +2152,17 @@ war3mapSkin.w3a	S003	aub1	6	Mana	50	50	matches object field
 war3mapSkin.w3a	S003	aub1	6	Cooldown	15	15	matches object field
 war3mapSkin.w3a	S003	aub1	6	Cast range	900	900	matches object field
 war3mapSkin.w3a	A0DG	aub1	4	Mana	135	135	matches object field
+war3mapSkin.w3a	A0DG	aub1	4	Cooldown	11	11	matches object field
 war3mapSkin.w3a	A0DG	aub1	5	Mana	150	150	matches object field
+war3mapSkin.w3a	A0DG	aub1	5	Cooldown	11	11	matches object field
 war3mapSkin.w3a	A0DG	aub1	6	Mana	150	150	matches object field
+war3mapSkin.w3a	A0DG	aub1	6	Cooldown	11	11	matches object field
 war3mapSkin.w3a	A0DG	aub1	1	Mana	100	100	matches object field
+war3mapSkin.w3a	A0DG	aub1	1	Cooldown	10	10	matches object field
 war3mapSkin.w3a	A0DG	aub1	2	Mana	110	110	matches object field
+war3mapSkin.w3a	A0DG	aub1	2	Cooldown	10	10	matches object field
 war3mapSkin.w3a	A0DG	aub1	3	Mana	125	125	matches object field
+war3mapSkin.w3a	A0DG	aub1	3	Cooldown	11	11	matches object field
 war3mapSkin.w3a	A0DK	aub1	2	Mana	150	150	matches object field
 war3mapSkin.w3a	A0DK	aub1	2	Cooldown	180	180	matches object field
 war3mapSkin.w3a	A0DK	aub1	2	Cast range	900	900	matches object field
@@ -2479,22 +2494,34 @@ war3mapSkin.w3a	ATSS	aub1	6	Mana	100	100	matches object field
 war3mapSkin.w3a	ATSS	aub1	6	Cooldown	12	12	matches object field
 war3mapSkin.w3a	ATSS	aub1	6	Cast range	875	875	matches object field
 war3mapSkin.w3a	ASHS	aub1	4	Mana	40	40	matches object field
+war3mapSkin.w3a	ASHS	aub1	4	Cooldown	7	7	matches object field
 war3mapSkin.w3a	ASHS	aub1	5	Mana	30	30	matches object field
+war3mapSkin.w3a	ASHS	aub1	5	Cooldown	6	6	matches object field
 war3mapSkin.w3a	ASHS	aub1	6	Mana	25	25	matches object field
+war3mapSkin.w3a	ASHS	aub1	6	Cooldown	5	5	matches object field
 war3mapSkin.w3a	ASHS	aub1	1	Mana	70	70	matches object field
+war3mapSkin.w3a	ASHS	aub1	1	Cooldown	10	10	matches object field
 war3mapSkin.w3a	ASHS	aub1	2	Mana	80	80	matches object field
+war3mapSkin.w3a	ASHS	aub1	2	Cooldown	9	9	matches object field
 war3mapSkin.w3a	ASHS	aub1	3	Mana	50	50	matches object field
+war3mapSkin.w3a	ASHS	aub1	3	Cooldown	8	8	matches object field
 war3mapSkin.w3a	ALDR	aub1	4	Mana	60	60	matches object field
+war3mapSkin.w3a	ALDR	aub1	4	Cooldown	8	8	matches object field
 war3mapSkin.w3a	ALDR	aub1	4	Cast range	700	700	matches object field
 war3mapSkin.w3a	ALDR	aub1	5	Mana	55	55	matches object field
+war3mapSkin.w3a	ALDR	aub1	5	Cooldown	8	8	matches object field
 war3mapSkin.w3a	ALDR	aub1	5	Cast range	725	725	matches object field
 war3mapSkin.w3a	ALDR	aub1	6	Mana	50	50	matches object field
+war3mapSkin.w3a	ALDR	aub1	6	Cooldown	8	8	matches object field
 war3mapSkin.w3a	ALDR	aub1	6	Cast range	750	750	matches object field
 war3mapSkin.w3a	ALDR	aub1	1	Mana	75	75	matches object field
+war3mapSkin.w3a	ALDR	aub1	1	Cooldown	9	9	matches object field
 war3mapSkin.w3a	ALDR	aub1	1	Cast range	600	600	matches object field
 war3mapSkin.w3a	ALDR	aub1	2	Mana	70	70	matches object field
+war3mapSkin.w3a	ALDR	aub1	2	Cooldown	9	9	matches object field
 war3mapSkin.w3a	ALDR	aub1	2	Cast range	650	650	matches object field
 war3mapSkin.w3a	ALDR	aub1	3	Mana	65	65	matches object field
+war3mapSkin.w3a	ALDR	aub1	3	Cooldown	8	8	matches object field
 war3mapSkin.w3a	ALDR	aub1	3	Cast range	675	675	matches object field
 war3mapSkin.w3a	AHES	aub1	1	Mana	75	75	matches object field
 war3mapSkin.w3a	AHES	aub1	1	Cooldown	11	11	matches object field
@@ -2716,16 +2743,22 @@ war3mapSkin.w3a	A0LB	aub1	6	Mana	75	75	matches object field
 war3mapSkin.w3a	A0LB	aub1	6	Cooldown	10	10	matches object field
 war3mapSkin.w3a	A0LB	aub1	6	Cast range	850	850	matches object field
 war3mapSkin.w3a	A0LH	aub1	4	Mana	85	85	matches object field
+war3mapSkin.w3a	A0LH	aub1	4	Cooldown	8	8	matches object field
 war3mapSkin.w3a	A0LH	aub1	4	Cast range	575	575	matches object field
 war3mapSkin.w3a	A0LH	aub1	5	Mana	90	90	matches object field
+war3mapSkin.w3a	A0LH	aub1	5	Cooldown	8	8	matches object field
 war3mapSkin.w3a	A0LH	aub1	5	Cast range	600	600	matches object field
 war3mapSkin.w3a	A0LH	aub1	6	Mana	90	90	matches object field
+war3mapSkin.w3a	A0LH	aub1	6	Cooldown	8	8	matches object field
 war3mapSkin.w3a	A0LH	aub1	6	Cast range	650	650	matches object field
 war3mapSkin.w3a	A0LH	aub1	1	Mana	65	65	matches object field
+war3mapSkin.w3a	A0LH	aub1	1	Cooldown	6	6	matches object field
 war3mapSkin.w3a	A0LH	aub1	1	Cast range	500	500	matches object field
 war3mapSkin.w3a	A0LH	aub1	2	Mana	65	65	matches object field
+war3mapSkin.w3a	A0LH	aub1	2	Cooldown	7	7	matches object field
 war3mapSkin.w3a	A0LH	aub1	2	Cast range	525	525	matches object field
 war3mapSkin.w3a	A0LH	aub1	3	Mana	85	85	matches object field
+war3mapSkin.w3a	A0LH	aub1	3	Cooldown	8	8	matches object field
 war3mapSkin.w3a	A0LH	aub1	3	Cast range	550	550	matches object field
 war3mapSkin.w3a	A0LI	aub1	4	Mana	100	100	matches object field
 war3mapSkin.w3a	A0LI	aub1	4	Cooldown	12	12	matches object field
@@ -3254,6 +3287,9 @@ war3mapSkin.w3a	A0AE	aub1	1	Mana	175	175	matches object field
 war3mapSkin.w3a	A0AE	aub1	1	Cooldown	200	200	matches object field
 war3mapSkin.w3a	A0DT	aub1	1	Cast range	900	900	matches object field
 war3mapSkin.w3a	A0DU	aub1	1	Cast range	900	900	matches object field
+war3mapSkin.w3a	A0EM	aub1	2	Cooldown	25	25	matches object field
+war3mapSkin.w3a	A0EM	aub1	3	Cooldown	20	20	matches object field
+war3mapSkin.w3a	A0EM	aub1	1	Cooldown	30	30	matches object field
 war3mapSkin.w3a	A0IA	aub1	4	Mana	60	60	matches object field
 war3mapSkin.w3a	A0IA	aub1	4	Cooldown	8	8	matches object field
 war3mapSkin.w3a	A0IA	aub1	4	Cast range	800	800	matches object field
@@ -3586,8 +3622,11 @@ war3mapSkin.w3a	AZd1	aub1	1	Cooldown	160	160	matches object field
 war3mapSkin.w3a	AZd1	aub1	2	Cooldown	160	160	matches object field
 war3mapSkin.w3a	AZd1	aub1	3	Cooldown	160	160	matches object field
 war3mapSkin.w3a	AkSv	aub1	1	Mana	150	150	matches object field
+war3mapSkin.w3a	AkSv	aub1	1	Cooldown	220	220	matches object field
 war3mapSkin.w3a	AkSv	aub1	2	Mana	150	150	matches object field
+war3mapSkin.w3a	AkSv	aub1	2	Cooldown	210	210	matches object field
 war3mapSkin.w3a	AkSv	aub1	3	Mana	150	150	matches object field
+war3mapSkin.w3a	AkSv	aub1	3	Cooldown	200	200	matches object field
 war3mapSkin.w3a	Asnf	aub1	2	Mana	50	50	matches object field
 war3mapSkin.w3a	Asnf	aub1	2	Cooldown	4	4	matches object field
 war3mapSkin.w3a	Asnf	aub1	2	Cast range	750	750	matches object field
@@ -3612,9 +3651,11 @@ war3mapSkin.w3a	Arv2	aub1	5	Cooldown	9.5	9.5	matches object field
 war3mapSkin.w3a	Arv2	aub1	5	Cast range	750	750	matches object field
 war3mapSkin.w3a	Arv2	aub1	6	Cooldown	9.5	9.5	matches object field
 war3mapSkin.w3a	Arv2	aub1	6	Cast range	800	800	matches object field
+war3mapSkin.w3a	Arv2	aub1	1	Cooldown	8	8	matches object field
 war3mapSkin.w3a	Arv2	aub1	1	Cast range	600	600	matches object field
 war3mapSkin.w3a	Arv2	aub1	2	Cooldown	8.5	8.5	matches object field
 war3mapSkin.w3a	Arv2	aub1	2	Cast range	625	625	matches object field
+war3mapSkin.w3a	Arv2	aub1	3	Cooldown	9	9	matches object field
 war3mapSkin.w3a	Arv2	aub1	3	Cast range	650	650	matches object field
 war3map.w3a	ANvc	aub1	1	Cast range	1300	1300	matches object field
 war3map.w3a	ANvc	aub1	2	Cast range	1400	1400	matches object field
@@ -3880,9 +3921,11 @@ war3map.w3a	Asnf	aub1	5	Cast range	850	850	matches object field
 war3map.w3a	Asnf	aub1	6	Mana	40	40	matches object field
 war3map.w3a	Asnf	aub1	6	Cooldown	2	2	matches object field
 war3map.w3a	Asnf	aub1	6	Cast range	900	900	matches object field
+war3map.w3a	Arv2	aub1	1	Cooldown	8	8	matches object field
 war3map.w3a	Arv2	aub1	1	Cast range	600	600	matches object field
 war3map.w3a	Arv2	aub1	2	Cooldown	8.5	8.5	matches object field
 war3map.w3a	Arv2	aub1	2	Cast range	625	625	matches object field
+war3map.w3a	Arv2	aub1	3	Cooldown	9	9	matches object field
 war3map.w3a	Arv2	aub1	3	Cast range	650	650	matches object field
 war3map.w3a	Arv2	aub1	4	Cooldown	9.5	9.5	matches object field
 war3map.w3a	Arv2	aub1	4	Cast range	700	700	matches object field
