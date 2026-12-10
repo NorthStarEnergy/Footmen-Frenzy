@@ -65,3 +65,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed Solo Foots Shared Balance v6 with both tech unlocks 20 seconds later (1:50 and 4:00) and FFA Foots Shared Balance v5 with tech at 1:50 and 2:20. Only the two normal startup timer values and map titles changed. Compiled both scripts; verified every packed archive entry, matching test and main copies, and the archived predecessors. Updated the local Solo and FFA wiki exports. Source and evidence: projects/shared/solo-ffa-tech-timing. No live match was tested.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-10T22:31:37+00:00 · Source checkpoint
+
+Installed Hotkey HUD v1 for 799X, Solo and FFA. The Warcraft-style command card previews Death Knight spell positions with editable bottom-row bindings and all six inventory keys. Existing binding behavior is retained. Compiled and checked each map archive and verified installed copies and predecessors. No live client test.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
