@@ -1,0 +1,15 @@
+{
+  "output": "Solo Foots Shared Balance v6.w3x",
+  "sha256": "54726422b4bff37500db7b3bcfebd6de72be05d9292ae37904707473652b530e",
+  "predecessor_sha256": "ceb5983538688ed20ca623bf826a618ca212666a9106f8615fbd323930b0c739",
+  "tech_unlock_seconds": [
+    110,
+    240
+  ],
+  "changed_entries": [
+    "war3map.j",
+    "war3map.w3i"
+  ],
+  "archive_entries_checked": 1419,
+  "live_game_test": false
+}

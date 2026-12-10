@@ -59,3 +59,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed and verified 799X RC6 Shared Balance v8, Solo Foots Shared Balance v5, and FFA Foots Shared Balance v4. Synchronized all 51 troop spawn intervals, set Berserker attack interval to 1.15s and added 0.5 HP/sec to its passive, set Burning Archer to 1 mana/sec, and gave both Abominations Cannibalize on C with a 120s cooldown. Ported the visible RC6 footman opening to Solo and FFA, updated troop and spell tooltips, and standardized Peasant Blink Z, Build X, Repair C. Warlocks remain in slots 10 and 40. Compiled JASS and compared all predecessor archive entries; verified both installed copies and archived the predecessors. Refreshed the local Balance Wiki for all three. Source overlays and verified hashes are in projects/shared/troop-balance-parity. No live match was tested.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-10T21:08:58+00:00 · Source checkpoint
+
+Installed Solo Foots Shared Balance v6 with both tech unlocks 20 seconds later (1:50 and 4:00) and FFA Foots Shared Balance v5 with tech at 1:50 and 2:20. Only the two normal startup timer values and map titles changed. Compiled both scripts; verified every packed archive entry, matching test and main copies, and the archived predecessors. Updated the local Solo and FFA wiki exports. Source and evidence: projects/shared/solo-ffa-tech-timing. No live match was tested.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

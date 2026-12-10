@@ -1,0 +1,24 @@
+{
+  "solo": {
+    "installed": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\Solo Foots\\Shared Balance\\Solo Foots Shared Balance v6.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Solo Foots\\Solo Foots Shared Balance v6.w3x"
+    ],
+    "archived": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\Solo Foots\\Shared Balance\\Test Archives\\2026-12-10_160814_9355f230\\Solo Foots Shared Balance v5.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Archive\\Solo Foots\\2026-12-10_160814_33c87031\\Solo Foots Shared Balance v5.w3x"
+    ],
+    "sha256": "54726422b4bff37500db7b3bcfebd6de72be05d9292ae37904707473652b530e"
+  },
+  "ffa": {
+    "installed": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\FFA Foots\\FFA Foots Shared Balance v5.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\FFA Foots\\FFA Foots Shared Balance v5.w3x"
+    ],
+    "archived": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\FFA Foots\\Test Archives\\2026-12-10_160814_23c4e30f\\FFA Foots Shared Balance v4.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Archive\\FFA Foots\\2026-12-10_160814_64fa3c18\\FFA Foots Shared Balance v4.w3x"
+    ],
+    "sha256": "9375a73904fcc6e7508e28c5ca60d4e425b5d0041b27e93a767700c482a46516"
+  }
+}

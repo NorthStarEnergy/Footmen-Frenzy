@@ -1,0 +1,15 @@
+{
+  "output": "FFA Foots Shared Balance v5.w3x",
+  "sha256": "9375a73904fcc6e7508e28c5ca60d4e425b5d0041b27e93a767700c482a46516",
+  "predecessor_sha256": "657febc5aa6eb4ebb7fdbb30c0f87d4d804f8bf73d2a125f7aed4e65e5aa72a3",
+  "tech_unlock_seconds": [
+    110,
+    140
+  ],
+  "changed_entries": [
+    "war3map.j",
+    "war3map.w3i"
+  ],
+  "archive_entries_checked": 1627,
+  "live_game_test": false
+}
