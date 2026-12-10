@@ -1,0 +1,9 @@
+{
+  "map_type": "799X",
+  "release": "799X RC6 Mass Restored v1.w3x",
+  "sha256": "972e9622000930c2614e6843d9ed20df92834c04cf9009694967403251a6d1c9",
+  "source_overlay": true,
+  "source_payloads": 3,
+  "output": "799X RC6 Mass Archer Regen v2.w3x",
+  "change": "nskf umpr 2.0 to 1.0 mana/sec; no other gameplay changes."
+}

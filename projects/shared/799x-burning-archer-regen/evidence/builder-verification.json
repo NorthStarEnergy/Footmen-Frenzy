@@ -1,0 +1,11 @@
+{
+  "project": "799x",
+  "output": "C:\\Users\\User\\Documents\\GitHub\\Footmen Frenzy\\build\\799x-burning-archer-regen-v2\\build\\799x\\799X RC6 Mass Archer Regen v2.w3x",
+  "sha256": "c3ba1eaf1d01e15eccce6cce15e1fed8859b2b74f5f418e6a1726252c2f734db",
+  "checked_payloads": 3,
+  "changed_entries": [
+    "war3map.w3i",
+    "war3map.w3u"
+  ],
+  "verified": true
+}

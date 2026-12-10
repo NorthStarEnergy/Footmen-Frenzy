@@ -1,0 +1,24 @@
+{
+  "output": "799X RC6 Mass Archer Regen v2.w3x",
+  "sha256": "c3ba1eaf1d01e15eccce6cce15e1fed8859b2b74f5f418e6a1726252c2f734db",
+  "baseline_sha256": "972e9622000930c2614e6843d9ed20df92834c04cf9009694967403251a6d1c9",
+  "unit": "nskf",
+  "field": "umpr",
+  "old_mana_per_second": 2.0,
+  "new_mana_per_second": 1.0,
+  "starting_mana": 150,
+  "maximum_mana": 150,
+  "arrow_mana_cost": 7,
+  "skin_override": false,
+  "jass_byte_identical": true,
+  "all_original_archive_entries_checked": 1424,
+  "changed_payloads": [
+    "war3map.w3u",
+    "war3map.w3i"
+  ],
+  "only_two_unit_payload_bytes_differ": true,
+  "reversing_one_field_exactly_recovers_previous_unit_payload": true,
+  "existing_workspace_sources_untouched": true,
+  "live_game_test": false,
+  "verified": true
+}

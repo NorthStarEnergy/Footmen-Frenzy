@@ -17,3 +17,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed and verified 799X RC6 Mass Restored v1.w3x (SHA256 972e9622000930c2614e6843d9ed20df92834c04cf9009694967403251a6d1c9). Restored W-RC6 footman base spawning, original eligibility/cap/stat/protection/autosend branch and mass lifecycle; disabled hidden center-wall staging. Only three gameplay functions and the map title changed from Spell Fixes v3; no XP or Colossal bonus added. Source overlay, complete current-map baseline, donor reference, nine passing regression checks and delivery evidence are under projects/shared/799x-rc6-mass. Existing main checkout edits and League/Solo/FFA/Mini preserved. Both active Shared Balance copies verified; prior test and main copies archived. No live Warcraft game test.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-10T14:58:41+00:00 · Source checkpoint
+
+Installed 799X RC6 Mass Archer Regen v2.w3x, SHA256 c3ba1eaf1d01e15eccce6cce15e1fed8859b2b74f5f418e6a1726252c2f734db. Set Burning Archer nskf base mana regeneration from 2 to 1 mana/sec only. Starting/max mana remain 150/150 and arrows cost 7 mana. RC6 mass restoration and all JASS preserved byte-for-byte. Checked all 1424 original archive entries; only the unit object payload and title/info changed. Verified both active copies and archived prior v1 copies. Feature source/baseline/evidence under projects/shared/799x-burning-archer-regen; existing main source edits preserved. No live game test.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
