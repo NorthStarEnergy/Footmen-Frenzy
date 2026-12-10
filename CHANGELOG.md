@@ -53,3 +53,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X RC6 Mass Cannibalize v6.w3x (SHA256 c63011be99b1c2f3c10cad00aded175db677dbcd613cf8d076f43899b535afab). Set the Abomination and Dark Abomination Cannibalize cooldown to 120 seconds and updated its tooltip. Healing remains 48 HP/sec for up to 25 seconds, capped at 1200, on C. Read back both installed Shared Balance copies and all 1424 predecessor entries; v5 archived. No live match tested.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-10T19:12:28+00:00 · Source checkpoint
+
+Installed and verified 799X RC6 Shared Balance v8, Solo Foots Shared Balance v5, and FFA Foots Shared Balance v4. Synchronized all 51 troop spawn intervals, set Berserker attack interval to 1.15s and added 0.5 HP/sec to its passive, set Burning Archer to 1 mana/sec, and gave both Abominations Cannibalize on C with a 120s cooldown. Ported the visible RC6 footman opening to Solo and FFA, updated troop and spell tooltips, and standardized Peasant Blink Z, Build X, Repair C. Warlocks remain in slots 10 and 40. Compiled JASS and compared all predecessor archive entries; verified both installed copies and archived the predecessors. Refreshed the local Balance Wiki for all three. Source overlays and verified hashes are in projects/shared/troop-balance-parity. No live match was tested.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

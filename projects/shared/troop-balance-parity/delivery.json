@@ -1,0 +1,35 @@
+{
+  "799x": {
+    "installed": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\799X\\Shared Balance\\799X RC6 Shared Balance v8.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\799X\\799X RC6 Shared Balance v8.w3x"
+    ],
+    "archived": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\799X\\Shared Balance\\Test Archives\\2026-12-10_141157_e60ffa15\\799X RC6 Mass Cannibalize v6.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Archive\\799X\\2026-12-10_141158_d1f02f4f\\799X RC6 Mass Cannibalize v6.w3x"
+    ],
+    "sha256": "86d879a54e01a0e999342614523847654c1254c0d33b5c72c448809b8372997b"
+  },
+  "solo": {
+    "installed": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\Solo Foots\\Shared Balance\\Solo Foots Shared Balance v5.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Solo Foots\\Solo Foots Shared Balance v5.w3x"
+    ],
+    "archived": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\Solo Foots\\Shared Balance\\Test Archives\\2026-12-10_141157_ee5b4c6b\\Solo Foots Peasant Hotkeys v4.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Archive\\Solo Foots\\2026-12-10_141158_49d68042\\Solo Foots Peasant Hotkeys v4.w3x"
+    ],
+    "sha256": "ceb5983538688ed20ca623bf826a618ca212666a9106f8615fbd323930b0c739"
+  },
+  "ffa": {
+    "installed": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\FFA Foots\\FFA Foots Shared Balance v4.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\FFA Foots\\FFA Foots Shared Balance v4.w3x"
+    ],
+    "archived": [
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\FFA Foots\\Test Archives\\2026-12-10_141157_40ccc366\\FFA Foots Spell Fixes v3.w3x",
+      "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Archive\\FFA Foots\\2026-12-10_141158_a71b360c\\FFA Foots Spell Fixes v3.w3x"
+    ],
+    "sha256": "657febc5aa6eb4ebb7fdbb30c0f87d4d804f8bf73d2a125f7aed4e65e5aa72a3"
+  }
+}

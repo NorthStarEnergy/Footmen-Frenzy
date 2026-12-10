@@ -1,0 +1,446 @@
+{
+  "output": "Solo Foots Shared Balance v5.w3x",
+  "sha256": "ceb5983538688ed20ca623bf826a618ca212666a9106f8615fbd323930b0c739",
+  "archive_entries_checked": 1419,
+  "previous_sha256": "81b8c26ecb485e920fd74526616586e9b263fc37a1464229dc52c9a4a3abf29b",
+  "changed_entries": [
+    "war3map.j",
+    "war3map.w3a",
+    "war3map.w3i",
+    "war3map.w3u",
+    "war3mapSkin.w3a",
+    "war3mapSkin.w3u"
+  ],
+  "production_slots": [
+    {
+      "slot": 0,
+      "unit": "hfoo",
+      "base": "hbar",
+      "seconds": 8.0,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 1,
+      "unit": "hkni",
+      "base": "h013",
+      "seconds": 7.5,
+      "attack_interval": 1.15
+    },
+    {
+      "slot": 2,
+      "unit": "h014",
+      "base": "h00O",
+      "seconds": 8.0,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 3,
+      "unit": "earc",
+      "base": "h002",
+      "seconds": 6.25,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 4,
+      "unit": "e00I",
+      "base": "h00L",
+      "seconds": 7.5,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 5,
+      "unit": "e004",
+      "base": "h00X",
+      "seconds": 8.0,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 6,
+      "unit": "orai",
+      "base": "h003",
+      "seconds": 7.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 7,
+      "unit": "uabo",
+      "base": "h00N",
+      "seconds": 7.5,
+      "attack_interval": 1.3
+    },
+    {
+      "slot": 8,
+      "unit": "u009",
+      "base": "h012",
+      "seconds": 8.0,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 9,
+      "unit": "uban",
+      "base": "u00B",
+      "seconds": 6.25,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 10,
+      "unit": "n04X",
+      "base": "e00G",
+      "seconds": 7.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 11,
+      "unit": "hdhw",
+      "base": "h016",
+      "seconds": 7.5,
+      "attack_interval": 1.25
+    },
+    {
+      "slot": 12,
+      "unit": "h018",
+      "base": "h017",
+      "seconds": 8.0,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 13,
+      "unit": "ucry",
+      "base": "h00B",
+      "seconds": 6.5,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 14,
+      "unit": "hspt",
+      "base": "h00V",
+      "seconds": 6.25,
+      "attack_interval": 1.22
+    },
+    {
+      "slot": 15,
+      "unit": "e00H",
+      "base": "h00J",
+      "seconds": 6.25,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 16,
+      "unit": "otbk",
+      "base": "h00C",
+      "seconds": 6.25,
+      "attack_interval": 1.15
+    },
+    {
+      "slot": 17,
+      "unit": "nskf",
+      "base": "h00Z",
+      "seconds": 6.25,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 18,
+      "unit": "hmil",
+      "base": "h00G",
+      "seconds": 6.25,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 19,
+      "unit": "uskm",
+      "base": "h00I",
+      "seconds": 6.25,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 20,
+      "unit": "ngh2",
+      "base": "n01N",
+      "seconds": 6.25,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 21,
+      "unit": "hrif",
+      "base": "h00W",
+      "seconds": 7.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 22,
+      "unit": "esen",
+      "base": "h00D",
+      "seconds": 7.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 23,
+      "unit": "ohun",
+      "base": "h00H",
+      "seconds": 7.0,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 24,
+      "unit": "otau",
+      "base": "h00M",
+      "seconds": 8.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 25,
+      "unit": "o009",
+      "base": "h011",
+      "seconds": 8.5,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 26,
+      "unit": "hrif",
+      "base": "h02N",
+      "seconds": 7.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 27,
+      "unit": "ohun",
+      "base": "h023",
+      "seconds": 7.0,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 28,
+      "unit": "esen",
+      "base": "h027",
+      "seconds": 7.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 29,
+      "unit": "otau",
+      "base": "h026",
+      "seconds": 8.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 30,
+      "unit": "o009",
+      "base": "h02M",
+      "seconds": 8.5,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 31,
+      "unit": "earc",
+      "base": "h022",
+      "seconds": 6.25,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 32,
+      "unit": "e00I",
+      "base": "h02K",
+      "seconds": 7.5,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 33,
+      "unit": "e004",
+      "base": "h02L",
+      "seconds": 8.0,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 34,
+      "unit": "hkni",
+      "base": "h041",
+      "seconds": 7.5,
+      "attack_interval": 1.15
+    },
+    {
+      "slot": 35,
+      "unit": "h014",
+      "base": "h042",
+      "seconds": 8.0,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 36,
+      "unit": "ucry",
+      "base": "h03J",
+      "seconds": 6.5,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 37,
+      "unit": "uabo",
+      "base": "h03L",
+      "seconds": 7.5,
+      "attack_interval": 1.3
+    },
+    {
+      "slot": 38,
+      "unit": "u009",
+      "base": "h03W",
+      "seconds": 8.0,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 39,
+      "unit": "uban",
+      "base": "u011",
+      "seconds": 6.25,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 40,
+      "unit": "n04X",
+      "base": "e013",
+      "seconds": 7.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 41,
+      "unit": "hdhw",
+      "base": "h04C",
+      "seconds": 7.5,
+      "attack_interval": 1.25
+    },
+    {
+      "slot": 42,
+      "unit": "h018",
+      "base": "h04G",
+      "seconds": 8.0,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 43,
+      "unit": "orai",
+      "base": "h025",
+      "seconds": 7.0,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 44,
+      "unit": "nskf",
+      "base": "h02O",
+      "seconds": 6.25,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 45,
+      "unit": "uskm",
+      "base": "h03K",
+      "seconds": 6.25,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 46,
+      "unit": "e00H",
+      "base": "h028",
+      "seconds": 6.25,
+      "attack_interval": 1.0
+    },
+    {
+      "slot": 47,
+      "unit": "ngh2",
+      "base": "n01M",
+      "seconds": 6.25,
+      "attack_interval": 1.2
+    },
+    {
+      "slot": 48,
+      "unit": "hmil",
+      "base": "h03X",
+      "seconds": 6.25,
+      "attack_interval": 1.1
+    },
+    {
+      "slot": 49,
+      "unit": "hspt",
+      "base": "h040",
+      "seconds": 6.25,
+      "attack_interval": 1.22
+    },
+    {
+      "slot": 50,
+      "unit": "otbk",
+      "base": "h024",
+      "seconds": 6.25,
+      "attack_interval": 1.15
+    }
+  ],
+  "updated_spell_tips": [
+    [
+      "A00L",
+      "atp1",
+      1
+    ],
+    [
+      "A00L",
+      "aub1",
+      1
+    ],
+    [
+      "A0CT",
+      "arut",
+      0
+    ],
+    [
+      "A0DG",
+      "arut",
+      0
+    ],
+    [
+      "AREW",
+      "aub1",
+      1
+    ],
+    [
+      "AREW",
+      "aub1",
+      2
+    ],
+    [
+      "AREW",
+      "aub1",
+      3
+    ],
+    [
+      "A0BZ",
+      "aub1",
+      1
+    ],
+    [
+      "A0GM",
+      "arut",
+      0
+    ],
+    [
+      "A0GM",
+      "aub1",
+      1
+    ],
+    [
+      "AREW",
+      "aub1",
+      1
+    ],
+    [
+      "AREW",
+      "aub1",
+      2
+    ],
+    [
+      "AREW",
+      "aub1",
+      3
+    ],
+    [
+      "A0GM",
+      "atp1",
+      1
+    ]
+  ],
+  "live_game_test": false
+}
