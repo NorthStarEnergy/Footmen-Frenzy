@@ -1,0 +1,14 @@
+{
+  "map": "799X RC6 Mass Cannibalize v6.w3x",
+  "sha256": "c63011be99b1c2f3c10cad00aded175db677dbcd613cf8d076f43899b535afab",
+  "predecessor_sha256": "a894a4d2833e9e668df7eab4f358d18ab41a53e25f6ec73564a9a926af579554",
+  "ability": "AcAb",
+  "cooldown_seconds": 120.0,
+  "original_entries_checked": 1424,
+  "changed_payloads": [
+    "war3map.w3i",
+    "war3map.w3a",
+    "war3mapSkin.w3a"
+  ],
+  "live_game_test": false
+}

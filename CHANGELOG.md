@@ -47,3 +47,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X RC6 Mass Cannibalize v5.w3x (SHA256 a894a4d2833e9e668df7eab4f358d18ab41a53e25f6ec73564a9a926af579554) to both Shared Balance locations. Added a dedicated native Cannibalize to Abomination and Dark Abomination: C, first free bottom-row slot; consumes a nearby corpse to heal 48 HP/sec for 25 seconds, capped at 1200. Updated unit and four production-base tooltips. Existing Cannibalize users, projectile/other unit values and executable JASS preserved. Checked 1424 predecessor entries, matching installed hashes, prior v4 copies archived. Source overlay and evidence: projects/shared/799x-abomination-cannibalize. No live game test.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-10T17:36:07+00:00 · Source checkpoint
+
+Installed 799X RC6 Mass Cannibalize v6.w3x (SHA256 c63011be99b1c2f3c10cad00aded175db677dbcd613cf8d076f43899b535afab). Set the Abomination and Dark Abomination Cannibalize cooldown to 120 seconds and updated its tooltip. Healing remains 48 HP/sec for up to 25 seconds, capped at 1200, on C. Read back both installed Shared Balance copies and all 1424 predecessor entries; v5 archived. No live match tested.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
