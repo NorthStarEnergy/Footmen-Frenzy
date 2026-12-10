@@ -23,3 +23,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X RC6 Mass Archer Regen v2.w3x, SHA256 c3ba1eaf1d01e15eccce6cce15e1fed8859b2b74f5f418e6a1726252c2f734db. Set Burning Archer nskf base mana regeneration from 2 to 1 mana/sec only. Starting/max mana remain 150/150 and arrows cost 7 mana. RC6 mass restoration and all JASS preserved byte-for-byte. Checked all 1424 original archive entries; only the unit object payload and title/info changed. Verified both active copies and archived prior v1 copies. Feature source/baseline/evidence under projects/shared/799x-burning-archer-regen; existing main source edits preserved. No live game test.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-10T15:14:02+00:00 · Source checkpoint
+
+Installed 799X RC6 Mass Tooltip Review v3.w3x, SHA256 738ed9811f315ba116fc59b7e4ce4bcc502efc5dd8573cac33903a952045cef7. Refreshed all 51 production base tooltip panels, Burning Archer and Unholy Frenzy tips, Tiger Swipe and Tiger Strike learn tips, and stale Reposition mana and Ravage root cooldown text (74 edits across object layers). Inventoried 12746 tooltip rows including literal runtime writes. The script and non-tooltip object data are byte-identical to Archer Regen v2. Verified both Shared Balance copies, last map archived. Source overlay and evidence: projects/shared/799x-tooltip-review. Static verification only; no live match.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
