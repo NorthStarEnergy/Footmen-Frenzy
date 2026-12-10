@@ -1,0 +1,14 @@
+{
+  "output": "799X RC6 Mass Restored v1.w3x",
+  "sha256": "972e9622000930c2614e6843d9ed20df92834c04cf9009694967403251a6d1c9",
+  "live_game_test": false,
+  "delivery": [
+    "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\799X\\Shared Balance\\799X RC6 Mass Restored v1.w3x",
+    "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\799X\\799X RC6 Mass Restored v1.w3x"
+  ],
+  "preserved_predecessor_archives": [
+    "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\799X\\Shared Balance\\Test Archives\\2026-12-10_094155_52b48efd\\799X Spell Fixes v3.w3x",
+    "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Archive\\799X\\2026-12-10_094155_a4b067c5\\799X Spell Fixes v3.w3x"
+  ],
+  "league_untouched_file": "C:\\Users\\User\\Documents\\Warcraft III\\Maps\\Tests\\799X\\League\\799X League Recovered Troops Charge 12s.w3x"
+}

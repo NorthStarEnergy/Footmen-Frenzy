@@ -1,0 +1,11 @@
+{
+  "project": "799x",
+  "output": "C:\\Users\\User\\Documents\\GitHub\\Footmen Frenzy\\build\\799x-rc6-mass-v1\\build\\799x\\799X RC6 Mass Restored v1.w3x",
+  "sha256": "972e9622000930c2614e6843d9ed20df92834c04cf9009694967403251a6d1c9",
+  "checked_payloads": 2,
+  "changed_entries": [
+    "war3map.j",
+    "war3map.w3i"
+  ],
+  "verified": true
+}

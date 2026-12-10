@@ -1,0 +1,7 @@
+{
+  "tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "type": "Source contracts, translated emitted guards, and timing model; NOT live Warcraft execution."
+}

@@ -1,0 +1,10 @@
+{
+  "map_type": "799X",
+  "release": "799X Spell Fixes v3.w3x",
+  "sha256": "d44f0c87fb48928437cced785fe38aa3b75d5287bbf70d104e60e9c4b6483151",
+  "source_payloads": 2,
+  "source_overlay": true,
+  "output": "799X RC6 Mass Restored v1.w3x",
+  "donor_sha256": "830b60abd5c7cae999b5b562925d7a54c2b5ed96238277f7431eab9660bc409a",
+  "note": "Feature-owned installed-map baseline; main project/src intentionally not overwritten."
+}
