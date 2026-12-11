@@ -1,0 +1,29 @@
+{
+  "filename": "799X RC6 Balance Recovery.w3x",
+  "sha256": "481b95914559773c134614895ba5d926b263aa6430248961de2a247cc24034ca",
+  "jass_compiled": true,
+  "payloads_compared_to_shared_balance_v8": 1426,
+  "runtime_verification": "not confirmed; Battle.net did not start in the isolated client",
+  "wiki_sources": {
+    "799X RC6 Balance Recovery": {
+      "input": "799X RC6 Balance Recovery.w3x",
+      "sha256": "481b95914559773c134614895ba5d926b263aa6430248961de2a247cc24034ca"
+    },
+    "799X RC6 Hero Test 1": {
+      "input": "799X RC6 Hero Test 1.w3x",
+      "sha256": "e9c14c3cdf38a1bc45b88bccfba17f4a504bc889f34f5de0bee36641f1c00b0e"
+    },
+    "799W-RC6": {
+      "input": "Reforged_Footmen_Frenzy_v7.9.9W-rc6.w3x",
+      "sha256": "830b60abd5c7cae999b5b562925d7a54c2b5ed96238277f7431eab9660bc409a"
+    },
+    "Solo Foots": {
+      "input": "Solo Foots Shared Balance v6.w3x",
+      "sha256": "54726422b4bff37500db7b3bcfebd6de72be05d9292ae37904707473652b530e"
+    },
+    "FFA Foots": {
+      "input": "FFA Foots Shared Balance v5.w3x",
+      "sha256": "9375a73904fcc6e7508e28c5ca60d4e425b5d0041b27e93a767700c482a46516"
+    }
+  }
+}

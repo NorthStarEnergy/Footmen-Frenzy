@@ -71,3 +71,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed Hotkey HUD v1 for 799X, Solo and FFA. The Warcraft-style command card previews Death Knight spell positions with editable bottom-row bindings and all six inventory keys. Existing binding behavior is retained. Compiled and checked each map archive and verified installed copies and predecessors. No live client test.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-11T03:33:46+00:00 · Source checkpoint
+
+Documented the newest 799X RC6 Balance Recovery test candidate. Rebuilt the pre-HUD Shared Balance v8 gameplay on the previously playable Hero Test 1 archive, with personal taverns at 70% scale and 320 units toward centre. JASS compiled and 1426 archive payloads matched v8 apart from the map titles. Automated lobby verification was blocked before launch; Hero Test 1 remains the active fallback. Refreshed the candidate and fallback wikis and verified the Solo, FFA and W-RC6 wiki map identities. Release notes and evidence: projects/shared/799x-lobby-recovery.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
