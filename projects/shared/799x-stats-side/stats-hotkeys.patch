@@ -1,0 +1,111 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..2b16d2d 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -23352,6 +23352,21 @@ endfunction
+ 
+ //! shared overnight-hero-spells/SpellKeysInit.j
+ 
++// Either timer can finish first. Keep the editor itself on the game UI so it stays visible when Stats closes.
++function DPS_AttachHotkeys takes nothing returns nothing
++    if spellKeysToggle == null then
++        return
++    endif
++    if DPS_Panel == null then
++        call BlzFrameSetVisible(spellKeysToggle, false)
++        return
++    endif
++    call BlzFrameSetParent(spellKeysToggle, DPS_Panel)
++    call BlzFrameClearAllPoints(spellKeysToggle)
++    call BlzFrameSetPoint(spellKeysToggle, FRAMEPOINT_TOPRIGHT, DPS_Panel, FRAMEPOINT_TOPRIGHT, -0.060, -0.012)
++    call BlzFrameSetVisible(spellKeysToggle, true)
++endfunction
++
+ function zoom__CreateSlider takes nothing returns nothing
+     local framehandle gameUI= BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0)
+     local framehandle minimap=BlzGetOriginFrame(ORIGIN_FRAME_MINIMAP, 0)
+@@ -23393,6 +23408,7 @@ function zoom__CreateSlider takes nothing returns nothing
+     call BlzTriggerRegisterFrameEvent(sliderTrigger, zoom__slider, FRAMEEVENT_SLIDER_VALUE_CHANGED)
+     call TriggerAddAction(sliderTrigger, function zoom__handleSegment)
+     call SpellKeysInit(gameUI)
++    call DPS_AttachHotkeys()
+     call BlzTriggerRegisterFrameEvent(lockTrigger, zoom__lockButton, FRAMEEVENT_CONTROL_CLICK)
+     call TriggerAddAction(lockTrigger, function zoom__handleLockButton)
+     call BlzFrameSetValue(zoom__slider, GetCameraField(CAMERA_FIELD_TARGET_DISTANCE))
+@@ -57058,13 +57074,6 @@ function DPS_Toggle takes nothing returns nothing
+             call SpellKeysRefresh()
+         endif
+         call BlzFrameSetVisible(DPS_Panel, DPS_Open[p])
+-        if DPS_Open[p] then
+-            call BlzFrameSetVisible(DPS_Button, true)
+-    call BlzFrameSetText(DPS_Button, "Stats")
+-        else
+-            call BlzFrameSetVisible(DPS_Button, true)
+-    call BlzFrameSetText(DPS_Button, "Stats")
+-        endif
+         call BlzFrameSetEnable(DPS_Button, false)
+         call BlzFrameSetEnable(DPS_Button, true)
+     endif
+@@ -57090,6 +57099,7 @@ function DPS_Create takes nothing returns nothing
+     call BlzFrameSetSize(DPS_Panel, 0.650, 0.393)
+     call BlzFrameSetAbsPoint(DPS_Panel, FRAMEPOINT_TOPLEFT, 0.075, 0.565)
+     call BlzFrameSetLevel(DPS_Panel, 19)
++    call DPS_AttachHotkeys()
+     set f = DPS_Text("DPS_Player", 0.050, 0.046, 0.150, "|cffffcc00Player / Hero|r")
+     set f = DPS_Text("DPS_K", 0.205, 0.046, 0.028, "|cffffcc00K|r")
+     set f = DPS_Text("DPS_D", 0.236, 0.046, 0.028, "|cffffcc00D|r")
+diff --git a/tests/simulation/scenarios/799x_stats_hotkeys.lua b/tests/simulation/scenarios/799x_stats_hotkeys.lua
+new file mode 100644
+index 0000000..da960ea
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_stats_hotkeys.lua
+@@ -0,0 +1,49 @@
++-- Model only the panel state and button events. The Warcraft client owns layout and rendering.
++local clicked, who
++function BlzCreateFrame(_, parent) return {parent=parent, visible=true} end
++function BlzCreateFrameByType(_, _, parent) return {parent=parent, visible=true} end
++function BlzFrameSetParent(f, parent) f.parent = parent end
++function BlzFrameSetVisible(f, flag) f.visible = flag end
++function BlzFrameSetText(f, label) f.text = label end
++function BlzGetTriggerFrame() return clicked end
++function GetTriggerPlayer() return who end
++local function click(frame, handler, slot)
++    clicked, who = frame, T.player(slot or 1)
++    handler()
++end
++T.lobby()
++T.boot()
++T.advance(2)
++T.check("Stats is the only entry point and Hotkeys belongs to its panel", function()
++    T.eq(DPS_Button.text, "Stats", "button")
++    T.eq(spellKeysToggle.text, "Hotkeys", "editor button")
++    T.ok(spellKeysToggle.parent == DPS_Panel, "nested button")
++    T.ok(not DPS_Panel.visible and not spellKeysPanel.visible, "initially closed")
++end)
++T.check("only local clicks change the panels", function()
++    click(DPS_Button, DPS_Toggle, 2)
++    T.ok(not DPS_Panel.visible, "remote click ignored")
++    click(DPS_Button, DPS_Toggle)
++    T.ok(DPS_Panel.visible and spellKeysToggle.visible, "stats open")
++    click(spellKeysToggle, SpellKeysClick)
++    T.ok(not DPS_Panel.visible and spellKeysPanel.visible, "editor replaces stats")
++    click(spellKeysRows[4], SpellKeysClick)
++    T.eq(spellKeysEditing, 4, "inventory binding")
++    click(DPS_Button, DPS_Toggle)
++    T.eq(spellKeysEditing, -1, "pending edit cancelled")
++    T.ok(DPS_Panel.visible and not spellKeysPanel.visible, "stats reopened")
++    click(spellKeysToggle, SpellKeysClick)
++    click(spellKeysClose, SpellKeysClick)
++    T.ok(not DPS_Panel.visible and not spellKeysPanel.visible, "close editor")
++end)
++T.check("the toggle waits for the stats panel in either initialization order", function()
++    local panel, toggle = DPS_Panel, spellKeysToggle
++    DPS_Panel = nil
++    DPS_AttachHotkeys()
++    T.ok(not toggle.visible, "no standalone button")
++    DPS_Panel, spellKeysToggle = panel, nil
++    DPS_AttachHotkeys()
++    spellKeysToggle = toggle
++    DPS_AttachHotkeys()
++    T.ok(toggle.visible and toggle.parent == panel, "attached when both exist")
++end)

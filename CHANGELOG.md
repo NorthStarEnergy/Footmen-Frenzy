@@ -125,3 +125,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 799X dev review v7b source only. Removed all four reserved tavern selections. Random Hero appears only on the second carry page at Z. All eight patches applied on dev, 208 checks and packaged 148-function verification passed. No live test. Installed League v6 unchanged.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T13:47:08+00:00 · Source checkpoint
+
+Optional 799X Stats and Hotkeys source change in PR 29. The Hotkeys button now sits inside Stats. Compiled on clean dev, checked packed JASS and passed three UI simulations. No live game test or map install. See projects/shared/799x-stats-side.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
