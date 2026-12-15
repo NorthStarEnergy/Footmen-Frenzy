@@ -1,0 +1,1308 @@
+diff --git a/projects/799x/project.json b/projects/799x/project.json
+--- a/projects/799x/project.json
++++ b/projects/799x/project.json
+@@ -18,7 +18,7 @@
+     "pooling": {
+       "pub_open_s": 230,
+       "pub_voted_open_s": 230,
+-      "pro_open_s": 230,
++      "pro_open_s": 0,
+       "pair_limit": 0
+     },
+     "modes": {
+@@ -28,7 +28,7 @@
+       "enabled": false
+     },
+     "taverns": {
+-      "per_player": false
++      "per_player": true
+     }
+   }
+ }
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -2115,6 +2115,9 @@
+ integer array FFVoteStep
+ integer array FFVotePoolChoice
+ integer array FFVoteHeroChoice
++boolean array FFP_f3Only
++boolean array FFP_dialogFromF3
++button array FFPrivateWaveButton
+ integer array FFVoteColoChoice
+ button udg_dlg_btn_colossal_off=null
+ integer udg_voting_mode= 0
+@@ -23648,10 +23651,14 @@
+ 
+ function FFVote_ShowProColo takes integer pn returns nothing
+     call DialogClear(FFVoteDlg[pn])
+-    call DialogSetMessage(FFVoteDlg[pn], "Colossal Waves? (10s, tie = 10)")
+-    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "10 Waves (Default)", 0)
+-    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "5 Waves", 0)
+-    set FFVoteBtnC[pn]=null
++    call DialogSetMessage(FFVoteDlg[pn], "Private: Colossal waves (10s, tie = 10)")
++    set FFPrivateWaveButton[pn*11+0]=DialogAddButton(FFVoteDlg[pn], "0 Waves (Off)", 0)
++    set FFPrivateWaveButton[pn*11+1]=DialogAddButton(FFVoteDlg[pn], "1 Wave", 0)
++    set FFPrivateWaveButton[pn*11+2]=DialogAddButton(FFVoteDlg[pn], "2 Waves", 0)
++    set FFPrivateWaveButton[pn*11+3]=DialogAddButton(FFVoteDlg[pn], "3 Waves", 0)
++    set FFPrivateWaveButton[pn*11+4]=DialogAddButton(FFVoteDlg[pn], "4 Waves", 0)
++    set FFPrivateWaveButton[pn*11+5]=DialogAddButton(FFVoteDlg[pn], "5 Waves", 0)
++    set FFPrivateWaveButton[pn*11+10]=DialogAddButton(FFVoteDlg[pn], "10 Waves (Default)", 0)
+     call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+ endfunction
+ 
+@@ -23672,8 +23679,10 @@
+     local integer sdVotes=0
+     local integer apVotes=0
+     local integer arVotes=0
+-    local integer votes5=0
+-    local integer votes10=0
++    local integer option=0
++    local integer count=0
++    local integer best=0
++    local integer winner=10
+     if kind == 0 then
+         return
+     endif
+@@ -23716,7 +23725,7 @@
+         else
+             set FFR4NoPool=noPoolVotes > poolVotes
+         endif
+-        set udg_colossal_max_wave=0
++        set udg_colossal_max_wave=10
+         set udg_game_mode_display[1]=" Pub Mode"
+         if FFR4NoPool then
+             set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
+@@ -23737,24 +23746,39 @@
+         call ConditionalTriggerExecute(gg_trg_Start_game)
+         call OD_ApplyBonusTavernGate()
+     elseif kind == 2 then
++        // A missing ballot is -1. A vote for zero disables Colossals.
+         loop
+-            exitwhen i > 12
+-            if FFVoteColoChoice[i] == 5 then
+-                set votes5=votes5 + 1
+-            elseif FFVoteColoChoice[i] == 10 then
+-                set votes10=votes10 + 1
++            exitwhen option > 10
++            set count=0
++            set i=1
++            loop
++                exitwhen i > 12
++                if FFVoteColoChoice[i] == option then
++                    set count=count+1
++                endif
++                set i=i+1
++            endloop
++            if count > best then
++                set best=count
++                set winner=option
++            elseif count == best then
++                set winner=10
+             endif
+-            set i=i + 1
++            set option=option+1
+         endloop
+         set FFR4Pro=true
+         set FFR4NoPool=false
+-        if votes5 > votes10 then
+-            set udg_colossal_max_wave=5
++        set udg_colossal_max_wave=winner
++        set udg_colossal_on=winner > 0
++        set udg_game_mode_display[1]=" Private Mode"
++        if winner == 0 then
++            set udg_wmd[2]="|cff00ffffColossals:|r |cffff0000Off|r"
++            call DisplayTextToForce(udg_all_players, "|cff32cd32Private Mode: Colossals off.|r")
++        elseif winner == 1 then
++            call DisplayTextToForce(udg_all_players, "|cff32cd32Private Mode: 1 Colossal wave.|r")
+         else
+-            set udg_colossal_max_wave=10
+-        endif
+-        set udg_game_mode_display[1]=" Pro Mode"
+-        call DisplayTextToForce(udg_all_players, "|cff32cd32Pro Mode: " + I2S(udg_colossal_max_wave) + " colossal waves (" + I2S(votes5) + " for 5, " + I2S(votes10) + " for 10).|r")
++            call DisplayTextToForce(udg_all_players, "|cff32cd32Private Mode: " + I2S(winner) + " Colossal waves.|r")
++        endif
+         call EnableTrigger(gg_trg_Start_SD)
+         call ConditionalTriggerExecute(gg_trg_Start_SD)
+         call ConditionalTriggerExecute(gg_trg_Start_game)
+@@ -23819,10 +23843,20 @@
+         endif
+     elseif FFVoteKind == 2 then
+         if FFVoteStep[pn] == 1 then
+-            if b == FFVoteBtnA[pn] then
++            if b == FFPrivateWaveButton[pn*11+0] then
++                set FFVoteColoChoice[pn]=0
++            elseif b == FFPrivateWaveButton[pn*11+1] then
++                set FFVoteColoChoice[pn]=1
++            elseif b == FFPrivateWaveButton[pn*11+2] then
++                set FFVoteColoChoice[pn]=2
++            elseif b == FFPrivateWaveButton[pn*11+3] then
++                set FFVoteColoChoice[pn]=3
++            elseif b == FFPrivateWaveButton[pn*11+4] then
++                set FFVoteColoChoice[pn]=4
++            elseif b == FFPrivateWaveButton[pn*11+5] then
++                set FFVoteColoChoice[pn]=5
++            elseif b == FFPrivateWaveButton[pn*11+10] then
+                 set FFVoteColoChoice[pn]=10
+-            elseif b == FFVoteBtnB[pn] then
+-                set FFVoteColoChoice[pn]=5
+             else
+                 set p=null
+                 set b=null
+@@ -23888,7 +23922,7 @@
+         set FFVoteStep[i]=0
+         set FFVotePoolChoice[i]=0
+         set FFVoteHeroChoice[i]=0
+-        set FFVoteColoChoice[i]=0
++        set FFVoteColoChoice[i]=-1
+         if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+             set FFVoteStep[i]=1
+             if kind == 1 or kind == 3 then
+@@ -23930,7 +23964,7 @@
+     local integer pn=GetConvertedPlayerId(p)
+     call DialogClear(udg_dlg_mode[pn])
+     call DialogSetMessage(udg_dlg_mode[pn],"Choose Custom Game (10 seconds)")
+-    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn],"Private / Tournament Mode",0)
++    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn],"Tournament Mode",0)
+     set udg_dlg_btn_mode_02[pn]=null
+     if FF_CFG_MODES_4K then
+         set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn],"4k Mode",0)
+@@ -24098,8 +24132,8 @@
+     call DialogClear(udg_dlg_mode[pn])
+     call DialogSetMessage(udg_dlg_mode[pn], "Choose Game Type (10 seconds)")
+     set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Public", 0)
+-    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Pro", 0)
+-    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Private / Tournament", 0)
++    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Private", 0)
++    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Tournament", 0)
+     set udg_dlg_btn_mode_04[pn]=null
+     call DialogDisplay(p, udg_dlg_mode[pn], true)
+     call FFMode_BeginCountdown(1)
+@@ -24208,7 +24242,7 @@
+     set udg_mode_overdrive=false
+     set udg_mode_promode=false
+     if FFR4Pro then
+-        set udg_game_mode_display[1]=" Pro Mode"
++        set udg_game_mode_display[1]=" Private Mode"
+     else
+         set udg_game_mode_display[1]=" Pub Mode"
+         if FFR4NoPool then
+@@ -24222,11 +24256,7 @@
+     //   
+     // ENABLE DEFAULT PUB MODES & COLOSSAL
+     set udg_colossal_on=true
+-    if FFR4Pro then
+-        set udg_colossal_max_wave=10
+-    else
+-        set udg_colossal_max_wave=0
+-    endif
++    set udg_colossal_max_wave=10
+     //   
+     call EnableTrigger(gg_trg_Start_SD)
+     call ConditionalTriggerExecute(gg_trg_Start_SD)
+@@ -24295,7 +24325,7 @@
+     set udg_mode_pub=false
+     set udg_mode_overdrive=false
+     set udg_mode_koth=true
+-    set udg_game_mode_display[1]=" Private"
++    set udg_game_mode_display[1]=" Tournament"
+     set udg_game_mode_display[2]=" Host"
+     call EnableTrigger(gg_trg_MODE_new)
+     // Hero selection now uses the host dialog.
+@@ -27360,7 +27390,10 @@
+         else
+             set udg_t_trading=I2R(FF_CFG_POOLING_PUB_VOTED_OPEN_S)
+         endif
+-        if not FFPool_PubClosed() and not FFR4NoPool then
++        if FFR4Pro and udg_t_trading <= 0.00 then
++            // Open allied trading and scripted pooling in this same start event.
++            call TriggerExecute(gg_trg_turn_trading_ON)
++        elseif not FFPool_PubClosed() and not FFR4NoPool then
+             call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
+             call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
+             set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+@@ -27420,7 +27453,9 @@
+     else
+         call ForForce(GetPlayersAll(), function Trig_Start_game_Func035Func001A)
+     endif
+-    if FFMode4K then
++    if FFR4Pro then
++        set udg_startgold=140
++    elseif FFMode4K then
+         set udg_startgold=4000
+     endif
+     call ForForce(udg_all_players, function Trig_Start_game_Func036A)
+@@ -31615,10 +31650,12 @@
+     else
+         set udg_autopoool_allowed=true
+         call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
+-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
+         if FFR4Pro or FF_CFG_POOLING_PAIR_LIMIT <= 0 then
+-            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool or F3.")
++            // no per-teammate limit to keep: the Allies menu trades gold too (teammates only)
++            call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
++            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool, F3 or the Allies menu.")
+         else
++            call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
+             call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool or F3. Limit: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold per teammate.")
+         endif
+     endif
+@@ -34114,31 +34151,44 @@
+     return FFR4_PoolingAllowed()
+ endfunction
+ 
++// Opens the pooling question "Who do you want to send gold to?" for player `p`, a button for each active teammate.
++// From -pool a choice switches autopool on, and the question also offers the reserve and "Turn AutoPool off". From F3
++// (`fromF3`) a choice only sets F3's teammate (the next F3 sends); Cancel closes the question and changes nothing.
++function FFP_OpenPoolDialog takes player p, boolean fromF3 returns nothing
++    local integer pn = GetConvertedPlayerId(p)
++    set udg_temp_playernumber = pn
++    set FFP_dialogFromF3[pn] = fromF3
++    set udg_dlg_btn_pool_1[pn] = null
++    set udg_dlg_btn_pool_2[pn] = null
++    set udg_dlg_btn_pool_3[pn] = null
++    set udg_dlg_btn_pool_cancel[pn] = null
++    call DialogClearBJ(udg_dlg_pool[pn])
++    call DialogSetMessageBJ(udg_dlg_pool[pn], "TRIGSTR_1682")
++    if Trig_autopool_command_Func004Func005C() then
++        call DialogAddButtonBJ(udg_dlg_pool[pn], GetPlayerName(udg_ally1[pn]))
++        set udg_dlg_btn_pool_1[pn] = GetLastCreatedButtonBJ()
++    endif
++    if Trig_autopool_command_Func004Func006C() then
++        call DialogAddButtonBJ(udg_dlg_pool[pn], GetPlayerName(udg_ally2[pn]))
++        set udg_dlg_btn_pool_2[pn] = GetLastCreatedButtonBJ()
++    endif
++    if fromF3 then
++        call DialogAddButtonBJ(udg_dlg_pool[pn], "Cancel")
++    else
++        call DialogAddButtonBJ(udg_dlg_pool[pn], "TRIGSTR_1683")
++        set udg_dlg_btn_pool_3[pn] = GetLastCreatedButtonBJ()
++        call DialogAddButtonBJ(udg_dlg_pool[pn], "TRIGSTR_1684")
++        set udg_dlg_btn_pool_cancel[pn] = GetLastCreatedButtonBJ()
++    endif
++    call DialogDisplayBJ(true, udg_dlg_pool[pn], p)
++endfunction
++
+ function Trig_autopool_command_Actions takes nothing returns nothing
+-    set udg_temp_playernumber=GetConvertedPlayerId(GetTriggerPlayer())
+-    set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
+-    if ( Trig_autopool_command_Func004C() ) then
+-        call DialogClearBJ(udg_dlg_pool[udg_temp_playernumber])
+-        call DialogSetMessageBJ(udg_dlg_pool[udg_temp_playernumber], "TRIGSTR_1682")
+-        if ( Trig_autopool_command_Func004Func005C() ) then
+-            call DialogAddButtonBJ(udg_dlg_pool[udg_temp_playernumber], GetPlayerName(udg_ally1[udg_temp_playernumber]))
+-            set udg_dlg_btn_pool_1[udg_temp_playernumber]=GetLastCreatedButtonBJ()
+-        else
+-        endif
+-        if ( Trig_autopool_command_Func004Func006C() ) then
+-            call DialogAddButtonBJ(udg_dlg_pool[udg_temp_playernumber], GetPlayerName(udg_ally2[udg_temp_playernumber]))
+-            set udg_dlg_btn_pool_2[udg_temp_playernumber]=GetLastCreatedButtonBJ()
+-        else
+-        endif
+-        call DialogAddButtonBJ(udg_dlg_pool[udg_temp_playernumber], "TRIGSTR_1683")
+-        set udg_dlg_btn_pool_3[udg_temp_playernumber]=GetLastCreatedButtonBJ()
+-        call DialogAddButtonBJ(udg_dlg_pool[udg_temp_playernumber], "TRIGSTR_1684")
+-        set udg_dlg_btn_pool_cancel[udg_temp_playernumber]=GetLastCreatedButtonBJ()
+-        call DialogDisplayBJ(true, udg_dlg_pool[udg_temp_playernumber], GetTriggerPlayer())
++    if Trig_autopool_command_Func004C() then
++        call FFP_OpenPoolDialog(GetTriggerPlayer(), false)
+     else
+-        call DisplayTextToForce(udg_temp_playergroup, "Pooling is disabled in this mode.")
+-    endif
+-    call DestroyForce(udg_temp_playergroup)
++        call DisplayTextToPlayer(GetTriggerPlayer(), 0, 0, "Pooling is disabled in this mode.")
++    endif
+ endfunction
+ 
+ function InitTrig_autopool_command takes nothing returns nothing
+@@ -34174,6 +34224,104 @@
+     call TriggerAddAction(gg_trg_autopool_command, function Trig_autopool_command_Actions)
+ endfunction
+ 
++// Per ordered pair of player slots for the whole match; changing targets does not reset it.
++function FFP_Transfer takes integer senderId, integer targetId, integer requested returns integer
++    local integer key
++    local integer available
++    local integer amount
++    local player sender
++    local player target
++    if not FFR4_PoolingAllowed() or senderId < 1 or senderId > 12 or targetId < 1 or targetId > 12 or senderId == targetId or requested <= 0 then
++        return 0
++    endif
++    set sender = ConvertedPlayer(senderId)
++    set target = ConvertedPlayer(targetId)
++    if not IsPlayerAlly(target, sender) or not SoloSub_CanReceiveGold(targetId) then
++        set sender = null
++        set target = null
++        return 0
++    endif
++    set key = senderId * 16 + targetId
++    set available = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD)
++    set amount = IMinBJ(requested, available)
++    if FF_CFG_POOLING_PAIR_LIMIT > 0 and not FFR4Pro then
++        set amount = IMinBJ(amount, FF_CFG_POOLING_PAIR_LIMIT - FFP_PairSent[key])
++    endif
++    if amount > 0 then
++        call SetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD, available - amount)
++        call SetPlayerState(target, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(target, PLAYER_STATE_RESOURCE_GOLD) + amount)
++        if not FFR4Pro then
++            set FFP_PairSent[key] = FFP_PairSent[key] + amount
++        endif
++        set FF_st_poolOut[senderId] = FF_st_poolOut[senderId] + amount
++        set FF_st_poolIn[targetId] = FF_st_poolIn[targetId] + amount
++    else
++        set amount = 0
++    endif
++    set sender = null
++    set target = null
++    return amount
++endfunction
++
++// Whether slot `targetId` can take pooled gold from slot `senderId`: another active player of the same team.
++function FFP_TargetOk takes integer senderId, integer targetId returns boolean
++    return targetId >= 1 and targetId <= 12 and targetId != senderId and SoloSub_CanReceiveGold(targetId) and IsPlayerAlly(ConvertedPlayer(targetId), ConvertedPlayer(senderId))
++endfunction
++
++// Sends `sender`'s gold above their reserve to their pooling teammate once (F3), and says how much went where.
++function FFP_SendNow takes player sender returns nothing
++    local integer senderId = GetConvertedPlayerId(sender)
++    local integer targetId = udg_autopoolto[senderId]
++    local integer requested = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
++    local integer amount
++    if requested <= 0 then
++        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffffcc00F3: no gold above your reserve to send.|r")
++        return
++    endif
++    set amount = FFP_Transfer(senderId, targetId, requested)
++    if amount > 0 then
++        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, I2S(amount) + " |cffffcc00Gold|r sent to " + GetPlayerName(ConvertedPlayer(targetId)))
++        call DisplayTimedTextToPlayer(ConvertedPlayer(targetId), 0, 0, 3.00, I2S(amount) + " |cffffcc00Gold|r received from " + GetPlayerName(sender))
++    endif
++    if FF_CFG_POOLING_PAIR_LIMIT > 0 and not FFR4Pro and FFP_PairSent[senderId * 16 + targetId] >= FF_CFG_POOLING_PAIR_LIMIT then
++        set udg_autopoolto[senderId] = 0
++        call DisplayTimedTextToPlayer(sender, 0, 0, 5.00, "Pooling limit reached: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold to this ally. Choose another ally with -pool.")
++    endif
++endfunction
++
++// Player `pn` turns the autopool off: a teammate who can still take gold stays F3's teammate.
++function FFP_AutopoolOff takes integer pn returns nothing
++    local player p = ConvertedPlayer(pn)
++    if FFP_TargetOk(pn, udg_autopoolto[pn]) then
++        set FFP_f3Only[pn] = true
++        call DisplayTextToPlayer(p, 0, 0, "|cffff0000Autopool off.|r |cffffcc00F3|r still sends your gold to " + GetPlayerName(ConvertedPlayer(udg_autopoolto[pn])) + ".")
++    else
++        set udg_autopoolto[pn] = 0
++        call DisplayTextToPlayer(p, 0, 0, "|cffff0000Autopool off.|r")
++    endif
++    set p = null
++endfunction
++
++// Player `pn` chose teammate `ally` in the pooling question: from -pool autopool to them, from F3 F3's teammate only
++// (nothing is sent until the next F3).
++function FFP_ChooseTarget takes integer pn, player ally returns nothing
++    local player p = ConvertedPlayer(pn)
++    local integer allyId = GetConvertedPlayerId(ally)
++    if not SoloSub_CanReceiveGold(allyId) then
++        set udg_autopoolto[pn] = 0
++        call DisplayTextToPlayer(p, 0, 0, "That ally is no longer available to receive gold. Autopool is off.")
++    elseif FFP_dialogFromF3[pn] then
++        set udg_autopoolto[pn] = allyId
++        set FFP_f3Only[pn] = true
++        call DisplayTextToPlayer(p, 0, 0, "Press |cffffcc00F3|r to send your gold to " + GetPlayerName(ally) + " (autopool stays off; -pool switches it on).")
++    else
++        set udg_autopoolto[pn] = allyId
++        set FFP_f3Only[pn] = false
++        call DisplayTextToPlayer(p, 0, 0, "|cff00ff00Autopool activated!|r all gold will be sent to: " + GetPlayerName(ally))
++    endif
++    set p = null
++endfunction
++
+ function Trig_autopool_execute_Conditions takes nothing returns boolean
+     return FFR4_PoolingAllowed()
+ endfunction
+@@ -34215,26 +34363,10 @@
+     // confirmation used to go to whoever touched it last. Address the clicker directly.
+     set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
+     if ( Trig_autopool_execute_Func004C() ) then
+-        if SoloSub_CanReceiveGold(GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])) then
+-            set udg_autopoolto[udg_temp_playernumber]=GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])
+-            call DisplayTextToForce(udg_temp_playergroup, ( "|cff00ff00Autopool activated!|r" + ( " all gold will be sent to: " + GetPlayerName(udg_ally1[udg_temp_playernumber]) ) ))
+-        else
+-            set udg_autopoolto[udg_temp_playernumber]=0
+-            call DisplayTextToPlayer(GetTriggerPlayer(), 0, 0, "That ally is no longer available to receive gold. Autopool is off.")
+-        endif
+-    else
+-        call DoNothing()
++        call FFP_ChooseTarget(udg_temp_playernumber, udg_ally1[udg_temp_playernumber])
+     endif
+     if ( Trig_autopool_execute_Func005C() ) then
+-        if SoloSub_CanReceiveGold(GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])) then
+-            set udg_autopoolto[udg_temp_playernumber]=GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])
+-            call DisplayTextToForce(udg_temp_playergroup, ( "|cff00ff00Autopool activated!|r" + ( " all gold will be sent to: " + GetPlayerName(udg_ally2[udg_temp_playernumber]) ) ))
+-        else
+-            set udg_autopoolto[udg_temp_playernumber]=0
+-            call DisplayTextToPlayer(GetTriggerPlayer(), 0, 0, "That ally is no longer available to receive gold. Autopool is off.")
+-        endif
+-    else
+-        call DoNothing()
++        call FFP_ChooseTarget(udg_temp_playernumber, udg_ally2[udg_temp_playernumber])
+     endif
+     if ( Trig_autopool_execute_Func006C() ) then
+         call EnableTrigger(gg_trg_autopool_th_execute)
+@@ -34255,8 +34387,7 @@
+         call DoNothing()
+     endif
+     if ( Trig_autopool_execute_Func007C() ) then
+-        set udg_autopoolto[udg_temp_playernumber]=0
+-        call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1680")
++        call FFP_AutopoolOff(udg_temp_playernumber)
+     else
+         call DoNothing()
+     endif
+@@ -34295,45 +34426,6 @@
+     return true
+ endfunction
+ 
+-// Per ordered pair of player slots for the whole match; changing targets does not reset it.
+-function FFP_Transfer takes integer senderId, integer targetId, integer requested returns integer
+-    local integer key
+-    local integer available
+-    local integer amount
+-    local player sender
+-    local player target
+-    if not FFR4_PoolingAllowed() or senderId < 1 or senderId > 12 or targetId < 1 or targetId > 12 or senderId == targetId or requested <= 0 then
+-        return 0
+-    endif
+-    set sender = ConvertedPlayer(senderId)
+-    set target = ConvertedPlayer(targetId)
+-    if not IsPlayerAlly(target, sender) or not SoloSub_CanReceiveGold(targetId) then
+-        set sender = null
+-        set target = null
+-        return 0
+-    endif
+-    set key = senderId * 16 + targetId
+-    set available = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD)
+-    set amount = IMinBJ(requested, available)
+-    if FF_CFG_POOLING_PAIR_LIMIT > 0 and not FFR4Pro then
+-        set amount = IMinBJ(amount, FF_CFG_POOLING_PAIR_LIMIT - FFP_PairSent[key])
+-    endif
+-    if amount > 0 then
+-        call SetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD, available - amount)
+-        call SetPlayerState(target, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(target, PLAYER_STATE_RESOURCE_GOLD) + amount)
+-        if not FFR4Pro then
+-            set FFP_PairSent[key] = FFP_PairSent[key] + amount
+-        endif
+-        set FF_st_poolOut[senderId] = FF_st_poolOut[senderId] + amount
+-        set FF_st_poolIn[targetId] = FF_st_poolIn[targetId] + amount
+-    else
+-        set amount = 0
+-    endif
+-    set sender = null
+-    set target = null
+-    return amount
+-endfunction
+-
+ function Trig_autopool_time_Actions takes nothing returns nothing
+     local integer senderId = 1
+     local integer targetId
+@@ -34345,7 +34437,7 @@
+     loop
+         exitwhen senderId > 12
+         set targetId = udg_autopoolto[senderId]
+-        if targetId >= 1 and targetId <= 12 and targetId != senderId and SoloSub_CanReceiveGold(targetId) then
++        if not FFP_f3Only[senderId] and targetId >= 1 and targetId <= 12 and targetId != senderId and SoloSub_CanReceiveGold(targetId) then
+             set requested = GetPlayerState(ConvertedPlayer(senderId), PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
+             if requested > 0 then
+                 set amount = FFP_Transfer(senderId, targetId, requested)
+@@ -34586,25 +34678,12 @@
+ function F3_SendAllGold_Callback takes nothing returns nothing
+     local player sender = GetTriggerPlayer()
+     local integer senderId = GetConvertedPlayerId(sender)
+-    local integer targetId = udg_autopoolto[senderId]
+-    local integer requested = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
+-    local integer amount
+     if not FFR4_PoolingAllowed() then
+         call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "Pooling is disabled in this mode.")
+-    elseif targetId < 1 or targetId > 12 or targetId == senderId or not SoloSub_CanReceiveGold(targetId) or not IsPlayerAlly(ConvertedPlayer(targetId), sender) then
+-        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffff0000F3: choose an available teammate with -pool first.|r")
+-    elseif requested <= 0 then
+-        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffffcc00F3: no gold above your reserve to send.|r")
++    elseif FFP_TargetOk(senderId, udg_autopoolto[senderId]) then
++        call FFP_SendNow(sender)
+     else
+-        set amount = FFP_Transfer(senderId, targetId, requested)
+-        if amount > 0 then
+-            call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, I2S(amount) + " |cffffcc00Gold|r sent to " + GetPlayerName(ConvertedPlayer(targetId)))
+-            call DisplayTimedTextToPlayer(ConvertedPlayer(targetId), 0, 0, 3.00, I2S(amount) + " |cffffcc00Gold|r received from " + GetPlayerName(sender))
+-        endif
+-        if FF_CFG_POOLING_PAIR_LIMIT > 0 and not FFR4Pro and FFP_PairSent[senderId * 16 + targetId] >= FF_CFG_POOLING_PAIR_LIMIT then
+-            set udg_autopoolto[senderId] = 0
+-            call DisplayTimedTextToPlayer(sender, 0, 0, 5.00, "Pooling limit reached: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold to this ally. Choose another ally with -pool.")
+-        endif
++        call FFP_OpenPoolDialog(sender, true)
+     endif
+     set sender = null
+ endfunction
+diff --git a/tests/simulation/engine/api.lua b/tests/simulation/engine/api.lua
+--- a/tests/simulation/engine/api.lua
++++ b/tests/simulation/engine/api.lua
+@@ -311,3 +311,30 @@
+ 
+ --- Runs past the next periodic ff_result write (every 30 s when something changed).
+ function T.flush() T.advance(31) end
++
++function T.key(slot, key)
++    local p = P(slot - 1)
++    for _, down in ipairs({ true, false }) do
++        for _, r in ipairs(W.regsOf("PLAYER_KEY")) do
++            if r.player == p and r.key == key and (r.meta or 0) == 0 and r.down == down then
++                W.fireReg(r, { player = p, key = key, meta = 0, down = down })
++            end
++        end
++    end
++end
++
++function T.frameVisible(frame)
++    local f = frame
++    while f do
++        if f.visible == false then return false end
++        f = f.parent
++    end
++    return frame ~= nil
++end
++
++function T.clickFrame(slot, frame)
++    if not frame then error("T.clickFrame: no frame", 2) end
++    W.fire("FRAME_EVENT", { player = P(slot - 1), frame = frame, frameEvent = FRAMEEVENT_CONTROL_CLICK }, function(r)
++        return r.frame == frame and r.frameEvent == FRAMEEVENT_CONTROL_CLICK
++    end)
++end
+diff --git a/tests/simulation/engine/events.lua b/tests/simulation/engine/events.lua
+--- a/tests/simulation/engine/events.lua
++++ b/tests/simulation/engine/events.lua
+@@ -253,3 +253,26 @@
+ function TriggerRegisterDialogButtonEvent(t, b) return addReg({ name = "DIALOG_CLICK" }, { trig = t, button = b }) end
+ function GetClickedButton() return W.ctx().button end
+ function GetClickedDialog() return W.ctx().dialog end
++
++-- Custom UI frames: each keeps its parent, visibility and text, as the local player's client shows them (the map sets
++-- them under GetLocalPlayer). A click event carries the clicking player and the frame (T.clickFrame).
++local function newFrame(parent) return H("framehandle", { parent = parent, visible = true, text = "", enabled = true }) end
++function BlzCreateFrame(name, owner, priority, createContext) return newFrame(owner) end
++function BlzCreateSimpleFrame(name, owner, createContext) return newFrame(owner) end
++function BlzCreateFrameByType(typeName, name, owner, inherits, createContext) return newFrame(owner) end
++function BlzFrameSetVisible(f, flag) if f then f.visible = flag end end
++function BlzFrameIsVisible(f) return f ~= nil and f.visible end
++function BlzFrameSetText(f, text) if f then f.text = text end end
++function BlzFrameGetText(f) return f and f.text or "" end
++function BlzFrameSetTexture(f, texture, flag, blend) if f then f.texture = texture end end
++function BlzFrameSetEnable(f, flag) if f then f.enabled = flag end end
++function BlzFrameGetEnable(f) return f ~= nil and f.enabled end
++function BlzTriggerRegisterPlayerKeyEvent(t, p, key, meta, down)
++    return addReg({ name = "PLAYER_KEY" }, { trig = t, player = p, key = key, meta = meta, down = down })
++end
++function BlzGetTriggerPlayerKey() return W.ctx().key end
++function BlzGetTriggerPlayerMetaKey() return W.ctx().meta or 0 end
++function BlzGetTriggerPlayerIsKeyDown() return W.ctx().down or false end
++function BlzTriggerRegisterFrameEvent(t, f, ev) return addReg({ name = "FRAME_EVENT" }, { trig = t, frame = f, frameEvent = ev }) end
++function BlzGetTriggerFrame() return W.ctx().frame end
++function BlzGetTriggerFrameEvent() return W.ctx().frameEvent end
+diff --git a/tests/simulation/engine/misc.lua b/tests/simulation/engine/misc.lua
+--- a/tests/simulation/engine/misc.lua
++++ b/tests/simulation/engine/misc.lua
+@@ -8,7 +8,16 @@
+ function CreateLeaderboard() return H("leaderboard") end
+ function CreateQuest() return H("quest") end
+ function QuestCreateItem() return H("questitem") end
+-function CreateFogModifierRect() return H("fogmodifier") end
++-- Fog modifiers over a rect, kept so a scenario can ask what a player sees (T.sees); radius ones see nothing.
++W.fogs = {}
++function CreateFogModifierRect(p, state, r)
++    local f = H("fogmodifier", { player = p, state = state, rect = r, on = false })
++    table.insert(W.fogs, f)
++    return f
++end
++function FogModifierStart(f) if f then f.on = true end end
++function FogModifierStop(f) if f then f.on = false end end
++function DestroyFogModifier(f) if f then f.on = false end end
+ function CreateFogModifierRadius() return H("fogmodifier") end
+ function CreateTextTag() return H("texttag") end
+ function AddSpecialEffect() return H("effect") end
+diff --git a/tests/simulation/modes.lua b/tests/simulation/modes.lua
+--- a/tests/simulation/modes.lua
++++ b/tests/simulation/modes.lua
+@@ -73,7 +73,7 @@
+ 
+ --- Pro Vote: `slot` votes for `waves` (5 or 10) colossal waves.
+ function M.voteProColos(slot, waves)
+-    T.click(slot, waves == 5 and "5 Waves" or "10 Waves (Default)")
++    T.click(slot, waves == 0 and "0 Waves (Off)" or waves == 1 and "1 Wave" or waves == 10 and "10 Waves (Default)" or tostring(waves) .. " Waves")
+     T.advance(0)
+ end
+ 
+@@ -271,7 +271,7 @@
+ --- every mode (gold moves only through -pool, the autopool and F3), so there it is always locked.
+ function M.checkTradingOpen(open, when, check)
+     local run = check or T.check
+-    local menuOpen = open and T.map ~= "799x"
++    local menuOpen = open
+     run(when .. ": the Allies menu's gold trading " .. (menuOpen and "open" or "locked"), function()
+         T.eq(T.mapFlag(M.TRADING_LOCKED), not menuOpen, "trading locked")
+     end)
+@@ -294,7 +294,7 @@
+     end)
+ end
+ 
+---- Checks of pooling-enabled Pub/Pro gold rules: -pool and the autopool stay locked for 230 s, then open between
++--- Checks of pooling-enabled Pub gold rules: -pool and the autopool stay locked for 230 s, then open between
+ --- allies, and PBI is inactive.
+ function M.checkPoolAfter230()
+     T.check("pooling-enabled: PBI is inactive", function()
+@@ -323,4 +323,11 @@
+     M.checkPoolDialog(false, "after 245 s")
+ end
+ 
++function M.untilPoolOpen()
++    for _ = 1, 300 do
++        if FFR4_PoolingAllowed() then return end
++        T.advance(1)
++    end
++    error("pooling never opened", 2)
++end
+ return M
+diff --git a/tests/simulation/scenarios/799x_afk_kick_pro.lua b/tests/simulation/scenarios/799x_afk_kick_pro.lua
+--- a/tests/simulation/scenarios/799x_afk_kick_pro.lua
++++ b/tests/simulation/scenarios/799x_afk_kick_pro.lua
+@@ -1,10 +1,7 @@
+--- The AFK kick when there is no pooling timer to wait for (No-Pool Pub / Private): a player who has done nothing is
+--- removed 15 s after the mass began, as on Solo (afk_kick: Pro waits for the 230 s pool timer). Slot 2 never picks a
+--- hero (the auto hero gives it one at the mass) and never does anything.
++-- Pro has no pooling delay. Slot 2 stays idle and is removed 15 seconds after the mass begins.
+ local M = require("modes")
+ M.boot()
+-M.pick("inhouse")
+-M.pickPrivateColos("off")
++M.startPro()
+ T.advance(5)
+ T.pickHero(1)
+ T.pickHero(4)
+diff --git a/tests/simulation/scenarios/799x_f3_pool.lua b/tests/simulation/scenarios/799x_f3_pool.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_f3_pool.lua
+@@ -0,0 +1,87 @@
++-- F3 on 799X: the gold above the reserve goes to the pooling teammate at once.
++--   - with nobody chosen, F3 opens the pooling question ("Who do you want to send gold to?") with the teammates and
++--     Cancel; Cancel changes nothing;
++--   - a teammate chosen there becomes F3's teammate and nothing is sent yet; the autopool stays off, and the next F3
++--     sends the gold without asking again;
++--   - choosing a teammate with -pool switches the autopool on; turning it off keeps the teammate for F3.
++local M = require("modes")
++T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" },
++          [4] = { name = "Delta#4444" } }, 1)
++T.boot()
++T.advance(2)
++M.startPro()
++T.advance(10)
++T.pickHeroes()
++M.untilPoolOpen()
++
++local bravo = GetPlayerName(T.player(2))
++local function has(list, text)
++    for _, b in ipairs(list) do
++        if tostring(b):find(text, 1, true) then return true end
++    end
++    return false
++end
++
++T.gold(1, 1000); T.gold(2, 0)
++T.key(1, OSKEY_F3)
++T.advance(0)
++T.check("F3 with nobody chosen opens the pooling question", function()
++    local buttons = T.buttons(1)
++    T.ok(has(buttons, bravo), "slot 2 offered")
++    T.ok(has(buttons, "Cancel"), "Cancel offered")
++    T.ok(not has(buttons, "AutoPool off"), "no autopool switch from F3")
++    T.eq(T.gold(1), 1000, "nothing sent yet")
++end)
++
++T.click(1, "Cancel")
++T.advance(0)
++T.check("Cancel changes nothing", function()
++    T.eq(udg_autopoolto[1], 0, "no teammate chosen")
++    T.eq(T.gold(1), 1000, "gold stays")
++end)
++
++T.key(1, OSKEY_F3)
++T.advance(0)
++T.click(1, bravo)
++T.advance(0)
++T.check("choosing through F3 only selects the teammate", function()
++    T.eq(udg_autopoolto[1], 2, "F3's teammate is slot 2")
++    T.eq(T.gold(1), 1000, "nothing sent yet")
++    T.eq(T.saw(1, "to send your gold to"), 1, "slot 1 is told to press F3")
++end)
++
++T.advance(3)
++T.check("the autopool stays off for an F3 teammate", function()
++    T.eq(T.gold(1), 1000, "slot 1 keeps its gold")
++    T.eq(T.gold(2), 0, "slot 2 got nothing")
++end)
++
++T.key(1, OSKEY_F3)
++T.advance(0)
++T.check("the next F3 sends without asking", function()
++    T.eq(#T.buttons(1), 0, "no question")
++    T.eq(T.gold(1), 0, "slot 1 sent it")
++    T.eq(T.gold(2), 1000, "slot 2 got it")
++end)
++
++T.check("-pool still switches the autopool on", function()
++    local left, moved = M.autopool(1, 2, 400)
++    T.eq(left, 0, "gold left with slot 1")
++    T.eq(moved, 400, "the autopool moved it")
++end)
++
++-- "Turn AutoPool off" in -pool's question
++M.openPool(1)
++M.closePool(1)
++T.gold(1, 300)
++local before = T.gold(2)
++T.advance(3)
++T.check("turning the autopool off keeps the teammate for F3", function()
++    T.eq(udg_autopoolto[1], 2, "slot 2 still chosen")
++    T.eq(T.gold(1), 300, "no autopool")
++    T.ok(T.saw(1, "still sends your gold to") >= 1, "slot 1 is told")
++    T.key(1, OSKEY_F3)
++    T.advance(0)
++    T.eq(T.gold(1), 0, "F3 sent it")
++    T.eq(T.gold(2) - before, 300, "slot 2 got it")
++end)
+diff --git a/tests/simulation/scenarios/799x_host_bot_nopool.lua b/tests/simulation/scenarios/799x_host_bot_nopool.lua
+--- a/tests/simulation/scenarios/799x_host_bot_nopool.lua
++++ b/tests/simulation/scenarios/799x_host_bot_nopool.lua
+@@ -1,6 +1,6 @@
+ -- Bot-hosted 799X game where a 2-1 majority votes No Pool: skips the game-type menu, shows only the Pooling vote
+ -- (no Hero Mode vote), fast-tracks immediately once all active humans click, and starts Pub No-Pool SD with PBI
+--- active and endless colossals.
++-- active and ten colossal waves.
+ local M = require("modes")
+ local lobby = T.defaultLobby()
+ lobby[13] = { name = "CoralShark#113567", observer = true }
+@@ -22,10 +22,10 @@
+     T.eq(M.starts(), 1, "started without waiting for 10 s timer")
+     T.ok(udg_mode_pub, "udg_mode_pub")
+     T.eq(udg_selected_mode, 3, "udg_selected_mode (SD)")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
+ end)
+ M.checkStart(gold, 100)
+ M.checkTaverns("SD")
+ M.checkNoPool()
+ T.flush()
+-M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = -1 })
++M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = 10 })
+diff --git a/tests/simulation/scenarios/799x_mode_afk.lua b/tests/simulation/scenarios/799x_mode_afk.lua
+--- a/tests/simulation/scenarios/799x_mode_afk.lua
++++ b/tests/simulation/scenarios/799x_mode_afk.lua
+@@ -1,5 +1,5 @@
+ -- The host picks no game type: after 10 s the map starts a Pub Pooling-ON SD game by itself, with PBI inactive and
+--- endless colossals.
++-- ten colossal waves.
+ local M = require("modes")
+ M.boot()
+ T.check("no game before the AFK default", function() T.eq(M.starts(), 0, "game starts") end)
+@@ -10,10 +10,15 @@
+ T.check("the AFK default starts the game", function() T.ok(started, "game started by 12 s") end)
+ T.advance(2)
+ M.checkStart(gold, 100)
+-T.check("endless colossals in Pub", function()
++T.check("ten colossal waves in Pub", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
+-    T.eq(Trig_colossal_spawn_Func028C(), true, "next wave always scheduled")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
++    local previous = udg_colossal_wave
++    for wave = 1, 10 do
++        udg_colossal_wave = wave
++        T.eq(Trig_colossal_spawn_Func028C(), wave < 10, "schedule next wave at " .. wave)
++    end
++    udg_colossal_wave = previous
+ end)
+ M.checkTaverns("SD")
+ M.checkPoolAfter230()
+diff --git a/tests/simulation/scenarios/799x_mode_pro.lua b/tests/simulation/scenarios/799x_mode_pro.lua
+--- a/tests/simulation/scenarios/799x_mode_pro.lua
++++ b/tests/simulation/scenarios/799x_mode_pro.lua
+@@ -1,8 +1,9 @@
+--- Pro, the host's second button: all-player vote between 5 and 10 colossal waves (tie / default = 10), Single Draft,
+--- start gold 100, and pooling enabled after pro_open_s (230 s) with threshold support.
++-- Private, the host's second button: tied votes for 5 and 10 waves (tie / default = 10), Single Draft,
++-- 140 starting gold and immediate allied pooling with reserve support.
+ local M = require("modes")
+ M.boot()
+ M.pick("pro")
++T.check("seven wave choices", function() T.eq(#T.buttons(1), 7, "options") end)
+ M.voteProColos(1, 5)
+ M.voteProColos(2, 10)
+ -- slot 4 doesn't vote -> 1-1 tie resolves to 10 waves after 10 s
+@@ -10,14 +11,26 @@
+ local gold = T.gold(1)
+ 
+ T.check("Pro vote resolves on timer", function() T.ok(started, "game started") end)
+-M.checkStart(gold, 100)
++M.checkStart(gold, 140)
++T.check("Pro opens immediately for every player", function()
++    for _, slot in ipairs(M.activeHumans()) do
++        T.eq(T.gold(slot), 140, "gold for slot " .. slot)
++    end
++    T.eq(PBI_Active(), false, "items are not bound by No Pool")
++    T.ok(FFR4_PoolingAllowed(), "scripted pooling is enabled at start")
++    T.eq(udg_t_trading, 0, "no delay")
++    T.eq(udg_timer_window_trading, nil, "no unlock countdown")
++end)
++M.checkTradingOpen(true, "Pro start")
++M.checkAlliesOnly(true, "Pro start")
++M.checkPoolDialog(true, "Pro start")
++M.checkAutopool("Pro start")
+ T.check("tied colossal vote defaults to 10 waves", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+     T.eq(udg_colossal_max_wave, 10, "10 colossal waves")
+ end)
+ M.checkTaverns("SD")
+-M.checkPoolAfter230()
+-T.check("after 230 s: the autopool keeps back the threshold the player set", function()
++T.check("Pro: the autopool keeps back the threshold the player set", function()
+     M.keep150(1)
+     local left, moved = M.autopool(1, 2, 1000)
+     T.eq(left, 150, "gold kept by slot 1")
+diff --git a/tests/simulation/scenarios/799x_mode_pro_5colos.lua b/tests/simulation/scenarios/799x_mode_pro_5colos.lua
+--- a/tests/simulation/scenarios/799x_mode_pro_5colos.lua
++++ b/tests/simulation/scenarios/799x_mode_pro_5colos.lua
+@@ -10,7 +10,18 @@
+ T.check("early-finish: Pro starts immediately once all active humans voted", function()
+     T.eq(M.starts(), 1, "started without waiting for 10 s timer")
+ end)
+-M.checkStart(gold, 100)
++M.checkStart(gold, 140)
++T.check("Pro opens immediately for every player", function()
++    for _, slot in ipairs(M.activeHumans()) do
++        T.eq(T.gold(slot), 140, "gold for slot " .. slot)
++    end
++    T.eq(PBI_Active(), false, "items are not bound by No Pool")
++    T.ok(FFR4_PoolingAllowed(), "scripted pooling is enabled at start")
++    T.eq(udg_t_trading, 0, "no delay")
++    T.eq(udg_timer_window_trading, nil, "no unlock countdown")
++end)
++M.checkTradingOpen(true, "Pro start")
++M.checkAlliesOnly(true, "Pro start")
+ T.check("5 colossal waves selected by vote", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+     T.eq(udg_colossal_max_wave, 5, "5 colossal waves")
+diff --git a/tests/simulation/scenarios/799x_mode_pub.lua b/tests/simulation/scenarios/799x_mode_pub.lua
+--- a/tests/simulation/scenarios/799x_mode_pub.lua
++++ b/tests/simulation/scenarios/799x_mode_pub.lua
+@@ -1,7 +1,7 @@
+ -- Public with tied/default votes: host picks Public, slot 1 votes Allow Pooling while slot 2 votes No Pool (1-1 tie ->
+ -- Pooling ON) and hero mode ties SD vs AP (tie -> SD); slot 4 doesn't vote so the 10 s timer resolves it. Verifies
+ -- per-player immediate progression (slot 1 gets Hero Mode dialog immediately after clicking Pooling, without waiting
+--- for slot 2 or slot 4), Pooling ON + PBI inactive, SD taverns, and endless colossals.
++-- for slot 2 or slot 4), Pooling ON + PBI inactive, SD taverns, and ten colossal waves.
+ local M = require("modes")
+ M.boot()
+ M.pick("pub")
+@@ -30,11 +30,11 @@
+ local gold = T.gold(1)
+ T.check("vote timer starts the game", function() T.ok(started, "game started") end)
+ M.checkStart(gold, 100)
+-T.check("endless colossals in Pub", function()
++T.check("ten colossal waves in Pub", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
+ end)
+ M.checkTaverns("SD")
+ M.checkPoolAfter230()
+ T.flush()
+-M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = -1 })
++M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = 10 })
+diff --git a/tests/simulation/scenarios/799x_mode_pub_pool.lua b/tests/simulation/scenarios/799x_mode_pub_pool.lua
+--- a/tests/simulation/scenarios/799x_mode_pub_pool.lua
++++ b/tests/simulation/scenarios/799x_mode_pub_pool.lua
+@@ -1,5 +1,5 @@
+ -- Public where No Pool wins the majority (2-1) and every active human finishes both votes: tests early-finish
+--- (starts immediately without waiting for the 10 s timer), No-Pool + PBI active, and endless colossals.
++-- (starts immediately without waiting for the 10 s timer), No-Pool + PBI active, and ten colossal waves.
+ local M = require("modes")
+ M.boot()
+ M.pick("pub")
+@@ -13,9 +13,9 @@
+     T.eq(M.starts(), 1, "started without waiting for 10 s timer")
+ end)
+ M.checkStart(gold, 100)
+-T.check("endless colossals in Pub", function()
++T.check("ten colossal waves in Pub", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
+ end)
+ M.checkTaverns("SD")
+ M.checkNoPool()
+diff --git a/tests/simulation/scenarios/799x_pool_fallen.lua b/tests/simulation/scenarios/799x_pool_fallen.lua
+--- a/tests/simulation/scenarios/799x_pool_fallen.lua
++++ b/tests/simulation/scenarios/799x_pool_fallen.lua
+@@ -9,7 +9,7 @@
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++T.advance(225)  -- Play until enemy Footmen are present for the base kill.
+ 
+ T.chat(2, "-pool"); T.click(2, "Alpha")
+ T.chat(3, "-pool"); T.click(3, "Alpha")
+diff --git a/tests/simulation/scenarios/799x_pool_leaver.lua b/tests/simulation/scenarios/799x_pool_leaver.lua
+--- a/tests/simulation/scenarios/799x_pool_leaver.lua
++++ b/tests/simulation/scenarios/799x_pool_leaver.lua
+@@ -8,7 +8,7 @@
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++M.checkTradingOpen(true, "Pro after selection")
+ 
+ T.chat(1, "-pool"); T.click(1, "Bravo")
+ T.gold(1, 0); T.gold(2, 0)
+diff --git a/tests/simulation/scenarios/799x_pool_net.lua b/tests/simulation/scenarios/799x_pool_net.lua
+--- a/tests/simulation/scenarios/799x_pool_net.lua
++++ b/tests/simulation/scenarios/799x_pool_net.lua
+@@ -9,11 +9,12 @@
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++M.checkTradingOpen(true, "Pro after selection")
+ 
+ T.chat(1, "-pool"); T.click(1, "Bravo")
+ T.chat(2, "-pool"); T.click(2, "Alpha")
+ T.gold(1, 1000); T.gold(2, 0); T.gold(3, 0)
++T.advance(22)  -- Allow at least ten two-second transfers before reading the next stats report.
+ T.flush()
+ 
+ local function net(slot)
+diff --git a/tests/simulation/scenarios/799x_private_0.lua b/tests/simulation/scenarios/799x_private_0.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_0.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(0)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 0,"waves")
++    T.eq(udg_colossal_on, 0 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 0 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_1.lua b/tests/simulation/scenarios/799x_private_1.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_1.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(1)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 1,"waves")
++    T.eq(udg_colossal_on, 1 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 1 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_10.lua b/tests/simulation/scenarios/799x_private_10.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_10.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(10)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 10,"waves")
++    T.eq(udg_colossal_on, 10 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 10 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_11.lua b/tests/simulation/scenarios/799x_private_11.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_11.lua
+@@ -0,0 +1,18 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.pick("pro")
++M.voteProColos(1, 0)
++M.untilStarted(12)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 0,"waves")
++    T.eq(udg_colossal_on, 0 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 0 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_12.lua b/tests/simulation/scenarios/799x_private_12.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_12.lua
+@@ -0,0 +1,17 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.pick("pro")
++M.untilStarted(12)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 10,"waves")
++    T.eq(udg_colossal_on, 10 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 10 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_2.lua b/tests/simulation/scenarios/799x_private_2.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_2.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(2)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 2,"waves")
++    T.eq(udg_colossal_on, 2 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 2 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_3.lua b/tests/simulation/scenarios/799x_private_3.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_3.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(3)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 3,"waves")
++    T.eq(udg_colossal_on, 3 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 3 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_4.lua b/tests/simulation/scenarios/799x_private_4.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_4.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(4)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 4,"waves")
++    T.eq(udg_colossal_on, 4 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 4 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_5.lua b/tests/simulation/scenarios/799x_private_5.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_5.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(5)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 5,"waves")
++    T.eq(udg_colossal_on, 5 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 5 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_pro_opening.lua b/tests/simulation/scenarios/799x_pro_opening.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_pro_opening.lua
+@@ -0,0 +1,35 @@
++-- Run the first transfer immediately after the last vote, before the first income tick.
++local M = require("modes")
++local lobby = {}
++for slot = 1, 12 do
++    lobby[slot] = { name = "Player_" .. slot .. "#1111" }
++end
++M.boot(lobby)
++M.startPro(10)
++M.checkTradingOpen(true, "Pro, twelve players")
++M.checkAlliesOnly(true, "Pro, twelve players")
++T.check("all twelve Pro slots start with 140 gold and no trading timer", function()
++    T.eq(M.starts(), 1, "one start")
++    T.eq(#M.activeHumans(), 12, "twelve humans")
++    for slot = 1, 12 do
++        T.eq(T.gold(slot), 140, "starting gold, slot " .. slot)
++    end
++    T.eq(TimerGetRemaining(udg_timer_trading), 0, "no trading timer")
++    T.eq(udg_timer_window_trading, nil, "no pooling countdown")
++    T.ok(FFR4_PoolingAllowed(), "pooling available")
++end)
++T.check("F3 sends the original 140 to an ally immediately", function()
++    T.key(1, OSKEY_F3)
++    T.advance(0)
++    T.click(1, GetPlayerName(T.player(2)))
++    T.advance(0)
++    T.key(1, OSKEY_F3)
++    T.advance(0)
++    T.eq(T.gold(1), 0, "sender")
++    T.eq(T.gold(2), 280, "ally")
++    T.eq(T.gold(4), 140, "enemy")
++end)
++M.checkPoolDialog(true, "Pro, opening -pool")
++T.advance(231)
++M.checkTradingOpen(true, "past the former Pro delay")
++M.checkAlliesOnly(true, "past the former Pro delay")
+diff --git a/tests/simulation/scenarios/799x_pub_wave_limit.lua b/tests/simulation/scenarios/799x_pub_wave_limit.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_pub_wave_limit.lua
+@@ -0,0 +1,24 @@
++-- Exercise the real spawn handler: wave nine schedules wave ten, wave ten ends the sequence.
++local M = require("modes")
++M.boot()
++M.startPub(true, "SD")
++T.check("Public schedules wave 10 and never schedules 11", function()
++    local real = StartTimerBJ
++    local scheduled = 0
++    StartTimerBJ = function(timer, periodic, delay)
++        if timer == udg_timer_colossal then
++            scheduled = scheduled + 1
++            return
++        end
++        return real(timer, periodic, delay)
++    end
++    udg_colossal_wave = 9
++    udg_colossal_wave_id = 4
++    Trig_colossal_spawn_Actions()
++    T.eq(udg_colossal_wave, 10, "next wave")
++    T.eq(scheduled, 1, "one more timer")
++    Trig_colossal_spawn_Actions()
++    T.eq(udg_colossal_wave, 10, "final wave")
++    T.eq(scheduled, 1, "no eleventh timer")
++    StartTimerBJ = real
++end)
+diff --git a/tests/simulation/scenarios/799x_trade.lua b/tests/simulation/scenarios/799x_trade.lua
+--- a/tests/simulation/scenarios/799x_trade.lua
++++ b/tests/simulation/scenarios/799x_trade.lua
+@@ -9,7 +9,7 @@
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++M.checkTradingOpen(true, "Pro after selection")
+ 
+ local CANCEL = "TRIGSTR_1684"                      -- the pool dialog's cancel button (map strings stay unresolved)
+ 
+diff --git a/tests/simulation/scenarios/afk_kick.lua b/tests/simulation/scenarios/afk_kick.lua
+--- a/tests/simulation/scenarios/afk_kick.lua
++++ b/tests/simulation/scenarios/afk_kick.lua
+@@ -30,7 +30,7 @@
+ if T.map == "799x" then
+     local M = require("modes")
+     T.advance(2)
+-    M.pick("pro")
++    M.startPub(true, "SD")
+     M.untilStarted(12)
+     T.advance(5)
+ else
+diff --git a/tests/simulation/scenarios/host_bot.lua b/tests/simulation/scenarios/host_bot.lua
+--- a/tests/simulation/scenarios/host_bot.lua
++++ b/tests/simulation/scenarios/host_bot.lua
+@@ -1,6 +1,6 @@
+ -- A lobby hosted by one of our bots (the bot watches from observer slot 13): the human host never gets the
+ -- game-type dialog. On Solo the map starts Pub immediately; on 799X it opens the fast-track Pooling vote (10 s,
+--- tie/timeout = Pooling ON) and starts Pub SD with endless colossals.
++-- tie/timeout = Pooling ON) and starts Pub SD with ten colossal waves.
+ local lobby = T.defaultLobby()
+ local bot = T.map == "799x" and "CoralShark#113567" or "OhNaahs#1537"
+ lobby[13] = { name = bot, observer = true }
+@@ -32,7 +32,7 @@
+     if T.map == "799x" then
+         T.ok(not FFR4NoPool, "bot-hosted Pub defaults to Pooling ON on timeout/tie")
+         T.ok(not PBI_Active(), "PBI is inactive when Pooling is ON")
+-        T.eq(udg_colossal_max_wave, 0, "endless colossals in bot-hosted Pub")
++        T.eq(udg_colossal_max_wave, 10, "ten colossal waves in bot-hosted Pub")
+     end
+ end)
+ 
+diff --git a/tests/test_ff.py b/tests/test_ff.py
+--- a/tests/test_ff.py
++++ b/tests/test_ff.py
+@@ -87,7 +87,7 @@
+         text = build.settings_addon(projects()['799x'])
+         self.assertIn('constant integer FF_CFG_POOLING_PUB_OPEN_S = 230', text)
+         self.assertIn('constant integer FF_CFG_POOLING_PUB_VOTED_OPEN_S = 230', text)
+-        self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 230', text)
++        self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 0', text)
+         self.assertIn('constant boolean FF_CFG_MODES_4K = false', text)
+         self.assertTrue(text.splitlines()[1] == 'globals' and text.rstrip().endswith('endglobals'))
+ 

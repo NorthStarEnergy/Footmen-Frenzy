@@ -1,0 +1,62 @@
+[
+  {
+    "branch": "codex/799x-rewards-v5",
+    "commit": "a9f92060e2ff7469d1e86d69a103ab3ff7770074",
+    "title": "Restore W-RC6 spawn XP and bounties",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "1-rewards.patch",
+    "body": "1-rewards.md",
+    "sha256": "4c2d17a08aa7713b17e1d67f369335aea5ffe50c8e1630bf2609233ddb06f55d"
+  },
+  {
+    "branch": "codex/799x-team-gold-v5",
+    "commit": "61885c4c582668d57f63e21d181d0256a43eb47f",
+    "title": "Protect hill income and distribute leaver gold",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "2-team-gold.patch",
+    "body": "2-team-gold.md",
+    "sha256": "ec56cf1c689123784a1cb54015bc2199734ef1f200c627b24d575e42c73ae96d"
+  },
+  {
+    "branch": "codex/799x-private-mode-v5",
+    "commit": "9b519bf53fa88ae3b97597c33f6de0f4fe58e906",
+    "title": "Add Private wave voting and immediate pooling",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "3-private-mode.patch",
+    "body": "3-private-mode.md",
+    "sha256": "d9f53c3ee696a78ac1ace67275127ce41cfeb46b8cdb0a39c31abbbd5ce1ce58"
+  },
+  {
+    "branch": "codex/799x-troops-v5",
+    "commit": "eb3382239f041b967c67edf242837523332dbef3",
+    "title": "Restore Fortification and tune troop production",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "4-troops.patch",
+    "body": "4-troops.md",
+    "sha256": "5b91d63d9e4b624e59685e4529b8e9d3bb48d3434417a1b4db0ab0148139ead6"
+  },
+  {
+    "branch": "codex/799x-ring-v5",
+    "commit": "7299ca601f8a5f80a7802aa1be2954f1a6ec044f",
+    "title": "Set Ring of J33bus to 40000 gold",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "5-ring.patch",
+    "body": "5-ring.md",
+    "sha256": "62cdb4e8ff31a6e68a9eb1cbe490e559cdeec2ad253a2edce8bdae9bcaf991a3"
+  },
+  {
+    "branch": "codex/799x-release-check-v5",
+    "commit": "887d14a52e14d08cd920d33095f6a039e6110f9e",
+    "title": "Verify the packaged League release",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "6-release-check.patch",
+    "body": "6-release-check.md",
+    "sha256": "e30a2923c7a25791a7b95c6d5846ba1a0c3dc72c86be795fff88975eea0ccef1"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "reference": "799X W-RC6 Rewards v5.w3x",
+  "sha256": "a547d9af64531735b1fa92994d2e1fb5f0089f1d1e6ca1868dc390715c2c0948",
+  "from_sha256": "5bf13d335524e86d10908c379dcad48386e7e6ad66106c214f532d103a9fc3ad",
+  "archive_entries": 1445,
+  "archive_changes": [
+    "(attributes)",
+    "war3map.j",
+    "war3map.wts"
+  ],
+  "jass_sha256": "b48c4c9c65cfe288a4655963970c78b9d4e6449f47dac07588125166802bc693",
+  "changed_functions": [
+    "FFGS_ApplyUnit",
+    "Trig_KOTH_Hill_Dies_Actions"
+  ],
+  "jass_compiled": true,
+  "gameplay_tested_in_warcraft": false,
+  "local_fixture": {
+    "fortification_armor": 4.5,
+    "fortification_seconds": 330,
+    "functions": 133,
+    "identical_zip_entry": true,
+    "manifest_sha256": "232c7df9ad826e5c59e7ad1fb4734c40a91340ea03281a6ef00b029677e94895",
+    "map": "799X W-RC6 Rewards v5.w3x",
+    "militia_hp": 950,
+    "private_waves": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10
+    ],
+    "pro_gold": 140,
+    "pro_pool_delay": 0,
+    "public_waves": 10,
+    "result": "PASS",
+    "rewards": "799W-RC6 with level-four correction",
+    "ring_gold": 40000,
+    "sha256": "a547d9af64531735b1fa92994d2e1fb5f0089f1d1e6ca1868dc390715c2c0948",
+    "shop": "n012",
+    "zip": "test-release.zip",
+    "zip_sha256": "5bda2940bbb448c36744c1620a960147a2a973a2754db547adb8ee33966ad436"
+  },
+  "reject_v4": "BLOCK RELEASE: Review missing or changed functions: Trig_KOTH_Hill_Dies_Actions, FFGS_ApplyUnit"
+}

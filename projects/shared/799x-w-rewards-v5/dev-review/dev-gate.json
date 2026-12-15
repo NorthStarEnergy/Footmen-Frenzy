@@ -1,0 +1,28 @@
+{
+  "fortification_armor": 4.5,
+  "fortification_seconds": 330,
+  "functions": 137,
+  "identical_zip_entry": true,
+  "manifest_sha256": "2c1ecb38b82c2849e11e2320694c4cedb35a4ca72ef80ef6474c8a9b932ae8c5",
+  "map": "799X W-RC6 Dev review.w3x",
+  "militia_hp": 950,
+  "private_waves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    10
+  ],
+  "pro_gold": 140,
+  "pro_pool_delay": 0,
+  "public_waves": 10,
+  "result": "PASS",
+  "rewards": "799W-RC6 with level-four correction",
+  "ring_gold": 40000,
+  "sha256": "f95d24bacb196e1a4e9768055101451757351c50741b0515758e22c40ffd95b6",
+  "shop": "n012",
+  "zip": "test-release.zip",
+  "zip_sha256": "47f9fdf7506ba73cba53c8f80d4a31dade5352bf3ad71b48d98989b7e567d62b"
+}

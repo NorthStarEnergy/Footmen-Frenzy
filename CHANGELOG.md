@@ -107,3 +107,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X W-RC6 Rewards v4. Renamed Pro to Private and the old Private option to Tournament. Private players vote for 0, 1, 2, 3, 4, 5 or 10 Colossal waves. Zero disables Colossals. Ties or no votes default to 10. Verified both League installs and v3 archives, unchanged Shared Balance, compilation, 1,445 archive entries and 202 simulation checks. No live test. Source in projects/shared/799x-w-rewards-v4.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T13:07:32+00:00 · Source checkpoint
+
+Installed 799X W-RC6 Rewards v5. Fixed the 22 W spawn level overrides and blocked duplicate same-team hill rewards without resetting control or progress. Verified both copies, both v4 archives, 1445 entries and 204 simulation checks. Prepared six dev review branches separately with 199 simulation checks and 9 unit tests. No live Warcraft test. See projects/shared/799x-w-rewards-v5.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

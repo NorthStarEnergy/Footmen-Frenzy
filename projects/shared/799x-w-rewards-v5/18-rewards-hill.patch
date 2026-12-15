@@ -1,0 +1,118 @@
+diff --git a/.github/scripts/reviewed-799x.json b/.github/scripts/reviewed-799x.json
+--- a/.github/scripts/reviewed-799x.json
++++ b/.github/scripts/reviewed-799x.json
+@@ -1,6 +1,6 @@
+ {
+-  "reference": "799X W-RC6 Rewards v4",
+-  "reference_sha256": "5bf13d335524e86d10908c379dcad48386e7e6ad66106c214f532d103a9fc3ad",
++  "reference": "799X W-RC6 Rewards v5",
++  "reference_sha256": "a547d9af64531735b1fa92994d2e1fb5f0089f1d1e6ca1868dc390715c2c0948",
+   "functions": {
+     "TG_Eligible": "1590d0dfbf7f1e1e951432270a23f0f3e8c41fa13a6871864a5e5d55a703fcf9",
+     "TG_Count": "b47d7561fe331bebb7627da71b44cee38d571aea3282bb2ed738c1d58469bf2b",
+@@ -12,7 +12,7 @@
+     "TG_Cleanup": "0fa474ce6049af7ff538ca82753d84082af687488675b93e2ecc5013ceb7086b",
+     "Trig_KOTH_Setup_Actions": "6dbad9db83ab3b4ca14473247082c114620073b8cefaf0a4567f4990be581b6d",
+     "Trig_KOTH_Income_Actions": "bb2b0cc9b560120a93e1b8e418539fbf23f10e511c441fd687d999a791b24be4",
+-    "Trig_KOTH_Hill_Dies_Actions": "733a26f4c8d2d08f6be380c2036cdb549d36190af4caf7f8c34d4996ada87a4d",
++    "Trig_KOTH_Hill_Dies_Actions": "b02d98853656246c91786fc8ee402cb87e028860dc7a7827d6e7ad03aa910900",
+     "Trig_KOTH_Reset_Hill_Actions": "ddd9d9f2e1b7ca1f1cbaba173269dd2d53dbef8b5ce6b119c5ba83997c3c3575",
+     "Trig_KOTH_Update_Text_Actions": "d1bc591f5ec1dfb652a7ffa87e1279c4c986ec11bcb0bc8528c6d6f53cd67111",
+     "Trig_BASE_collect_gold_Actions": "ad79889b4b848eb1a4ede44b4db381e7748fb4a29baac0cc85de719955958fcb",
+@@ -34,7 +34,7 @@
+     "FF_LG_PayTeam": "75669f6a0432b98a0291738b13e4404555fa87d1cf52c1e207d8acb9fdb0184f",
+     "FF_LG_IsLeaver": "e9e082ac866c8558468b5ebfebd7f69958c56cde9c387a5c9baab9a9736dff13",
+     "FF_LG_Tick": "a1d65930a16d219cc8719c094f78f8011f1a6f847ca9f5f35c64c99e70fdf020",
+-    "FFGS_ApplyUnit": "4340f6de12306ed45bac57b1814c8034dd4da5f2ffee70f6ab6ce14f2d3c20fd",
++    "FFGS_ApplyUnit": "6b80205df00551f8aba72f88b55c8fd93715bd6b222ba97905a11dc8595f59cb",
+     "FFGS_InitBehaviourTables": "fcc973fca34ec8200b3df78170cf9e89e9bc70ec7c29385a8df16fc4558da494",
+     "FFGS_InitSettings": "2d4a6d458b17670a65771bd90ab969e9d4924dbffca8350b71ed7d2df5faea58",
+     "HeroPick_BountyFactor": "d6a56df9a0991fa8ecad9059253a9b96fde76534901ac9c587bf107f82ac219f",
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -8138,7 +8138,12 @@
+     call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[idx], 0)
+     call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[idx])
+     call MF_SetAttackRange(u, udg_unit_range_actual[idx])
+-    call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[idx])
++    // W-RC6 eight-second spawn paths end at level two regardless of the configured tier.
++    if (idx >= 1 and idx <= 2) or (idx >= 4 and idx <= 8) or (idx >= 10 and idx <= 13) or (idx >= 32 and idx <= 38) or (idx >= 40 and idx <= 43) then
++        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 2)
++    else
++        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[idx])
++    endif
+     if udg_mode_overdrive then
+ 
+     endif
+@@ -23102,6 +23107,9 @@
+     // Let's make sure that the hill goes back to Neutral if we can't find the Player that killed it:
+     if ( Trig_KOTH_Hill_Dies_Func002C() ) then
+         call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
++    elseif not wasNeutral and previousTeam == udg_teamnumber[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))] then
++        // Recreate the neutral physical hill below without changing ownership, income or hold progress.
++        call DoNothing()
+     else
+         // An actual Player killed the Hill - Let's give them control:
+         set udg_KOTH_Player=GetOwningPlayer(GetKillingUnitBJ())
+diff --git a/tests/simulation/scenarios/799x_same_team_hill.lua b/tests/simulation/scenarios/799x_same_team_hill.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_same_team_hill.lua
+@@ -0,0 +1,31 @@
++-- The RC6 bounty timer, ordinary Public after mass, and the separate Team Gold capture path.
++local M = require("modes")
++M.boot()
++M.pick("pub")
++M.untilStarted(30)
++T.advance(2)
++T.pickHeroes()
++T.advance(2)
++
++T.check("same-team hill death preserves ownership and the hold counter", function()
++    local team=udg_teamnumber[1]
++    local killer=T.unit(1,T.footman())
++    local caps, a,b=DPS_Caps[1],T.gold(1),T.gold(2)
++    local total=udg_KOTH_Team_Gold_Earned_Total[team]
++    GetKillingUnitBJ=function() return killer end
++    local resets=0
++    TriggerExecute=function(t) if t==gg_trg_KOTH_Reset_Hill then resets=resets+1 end end
++    StartTimerBJ=function() error("income timer restarted") end
++    udg_KOTH_Player=Player(1)
++    udg_KOTH_Team_Number=team
++    udg_KOTH_Gold_Bounty=20
++    udg_KOTH_Team_Gold_Earned_Reset[team]=297
++    Trig_KOTH_Hill_Dies_Actions()
++    T.eq(resets,1,"hill recreated")
++    T.eq(udg_KOTH_Player,Player(1),"owner")
++    T.eq(DPS_Caps[1]-caps,0,"capture counter")
++    T.eq(T.gold(1)-a,0,"capturer")
++    T.eq(T.gold(2)-b,0,"ally")
++    T.eq(udg_KOTH_Team_Gold_Earned_Total[team]-total,0,"actual team payout")
++    T.eq(udg_KOTH_Team_Gold_Earned_Reset[team],297,"income counter")
++end)
+diff --git a/tests/simulation/scenarios/799x_spawn_xp.lua b/tests/simulation/scenarios/799x_spawn_xp.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_spawn_xp.lua
+@@ -0,0 +1,20 @@
++local M=require("modes")
++M.boot()
++M.startPro()
++local levels={1,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,2,2,3,3,2,3,2,4,6,2,2,3,4,6,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,2,3,3}
++T.check("all 51 final spawn levels match W-RC6",function()
++    local native=BlzSetUnitIntegerField
++    for idx=0,50 do
++        local u=T.unit(1,"hfoo")
++        local level
++        BlzSetUnitIntegerField=function(target,key,value)
++            if target==u and key==UNIT_IF_LEVEL then level=value end
++            return native(target,key,value)
++        end
++        FFGS_ComputeStats(idx,1)
++        FFGS_ApplyUnit(u,idx,1)
++        BlzSetUnitIntegerField=native
++        T.eq(level,levels[idx+1],"spawn slot "..idx)
++        RemoveUnit(u)
++    end
++end)
