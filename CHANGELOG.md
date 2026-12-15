@@ -119,3 +119,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X League Rewards v6. Restored W-RC6 miRaculix item and Mad Wizard names and credited RJE, miRaculix, Cptbeefheart & OH.noes. Verified both v6 copies, both v5 archives and unchanged packed scripts on main and dev. No live test. Seven review patches under projects/shared/799x-w-rewards-v6.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T13:25:06+00:00 · Source checkpoint
+
+799X dev review v7b source only. Removed all four reserved tavern selections. Random Hero appears only on the second carry page at Z. All eight patches applied on dev, 208 checks and packaged 148-function verification passed. No live test. Installed League v6 unchanged.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

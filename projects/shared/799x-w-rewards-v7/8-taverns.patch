@@ -1,0 +1,283 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..a99ac22 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -3061,8 +3061,6 @@ timer LGOLD_timer= null
+ //JASSHelper struct globals:
+ 
+ hashtable FFR7_MassSpeedHash= null
+-// Explicit SD random purchase; initial seeds stay excluded after purchases/repicks.
+-boolean array FFR_Seeded
+ boolean array FFR_Used
+ boolean array FFR_Locked
+     constant integer OM_HERO = 'HOr1'
+@@ -26566,8 +26564,12 @@ function Trig_Start_game_Func036A takes nothing returns nothing
+     endif
+ endfunction
+ 
++function DraftUsesCarryPage takes nothing returns boolean
++    return udg_selected_mode == 3 and not udg_mode_mirror and udg_numberofSDcategories >= 12
++endfunction
++
+ function FFRandom_Stock takes nothing returns nothing
+-    // Random Hero is a permanent command on the team tavern.
++    // DraftRefreshCarryPages manages Random Hero on page two.
+ endfunction
+ 
+ // The dialog startup removes h01G/h03Y selectors. Neutral taverns still need
+@@ -27193,7 +27195,10 @@ function FFHire_Prepare takes nothing returns nothing
+         call GroupAddUnit(udg_realshops, CarryTav_shop[team])
+         call RemoveUnitFromStock(CarryTav_shop[team], 'H0R0')
+         call BlzSetUnitName(CarryTav_shop[team], "Team " + I2S(team) + " - Carry Altar / Random Hero")
+-        set T66_Offers[team] = "Available taverns:|nTeam Tavern: Random Hero (3 shared uses)"
++        set T66_Offers[team] = "Available taverns:"
++        if DraftUsesCarryPage() then
++            set T66_Offers[team] = T66_Offers[team] + "|nCarry page: Random Hero [Z] (3 shared uses)"
++        endif
+         if udg_selected_mode == 3 then
+             call BlzSetUnitName(udg_real_shop[team], "Team " + I2S(team) + " - Hero Tavern")
+             // Record the exact stock, including the older/mirror draft paths.
+@@ -27766,7 +27771,7 @@ function FFRandom_Sold takes nothing returns nothing
+     set pn = GetConvertedPlayerId(p)
+     set team = udg_teamnumber[pn]
+     call RemoveUnit(sold)
+-    if pn >= 1 and pn <= 12 and team >= 1 and team <= 4 and shop == DraftShop[DraftShopIndex(pn)] and T66_RandomLeft[team] > 0 and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and (udg_herO[pn] == null or udg_mode_debugmode) then
++    if pn >= 1 and pn <= 12 and team >= 1 and team <= 4 and shop == DraftShop[DraftShopIndex(pn)] and DraftPage[DraftShopIndex(pn)] == 1 and DraftUsesCarryPage() and T66_RandomLeft[team] > 0 and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and (udg_herO[pn] == null or udg_mode_debugmode) then
+         set index = 0
+         loop
+             exitwhen i > udg_total_hero_count
+@@ -27867,22 +27872,7 @@ function Trig_Start_SD_Func022Func030Func001Func001Func001C takes nothing return
+     return true
+ endfunction
+ 
+-function SD_TeamCarry takes integer team returns integer
+-    if team == 1 then
+-        return 'HOr1'
+-    elseif team == 2 then
+-        return 'HGr1'
+-    elseif team == 3 then
+-        return 'H043'
+-    endif
+-    return 'N01L'
+-endfunction
+-
+ function Trig_Start_SD_Func022Func030Func001A takes nothing returns nothing
+-    local integer raw = GetUnitTypeId(GetEnumUnit())
+-    if udg_numberofSDcategories >= 12 and (raw == SD_TeamCarry(1) or raw == SD_TeamCarry(2) or raw == SD_TeamCarry(3) or raw == SD_TeamCarry(4)) then
+-        return
+-    endif
+     set udg_temp_int=1
+     loop
+         exitwhen udg_temp_int > udg_numberofSDcategories
+@@ -27918,7 +27908,6 @@ endfunction
+ 
+ function SD_StockOffer takes integer raw returns nothing
+     local integer autoIndex
+-    set FFR_Seeded[FFR_Index(raw)] = true
+     call MF_StockUnitBJ(raw, CarryTav_ShopFor(udg_temp_int , udg_X_category), 1, 1)
+     set FF_AutoPick_count[udg_temp_int]=FF_AutoPick_count[udg_temp_int] + 1
+     set autoIndex=udg_temp_int * 32 + FF_AutoPick_count[udg_temp_int]
+@@ -28041,11 +28030,7 @@ function Trig_Start_SD_Actions takes nothing returns nothing
+                 set udg_X_category=1
+                 loop
+                     exitwhen udg_X_category > udg_numberofSDcategories
+-                    if udg_X_category == udg_hero_category[FFR_Index(SD_TeamCarry(udg_temp_int))] then
+-                        call SD_StockOffer(SD_TeamCarry(udg_temp_int))
+-                    else
+-                        call ForGroupBJ(GetRandomSubGroup(1, udg_hero_category_group[udg_X_category]), function Trig_Start_SD_Func022Func041Func001Func001Func001A)
+-                    endif
++                    call ForGroupBJ(GetRandomSubGroup(1, udg_hero_category_group[udg_X_category]), function Trig_Start_SD_Func022Func041Func001Func001Func001A)
+                     set udg_X_category=udg_X_category + 1
+                 endloop
+                 set udg_temp_int=udg_temp_int + 1
+@@ -57385,11 +57370,7 @@ function DraftEligible takes integer team, integer id returns boolean
+     return udg_selected_mode != 3 or udg_mode_mirror or CarryTav_shop[team] == null or FFR_Allowed(team, FFR_Index(id))
+ endfunction
+ 
+-function DraftPubSD takes nothing returns boolean
+-    return udg_mode_pub and udg_selected_mode == 3
+-endfunction
+-
+-function DraftRefreshPub takes integer shop, integer team returns nothing
++function DraftRefreshCarryPages takes integer shop, integer team returns nothing
+     local integer array normal
+     local integer array carry
+     local integer normals = 0
+@@ -57427,11 +57408,15 @@ function DraftRefreshPub takes integer shop, integer team returns nothing
+     if j < 10 and carries > 0 then
+         set shown = shown + 10 - j
+     endif
++    // Keep page two reachable when the team has taken a carry but still has random uses.
++    if shown <= 10 and T66_RandomLeft[team] > 0 then
++        set shown = 11
++    endif
+     if DraftPage[shop]*10 >= shown then
+         set DraftPage[shop] = 0
+     endif
+     call RemoveUnitFromStock(DraftShop[shop], 'hTRZ')
+-    if DraftPage[shop] == 0 then
++    if DraftPage[shop] == 1 and T66_RandomLeft[team] > 0 then
+         call AddUnitToStock(DraftShop[shop], 'hTRZ', 1, 1)
+     endif
+     set i = 0
+@@ -57460,7 +57445,7 @@ function DraftRefreshShop takes integer shop, integer team returns nothing
+     local integer index
+     local integer id
+     local integer capacity = 8
+-    if DraftPubSD() then
++    if DraftUsesCarryPage() then
+         set capacity = 10
+     endif
+     loop
+@@ -57472,14 +57457,11 @@ function DraftRefreshShop takes integer shop, integer team returns nothing
+         endif
+         set i = i + 1
+     endloop
+-    if DraftPubSD() then
+-        call DraftRefreshPub(shop, team)
++    if DraftUsesCarryPage() then
++        call DraftRefreshCarryPages(shop, team)
+         return
+     endif
+     call RemoveUnitFromStock(DraftShop[shop], 'hTRZ')
+-    if DraftPage[shop] == 0 then
+-        call AddUnitToStock(DraftShop[shop], 'hTRZ', 1, 1)
+-    endif
+     set i = 0
+     loop
+         exitwhen i >= 8 or DraftPage[shop]*8+i >= DraftCount[team]
+@@ -57531,7 +57513,7 @@ function DraftSale takes nothing returns nothing
+         call StartSoundForPlayerBJ(p, FF_DraftPageClick)
+         call RemoveUnit(sold)
+         set DraftPage[own] = DraftPage[own] + 1
+-        if not DraftPubSD() and DraftPage[own]*8 >= DraftCount[team] then
++        if not DraftUsesCarryPage() and DraftPage[own]*8 >= DraftCount[team] then
+             set DraftPage[own] = 0
+         endif
+         call DraftRefreshShop(own, team)
+@@ -57568,7 +57550,7 @@ function DraftUpdatePlayer takes integer pn, integer team, boolean wants returns
+             call SetUnitScale(DraftShop[shop], 0.70, 0.70, 0.70)
+             call BlzSetUnitRealField(DraftShop[shop], UNIT_RF_SELECTION_SCALE, 0.9*BlzGetUnitRealField(DraftShop[shop], UNIT_RF_SELECTION_SCALE))
+             call BlzSetUnitName(DraftShop[shop], GetPlayerName(p) + " - Hero Tavern")
+-            if DraftPubSD() then
++            if DraftUsesCarryPage() then
+                 call BlzUnitHideAbility(DraftShop[shop], 'Ane2', true)
+             endif
+             call SetUnitTypeSlots(DraftShop[shop], 12)
+@@ -57624,7 +57606,7 @@ function DraftUpdate takes nothing returns nothing
+                 if DraftShop[team] == null then
+                     set DraftShop[team] = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), 'nTDP', DraftX[team], DraftY[team], 270.)
+                     call BlzSetUnitName(DraftShop[team], "Team " + I2S(team) + " Hero Tavern")
+-                    if DraftPubSD() then
++                    if DraftUsesCarryPage() then
+                         call BlzUnitHideAbility(DraftShop[team], 'Ane2', true)
+                     endif
+                     call SetUnitTypeSlots(DraftShop[team], 12)
+@@ -57704,9 +57686,6 @@ function DraftStart takes nothing returns nothing
+         endif
+         call DraftImport(team, CarryTav_shop[team])
+         call DraftImport(team, OD_CarryTav_shop2[team])
+-        if udg_selected_mode == 3 then
+-            call DraftAddHero(team, SD_TeamCarry(team))
+-        endif
+         set team = team + 1
+     endloop
+     if udg_selected_mode == 2 then
+diff --git a/tests/simulation/scenarios/799x_random_page.lua b/tests/simulation/scenarios/799x_random_page.lua
+new file mode 100644
+index 0000000..e1e3996
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_random_page.lua
+@@ -0,0 +1,38 @@
++local M = require("modes")
++M.boot()
++M.startPub(true, "SD")
++T.advance(1)
++local own = DraftShopIndex(1)
++local shop = DraftShop[own]
++local function randomCount()
++    local count = 0
++    for _, code in ipairs(T.stock(shop)) do
++        if code == "hTRZ" then count = count + 1 end
++    end
++    return count
++end
++T.check("Random appears once on the second page alongside carries", function()
++    T.eq(randomCount(), 0, "first page")
++    DraftPage[own] = 1
++    DraftRefreshShop(own, 1)
++    T.eq(randomCount(), 1, "second page")
++    local carries = 0
++    for _, code in ipairs(M.heroesIn(shop)) do
++        if udg_hero_category[FFR_Index(T.id(code))] >= 12 then carries = carries + 1 end
++    end
++    T.ok(carries > 0, "carry choices on page two")
++    DraftRefreshShop(own, 1)
++    T.eq(randomCount(), 1, "refresh")
++    DraftPage[own] = 0
++    DraftRefreshShop(own, 1)
++    T.eq(randomCount(), 0, "back to first")
++end)
++T.check("Random remains on page two after the team locks a carry", function()
++    CarryTav_locked[1] = true
++    DraftPage[own] = 1
++    DraftRefreshShop(own, 1)
++    T.eq(randomCount(), 1, "random still usable")
++    T66_RandomLeft[1] = 0
++    DraftRefreshShop(own, 1)
++    T.eq(randomCount(), 0, "shared uses exhausted")
++end)
+diff --git a/tests/simulation/scenarios/799x_random_taverns.lua b/tests/simulation/scenarios/799x_random_taverns.lua
+new file mode 100644
+index 0000000..5b91328
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_random_taverns.lua
+@@ -0,0 +1,36 @@
++-- Withhold the four former fixed picks from the random draw. No later step may inject one.
++local M = require("modes")
++M.boot()
++local watched, seen = {}, {}
++for _, code in ipairs({"HOr1", "HGr1", "H043", "N01L"}) do watched[T.id(code)] = code end
++local draw = GetRandomSubGroup
++GetRandomSubGroup = function(n, group)
++    if group and group == udg_hero_category_group[udg_X_category] then
++        local omit = {}
++        ForGroup(group, function()
++            local u = GetEnumUnit()
++            local code = watched[GetUnitTypeId(u)]
++            if code then
++                seen[code] = true
++                table.insert(omit, u)
++            end
++        end)
++        for _, u in ipairs(omit) do GroupRemoveUnit(group, u) end
++    end
++    return draw(n, group)
++end
++M.startPub(true, "SD")
++GetRandomSubGroup = draw
++T.advance(1)
++T.check("all four former fixed picks enter the ordinary draw", function()
++    for _, code in pairs(watched) do T.ok(seen[code], code .. " in category pool") end
++end)
++T.check("no team receives a hero skipped by the draw", function()
++    for team = 1, 4 do
++        T.ok(DraftCount[team] > 0, "team has a draft")
++        for i = 1, DraftCount[team] do
++            T.ok(not watched[DraftPool[team * 256 + i]], "no injected hero for team " .. team)
++        end
++    end
++end)
++M.checkTaverns("SD")
+diff --git a/tests/simulation/scenarios/hero_rotation.lua b/tests/simulation/scenarios/hero_rotation.lua
+index e30baa2..a770e4b 100644
+--- a/tests/simulation/scenarios/hero_rotation.lua
++++ b/tests/simulation/scenarios/hero_rotation.lua
+@@ -10,7 +10,6 @@ T.check("retired heroes are absent from the playable roster", function()
+         end
+         if T.map == "799x" then
+             T.ok(MF_HeroDisabled(T.id(code)), code .. " excluded from taverns")
+-            for team = 1, 4 do T.ok(SD_TeamCarry(team) ~= T.id(code), code .. " offered in Single Draft") end
+         else
+             T.ok(SoloFootsIsNoMuteHeroType(T.id(code)), code .. " excluded from Solo taverns")
+         end
