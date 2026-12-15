@@ -1,0 +1,15 @@
+{
+  "project": "799x",
+  "source": "Reforged_Footmen_Frenzy_v7.10.0-rc2.w3x",
+  "source_sha256": "b657f0c2b80ce871819170999671be4ff0db4340596415b46d5203f72e996116",
+  "output": "799X RC2 Team Gold v1.w3x",
+  "sha256": "26278928d7d11240190e799d3e826550e56781bbf0e03eefce2fe92c2021bbda",
+  "changed_entries": [
+    "(attributes)",
+    "war3map.j",
+    "war3map.w3t",
+    "war3map.wts"
+  ],
+  "checked_payloads": 1445,
+  "verified": true
+}

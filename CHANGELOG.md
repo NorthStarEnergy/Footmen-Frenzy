@@ -77,3 +77,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Documented the newest 799X RC6 Balance Recovery test candidate. Rebuilt the pre-HUD Shared Balance v8 gameplay on the previously playable Hero Test 1 archive, with personal taverns at 70% scale and 320 units toward centre. JASS compiled and 1426 archive payloads matched v8 apart from the map titles. Automated lobby verification was blocked before launch; Hero Test 1 remains the active fallback. Refreshed the candidate and fallback wikis and verified the Solo, FFA and W-RC6 wiki map identities. Release notes and evidence: projects/shared/799x-lobby-recovery.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T09:13:47+00:00 · Source checkpoint
+
+Installed 799X RC2 Team Gold v1 in both League folders from CptBeefheart42's verified 7.10.0-rc2. Split hill income and capture gold evenly among connected humans with living bases, rounding up. Pay inheritance before cleanup, show the credited amount and balance, and process computer and leaver troop deaths in batches. Match our 50,000-gold Ring of J33Bus. Compiled JASS, checked 1,445 archive entries, passed 8,586 simulated payout cases plus cap and departure checks, and verified both installs and both archived predecessors. Shared Balance unchanged. No live game or frame-time test. Source and verification in projects/shared/rc2-team-gold. SHA256 26278928d7d11240190e799d3e826550e56781bbf0e03eefce2fe92c2021bbda.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
