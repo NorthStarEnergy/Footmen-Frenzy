@@ -1,0 +1,26 @@
+[
+  {
+    "file": "Tests/799X/League/799X W-RC6 Rewards v2.w3x",
+    "sha256": "a4943eca1f67aed3f4aa01a3debc0db5cf2e6b61adb97a0921b2b15b3d32f48d"
+  },
+  {
+    "file": "799X/League/799X W-RC6 Rewards v2.w3x",
+    "sha256": "a4943eca1f67aed3f4aa01a3debc0db5cf2e6b61adb97a0921b2b15b3d32f48d"
+  },
+  {
+    "file": "Tests/799X/League/Test Archives/2026-12-15_071415_8f28a373/799X W-RC6 Rewards v1.w3x",
+    "sha256": "5768c0e2b0f876566e0ad52c5e5bea77f8d564a9469e4b302bbe4af9045951d7"
+  },
+  {
+    "file": "Archive/799X/League/2026-12-15_071415_ecba851d/799X W-RC6 Rewards v1.w3x",
+    "sha256": "5768c0e2b0f876566e0ad52c5e5bea77f8d564a9469e4b302bbe4af9045951d7"
+  },
+  {
+    "file": "799X/799X RC6 Hero Test 1.w3x",
+    "sha256": "e9c14c3cdf38a1bc45b88bccfba17f4a504bc889f34f5de0bee36641f1c00b0e"
+  },
+  {
+    "file": "Tests/799X/Shared Balance/799X RC6 Hero Test 1.w3x",
+    "sha256": "e9c14c3cdf38a1bc45b88bccfba17f4a504bc889f34f5de0bee36641f1c00b0e"
+  }
+]

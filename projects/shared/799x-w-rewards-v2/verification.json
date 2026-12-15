@@ -1,0 +1,31 @@
+{
+  "output": "799X W-RC6 Rewards v2.w3x",
+  "sha256": "a4943eca1f67aed3f4aa01a3debc0db5cf2e6b61adb97a0921b2b15b3d32f48d",
+  "base_sha256": "5768c0e2b0f876566e0ad52c5e5bea77f8d564a9469e4b302bbe4af9045951d7",
+  "archive_entries": 1445,
+  "changed_entries": [
+    "(attributes)",
+    "war3map.w3t",
+    "war3map.wts"
+  ],
+  "jass_sha256": "f16d93966652cfc3548fbed72c576490487513aca95559eee7b8778314ec3354",
+  "ring_id": "I002",
+  "gold_before": 50000,
+  "gold_after": 40000,
+  "live_test": false,
+  "patch_sha256": "955c2ec92fd5cf44e1830d6cfb750c450716aa00a5539e3474507dd7d9fdd75a",
+  "prior_build_check": "BLOCK RELEASE: Ring must cost 40,000",
+  "release_check_local_fixture": {
+    "functions": 118,
+    "identical_zip_entry": true,
+    "manifest_sha256": "08e20a483736ea08bb6c567a04a97bd644a0a14a3ce39f16d4dae95e954dffb2",
+    "map": "799X W-RC6 Rewards v2.w3x",
+    "result": "PASS",
+    "rewards": "799W-RC6 with level-four correction",
+    "ring_gold": 40000,
+    "sha256": "a4943eca1f67aed3f4aa01a3debc0db5cf2e6b61adb97a0921b2b15b3d32f48d",
+    "shop": "n012",
+    "zip": "fixture.zip",
+    "zip_sha256": "4fb70835d7289844d5cbbf6eed96ee9b721c4ec40a3ece9a89344570aabfffed"
+  }
+}

@@ -89,3 +89,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X W-RC6 Rewards v1 in both League locations and archived both copies of Team Gold v1. Used CptBeefheart42 main 8c04031 with our merged changes. Restored 799W-RC6 XP and native kill bounties in Public and Inhouse. After the first real hero reaches level four, trailing players get double XP until their own hero reaches four. Kept the 50,000-gold Ring, living human hill split, inheritance and batched cleanup. Shared Balance unchanged. Checked all 269 reward assignments and 1,445 archive entries, 56 simulations and 202 selected checks. Upstream pinned PJASS passed. The separate local compiler flags the unchanged upstream button parameter. No live game or frame-time test. Rebuild patch and verification in projects/shared/799x-w-rewards. Map SHA256 5768c0e2b0f876566e0ad52c5e5bea77f8d564a9469e4b302bbe4af9045951d7.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T12:15:09+00:00 · Source checkpoint
+
+Installed 799X W-RC6 Rewards v2 in both League folders. Changed the Ring of J33bus sold by the Altar of Legends from 50,000 to 40,000 gold. All 1,445 archive entries checked, JASS unchanged. Verified both archived v1 copies and unchanged Shared Balance. The release check accepted v2 and rejected the older price. No live game test. See projects/shared/799x-w-rewards-v2.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
