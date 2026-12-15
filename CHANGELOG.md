@@ -101,3 +101,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X W-RC6 Rewards v3 in both League folders. Pro starts all players at 140 gold with immediate ally pooling. Capped Public at ten Colossal waves. Restored the 4.5 armor Fortification Aura within 1,000 range until 5:30 on nine bases and 950 HP on both Militia spawn paths. Kept the Ring of J33bus at 40,000. Verified 1,445 archive entries, 183 simulation checks, both v2 archives and unchanged Shared Balance. No live game test. Rebuild and release checks in projects/shared/799x-w-rewards-v3. SHA256 92289e1ddae30bde637e7072691a4be8e47405a758a2211e69a99e4aea739154.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T12:34:21+00:00 · Source checkpoint
+
+Installed 799X W-RC6 Rewards v4. Renamed Pro to Private and the old Private option to Tournament. Private players vote for 0, 1, 2, 3, 4, 5 or 10 Colossal waves. Zero disables Colossals. Ties or no votes default to 10. Verified both League installs and v3 archives, unchanged Shared Balance, compilation, 1,445 archive entries and 202 simulation checks. No live test. Source in projects/shared/799x-w-rewards-v4.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

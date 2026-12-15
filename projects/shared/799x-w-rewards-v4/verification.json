@@ -1,0 +1,53 @@
+{
+  "reference": "799X W-RC6 Rewards v4.w3x",
+  "sha256": "5bf13d335524e86d10908c379dcad48386e7e6ad66106c214f532d103a9fc3ad",
+  "from_sha256": "92289e1ddae30bde637e7072691a4be8e47405a758a2211e69a99e4aea739154",
+  "archive_entries": 1445,
+  "archive_changes": [
+    "(attributes)",
+    "war3map.j",
+    "war3map.wts"
+  ],
+  "jass_sha256": "ee0db0536a781e14e5eb6a44d242cdb4db3f74dee56a006a96bc24970a89b437",
+  "changed_functions": [
+    "FFMode_ShowCustomMenu",
+    "FFVote_Finish",
+    "FFVote_OnClick",
+    "FFVote_ShowProColo",
+    "FFVote_Start",
+    "Trig_MODE_GUI_show_Actions",
+    "Trig_MODE_set_inhouse_Actions",
+    "Trig_MODE_set_pub_game_default_Actions"
+  ],
+  "jass_compiled": true,
+  "gameplay_tested_in_warcraft": false,
+  "local_fixture": {
+    "fortification_armor": 4.5,
+    "fortification_seconds": 330,
+    "functions": 133,
+    "identical_zip_entry": true,
+    "manifest_sha256": "e9d82e7c3c1ba4e20b33d539db3b10b20b74b6f6eda670adf407bdeed5e527fb",
+    "map": "799X W-RC6 Rewards v4.w3x",
+    "militia_hp": 950,
+    "private_waves": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10
+    ],
+    "pro_gold": 140,
+    "pro_pool_delay": 0,
+    "public_waves": 10,
+    "result": "PASS",
+    "rewards": "799W-RC6 with level-four correction",
+    "ring_gold": 40000,
+    "sha256": "5bf13d335524e86d10908c379dcad48386e7e6ad66106c214f532d103a9fc3ad",
+    "shop": "n012",
+    "zip": "test-release.zip",
+    "zip_sha256": "d4fd623fab0ad8338684c5c8f61e008afba40ac88a3d85457a47f3b0cadb149d"
+  },
+  "reject_v3": "BLOCK RELEASE: Review missing or changed functions: FFVote_Finish, Trig_MODE_set_pub_game_default_Actions, FFMode_ShowCustomMenu, FFVote_OnClick, FFVote_ShowProColo, FFVote_Start, Trig_MODE_GUI_show_Actions, Trig_MODE_set_inhouse_Actions"
+}
