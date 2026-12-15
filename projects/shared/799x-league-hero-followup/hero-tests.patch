@@ -1,0 +1,20 @@
+diff --git a/tests/simulation/scenarios/overnight_hero_kits.lua b/tests/simulation/scenarios/overnight_hero_kits.lua
+index 8756031..56a6938 100644
+--- a/tests/simulation/scenarios/overnight_hero_kits.lua
++++ b/tests/simulation/scenarios/overnight_hero_kits.lua
+@@ -22,11 +22,11 @@ T.check("Shere-Khan has the revised starting attributes and growth", function()
+         if udg_hero_type[n] == T.id("O00X") then slot = n end
+     end
+     T.ok(slot ~= nil, "Shere-Khan is registered")
+-    T.eq(udg_hero_STR_base[slot], 17, "Strength")
+-    T.eq(udg_hero_AGI_base[slot], 19, "Agility")
+-    T.eq(udg_hero_INT_base[slot], T.map == "799x" and 15 or 14, "Intelligence")
++    T.eq(udg_hero_STR_base[slot], T.map == "799x" and 19 or 17, "Strength")
++    T.eq(udg_hero_AGI_base[slot], T.map == "799x" and 20 or 19, "Agility")
++    T.eq(udg_hero_INT_base[slot], T.map == "799x" and 17 or 14, "Intelligence")
+     T.eq(udg_hero_STR_inc[slot], T.map == "799x" and 1.8 or 2.0, "Strength per level")
+-    T.eq(udg_hero_AGI_inc[slot], 2.5, "Agility per level")
++    T.eq(udg_hero_AGI_inc[slot], T.map == "799x" and 2.4 or 2.5, "Agility per level")
+     T.eq(udg_hero_INT_inc[slot], T.map == "799x" and 1.7 or 1.5, "Intelligence per level")
+ end)
+ 

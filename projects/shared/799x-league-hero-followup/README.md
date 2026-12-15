@@ -2,8 +2,8 @@
 
 This 799X source patch targets the combined #21 through #53 tree based on dev bcf2188 with #27 at 108f645. It intentionally supersedes several earlier Recovery values. Apply after the full set. Do not apply to unmodified dev or overwrite the current League installation.
 
-1. Run `git apply --check league.patch brewer.patch` from the combined checkout, using the full paths to the two patches.
-2. Apply both with `git apply league.patch brewer.patch`. The second patch updates just the reviewed hash for Brewer's summon stats. That function matches League v6.
+1. Run `git apply --check league.patch brewer.patch hero-tests.patch` from the combined checkout, using the full paths to the three patches.
+2. Apply all three with `git apply league.patch brewer.patch hero-tests.patch`. The second patch updates just the reviewed hash for Brewer's summon stats. That function matches League v6. The test patch sets the League recruitment expectations for 799X and keeps Solo unchanged.
 3. Run `python tools/ff check` and use the release checker on the resulting 799X map and release ZIP before publishing.
 4. In a full test lobby, verify the hero stats at recruitment, rank 6 spells and ultimate level caps. Check Reposition after cancellation, death and an ordinary attack. Test both Staff travel distances, Trample and Charge collision, Absinthe, Queen's web and the summoned units. Verify the three newer heroes can roll naturally and test the remaining learn text in the client.
 

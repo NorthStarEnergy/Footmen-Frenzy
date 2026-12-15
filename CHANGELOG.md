@@ -149,3 +149,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Prepared a source-only 799X League v6 hero balance follow-up for the combined 33 drafts. Preserved current kits and repaired scripted hero stats, spell values and summons with the matching Brewer release check.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T19:49:29+00:00 · Source checkpoint
+
+Include the verified Shere-Khan recruitment expectations for 799X League in the hero follow-up. Solo expectations remain unchanged.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
