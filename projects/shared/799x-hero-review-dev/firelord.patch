@@ -1,0 +1,104 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..8201306 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -4069,15 +4069,15 @@ aare.2.0 unreal = 450                   # Area of Effect
+ adur.2.0 unreal = 1.5                   # Duration - Normal
+ adur.3.0 unreal = 1.5                   # Duration - Normal
+ Nvc2.1.2 int = 11                       # Wave Count
+-aran.2.0 unreal = 1500                  # Cast Range
+-aran.3.0 unreal = 1600                  # Cast Range
++aran.2.0 unreal = 1400                  # Cast Range
++aran.3.0 unreal = 1500                  # Cast Range
+ aare.1.0 unreal = 400                   # Area of Effect
+ Nvc5.1.5 unreal = 275                   # Full Damage Amount
+ Nvc1.1.1 int = 7                        # Rock Ring Count
+ atar.1.0 string = "ground,notself,structure,tree" # Targets Allowed
+ atar.2.0 string = "ground,notself,structure,tree" @0 # Targets Allowed
+ atar.3.0 string = "ground,notself,structure,tree" @0 # Targets Allowed
+-aran.1.0 unreal = 1400                  # Cast Range
++aran.1.0 unreal = 1300                  # Cast Range
+ ahdu.2.0 unreal = 1.25                  # Duration - Hero
+ ahdu.3.0 unreal = 1.25                  # Duration - Hero
+ Nvc3.1.3 unreal = 1.5                   # Wave Interval
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..4ad8e35 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -4377,13 +4377,13 @@ ureq string = ""                        # Requirements
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+-ustr int = 18
++ustr int = 17
+ uagi int = 20                             # Starting Agility
+ uagp unreal = 1.75
+ ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
+ uhab string = "ANso,ANlm,ANic,ANvc"
+ uinp unreal = 2.25
+-uint int = 17                             # Starting Intelligence
++uint int = 16                             # Starting Intelligence
+ ucpt unreal = 0.3                       # Animation - Cast Point
+ ua1s int = 6                            # Attack 1 - Damage Sides per Die
+ ucbs unreal = 0.3                       # Animation - Cast Backswing
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..44d449e 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -1814,13 +1814,13 @@ ahky.0.0 string = "TRIGSTR_5017" @base  # Hotkey - Normal
+ [ANvc]
+ atp1.2.0 string = "TRIGSTR_6963"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_6964"        # Tooltip - Normal
+-arut.0.0 string = "Channel a volcano with 11/13/15 waves of 7/8/9 projectiles. Each hit deals 275/375/450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 400/450/500.|nMana 150|nCooldown (s) 181/180/180|nCast range 1400/1500/1600"  # Tooltip - Learn - Extended
++arut.0.0 string = "Creates a volcano.|n|n|cff808080Level 1 -|r Cast range: 1300|n|cff808080Level 2 -|r Cast range: 1400|n|cff808080Level 3 -|r Cast range: 1500" @base
+ atp1.1.0 string = "TRIGSTR_6966"        # Tooltip - Normal
+-aub1.2.0 string = "Channel a volcano with 13 waves of 8 projectiles. Each hit deals 375 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 450.|nMana 150  •  Cooldown (s) 180  •  Cast range 1500"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Channel a volcano with 15 waves of 9 projectiles. Each hit deals 450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 500.|nMana 150  •  Cooldown (s) 180  •  Cast range 1600"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Channel a volcano with 13 waves of 8 projectiles. Each hit deals 375 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 450.|n|n|cffffff00Cast range:|r 1400"
++aub1.3.0 string = "Channel a volcano with 15 waves of 9 projectiles. Each hit deals 450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 500.|n|n|cffffff00Cast range:|r 1500"
+ aret.0.0 string = "TRIGSTR_6969" @base  # Tooltip - Learn
+ arhk.0.0 string = "TRIGSTR_4149" @base  # Hotkey - Learn
+-aub1.1.0 string = "Channel a volcano with 11 waves of 7 projectiles. Each hit deals 275 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 400.|nMana 150  •  Cooldown (s) 181  •  Cast range 1400"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Channel a volcano with 11 waves of 7 projectiles. Each hit deals 275 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 400.|n|n|cffffff00Cast range:|r 1300" @base
+ 
+ [Apxf]
+ 
+diff --git a/tests/test_799x_recovery_firelord.py b/tests/test_799x_recovery_firelord.py
+new file mode 100644
+index 0000000..2cfb7fa
+--- /dev/null
++++ b/tests/test_799x_recovery_firelord.py
+@@ -0,0 +1,33 @@
++"""Check the 799X firelord changes against the reviewed values."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++MAP = ROOT / 'projects' / '799x'
++
++
++class RecoveryTest(unittest.TestCase):
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('ANvc', 'aran', {1: 1300.0, 2: 1400.0, 3: 1500.0}),
++            ('N01D', 'uint', {0: 16}),
++            ('N01D', 'ustr', {0: 17}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

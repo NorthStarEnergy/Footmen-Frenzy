@@ -1,0 +1,120 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..acffbf4 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -9380,10 +9380,10 @@ utyp string = ""                        # Unit Classification
+ urac string = "other"                   # Race
+ uhab string = "A019,A0CT,A0DG,A062"
+ uagp unreal = 2.5                         # Agility per Level
+-uinp unreal = 1.5                         # Intelligence per Level
++uinp unreal = 1.7                         # Intelligence per Level
+ uagi int = 19                             # Starting Agility
+ ustr int = 17                             # Starting Strength
+-ustp unreal = 2                           # Strength per Level
++ustp unreal = 1.8                           # Strength per Level
+ upra string = "AGI"
+ umvs int = 320                          # Speed Base
+ umvr unreal = 0.6                       # Turn Rate
+@@ -9399,6 +9399,7 @@ ua1r int = 135                          # Attack 1 - Range
+ ucol unreal = 32                        # Collision Size
+ ubpx int = 3 @new                       # Button Position (X)
+ ubpy int = 1 @new                       # Button Position (Y)
++uint int = 15
+ 
+ [H03U : Hpal]
+ ulum int = 0                            # Lumber Cost
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+index fe7fe1c..776b2a6 100644
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -4535,7 +4535,7 @@ upro string = "TRIGSTR_12396"
+ upru int = 1
+ uawt string = "TRIGSTR_6420"
+ utpr string = "TRIGSTR_6421"
+-utub string = "|cffffcc00Shere-Khan|r  •  Hero Killer  •  Hard|nMoon Walk  •  Tiger Strike  •  Tiger Swipe|n|cffffcc00Ultimate|r  Stasis Trap|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +2|nAGI  19  +2.5  (primary)|nINT  14  +1.5|n|nAttacks ground units."  # Tooltip - Extended
++utub string = "|cffffcc00Shere-Khan|r  •  Hero Killer  •  Hard|nMoon Walk  •  Tiger Strike  •  Tiger Swipe|n|cffffcc00Ultimate|r  Stasis Trap|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  19  +2.5  (primary)|nINT  15  +1.7|n|nAttacks ground units."
+ umdl string = "HeroTigerianSlicer.mdl"  # Model File
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNTigerLook.blp" # Icon - Game Interface
+ uhas string = ""                        # Hero Skin
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..ea2bccf 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -22450,11 +22450,11 @@ set udg_hero_turnrate[70]=0.6
+ //Shere-Khan
+ set udg_hero_category[71]=18
+ set udg_hero_STR_base[71]=17
+-set udg_hero_STR_inc[71]=2.0
++set udg_hero_STR_inc[71]=1.8
+ set udg_hero_AGI_base[71]=19
+ set udg_hero_AGI_inc[71]=2.5
+-set udg_hero_INT_base[71]=14
+-set udg_hero_INT_inc[71]=1.5
++set udg_hero_INT_base[71]=15
++set udg_hero_INT_inc[71]=1.7
+ set udg_hero_move_base[71]=320
+ set udg_hero_turnrate[71]=0.6
+ 
+diff --git a/tests/simulation/scenarios/overnight_hero_kits.lua b/tests/simulation/scenarios/overnight_hero_kits.lua
+index 09ce291..8756031 100644
+--- a/tests/simulation/scenarios/overnight_hero_kits.lua
++++ b/tests/simulation/scenarios/overnight_hero_kits.lua
+@@ -24,10 +24,10 @@ T.check("Shere-Khan has the revised starting attributes and growth", function()
+     T.ok(slot ~= nil, "Shere-Khan is registered")
+     T.eq(udg_hero_STR_base[slot], 17, "Strength")
+     T.eq(udg_hero_AGI_base[slot], 19, "Agility")
+-    T.eq(udg_hero_INT_base[slot], 14, "Intelligence")
+-    T.eq(udg_hero_STR_inc[slot], 2.0, "Strength per level")
++    T.eq(udg_hero_INT_base[slot], T.map == "799x" and 15 or 14, "Intelligence")
++    T.eq(udg_hero_STR_inc[slot], T.map == "799x" and 1.8 or 2.0, "Strength per level")
+     T.eq(udg_hero_AGI_inc[slot], 2.5, "Agility per level")
+-    T.eq(udg_hero_INT_inc[slot], 1.5, "Intelligence per level")
++    T.eq(udg_hero_INT_inc[slot], T.map == "799x" and 1.7 or 1.5, "Intelligence per level")
+ end)
+ 
+ T.check("overlapping Pounce casts keep damage on their own caster", function()
+diff --git a/tests/test_799x_recovery_khan.py b/tests/test_799x_recovery_khan.py
+new file mode 100644
+index 0000000..89142ce
+--- /dev/null
++++ b/tests/test_799x_recovery_khan.py
+@@ -0,0 +1,39 @@
++"""Check the 799X khan changes against the reviewed values."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++MAP = ROOT / 'projects' / '799x'
++
++
++class RecoveryTest(unittest.TestCase):
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('O00X', 'uinp', {0: 1.7}),
++            ('O00X', 'uint', {0: 15}),
++            ('O00X', 'ustp', {0: 1.8}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)
++
++    def test_script(self):
++        script = (MAP / 'src' / 'war3map.j').read_text(encoding='utf-8')
++        self.assertIn('udg_hero_INT_base[71]=15', script)
++        self.assertIn('udg_hero_STR_inc[71]=1.8', script)
++        self.assertIn('udg_hero_INT_inc[71]=1.7', script)

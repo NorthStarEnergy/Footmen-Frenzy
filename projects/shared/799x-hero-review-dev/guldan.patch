@@ -1,0 +1,175 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..5015ea0 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -6558,6 +6558,13 @@ endfunction
+ 
+ // Windup belongs to the ball and must disappear if the cast is cancelled.
+ // Cosmetic ground glyphs have independent lifetimes; gameplay rings stay intact.
++function OM_OrbAlpha takes unit caster, integer alpha returns integer
++    if not IsUnitVisible(caster,GetLocalPlayer()) or IsUnitInvisible(caster,GetLocalPlayer()) then
++        return 0
++    endif
++    return alpha
++endfunction
++
+ function OM_CommandGroundTick takes nothing returns nothing
+     local timer t = GetExpiredTimer()
+     local integer key = GetHandleId(t)
+@@ -6578,7 +6585,11 @@ function OM_CommandGroundTick takes nothing returns nothing
+         call BlzSetSpecialEffectScale(fx, (size * RMinBJ(1.0, elapsed / 0.50)) * 1.5)
+         set fade = RMinBJ(1.0, RMaxBJ(0.0, (duration - elapsed) / 0.65))
+     endif
+-    call BlzSetSpecialEffectAlpha(fx, R2I(225.0 * fade))
++    if kind == 1 then
++        call BlzSetSpecialEffectAlpha(fx,OM_OrbAlpha(LoadUnitHandle(OM_Hash,key,5),R2I(225.0*fade)))
++    else
++        call BlzSetSpecialEffectAlpha(fx,R2I(225.0*fade))
++    endif
+     if elapsed >= duration then
+         call DestroyEffect(fx)
+         call FlushChildHashtable(OM_Hash, key)
+@@ -6590,7 +6601,7 @@ function OM_CommandGroundTick takes nothing returns nothing
+     set t = null
+ endfunction
+ 
+-function OM_CommandGround takes integer kind, real x, real y, real size, real yaw returns nothing
++function OM_CommandGround takes unit caster, integer kind, real x, real y, real size, real yaw returns nothing
+     local string model = "Spells\\Orianna\\Feedback\\MoveGround.mdx"
+     local real duration = 0.30
+     local effect fx
+@@ -6620,6 +6631,10 @@ function OM_CommandGround takes integer kind, real x, real y, real size, real ya
+         call BlzSetSpecialEffectScale(fx, (size) * 1.5)
+     endif
+     call BlzPlaySpecialEffect(fx, ANIM_TYPE_STAND)
++    if kind == 1 then
++        call SaveUnitHandle(OM_Hash,key,5,caster)
++        call BlzSetSpecialEffectAlpha(fx,OM_OrbAlpha(caster,225))
++    endif
+     call SaveEffectHandle(OM_Hash, key, 0, fx)
+     call SaveReal(OM_Hash, key, 1, 0.0)
+     call SaveReal(OM_Hash, key, 2, duration)
+@@ -6675,7 +6690,7 @@ function OM_ArrivalFX takes integer i, boolean protect returns nothing
+     local effect fx
+     local location ground
+     if protect then
+-        call OM_CommandGround(3, GetUnitX(OM_Ball[i]), GetUnitY(OM_Ball[i]), OM_HASTE_RADIUS, 0.0)
++        call OM_CommandGround(OM_Hero[i], 3, GetUnitX(OM_Ball[i]), GetUnitY(OM_Ball[i]), OM_HASTE_RADIUS, 0.0)
+         call OM_CommandSound(OM_Ball[i], 5)
+     else
+         set fx = AddSpecialEffectTarget("Abilities\\Spells\\Undead\\DeathCoil\\DeathCoilSpecialArt.mdl", OM_Ball[i], "origin")
+@@ -6703,7 +6718,7 @@ endfunction
+ 
+ function OM_Pull takes unit u, real x, real y returns nothing
+     local integer i = LoadInteger(OM_Hash, 2, GetHandleId(u))
+-    if IsUnitType(u, UNIT_TYPE_FLYING) or IsUnitType(u, UNIT_TYPE_STRUCTURE) or IsUnitPaused(u) then
++    if IsUnitType(u, UNIT_TYPE_STRUCTURE) or IsUnitPaused(u) then
+         return
+     endif
+     if i == 0 then
+@@ -6893,6 +6908,7 @@ function OM_UpdateBallVisual takes integer i returns nothing
+     if remaining > 0.0 then
+         set gesture = Sin((1.0 - remaining / 0.25) * 3.14159265)
+     endif
++    call BlzSetSpecialEffectAlpha(fx, OM_OrbAlpha(OM_Hero[i],255))
+     call SaveReal(OM_Hash, key, -110, size)
+     call BlzSetSpecialEffectScale(fx, size * (1.0 + 0.18 * gesture))
+     // Front-held for Orianna; overhead for protected allies.
+@@ -7046,7 +7062,7 @@ function OM_TrailTick takes nothing returns nothing
+     local integer key = GetHandleId(t)
+     local effect fx = LoadEffectHandle(OM_Hash, key, 0)
+     local real life = LoadReal(OM_Hash, key, 1) - OM_TICK
+-    call BlzSetSpecialEffectAlpha(fx, R2I(50.0 * RMaxBJ(0.0, life) / 0.25))
++    call BlzSetSpecialEffectAlpha(fx, OM_OrbAlpha(LoadUnitHandle(OM_Hash,key,2),R2I(50.0 * RMaxBJ(0.0, life) / 0.25)))
+     call BlzSetSpecialEffectScale(fx, (0.68 * RMaxBJ(0.0, life) / 0.25) * 1.6)
+     if life <= 0.0 then
+         call BlzSetSpecialEffectPosition(fx, 0.0, 0.0, -10000.0)
+@@ -7066,14 +7082,15 @@ function OM_EmitTrail takes integer i returns nothing
+     local effect fx = AddSpecialEffect("Spells\\Orianna\\Feedback\\DenseOrb.mdx", x, y)
+     local timer t = CreateTimer()
+     if OM_State[i] == 1 and OM_Now >= LoadReal(OM_Hash, GetHandleId(OM_Ball[i]), -107) then
+-        call OM_CommandGround(1, x, y, 55.0, Atan2(OM_Y[i] - y, OM_X[i] - x))
++        call OM_CommandGround(OM_Hero[i], 1, x, y, 55.0, Atan2(OM_Y[i] - y, OM_X[i] - x))
+         call SaveReal(OM_Hash, GetHandleId(OM_Ball[i]), -107, OM_Now + 0.09)
+     endif
+     call MoveLocation(OM_VisualGround, x, y)
+     call BlzSetSpecialEffectZ(fx, GetLocationZ(OM_VisualGround) + GetUnitFlyHeight(OM_Ball[i]))
+     call BlzSetSpecialEffectColor(fx, 65, 145, 255)
+     call BlzSetSpecialEffectScale(fx, (0.68) * 1.6)
+-    call BlzSetSpecialEffectAlpha(fx, 50)
++    call SaveUnitHandle(OM_Hash,GetHandleId(t),2,OM_Hero[i])
++    call BlzSetSpecialEffectAlpha(fx,OM_OrbAlpha(OM_Hero[i],50))
+     call BlzPlaySpecialEffect(fx, ANIM_TYPE_STAND)
+     call SaveEffectHandle(OM_Hash, GetHandleId(t), 0, fx)
+     call SaveReal(OM_Hash, GetHandleId(t), 1, 0.25)
+@@ -7095,7 +7112,7 @@ function OM_PulseTick takes nothing returns nothing
+     local real y = LoadReal(OM_Hash, key, 7)
+     local real damage = LoadReal(OM_Hash, key, 8)
+     local unit u
+-    call BlzSetSpecialEffectScale(fx, (radius) * 1.6)
++    call BlzSetSpecialEffectScale(fx, radius)
+     call BlzSetSpecialEffectAlpha(fx, R2I(230.0 - 70.0 * RMinBJ(1.0, elapsed / 0.25)))
+     if elapsed <= 0.25 and GetUnitTypeId(caster) != 0 then
+         call GroupEnumUnitsInRange(candidates, x, y, radius, null)
+@@ -7165,8 +7182,11 @@ function OM_Burst takes integer i, boolean ultimate, integer level returns nothi
+         call OM_StartPulse(i, level)
+         return
+     endif
++    call SetUnitAnimationByIndex(OM_Hero[i],11)
++    call QueueUnitAnimation(OM_Hero[i],"stand")
++    call OM_KeepEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\Darksummoning\\DarkSummonTarget.mdl",x,y),0.90)
+     call OM_StopWindupFX(i)
+-    call OM_CommandGround(4, x, y, OM_ShockRadius[i], 0.0)
++    call OM_CommandGround(OM_Hero[i], 4, x, y, OM_ShockRadius[i], 0.0)
+     call OM_CommandSound(OM_Ball[i], 3)
+     call GroupEnumUnitsInRange(OM_Group, x, y, OM_ShockRadius[i], null)
+     loop
+@@ -7308,11 +7328,11 @@ function OM_Tick takes nothing returns nothing
+             set dx = OM_PX[i] - GetUnitX(OM_PUnit[i])
+             set dy = OM_PY[i] - GetUnitY(OM_PUnit[i])
+             set d = SquareRoot(dx * dx + dy * dy)
+-            set step = RMinBJ(750.0 * OM_TICK, RMaxBJ(0.0, d - 48.0))
++            set step = RMinBJ(d * OM_TICK / RMaxBJ(OM_TICK,OM_PLeft[i]), RMaxBJ(0.0, d - 48.0))
+             if d > 48.0 and step > 0.0 then
+                 set x = GetUnitX(OM_PUnit[i]) + step * dx / d
+                 set y = GetUnitY(OM_PUnit[i]) + step * dy / d
+-                if x > GetRectMinX(bj_mapInitialPlayableArea) + 32.0 and x < GetRectMaxX(bj_mapInitialPlayableArea) - 32.0 and y > GetRectMinY(bj_mapInitialPlayableArea) + 32.0 and y < GetRectMaxY(bj_mapInitialPlayableArea) - 32.0 and not IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY) then
++                if x > GetRectMinX(bj_mapInitialPlayableArea) + 32.0 and x < GetRectMaxX(bj_mapInitialPlayableArea) - 32.0 and y > GetRectMinY(bj_mapInitialPlayableArea) + 32.0 and y < GetRectMaxY(bj_mapInitialPlayableArea) - 32.0 and (IsUnitType(OM_PUnit[i],UNIT_TYPE_FLYING) or not IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) then
+                     call SetUnitPosition(OM_PUnit[i], x, y)
+                 else
+                     set OM_PLeft[i] = 0.0
+diff --git a/shared/duplicates-baseline.json b/shared/duplicates-baseline.json
+index c11c250..3ae29ca 100644
+--- a/shared/duplicates-baseline.json
++++ b/shared/duplicates-baseline.json
+@@ -1,4 +1,4 @@
+ {
+-  "copied": 2124,
+-  "in_all": 2124
++  "copied": 2114,
++  "in_all": 2114
+ }
+diff --git a/tests/test_799x_recovery_guldan.py b/tests/test_799x_recovery_guldan.py
+new file mode 100644
+index 0000000..c3c1e12
+--- /dev/null
++++ b/tests/test_799x_recovery_guldan.py
+@@ -0,0 +1,18 @@
++"""Check the 799X guldan changes against the reviewed values."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++MAP = ROOT / 'projects' / '799x'
++
++
++class RecoveryTest(unittest.TestCase):
++
++    def test_script(self):
++        script = (MAP / 'src' / 'war3map.j').read_text(encoding='utf-8')
++        self.assertIn('function OM_OrbAlpha takes', script)
++        self.assertIn('OM_OrbAlpha(OM_Hero[i],255)', script)

@@ -1,0 +1,77 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..dbbc911 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -1545,8 +1545,8 @@ amcs.4.0 int = 0 @0                     # Mana Cost
+ Udp1.1.1 unreal = 0.05                  # Life Converted to Mana
+ acdn.5.0 unreal = 15 @0                 # Cooldown
+ acdn.6.0 unreal = 15 @0                 # Cooldown
+-amcs.5.0 int = 50 @0                    # Mana Cost
+-amcs.6.0 int = 50 @0                    # Mana Cost
++amcs.5.0 int = 0 @0                    # Mana Cost
++amcs.6.0 int = 0 @0                    # Mana Cost
+ 
+ [AUfn]
+ end = base
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..6f26090 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -564,13 +564,13 @@ ahky.0.0 string = "Z" @base             # Hotkey - Normal
+ atp1.4.0 string = "TRIGSTR_1381"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_1736"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_4390"        # Tooltip - Normal
+-aub1.4.0 string = "Sacrifice an eligible friendly unit. Recover 300% of its life as HP and 30% as mana.|nMana 0  •  Cooldown (s) 15  •  Cast range 875"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Sacrifice an eligible friendly unit. Recover 400% of its life as HP and 40% as mana.|nMana 50  •  Cooldown (s) 15  •  Cast range 900"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Sacrifice an eligible friendly unit. Recover 500% of its life as HP and 60% as mana.|nMana 50  •  Cooldown (s) 15  •  Cast range 950"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Sacrifice an eligible friendly unit. Recover 75/150/200/300/400/500% of its life as HP and 5/10/20/30/40/60% as mana.|nMana 0/0/0/0/50/50|nCooldown (s) 15|nCast range 800/825/850/875/900/950"  # Tooltip - Learn - Extended
+-aub1.1.0 string = "Sacrifice an eligible friendly unit. Recover 75% of its life as HP and 5% as mana.|nMana 0  •  Cooldown (s) 15  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Sacrifice an eligible friendly unit. Recover 150% of its life as HP and 10% as mana.|nMana 0  •  Cooldown (s) 15  •  Cast range 825"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Sacrifice an eligible friendly unit. Recover 200% of its life as HP and 20% as mana.|nMana 0  •  Cooldown (s) 15  •  Cast range 850"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Sacrifices a friendly undead unit and converts <AUdp,DataB4,%>% of its hit points into life for the caster, and <AUdp,DataA4,%>% into mana."
++aub1.5.0 string = "Sacrifices a friendly undead unit and converts <AUdp,DataB5,%>% of its hit points into life for the caster, and <AUdp,DataA5,%>% into mana."
++aub1.6.0 string = "Sacrifices a friendly undead unit and converts <AUdp,DataB6,%>% of its hit points into life for the caster, and <AUdp,DataA6,%>% into mana."
++arut.0.0 string = "Sacrifices an allied Undead unit, and converts a percentage of its hit points into life and mana for the caster.|n|n|cff808080Level 1 -|r |cffffff00Life|r <AUdp,DataB1,%>% | |cffffff00Mana|r <AUdp,DataA1,%>%|n|cff808080Level 2 -|r |cffffff00Life|r <AUdp,DataB2,%>% | |cffffff00Mana|r <AUdp,DataA2,%>%|n|cff808080Level 3 -|r |cffffff00Life|r <AUdp,DataB3,%>% | |cffffff00Mana|r <AUdp,DataA3,%>%|n|cff808080Level 4 -|r |cffffff00Life|r <AUdp,DataB4,%>% | |cffffff00Mana|r <AUdp,DataA4,%>%|n|cff808080Level 5 -|r |cffffff00Life|r <AUdp,DataB5,%>% | |cffffff00Mana|r <AUdp,DataA5,%>%|n|cff808080Level 6 -|r |cffffff00Life|r <AUdp,DataB6,%>% | |cffffff00Mana|r <AUdp,DataA6,%>%" @base
++aub1.1.0 string = "Sacrifices a friendly undead unit and converts <AUdp,DataB1,%>% of its hit points into life for the caster." @base
++aub1.2.0 string = "Sacrifices a friendly undead unit and converts <AUdp,DataB2,%>% of its hit points into life for the caster, and <AUdp,DataA2,%>% into mana." @base
++aub1.3.0 string = "Sacrifices a friendly undead unit and converts <AUdp,DataB3,%>% of its hit points into life for the caster, and <AUdp,DataA3,%>% into mana." @base
+ ahky.0.0 string = "TRIGSTR_2013" @base  # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_2183" @base  # Hotkey - Learn
+ 
+diff --git a/tests/test_799x_recovery_pact.py b/tests/test_799x_recovery_pact.py
+new file mode 100644
+index 0000000..441eb89
+--- /dev/null
++++ b/tests/test_799x_recovery_pact.py
+@@ -0,0 +1,31 @@
++"""Check the 799X pact changes against the reviewed values."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++MAP = ROOT / 'projects' / '799x'
++
++
++class RecoveryTest(unittest.TestCase):
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('AUdp', 'amcs', {5: 0, 6: 0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

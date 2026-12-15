@@ -1,0 +1,82 @@
+{
+  "guldan": {
+    "sha": "5ff613c36bfa6924b25ea81b4597ac6b4718d4cf",
+    "title": "Restore Guldan orb movement and visibility",
+    "branch": "codex/hero-guldan"
+  },
+  "sniper": {
+    "sha": "c784ba8b93739167d348cc8d731cf2556cd49a2d",
+    "title": "Restore Soviet Sniper shot and Reposition behavior",
+    "branch": "codex/hero-sniper"
+  },
+  "ratling": {
+    "sha": "0f5c6933315bf43e98bfd235fcf38232c91b8443",
+    "title": "Restore Ratling Gunner spell costs, scaling and timing",
+    "branch": "codex/hero-ratling"
+  },
+  "ravage": {
+    "sha": "85d62d32b1ed20cd83f1a79fba8f4067645d35c0",
+    "title": "Give Ravage a dedicated root with reviewed ranges and cooldowns",
+    "branch": "codex/hero-ravage"
+  },
+  "jaina": {
+    "sha": "ea3275d60460c405871a2490e2975849e4532656",
+    "title": "Restore Jaina Breath of Frost damage and range",
+    "branch": "codex/hero-jaina"
+  },
+  "firelord": {
+    "sha": "b86f10fbc1b557e2347f0c6fa8644f5fba56bd5e",
+    "title": "Restore Firelord base fields and Volcano range",
+    "branch": "codex/hero-firelord"
+  },
+  "khan": {
+    "sha": "97179483770095325f0cf304606ffb62c2874186",
+    "title": "Restore Khan starting intelligence and growth",
+    "branch": "codex/hero-khan"
+  },
+  "zeus": {
+    "sha": "ad7b4b4de2bf9f93822c8018943a157f69151d40",
+    "title": "Restore Zeus Monsoon damage",
+    "branch": "codex/hero-zeus"
+  },
+  "dino": {
+    "sha": "057ef562ba58b83124f0343c4f9524fbf0ea56bb",
+    "title": "Restore Dino projectile speed",
+    "branch": "codex/hero-dino"
+  },
+  "clockwerks": {
+    "sha": "37178fab4b57c49372c4ba816654c75951a7e4c9",
+    "title": "Restore Clockwerk summon unit selection",
+    "branch": "codex/hero-clockwerks"
+  },
+  "blink": {
+    "sha": "23e3ce9af9f2c82a7e312e28ca806f7af09f70d6",
+    "title": "Remove leftover Blink minimum distances",
+    "branch": "codex/hero-blink"
+  },
+  "pact": {
+    "sha": "b0a655f2abad7d7991de907c53a2d503ad5e525d",
+    "title": "Restore zero-cost Death Pact ranks",
+    "branch": "codex/hero-pact"
+  },
+  "rage": {
+    "sha": "16019272e54a7c78b5af0b31454ebc21445ef4e7",
+    "title": "Restore zero-cost Chemical Rage fields",
+    "branch": "codex/hero-rage"
+  },
+  "wards": {
+    "sha": "c69d60cd4b655667b88530f74650ba233ab37cec",
+    "title": "Isolate Witch Doctor wards and restore sentry health",
+    "branch": "codex/hero-wards"
+  },
+  "native": {
+    "sha": "7412710e491c9ba8fbaaae389698e8a21086f14c",
+    "title": "Clear inherited native spell effects in reviewed ranks",
+    "branch": "codex/hero-native"
+  },
+  "food": {
+    "sha": "62fc692d50170a807957f9a86ea9711d7bd8a0d2",
+    "title": "Restore the reviewed hero food costs",
+    "branch": "codex/hero-food"
+  }
+}

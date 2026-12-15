@@ -1,0 +1,43 @@
+PR topic,Ability,Field,Rank,Previous default or linked value,Recovery,Packed,Finding
+ravage,Arv2,aran,1,650.0,600.0,600.0,changed or unavailable
+ravage,Arv2,acdn,1,8.0,8.0,8.0,default matches
+ravage,Arv2,aran,2,700.0,625.0,625.0,changed or unavailable
+ravage,Arv2,acdn,2,8.5,8.5,8.5,default matches
+ravage,Arv2,aran,3,750.0,650.0,650.0,changed or unavailable
+ravage,Arv2,acdn,3,9.0,9.0,9.0,default matches
+ravage,Arv2,aran,4,800.0,700.0,700.0,changed or unavailable
+ravage,Arv2,acdn,4,9.0,9.5,9.5,changed or unavailable
+ravage,Arv2,aran,5,850.0,750.0,750.0,changed or unavailable
+ravage,Arv2,acdn,5,8.0,9.5,9.5,changed or unavailable
+ravage,Arv2,aran,6,875.0,800.0,800.0,changed or unavailable
+ravage,Arv2,acdn,6,8.0,9.5,9.5,changed or unavailable
+ratling,A0KE,aare,1,500.0,500.0,500.0,default matches
+ratling,A0KE,acas,1,0.0,0.0,0.0,default matches
+ratling,A0KE,apri,0,0.0,0,0,default matches
+ratling,A0KE,aran,1,750.0,750.0,750.0,default matches
+ratling,ADEC,Ncs5,1,1.0,0.1,0.1,changed or unavailable
+ratling,ADEC,Ncs5,2,1.0,0.1,0.1,changed or unavailable
+ratling,ADEC,Ncs5,3,1.0,0.1,0.1,changed or unavailable
+ratling,ADEC,Ncs5,4,1.0,0.1,0.1,changed or unavailable
+ratling,ADEC,acas,1,0.0,0.0,0.0,default matches
+ratling,ADEC,acas,2,0.0,0.0,0.0,default matches
+ratling,ADEC,acas,3,0.0,0.0,0.0,default matches
+ratling,ADEC,acas,4,0.0,0.0,0.0,default matches
+ratling,ADEC,apri,0,0.0,0,0,default matches
+ratling,ADEC,arlv,0,1.0,1,1,default matches
+ratling,Ar5u,Hbz5,1,0.0,0.0,0.0,default matches
+ratling,Ar5u,Hbz5,2,0.0,0.0,0.0,default matches
+ratling,Ar5u,Hbz5,3,0.0,0.0,0.0,default matches
+ratling,Ar5u,Hbz5,4,0.0,0.0,0.0,default matches
+ratling,Ar5u,acas,4,1.0,0.75,0.75,changed or unavailable
+ratling,Ar5u,acas,5,unavailable,0.75,0.75,changed or unavailable
+ratling,Ar5u,acas,6,unavailable,0.75,0.75,changed or unavailable
+ratling,Ar5u,adur,4,0.0,0.0,0.0,default matches
+ratling,Ar5u,ahdu,4,0.0,0.0,0.0,default matches
+ratling,Ar5u,alev,0,3.0,6,6,changed or unavailable
+ratling,Ar5u,apri,0,0.0,0,0,default matches
+ratling,Ar5u,aran,1,800.0,800.0,800.0,default matches
+ratling,Ar5b,Blo2,1,0.25,0.25,0.25,default matches
+ratling,Ar5b,acas,1,0.0,0.0,0.0,default matches
+ratling,Ar5b,apri,0,11.0,11,11,default matches
+ratling,Ar5b,aran,1,600.0,600.0,600.0,default matches

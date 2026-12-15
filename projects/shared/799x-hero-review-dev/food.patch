@@ -1,0 +1,874 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..9d2126f 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -1946,6 +1946,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ umvs int = 320                          # Speed Base
+ urqc int = 0
+@@ -1961,6 +1962,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "A0G9,AHtb,A00D,AHav"
+ urqc int = 0
+ urq1 string = ""
+@@ -2088,6 +2090,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -2106,6 +2109,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -2126,6 +2130,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "AOwk,A00G,A041,AOww"
+ ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
+ umvs int = 280                          # Speed Base
+@@ -2141,6 +2146,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ usst int = 0                            # Stock Start Delay
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ uhab string = "A001,AOsf,AOcl,AOeq"
+ urqc int = 0
+@@ -2158,6 +2164,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -2176,6 +2183,7 @@ usrg int = 3600                         # Stock Replenish Interval
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ udef int = 0                            # Defense Base
+ urqc int = 0
+ urq1 string = ""
+@@ -2192,6 +2200,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "A00P,AUdr,AUfu,AUdd"
+ umvs int = 250                          # Speed Base
+ urqc int = 0
+@@ -2214,6 +2223,7 @@ usrg int = 3600                         # Stock Replenish Interval
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -2230,6 +2240,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "AUim,AUts,A029,AUls"
+ urqc int = 0
+ urq1 string = ""
+@@ -2250,6 +2261,7 @@ usrg int = 3600                         # Stock Replenish Interval
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ uhab string = "AEer,AEah,Ak5t,AEtq"       # Hero
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ urqc int = 0
+ urq1 string = ""
+@@ -2274,6 +2286,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -2304,6 +2317,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -2324,6 +2338,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -2444,6 +2459,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ ufor int = 0                            # Formation Rank
+ usst int = 0                            # Stock Start Delay
++ufoo int = 0
+ usma int = 3                            # Stock Maximum
+ usrg int = 3600                         # Stock Replenish Interval
+ ureq string = ""                        # Requirements
+@@ -2491,6 +2507,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ureq string = ""                        # Requirements
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
++ufoo int = 0
+ usst int = 0                            # Stock Start Delay
+ usma int = 3                            # Stock Maximum
+ usrg int = 3600                         # Stock Replenish Interval
+@@ -2602,6 +2619,7 @@ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ugol int = 0                            # Gold Cost
+ ureq string = ""                        # Requirements
+ ubba int = 250                          # Gold Bounty Awarded - Base
+@@ -2658,6 +2676,7 @@ uhab string = "AUdc,AUfn,A00F,Afod"
+ ulum int = 0                            # Lumber Cost
+ ustp unreal = 2.25
+ ureq string = ""                        # Requirements
++ufoo int = 0
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+@@ -2688,6 +2707,7 @@ uhab string = "ACRA,ATSS,A0ST,AHCR"
+ ureq string = ""                        # Requirements
+ ustp unreal = 8
+ usst int = 0                            # Stock Start Delay
++ufoo int = 0
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+ ustr int = 19                             # Starting Strength
+@@ -2723,6 +2743,7 @@ uhab string = "A003,AHtc,A01H,A00K"
+ usrg int = 3600                         # Stock Replenish Interval
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ uinp unreal = 1.5
+ uagp unreal = 1.5
+ ua1c unreal = 2                         # Attack 1 - Cooldown Time
+@@ -2750,6 +2771,7 @@ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ugol int = 0                            # Gold Cost
+ ureq string = ""                        # Requirements
+ ubba int = 250                          # Gold Bounty Awarded - Base
+@@ -3242,6 +3264,7 @@ ustp unreal = 1.9
+ uinp unreal = 2.5
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
++ufoo int = 0
+ ufor int = 0                            # Formation Rank
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ ua1c unreal = 1.6                       # Attack 1 - Cooldown Time
+@@ -3274,7 +3297,7 @@ uint int = 17
+ ua1c unreal = 2                         # Attack 1 - Cooldown Time
+ urac string = "other"                   # Race
+ ucam int = 0                            # Categorization - Campaign
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ ucpt unreal = 0.2                       # Animation - Cast Point
+ ucbs unreal = 0.4                       # Animation - Cast Backswing
+ umvr unreal = 0.6                       # Turn Rate
+@@ -3284,6 +3307,7 @@ uhab string = "AOwk,A09T,A0ID,A0ED"
+ uagp unreal = 3.5
+ uinp unreal = 1.5
+ ustp unreal = 2
++ufoo int = 0
+ usrg int = 3600                         # Stock Replenish Interval
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+@@ -3579,6 +3603,7 @@ uhab string = "A0DZ,A09H,A06H,ANst"
+ utyp string = ""                        # Unit Classification
+ ureq string = ""                        # Requirements
+ uagp unreal = 1.75
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+@@ -3640,6 +3665,7 @@ uabi string = "AInv"                    # Normal
+ uhrt string = "always"                  # Hit Points Regeneration Type
+ uagp unreal = 2.7
+ ugol int = 0                            # Gold Cost
++ufoo int = 0
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ustp unreal = 1.9
+@@ -3665,6 +3691,7 @@ uhab string = "AEer,A0AC,A0HF,AHre"
+ ua1c unreal = 1.5                       # Attack 1 - Cooldown Time
+ uagp unreal = 2
+ ugol int = 0                            # Gold Cost
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ ulum int = 0                            # Lumber Cost
+ uint int = 18
+@@ -3693,6 +3720,7 @@ usma int = 3                            # Stock Maximum
+ usrg int = 3600                         # Stock Replenish Interval
+ usst int = 0                            # Stock Start Delay
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ugol int = 0                            # Gold Cost
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ ureq string = ""                        # Requirements
+@@ -4171,6 +4199,7 @@ uhab string = "A01C,A0OA,A020,A0J1"
+ uagi int = 17
+ uint int = 19
+ ustr int = 14
++ufoo int = 0
+ usrg int = 3600                         # Stock Replenish Interval
+ ustp unreal = 1.8
+ upra string = "INT"
+@@ -4351,6 +4380,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usma int = 3                            # Stock Maximum
++ufoo int = 0
+ usrg int = 3600                         # Stock Replenish Interval
+ usst int = 0                            # Stock Start Delay
+ ureq string = ""                        # Requirements
+@@ -4370,6 +4400,7 @@ ufor int = 0                            # Formation Rank
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ usma int = 3                            # Stock Maximum
+ usrg int = 3600                         # Stock Replenish Interval
+ usst int = 0                            # Stock Start Delay
+@@ -4588,6 +4619,7 @@ util string = "*"                       # Tilesets
+ upra string = "STR"
+ uabi string = "AInv"                    # Normal
+ uhab string = "A0M0,A0G9,A092,A0LZ"
++ufoo int = 0
+ ucam int = 0                            # Categorization - Campaign
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+@@ -4634,7 +4666,7 @@ usrg int = 3600                         # Stock Replenish Interval
+ ugol int = 0                            # Gold Cost
+ utyp string = "sapper"                  # Unit Classification
+ umpr unreal = 0                         # Mana Regeneration
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ ucpt unreal = 0.3                       # Animation - Cast Point
+ ucbs unreal = 1                         # Animation - Cast Backswing
+ 
+@@ -4667,6 +4699,7 @@ usrg int = 3600                         # Stock Replenish Interval
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usst int = 0                            # Stock Start Delay
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ urqc int = 0
+ urq1 string = ""
+@@ -5521,6 +5554,7 @@ uhab string = "A019,A04Z,A050,A044"
+ uagp unreal = 1
+ uinp unreal = 3.2
+ ustp unreal = 1.8
++ufoo int = 0
+ usrg int = 3600                         # Stock Replenish Interval
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+@@ -5567,7 +5601,7 @@ urb1 unreal = 100                       # Attack 1 - Range Motion Buffer
+ umvs int = 320                          # Speed Base
+ usrg int = 3600                         # Stock Replenish Interval
+ ulum int = 0                            # Lumber Cost
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ ucbs unreal = 0.5                       # Animation - Cast Backswing
+ urun real = 250                         # Animation - Run Speed
+ uwal real = 250                         # Animation - Walk Speed
+@@ -5580,6 +5614,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "A04A,A0CB,S002,A0CC"
+ urac string = "other"                   # Race
+ urqc int = 0
+@@ -6004,7 +6039,7 @@ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
+ ulur int = 0                            # Repair Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ ufor int = 0                            # Formation Rank
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ uinp unreal = 2
+@@ -6078,7 +6113,7 @@ ucbs unreal = 0.2                       # Animation - Cast Backswing
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ubba int = 250                          # Gold Bounty Awarded - Base
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ uhab string = "A046,AEbl,AHab,A048"
+ ulum int = 0                            # Lumber Cost
+ ulur int = 0                            # Repair Lumber Cost
+@@ -6177,6 +6212,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ ufor int = 0                            # Formation Rank
+ usst int = 0                            # Stock Start Delay
++ufoo int = 0
+ usma int = 3                            # Stock Maximum
+ usrg int = 3600                         # Stock Replenish Interval
+ ureq string = ""                        # Requirements
+@@ -6338,6 +6374,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uabi string = "AInv"                    # Normal
+ uhab string = "A0C5,A0I7,A0II,A0C4"
+@@ -6575,6 +6612,7 @@ urac string = "other"                   # Race
+ umvt string = "amph"                    # Type
+ umvr unreal = 0.5                       # Turn Rate
+ ureq string = ""                        # Requirements
++ufoo int = 0
+ urq1 string = ""
+ urq2 string = ""
+ ucs1 string = "MetalHeavyChop"          # Attack 1 - Weapon Sound
+@@ -6672,6 +6710,7 @@ urac string = "other"                   # Race
+ uhab string = "A0VM,AHtb,AOsf,A062"
+ ugor int = 0                            # Repair Gold Cost
+ ulur int = 0                            # Repair Lumber Cost
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+@@ -6783,7 +6822,7 @@ uhrt string = "always" @base            # Hit Points Regeneration Type
+ ugol int = 0 @base                      # Gold Cost
+ ubba int = 250 @base                    # Gold Bounty Awarded - Base
+ usrg int = 3600 @base                   # Stock Replenish Interval
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ uhpr unreal = 0.8 @base                 # Hit Points Regeneration Rate
+ ustr int = 19 @base
+ ustp unreal = 1.9 @base
+@@ -6810,7 +6849,7 @@ uinp unreal = 2.1 @base
+ uagp unreal = 2 @base
+ urac string = "other" @base             # Race
+ ucam int = 0 @base                      # Categorization - Campaign
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ ustr int = 21
+ uabi string = "AInv"                    # Normal
+ uint int = 14
+@@ -6848,7 +6887,7 @@ ucs1 string = "MetalMediumBash"         # Attack 1 - Weapon Sound
+ uagp unreal = 1.75
+ usrg int = 3600                         # Stock Replenish Interval
+ udef int = 0                            # Defense Base
+-ufoo int = 5 @0                         # Food Cost
++ufoo int = 0 @0                         # Food Cost
+ ucam int = 0                            # Categorization - Campaign
+ urac string = "other"                   # Race
+ uabi string = "AInv" @0                 # Normal
+@@ -6868,7 +6907,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ urac string = "other"                   # Race
+ ucam int = 0                            # Categorization - Campaign
+ ustp unreal = 1.7 @0
+@@ -6897,7 +6936,7 @@ utyp string = "undead"                  # Unit Classification
+ uhpr unreal = 0.75                      # Hit Points Regeneration Rate
+ udef int = 2                            # Defense Base
+ uabi string = "A03T,AInv,Ault,ANcl"     # Normal
+-ufoo int = 5 @0                         # Food Cost
++ufoo int = 0 @0                         # Food Cost
+ umvs int = 350 @0                       # Speed Base
+ uinp unreal = 0 @0
+ ustr int = 28 @0
+@@ -6935,6 +6974,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uhab string = "S003,A06T,A0C2,ANtm"
+ uabi string = "AInv"                    # Normal
+@@ -6962,6 +7002,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uhab string = "A08S,A0B5,A04A,A08O"
+ uabi string = "AInv"                    # Normal
+@@ -6998,6 +7039,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uhab string = "A00X,A09B,A07P,ANtm"
+ uabi string = "AInv"                    # Normal
+@@ -7173,7 +7215,7 @@ ubdi int = 5                            # Gold Bounty Awarded - Number of Dice
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ubba int = 250                          # Gold Bounty Awarded - Base
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ uhab string = "A07Q,A07I,A07R,A079"
+ ulum int = 0                            # Lumber Cost
+ ulur int = 0                            # Repair Lumber Cost
+@@ -7198,6 +7240,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uhab string = "A07Z,A08G,AHab,A080"
+ uabi string = "AInv"                    # Normal
+@@ -7479,6 +7522,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ umvs int = 320                          # Speed Base
+ urqc int = 0
+@@ -7689,6 +7733,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ umvs int = 320                          # Speed Base
+ urqc int = 0
+@@ -7725,6 +7770,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -7826,6 +7872,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "A09J,A09E,A09F,A092"
+ ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
+ umvs int = 280                          # Speed Base
+@@ -7850,6 +7897,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uhab string = "AINC,A0B1,A09M,A04C"
+ uabi string = "AInv"                    # Normal
+@@ -8087,6 +8135,7 @@ uabi string = "AInv"                    # Normal
+ uhrt string = "always"                  # Hit Points Regeneration Type
+ uagp unreal = 2
+ ugol int = 0                            # Gold Cost
++ufoo int = 0
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ustp unreal = 2
+@@ -8110,6 +8159,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ureq string = ""                        # Requirements
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
++ufoo int = 0
+ usst int = 0                            # Stock Start Delay
+ usma int = 3                            # Stock Maximum
+ usrg int = 3600                         # Stock Replenish Interval
+@@ -8375,6 +8425,7 @@ uhab string = "A0AL,A08G,A09F,A0AM"
+ ulum int = 0                            # Lumber Cost
+ ustp unreal = 2.25
+ ureq string = ""                        # Requirements
++ufoo int = 0
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+@@ -8422,6 +8473,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ umvs int = 330                          # Speed Base
+ urqc int = 0
+ urq1 string = ""
+@@ -8763,6 +8815,7 @@ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ugol int = 0                            # Gold Cost
+ ureq string = ""                        # Requirements
+ ubba int = 250                          # Gold Bounty Awarded - Base
+@@ -8804,6 +8857,7 @@ urac string = "other"                   # Race
+ uhab string = "A0QF,A0JO,ANSP,AHAM"
+ ugor int = 0                            # Repair Gold Cost
+ ulur int = 0                            # Repair Lumber Cost
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+@@ -9142,6 +9196,7 @@ uhab string = "A0CA,A0HR,A0HS,ANst"
+ umvs int = 280                          # Speed Base
+ uagp unreal = 0.25
+ ufor int = 0                            # Formation Rank
++ufoo int = 0
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ uagi int = 1
+@@ -9225,6 +9280,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "A0CK,AUfu,A0CL,A00V"
+ umvs int = 250                          # Speed Base
+ urqc int = 0
+@@ -9373,6 +9429,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -9405,6 +9462,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
++ufoo int = 0
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ umvs int = 330                          # Speed Base
+ urqc int = 0
+@@ -9678,6 +9736,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ urac string = "other"                   # Race
+ usrg int = 3600                         # Stock Replenish Interval
+@@ -9781,6 +9840,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "A0EC,AHtc,A00D,A0ED"
+ urqc int = 0
+ urq1 string = ""
+@@ -9901,6 +9961,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -9936,7 +9997,7 @@ uhrt string = "always" @base            # Hit Points Regeneration Type
+ ugol int = 0 @base                      # Gold Cost
+ ubba int = 250 @base                    # Gold Bounty Awarded - Base
+ usrg int = 3600 @base                   # Stock Replenish Interval
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ uhpr unreal = 0.8 @base                 # Hit Points Regeneration Rate
+ ustr int = 19 @base
+ ustp unreal = 1.9 @base
+@@ -9977,6 +10038,7 @@ uhab string = "ASHS,A0LH,ALDR,AkSv"       # Hero
+ uagp unreal = 1
+ uinp unreal = 3.2
+ ustp unreal = 1.8
++ufoo int = 0
+ usrg int = 3600                         # Stock Replenish Interval
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+@@ -10041,6 +10103,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uhab string = "A0G8,A0G5,A0G7,ANtm"
+ uabi string = "AInv"                    # Normal
+@@ -10100,6 +10163,7 @@ uabi string = "AInv"                    # Normal
+ uhrt string = "always"                  # Hit Points Regeneration Type
+ uagp unreal = 2
+ ugol int = 0                            # Gold Cost
++ufoo int = 0
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ustp unreal = 2
+@@ -11802,6 +11866,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uhab string = "A0LG,AOcl,A0QD,A0U6"
+ uabi string = "AInv"                    # Normal
+@@ -11829,6 +11894,7 @@ ureq string = ""                        # Requirements
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ ufor int = 0                            # Formation Rank
++ufoo int = 0
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+@@ -11856,6 +11922,7 @@ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "A0KN,A0CI,A0KT,A0KM"
+ umvs int = 250                          # Speed Base
+ urqc int = 0
+@@ -11911,6 +11978,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "A0L0,A0IA,A0ID,A0OH"
+ ua1c unreal = 2.1                       # Attack 1 - Cooldown Time
+ umvs int = 280                          # Speed Base
+@@ -12166,6 +12234,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uhab string = "ATOR,void,A08B,A0LN"
+ uabi string = "AInv"                    # Normal
+@@ -12229,7 +12298,7 @@ uinp unreal = 2.1 @base
+ uagp unreal = 2 @base
+ urac string = "creeps" @base            # Race
+ ucam int = 0 @base                      # Categorization - Campaign
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ ustr int = 21
+ uabi string = "AInv"                    # Normal
+ uint int = 14
+@@ -12257,7 +12326,7 @@ uinp unreal = 2.1 @base
+ uagp unreal = 2 @base
+ urac string = "other" @base             # Race
+ ucam int = 0 @base                      # Categorization - Campaign
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ ustr int = 21
+ uabi string = "AInv"                    # Normal
+ uint int = 14
+@@ -12279,6 +12348,7 @@ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
++ufoo int = 0
+ ulur int = 0                            # Repair Lumber Cost
+ uhab string = "A0M2,AWsZ,AWsX,ANtm"
+ uabi string = "AInv"                    # Normal
+@@ -12312,7 +12382,7 @@ ucam int = 0 @base                      # Categorization - Campaign
+ uhpr unreal = 0.75 @base                # Hit Points Regeneration Rate
+ udef int = 2 @base                      # Defense Base
+ uabi string = "AInv" @base              # Normal
+-ufoo int = 5                            # Food Cost
++ufoo int = 0                            # Food Cost
+ umvs int = 400                          # Speed Base
+ uinp unreal = 0
+ ustr int = 28
+@@ -12366,6 +12436,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ uhab string = "A0LO,A0R7,A0RG,AHCR"
+ ua1c unreal = 1.8                       # Attack 1 - Cooldown Time
+ uagi int = 21
+@@ -13447,6 +13518,7 @@ uhab string = "A0W2,A0VA,A0L3,AUav"
+ umvs int = 280                          # Speed Base
+ uagp unreal = 0.25
+ ufor int = 0                            # Formation Rank
++ufoo int = 0
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ uagi int = 1
+@@ -13760,6 +13832,7 @@ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ubba int = 250                          # Gold Bounty Awarded - Base
++ufoo int = 0
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+@@ -14176,6 +14249,7 @@ ureq string = ""                        # Requirements
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+ ufor int = 0                            # Formation Rank
++ufoo int = 0
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+@@ -15436,6 +15510,7 @@ end = new
+ uhab string = "AOz1,AOz2,AOz3,AOz4"
+ uabi string = "AOz0,AInv"               # Normal
+ uble real = 0                           # Animation - Blend Time (seconds)
++ufoo int = 0 @0
+ urun real = 325                         # Animation - Run Speed
+ uwal real = 325                         # Animation - Walk Speed
+ ubpy int = 0                            # Button Position (Y)
+@@ -15583,6 +15658,7 @@ end = new
+ unam string = "Gragas"                  # Name
+ upro string = "The Rabble Rouser"
+ upru int = 1
++ufoo int = 0 @0
+ umdl string = "InfernalGragas.mdl"      # Model File
+ urac string = "human"                   # Race
+ uhab string = "AGr1,AGr2,AGr3,AGr4"
+diff --git a/tests/test_799x_recovery_food.py b/tests/test_799x_recovery_food.py
+new file mode 100644
+index 0000000..4566746
+--- /dev/null
++++ b/tests/test_799x_recovery_food.py
+@@ -0,0 +1,121 @@
++"""Check the 799X food changes against the reviewed values."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++MAP = ROOT / 'projects' / '799x'
++
++
++class RecoveryTest(unittest.TestCase):
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('E002', 'ufoo', {0: 0}),
++            ('E003', 'ufoo', {0: 0}),
++            ('E005', 'ufoo', {0: 0}),
++            ('E007', 'ufoo', {0: 0}),
++            ('E00A', 'ufoo', {0: 0}),
++            ('E00E', 'ufoo', {0: 0}),
++            ('E00F', 'ufoo', {0: 0}),
++            ('E00O', 'ufoo', {0: 0}),
++            ('E00P', 'ufoo', {0: 0}),
++            ('E00T', 'ufoo', {0: 0}),
++            ('E00U', 'ufoo', {0: 0}),
++            ('E00V', 'ufoo', {0: 0}),
++            ('E00Y', 'ufoo', {0: 0}),
++            ('E00Z', 'ufoo', {0: 0}),
++            ('E010', 'ufoo', {0: 0}),
++            ('E018', 'ufoo', {0: 0}),
++            ('H005', 'ufoo', {0: 0}),
++            ('H008', 'ufoo', {0: 0}),
++            ('H009', 'ufoo', {0: 0}),
++            ('H00A', 'ufoo', {0: 0}),
++            ('H00K', 'ufoo', {0: 0}),
++            ('H00T', 'ufoo', {0: 0}),
++            ('H015', 'ufoo', {0: 0}),
++            ('H01B', 'ufoo', {0: 0}),
++            ('H01F', 'ufoo', {0: 0}),
++            ('H01H', 'ufoo', {0: 0}),
++            ('H01I', 'ufoo', {0: 0}),
++            ('H01R', 'ufoo', {0: 0}),
++            ('H01U', 'ufoo', {0: 0}),
++            ('H02C', 'ufoo', {0: 0}),
++            ('H02D', 'ufoo', {0: 0}),
++            ('H02E', 'ufoo', {0: 0}),
++            ('H02G', 'ufoo', {0: 0}),
++            ('H02I', 'ufoo', {0: 0}),
++            ('H02J', 'ufoo', {0: 0}),
++            ('H02R', 'ufoo', {0: 0}),
++            ('H02Z', 'ufoo', {0: 0}),
++            ('H036', 'ufoo', {0: 0}),
++            ('H03I', 'ufoo', {0: 0}),
++            ('H03N', 'ufoo', {0: 0}),
++            ('H03Q', 'ufoo', {0: 0}),
++            ('H03U', 'ufoo', {0: 0}),
++            ('H043', 'ufoo', {0: 0}),
++            ('H048', 'ufoo', {0: 0}),
++            ('H04F', 'ufoo', {0: 0}),
++            ('H04T', 'ufoo', {0: 0}),
++            ('H04U', 'ufoo', {0: 0}),
++            ('H04W', 'ufoo', {0: 0}),
++            ('H04X', 'ufoo', {0: 0}),
++            ('H04Y', 'ufoo', {0: 0}),
++            ('HGr1', 'ufoo', {0: 0}),
++            ('HOr1', 'ufoo', {0: 0}),
++            ('N00C', 'ufoo', {0: 0}),
++            ('N00D', 'ufoo', {0: 0}),
++            ('N00H', 'ufoo', {0: 0}),
++            ('N00I', 'ufoo', {0: 0}),
++            ('N00N', 'ufoo', {0: 0}),
++            ('N00O', 'ufoo', {0: 0}),
++            ('N00P', 'ufoo', {0: 0}),
++            ('N00Z', 'ufoo', {0: 0}),
++            ('N015', 'ufoo', {0: 0}),
++            ('N01C', 'ufoo', {0: 0}),
++            ('N01D', 'ufoo', {0: 0}),
++            ('N01L', 'ufoo', {0: 0}),
++            ('N027', 'ufoo', {0: 0}),
++            ('N02O', 'ufoo', {0: 0}),
++            ('N035', 'ufoo', {0: 0}),
++            ('N03B', 'ufoo', {0: 0}),
++            ('N03J', 'ufoo', {0: 0}),
++            ('N05H', 'ufoo', {0: 0}),
++            ('O000', 'ufoo', {0: 0}),
++            ('O003', 'ufoo', {0: 0}),
++            ('O004', 'ufoo', {0: 0}),
++            ('O005', 'ufoo', {0: 0}),
++            ('O006', 'ufoo', {0: 0}),
++            ('O008', 'ufoo', {0: 0}),
++            ('O00D', 'ufoo', {0: 0}),
++            ('O00I', 'ufoo', {0: 0}),
++            ('O00O', 'ufoo', {0: 0}),
++            ('O00T', 'ufoo', {0: 0}),
++            ('O00X', 'ufoo', {0: 0}),
++            ('O010', 'ufoo', {0: 0}),
++            ('O016', 'ufoo', {0: 0}),
++            ('O01B', 'ufoo', {0: 0}),
++            ('O01L', 'ufoo', {0: 0}),
++            ('U002', 'ufoo', {0: 0}),
++            ('U003', 'ufoo', {0: 0}),
++            ('U004', 'ufoo', {0: 0}),
++            ('U005', 'ufoo', {0: 0}),
++            ('U00F', 'ufoo', {0: 0}),
++            ('U00R', 'ufoo', {0: 0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

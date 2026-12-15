@@ -1,0 +1,84 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..4bdbaa9 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -3741,10 +3741,10 @@ abuf.5.0 string = "BNcr"                # Buffs
+ abuf.6.0 string = "BNcr"                # Buffs
+ Eme2.5.2 int = 1                        # Morphing Flags
+ Eme2.6.2 int = 1                        # Morphing Flags
+-adur.5.0 unreal = 0.35                  # Duration - Normal
+-adur.6.0 unreal = 0.35                  # Duration - Normal
+-amcs.5.0 int = 25                       # Mana Cost
+-amcs.6.0 int = 25                       # Mana Cost
++adur.5.0 unreal = 0                  # Duration - Normal
++adur.6.0 unreal = 0                  # Duration - Normal
++amcs.5.0 int = 0                       # Mana Cost
++amcs.6.0 int = 0                       # Mana Cost
+ 
+ [ANab]
+ end = base
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..99cb574 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -1717,15 +1717,15 @@ ansf.0.0 string = "TRIGSTR_4814"        # Editor Suffix
+ atp1.4.0 string = "TRIGSTR_403"         # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_404"         # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_405"         # Tooltip - Normal
+-aub1.4.0 string = "Increases attack speed by 125% and grants 50% movement speed for 20 seconds.|n|nCooldown (s) 24"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Increases attack speed by 150% and grants 50% movement speed for 20 seconds.|n|nMana 25  •  Cooldown (s) 22"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Increases attack speed by 175% and grants 50% movement speed for 20 seconds.|n|nMana 25  •  Cooldown (s) 20"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Boosts the hero's attack rate dramatically and grants 50% bonus movement speed for 20 seconds.|n|n|cff808080Level 1 - |r |cffffff00Attack Speed|r +50% | |cffffff00Cooldown|r 30|n|cff808080Level 2 - |r |cffffff00Attack Speed|r +75% | |cffffff00Cooldown|r 28|n|cff808080Level 3 - |r |cffffff00Attack Speed|r +100% | |cffffff00Cooldown|r 26|n|cff808080Level 4 - |r |cffffff00Attack Speed|r +125% | |cffffff00Cooldown|r 24|n|cff808080Level 5 - |r |cffffff00Attack Speed|r +150% | |cffffff00Cooldown|r 22|n|cff808080Level 6 - |r |cffffff00Attack Speed|r +175% | |cffffff00Cooldown|r 20|n|nMana 0 / 0 / 0 / 0 / 25 / 25|nCooldown (s) 30 / 28 / 26 / 24 / 22 / 20"  # Tooltip - Learn - Extended
+-aub1.2.0 string = "Increases attack speed by 75% and grants 50% movement speed for 20 seconds.|n|nCooldown (s) 28"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Increases attack speed by 100% and grants 50% movement speed for 20 seconds.|n|nCooldown (s) 26"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Increases attack speed by <ANcr,DataF4,%>% and grants 50% movement speed for <ANcr,HeroDur4> seconds."
++aub1.5.0 string = "Increases attack speed by <ANcr,DataF5,%>% and grants 50% movement speed for <ANcr,HeroDur5> seconds."
++aub1.6.0 string = "Increases attack speed by <ANcr,DataF6,%>% and grants 50% movement speed for <ANcr,HeroDur6> seconds."
++arut.0.0 string = "Boosts the hero's attack rate dramatically and grants 50% bonus movement speed for 20 seconds.|n|n|cff808080Level 1 - |r |cffffff00Attack Speed|r +<ANcr,DataF1,%>% | |cffffff00Cooldown|r <ANcr,Cool1>|n|cff808080Level 2 - |r |cffffff00Attack Speed|r +<ANcr,DataF2,%>% | |cffffff00Cooldown|r <ANcr,Cool2>|n|cff808080Level 3 - |r |cffffff00Attack Speed|r +<ANcr,DataF3,%>% | |cffffff00Cooldown|r <ANcr,Cool3>|n|cff808080Level 4 - |r |cffffff00Attack Speed|r +<ANcr,DataF4,%>% | |cffffff00Cooldown|r <ANcr,Cool4>|n|cff808080Level 5 - |r |cffffff00Attack Speed|r +<ANcr,DataF5,%>% | |cffffff00Cooldown|r <ANcr,Cool5>|n|cff808080Level 6 - |r |cffffff00Attack Speed|r +<ANcr,DataF6,%>% | |cffffff00Cooldown|r <ANcr,Cool6>" @base
++aub1.2.0 string = "Increases attack speed by <ANcr,DataF2,%>% and grants 50% movement speed for <ANcr,HeroDur2> seconds." @base
++aub1.3.0 string = "Increases attack speed by <ANcr,DataF3,%>% and grants 50% movement speed for <ANcr,HeroDur3> seconds." @base
+ ahky.0.0 string = "TRIGSTR_4727" @base  # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_4105" @base  # Hotkey - Learn
+-aub1.1.0 string = "Increases attack speed by 50% and grants 50% movement speed for 20 seconds.|n|nCooldown (s) 30"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Increases attack speed by <ANcr,DataF1,%>% and grants 50% movement speed for <ANcr,HeroDur1> seconds." @base
+ 
+ [ANab]
+ atp1.4.0 string = "TRIGSTR_7951"        # Tooltip - Normal
+diff --git a/tests/test_799x_recovery_rage.py b/tests/test_799x_recovery_rage.py
+new file mode 100644
+index 0000000..828d35b
+--- /dev/null
++++ b/tests/test_799x_recovery_rage.py
+@@ -0,0 +1,32 @@
++"""Check the 799X rage changes against the reviewed values."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++MAP = ROOT / 'projects' / '799x'
++
++
++class RecoveryTest(unittest.TestCase):
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('ANcr', 'adur', {5: 0.0, 6: 0.0}),
++            ('ANcr', 'amcs', {5: 0, 6: 0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

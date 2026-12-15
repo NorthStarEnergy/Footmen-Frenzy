@@ -131,3 +131,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Optional 799X Stats and Hotkeys source change in PR 29. The Hotkeys button now sits inside Stats. Compiled on clean dev, checked packed JASS and passed three UI simulations. No live game test or map install. See projects/shared/799x-stats-side.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T17:22:54+00:00 · Source checkpoint
+
+Audit 42 missing hero overrides against Recovery and preserve 16 separate 799X dev patches with tests for CptBeef. Packed integration matched all 317 review fields and 188 spell fixes.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

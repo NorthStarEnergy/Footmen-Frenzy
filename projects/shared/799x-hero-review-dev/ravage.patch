@@ -1,0 +1,155 @@
+diff --git a/projects/799x/hotkeys.csv b/projects/799x/hotkeys.csv
+index 6386b5f..1ea29cb 100644
+--- a/projects/799x/hotkeys.csv
++++ b/projects/799x/hotkeys.csv
+@@ -2720,6 +2720,8 @@ A,Arep,abpy,2
+ A,Arep,ahky,X
+ A,Arep,auby,2
+ A,Arep,auhk,X
++A,Arv2,ahky,Z
++A,Arv2,arhk,Q
+ A,As5p,ahky,X
+ A,As5p,arhk,W
+ A,Asd2,ahky,Z
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..526241a 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -1832,6 +1832,53 @@ atar.6.0 string = "air,ground,friend,self,vuln,invu,organic" @0 # Targets Allowe
+ abuf.5.0 string = "BUav" @0             # Buffs
+ abuf.6.0 string = "BUav" @0             # Buffs
+ 
++[Arv2 : AEer]
++alsk.0.0 int = 3 @base
++alev.0.0 int = 6 @base
++acdn.5.0 unreal = 9.5 @base
++adur.4.0 unreal = 15 @base
++adur.5.0 unreal = 20 @base
++Eer1.6.1 unreal = 105 @base
++adur.6.0 unreal = 25 @base
++acdn.6.0 unreal = 9.5 @base
++Eer1.5.1 unreal = 90 @base
++Eer1.2.1 unreal = 45 @base
++Eer1.4.1 unreal = 75 @base
++acdn.2.0 unreal = 8.5 @base
++acdn.3.0 unreal = 9 @base
++acdn.4.0 unreal = 9.5 @base
++aran.2.0 unreal = 625 @base
++aran.3.0 unreal = 650 @base
++ahdu.4.0 unreal = 5
++adur.1.0 unreal = 7
++adur.2.0 unreal = 10
++adur.3.0 unreal = 12
++ahdu.1.0 unreal = 2
++ahdu.2.0 unreal = 3
++ahdu.3.0 unreal = 4
++ahdu.5.0 unreal = 6
++Eer1.1.1 unreal = 35
++Eer1.3.1 unreal = 60
++aran.1.0 unreal = 600
++aran.5.0 unreal = 750 @base
++atar.5.0 string = "ground,enemy,neutral,organic"
++atar.6.0 string = "ground,enemy,neutral,organic"
++ahdu.6.0 unreal = 7
++amcs.5.0 int = 75
++amcs.6.0 int = 75
++aran.6.0 unreal = 800
++abuf.5.0 string = "BEer"
++abuf.6.0 string = "BEer"
++acdn.1.0 unreal = 8
++aran.4.0 unreal = 700
++aub1.1.0 string = "Prevent an enemy from moving or attacking and deal 35 damage per second. Lasts 7s on units and 2s on heroes.|n|n|cffffff00Cast range:|r 600 | |cffffff00Cooldown:|r 8s"
++aub1.2.0 string = "Prevent an enemy from moving or attacking and deal 45 damage per second. Lasts 10s on units and 3s on heroes.|n|n|cffffff00Cast range:|r 625 | |cffffff00Cooldown:|r 8.5s"
++aub1.3.0 string = "Prevent an enemy from moving or attacking and deal 60 damage per second. Lasts 12s on units and 4s on heroes.|n|n|cffffff00Cast range:|r 650 | |cffffff00Cooldown:|r 9s"
++aub1.4.0 string = "Prevent an enemy from moving or attacking and deal 75 damage per second. Lasts 15s on units and 5s on heroes.|n|n|cffffff00Cast range:|r 700 | |cffffff00Cooldown:|r 9.5s"
++aub1.5.0 string = "Prevent an enemy from moving or attacking and deal 90 damage per second. Lasts 20s on units and 6s on heroes.|n|n|cffffff00Cast range:|r 750 | |cffffff00Cooldown:|r 9.5s"
++aub1.6.0 string = "Prevent an enemy from moving or attacking and deal 105 damage per second. Lasts 25s on units and 7s on heroes.|n|n|cffffff00Cast range:|r 800 | |cffffff00Cooldown:|r 9.5s"
++arut.0.0 string = "Roots an enemy, preventing movement and dealing damage over time.|n|n|cff808080Level 1 -|r Cast range: 600|n|cff808080Level 2 -|r Cast range: 625|n|cff808080Level 3 -|r Cast range: 650|n|cff808080Level 4 -|r Cast range: 700|n|cff808080Level 5 -|r Cast range: 750|n|cff808080Level 6 -|r Cast range: 800"
++
+ [AEer]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+ alev.0.0 int = 6 @base                  # Levels
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..8fc26c5 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -3661,7 +3661,7 @@ uwal real = 280                         # Animation - Walk Speed
+ upra string = "STR"
+ 
+ [O000 : Ofar]
+-uhab string = "AEer,A0AC,A0HF,AHre"
++uhab string = "Arv2,A0AC,A0HF,AHre"
+ ua1c unreal = 1.5                       # Attack 1 - Cooldown Time
+ uagp unreal = 2
+ ugol int = 0                            # Gold Cost
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..2768db8 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -695,6 +695,25 @@ aub1.1.0 string = "Allied melee units within 800 recover 17% of their attack dam
+ aub1.2.0 string = "Allied melee units within 850 recover 35% of their attack damage as life."  # Tooltip - Normal - Extended
+ aub1.3.0 string = "Allied melee units within 900 recover 45% of their attack damage as life."  # Tooltip - Normal - Extended
+ 
++[Arv2 : AEer]
++atp1.4.0 string = "Entangling Roots - [|cffffcc00Level 4|r]"
++atp1.5.0 string = "Entangling Roots - [|cffffcc00Level 5|r]"
++atp1.6.0 string = "Entangling Roots - [|cffffcc00Level 6|r]"
++aub1.4.0 string = "Prevent an enemy from moving or attacking and deal 75 damage per second. Lasts 15s on units and 5s on heroes.|n|n|cffffff00Cast range:|r 700 | |cffffff00Cooldown:|r 9.5s"
++aub1.5.0 string = "Prevent an enemy from moving or attacking and deal 90 damage per second. Lasts 20s on units and 6s on heroes.|n|n|cffffff00Cast range:|r 750 | |cffffff00Cooldown:|r 9.5s"
++aub1.6.0 string = "Prevent an enemy from moving or attacking and deal 105 damage per second. Lasts 25s on units and 7s on heroes.|n|n|cffffff00Cast range:|r 800 | |cffffff00Cooldown:|r 9.5s"
++arut.0.0 string = "Roots an enemy, preventing movement and dealing damage over time.|n|n|cff808080Level 1 -|r Cast range: 600|n|cff808080Level 2 -|r Cast range: 625|n|cff808080Level 3 -|r Cast range: 650|n|cff808080Level 4 -|r Cast range: 700|n|cff808080Level 5 -|r Cast range: 750|n|cff808080Level 6 -|r Cast range: 800" @base
++arhk.0.0 string = "Q" @base
++aub1.1.0 string = "Prevent an enemy from moving or attacking and deal 35 damage per second. Lasts 7s on units and 2s on heroes.|n|n|cffffff00Cast range:|r 600 | |cffffff00Cooldown:|r 8s" @base
++aub1.2.0 string = "Prevent an enemy from moving or attacking and deal 45 damage per second. Lasts 10s on units and 3s on heroes.|n|n|cffffff00Cast range:|r 625 | |cffffff00Cooldown:|r 8.5s" @base
++aub1.3.0 string = "Prevent an enemy from moving or attacking and deal 60 damage per second. Lasts 12s on units and 4s on heroes.|n|n|cffffff00Cast range:|r 650 | |cffffff00Cooldown:|r 9s" @base
++ansf.0.0 string = "(Pos 1 - Q/Z)"
++ahky.0.0 string = "Z" @base
++atp1.1.0 string = "Entangling Roots - [|cffffcc00Level 1|r]"
++atp1.2.0 string = "Entangling Roots - [|cffffcc00Level 2|r]"
++atp1.3.0 string = "Entangling Roots - [|cffffcc00Level 3|r]"
++aret.0.0 string = "Learn Entangling Roots"
++
+ [AEer]
+ atp1.4.0 string = "TRIGSTR_1074"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_1075"        # Tooltip - Normal
+diff --git a/tests/test_799x_recovery_ravage.py b/tests/test_799x_recovery_ravage.py
+new file mode 100644
+index 0000000..09fba77
+--- /dev/null
++++ b/tests/test_799x_recovery_ravage.py
+@@ -0,0 +1,35 @@
++"""Check the 799X ravage changes against the reviewed values."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++MAP = ROOT / 'projects' / '799x'
++
++
++class RecoveryTest(unittest.TestCase):
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('Arv2', 'acdn', {1: 8.0, 2: 8.5, 3: 9.0, 4: 9.5, 5: 9.5, 6: 9.5}),
++            ('Arv2', 'alev', {0: 6}),
++            ('Arv2', 'amcs', {5: 75, 6: 75}),
++            ('Arv2', 'aran', {1: 600.0, 2: 625.0, 3: 650.0, 4: 700.0, 5: 750.0, 6: 800.0}),
++            ('O000', 'uhab', {0: 'Arv2,A0AC,A0HF,AHre'}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)
