@@ -1,0 +1,1402 @@
+diff --git a/docs/result-contract.md b/docs/result-contract.md
+--- a/docs/result-contract.md
++++ b/docs/result-contract.md
+@@ -50,11 +50,11 @@
+ | `left_t` | when a `left` player left (mm:ss) | | stable |
+ | `given` / `recv` | gold given to / received from allies | score screen | stable |
+ | `pool_out` / `pool_in` | gold the map's autopool moved | anchor hook | stable |
+-| `inh_out` / `inh_in` | gold inherited from a fallen or leaving ally, including what an eliminated ally's autopool still forwards | anchor hook | stable |
++| `inh_out` / `inh_in` | gold inherited from a fallen or leaving ally, including what an eliminated ally's autopool still forwards and what the Leaver Gold bar (Auto, Split) moves | autopool hook, `TG_Inherit` (799X), existing Solo hooks | stable |
+ | `ukills` / `hkills` | unit / hero kills, the map's own counters (= `-kd`, = the kill log) | map counter | stable |
+ | `razed` | buildings razed | score screen | stable |
+ | `food` | food used | score screen | stable |
+-| `koth_gold` | King of the Hill income | anchor hook | stable |
++| `koth_gold` | King of the Hill income, including shared capture gold on 799X | `TG_Hill` (799X), anchor hook (Solo) | stable |
+ | `deny_own` / `deny_ally` | own / an ally's spawns killed by the slot | map events | stable |
+ | `tm_casts` / `tm_hits` / `tm_denied` / `tm_saves` | Transmute outcomes | map events | stable |
+ | `tm_creeps` | the `tm_hits` whose target was a creep hired at a creep shop | map events | stable |
+diff --git a/projects/799x/addons/49-leavergold.j b/projects/799x/addons/49-leavergold.j
+new file mode 100644
+--- /dev/null
++++ b/projects/799x/addons/49-leavergold.j
+@@ -0,0 +1,249 @@
++// FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS) — the Leaver Gold bar: a small see-through panel centred just
++// above the minimap with a gold coin and two short buttons, for a team with a leaver whose base still stands, once
++// pooling is open. Each time the bar appears, the team is told once where it is.
++//
++//   Auto    a switch for the whole team, green when on and gray when off: every second the gold of the team's
++//           leavers goes to the team's active players, in equal shares.
++//   Split   once: the gold the team's leavers hold right now goes to the team's active players, in equal shares.
++//
++// A leaver left the game or was kicked (votekick, AFK) and is still in the game: their base stands. The bar shows only
++// to the players of such a team, for one leaver or two, and hides once every leaver's base is gone. It waits for
++// pooling to open, like -pool and F3 (FFR4_PoolingAllowed), so in a No-Pool game it never shows. No building changes
++// owner, so upgrades, spawns and elimination stay the leaver's own; gold sent to a leaver arrives as always. The
++// Destroyer's "destroy" (A06W) and "collect gold" (A08D) keep working. Gold moved here counts as inherited (inh_out /
++// inh_in, 15-stats.j).
++//
++// In debug mode, -leaver (50-debug.j) marks a player as a leaver for this bar only (FF_LG_testLeaver), so the bar can
++// be tried with computer players, who never leave.
++//
++// The result file's `use ... cmd` counters record who used which way, per player: lgauto (switched Auto on),
++// lgsplit, lgdestroy (A06W cast) and lgcollect (A08D cast).
++
++globals
++    boolean array FF_LG_auto
++    boolean array FF_LG_show
++    boolean array FF_LG_shown
++    boolean array FF_LG_testLeaver
++    trigger FF_LG_clicks = null
++    framehandle FF_LG_bar = null
++    framehandle FF_LG_autoBtn = null
++    framehandle FF_LG_autoText = null
++    framehandle FF_LG_splitBtn = null
++    integer FF_LG_cmd = 0
++    constant integer FF_LG_AUTO = 0
++    constant integer FF_LG_SPLIT = 1
++    constant integer FF_LG_DESTROY = 2
++    constant integer FF_LG_COLLECT = 3
++    constant string FF_LG_COIN_ICON = "UI\\Feedback\\Resources\\ResourceGold.blp"
++    constant string FF_LG_FONT = "Fonts\\FRIZQT__.TTF"
++    constant real FF_LG_FONT_SIZE = 0.009
++    constant real FF_LG_PAD = 0.005
++    constant real FF_LG_GAP = 0.003
++    constant real FF_LG_COIN = 0.012
++    constant real FF_LG_BUTTON_W = 0.036
++    constant real FF_LG_BUTTON_H = 0.017
++    constant real FF_LG_BAR_W = 0.100
++    constant real FF_LG_BAR_H = 0.023
++endglobals
++
++// A player of slot `pn` (1-12) who left or was kicked, is still in the game and whose base stands.
++function FF_LG_IsLeaver takes integer pn returns boolean
++    local player p = ConvertedPlayer(pn)
++    local boolean gone = udg_leave_or_votekick[pn] or FF_LG_testLeaver[pn] or GetPlayerSlotState(p) != PLAYER_SLOT_STATE_PLAYING
++    set p = null
++    return gone and udg_player_active[pn] and FF_UnitAlive(udg_base[pn])
++endfunction
++
++// A player of slot `pn` (1-12) who plays on: still in the game and at the keyboard.
++function FF_LG_IsReceiver takes integer pn returns boolean
++    return TG_Eligible(pn)
++endfunction
++
++// The team (1-4) of the local player, 0 for an observer.
++function FF_LG_LocalTeam takes nothing returns integer
++    local integer pn = GetPlayerId(GetLocalPlayer()) + 1
++    if pn < 1 or pn > 12 then
++        return 0
++    endif
++    return udg_teamnumber[pn]
++endfunction
++
++// Adds one to the result file's cmd counter `which` (FF_LG_AUTO ...) of slot `pn`.
++function FF_LG_Count takes integer pn, integer which returns nothing
++    call FF_us_Add(pn, FF_US_CMD, FF_LG_cmd + which)
++endfunction
++
++// Moves the gold of leaver `leaver` to the active players of its team in equal shares; what does not divide stays.
++// Returns the gold moved.
++function FF_LG_Pay takes integer leaver returns integer
++    return TG_Inherit(leaver, false, false)
++endfunction
++
++// Moves the gold of every leaver of team `team`. Returns the gold moved.
++function FF_LG_PayTeam takes integer team returns integer
++    local integer total = 0
++    local integer pn = 1
++    loop
++        exitwhen pn > 12
++        if udg_teamnumber[pn] == team and FF_LG_IsLeaver(pn) then
++            set total = total + FF_LG_Pay(pn)
++        endif
++        set pn = pn + 1
++    endloop
++    return total
++endfunction
++
++// Shows the bar to the local player when their team has it, with Auto green (on) or gray (off). Changes only what the
++// local player sees.
++function FF_LG_Refresh takes nothing returns nothing
++    local integer team = FF_LG_LocalTeam()
++    local boolean on = team > 0 and FF_LG_auto[team]
++    if FF_LG_bar == null then
++        return
++    endif
++    call BlzFrameSetVisible(FF_LG_bar, team > 0 and FF_LG_show[team])
++    if on then
++        call BlzFrameSetText(FF_LG_autoText, "|cff00ff00Auto|r")
++    else
++        call BlzFrameSetText(FF_LG_autoText, "|cff909090Auto|r")
++    endif
++endfunction
++
++// A short button on the bar, `x` from its left edge, with its text on a small label; returns the label.
++function FF_LG_Button takes framehandle button, real x, string text returns framehandle
++    local framehandle label = BlzCreateFrameByType("TEXT", "FFLeaverGoldLabel", button, "", 0)
++    call BlzFrameSetPoint(button, FRAMEPOINT_LEFT, FF_LG_bar, FRAMEPOINT_LEFT, x, 0.0)
++    call BlzFrameSetSize(button, FF_LG_BUTTON_W, FF_LG_BUTTON_H)
++    call BlzFrameSetText(button, "")
++    call BlzFrameSetAllPoints(label, button)
++    call BlzFrameSetEnable(label, false)
++    call BlzFrameSetFont(label, FF_LG_FONT, FF_LG_FONT_SIZE, 0)
++    call BlzFrameSetTextAlignment(label, TEXT_JUSTIFY_MIDDLE, TEXT_JUSTIFY_CENTER)
++    call BlzFrameSetText(label, text)
++    call BlzTriggerRegisterFrameEvent(FF_LG_clicks, button, FRAMEEVENT_CONTROL_CLICK)
++    return label
++endfunction
++
++// Creates the bar, hidden, on every player's game (frames for one player only desync): a see-through menu panel
++// centred just above the minimap, a spot on screen at every window size. A gold coin marks it; Auto and Split are
++// short buttons next to it.
++function FF_LG_Create takes nothing returns nothing
++    local framehandle ui = BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0)
++    local framehandle coin
++    local framehandle split
++    local real x = FF_LG_PAD + FF_LG_COIN + FF_LG_GAP
++    // the menu templates (EscMenuControlBackdropTemplate); the zoom slider loads the same file
++    call BlzLoadTOCFile("MiniFootsUI.toc")
++    set FF_LG_bar = BlzCreateFrame("EscMenuControlBackdropTemplate", ui, 0, 0)
++    call BlzFrameSetSize(FF_LG_bar, FF_LG_BAR_W, FF_LG_BAR_H)
++    call BlzFrameSetPoint(FF_LG_bar, FRAMEPOINT_BOTTOM, BlzGetOriginFrame(ORIGIN_FRAME_MINIMAP, 0), FRAMEPOINT_TOP, 0.0, 0.004)
++    call BlzFrameSetLevel(FF_LG_bar, 20)
++    set coin = BlzCreateFrameByType("BACKDROP", "FFLeaverGoldCoin", FF_LG_bar, "", 0)
++    call BlzFrameSetPoint(coin, FRAMEPOINT_LEFT, FF_LG_bar, FRAMEPOINT_LEFT, FF_LG_PAD, 0.0)
++    call BlzFrameSetSize(coin, FF_LG_COIN, FF_LG_COIN)
++    call BlzFrameSetTexture(coin, FF_LG_COIN_ICON, 0, true)
++    set FF_LG_autoBtn = BlzCreateFrame("ScriptDialogButton", FF_LG_bar, 0, 0)
++    set FF_LG_autoText = FF_LG_Button(FF_LG_autoBtn, x, "|cff909090Auto|r")
++    set FF_LG_splitBtn = BlzCreateFrame("ScriptDialogButton", FF_LG_bar, 0, 1)
++    set split = FF_LG_Button(FF_LG_splitBtn, x + FF_LG_BUTTON_W + FF_LG_GAP, "Split")
++    call BlzFrameSetVisible(FF_LG_bar, false)
++    set ui = null
++    set coin = null
++    set split = null
++endfunction
++
++// Every second: which teams have the bar, Auto's payments, and the bar itself (created the first time it is needed).
++function FF_LG_Tick takes nothing returns nothing
++    local integer team = 1
++    local integer pn
++    local boolean any = false
++    loop
++        exitwhen team > 4
++        set FF_LG_show[team] = false
++        if FFR4_PoolingAllowed() then
++            set pn = 1
++            loop
++                exitwhen pn > 12
++                if udg_teamnumber[pn] == team and FF_LG_IsLeaver(pn) then
++                    set FF_LG_show[team] = true
++                endif
++                set pn = pn + 1
++            endloop
++        endif
++        if FF_LG_show[team] and not FF_LG_shown[team] then
++            call DisplayTimedTextToForce(udg_team[team], 10.0, "|cffffcc00Leaver Gold:|r the |cffffcc00gold coin|r bar above the minimap is ready: |cff00ff00Auto|r or |cffffcc00Split|r.")
++        endif
++        set FF_LG_shown[team] = FF_LG_show[team]
++        if FF_LG_show[team] and FF_LG_auto[team] then
++            call FF_LG_PayTeam(team)
++        endif
++        set any = any or FF_LG_show[team]
++        set team = team + 1
++    endloop
++    if any and FF_LG_bar == null then
++        call FF_LG_Create()
++    endif
++    call FF_LG_Refresh()
++endfunction
++
++// A click on Auto or Split, by a player of a team that has the bar.
++function FF_LG_Click takes nothing returns nothing
++    local framehandle clicked = BlzGetTriggerFrame()
++    local player p = GetTriggerPlayer()
++    local integer pn = GetPlayerId(p) + 1
++    local integer team
++    local integer gold
++    if GetLocalPlayer() == p then
++        call BlzFrameSetEnable(clicked, false)
++        call BlzFrameSetEnable(clicked, true)
++    endif
++    if pn >= 1 and pn <= 12 then
++        set team = udg_teamnumber[pn]
++        if team >= 1 and team <= 4 and FF_LG_show[team] and FF_LG_IsReceiver(pn) then
++            if clicked == FF_LG_autoBtn then
++                set FF_LG_auto[team] = not FF_LG_auto[team]
++                if FF_LG_auto[team] then
++                    call FF_LG_Count(pn, FF_LG_AUTO)
++                    call FF_LG_PayTeam(team)
++                    call DisplayTimedTextToForce(udg_team[team], 8.0, "|cffffcc00Leaver Gold:|r " + udg_orig_player_name[pn] + " switched |cff00ff00Auto|r on: the leaver's gold now goes to you every second.")
++                else
++                    call DisplayTimedTextToForce(udg_team[team], 8.0, "|cffffcc00Leaver Gold:|r " + udg_orig_player_name[pn] + " switched Auto off.")
++                endif
++            elseif clicked == FF_LG_splitBtn then
++                call FF_LG_Count(pn, FF_LG_SPLIT)
++                set gold = FF_LG_PayTeam(team)
++                call DisplayTimedTextToForce(udg_team[team], 8.0, "|cffffcc00Leaver Gold:|r " + udg_orig_player_name[pn] + " split " + I2S(gold) + " gold.")
++            endif
++            call FF_LG_Refresh()
++        endif
++    endif
++    set clicked = null
++    set p = null
++endfunction
++
++// The Destroyer's "destroy" and "collect gold", counted for the player who cast them.
++function FF_LG_OnSpell takes nothing returns nothing
++    local integer pn = GetPlayerId(GetTriggerPlayer()) + 1
++    if pn < 1 or pn > 12 then
++        return
++    endif
++    if GetSpellAbilityId() == 'A06W' then
++        call FF_LG_Count(pn, FF_LG_DESTROY)
++    elseif GetSpellAbilityId() == 'A08D' then
++        call FF_LG_Count(pn, FF_LG_COLLECT)
++    endif
++endfunction
++
++// Called from FF_MapInit (50-debug.j).
++function FF_LG_Init takes nothing returns nothing
++    local trigger spells = CreateTrigger()
++    // the "#" keeps chat from matching these counters; the result file shows them without it
++    set FF_LG_cmd = FF_us_cmdN
++    call FF_us_SetCommands("#lgauto #lgsplit #lgdestroy #lgcollect")
++    set FF_LG_clicks = CreateTrigger()
++    call TriggerAddAction(FF_LG_clicks, function FF_LG_Click)
++    call TriggerRegisterAnyUnitEventBJ(spells, EVENT_PLAYER_UNIT_SPELL_EFFECT)
++    call TriggerAddAction(spells, function FF_LG_OnSpell)
++    call TimerStart(CreateTimer(), 1.00, true, function FF_LG_Tick)
++    set spells = null
++endfunction
+diff --git a/projects/799x/addons/50-debug.j b/projects/799x/addons/50-debug.j
+--- a/projects/799x/addons/50-debug.j
++++ b/projects/799x/addons/50-debug.j
+@@ -127,24 +127,64 @@
+ endfunction
+ 
+ // Injected by the build runner right after `call FF_Init()` (FF_JASS_MAP_ADDONS).
++function FF_DBG_LeaverSlot takes integer pn, string msg returns integer
++    local integer i = 1
++    if StringLength(msg) > 8 then
++        return S2I(SubString(msg, 8, StringLength(msg)))
++    endif
++    loop
++        exitwhen i > 12
++        if i != pn and udg_player_active[i] and udg_teamnumber[i] == udg_teamnumber[pn] then
++            return i
++        endif
++        set i = i + 1
++    endloop
++    return 0
++endfunction
++
++function FF_DBG_Leaver takes nothing returns nothing
++    local player p = GetTriggerPlayer()
++    local string msg = GetEventPlayerChatString()
++    local integer slot
++    if not FF_DBG_on or SubString(msg, 0, 7) != "-leaver" then
++        return
++    endif
++    set slot = FF_DBG_LeaverSlot(GetPlayerId(p) + 1, msg)
++    if slot < 1 or slot > 12 or not udg_player_active[slot] then
++        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-leaver: use the slot of an active player (1-12), e.g. -leaver 2")
++        return
++    endif
++    set FF_LG_testLeaver[slot] = not FF_LG_testLeaver[slot]
++    if FF_LG_testLeaver[slot] then
++        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-leaver: slot " + I2S(slot) + " counts as a leaver for the Leaver Gold bar.")
++    else
++        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-leaver: slot " + I2S(slot) + " no longer counts as a leaver.")
++    endif
++endfunction
++
+ function FF_MapInit takes nothing returns nothing
+     local trigger cmd = CreateTrigger()
+     local trigger lvl = CreateTrigger()
+     local trigger gold = CreateTrigger()
++    local trigger leaver = CreateTrigger()
+     local integer i = 0
+     call FF_MM_Init()
+     call FF_MA_Init()
++    call FF_LG_Init()
+     loop
+         exitwhen i >= 12
+         call TriggerRegisterPlayerChatEvent(cmd, Player(i), "-debug", true)
+         call TriggerRegisterPlayerChatEvent(lvl, Player(i), "-lvl", false)
+         call TriggerRegisterPlayerChatEvent(gold, Player(i), "-gold", false)
++        call TriggerRegisterPlayerChatEvent(leaver, Player(i), "-leaver", false)
+         set i = i + 1
+     endloop
+     call TriggerAddAction(cmd, function FF_DBG_Cmd)
+     call TriggerAddAction(lvl, function FF_DBG_Lvl)
+     call TriggerAddAction(gold, function FF_DBG_Gold)
++    call TriggerAddAction(leaver, function FF_DBG_Leaver)
+     set cmd = null
+     set lvl = null
+     set gold = null
++    set leaver = null
+ endfunction
+diff --git a/projects/799x/addons/anchors.txt b/projects/799x/addons/anchors.txt
+--- a/projects/799x/addons/anchors.txt
++++ b/projects/799x/addons/anchors.txt
+@@ -3,8 +3,7 @@
+ # inside the named `function`, and a `replace` line takes the anchor line's place. The anchor must match a whole
+ # line (whitespace-trimmed) EXACTLY ONCE in that function, or the build fails: a new base map that changes one of
+ # these triggers has to be looked at, not shipped with silent zeros.
+-#   function <name>   starts the hooks for that function (anchors are scoped by function: BASE destroy and
+-#                     player destroyed share identical lines)
++#   function <name>   starts the hooks for that function (anchors are scoped by function)
+ #   after <line>      optional, before an anchor: a line found exactly once in the function; the anchor is then the
+ #                     first match after it (for a line the function repeats, e.g. in both branches of an if)
+ #   anchor <line>     the base script's line to hook
+@@ -34,46 +33,8 @@
+ insert     set FF_st_inhIn[targetId] = FF_st_inhIn[targetId] + amount
+ insert endif
+ 
+-# BASE collect gold (A08D on a leaver's base): the leaver's gold split over the active allies (ForForce callback).
+-function Trig_BASE_collect_gold_Func012Func003A
+-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / udg_activeplayersinteam ), GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / udg_activeplayersinteam
+-insert set FF_st_inhIn[GetConvertedPlayerId(GetEnumPlayer())] = FF_st_inhIn[GetConvertedPlayerId(GetEnumPlayer())] + udg_leaving_gold[udg_temp_playernumber] / udg_activeplayersinteam
+-
+-# BASE destroy (A06W) and player destroyed (base died, team alive): half to each living trio ally, or all to the
+-# one left. Same four lines in both functions.
+-function Trig_BASE_destroy_Actions
+-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / 2
+-insert set FF_st_inhIn[udg_temp_playernumber_ally_1] = FF_st_inhIn[udg_temp_playernumber_ally_1] + udg_leaving_gold[udg_temp_playernumber] / 2
+-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / 2
+-insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber] / 2
+-anchor call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
+-insert set FF_st_inhIn[udg_temp_playernumber_ally_1] = FF_st_inhIn[udg_temp_playernumber_ally_1] + udg_leaving_gold[udg_temp_playernumber]
+-anchor call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
+-insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber]
+-
+-function Trig_player_destroyed_Actions
+-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / 2
+-insert set FF_st_inhIn[udg_temp_playernumber_ally_1] = FF_st_inhIn[udg_temp_playernumber_ally_1] + udg_leaving_gold[udg_temp_playernumber] / 2
+-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / 2
+-insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber] / 2
+-anchor call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
+-insert set FF_st_inhIn[udg_temp_playernumber_ally_1] = FF_st_inhIn[udg_temp_playernumber_ally_1] + udg_leaving_gold[udg_temp_playernumber]
+-anchor call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
+-insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber]
+-
+-# King of the Hill income (every 3s, ForForce over the hill team): each player's actual payout.
+-function Trig_KOTH_Income_Func014A
+-anchor call AdjustPlayerStateBJ(( udg_KOTH_Gold_To_Add + udg_KOTH_Gold_Division_To_Add ), GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_kothGold[GetConvertedPlayerId(GetEnumPlayer())] = FF_st_kothGold[GetConvertedPlayerId(GetEnumPlayer())] + udg_KOTH_Gold_To_Add + udg_KOTH_Gold_Division_To_Add
++# 799X capture, income and leaver/death payouts record actual credits in TG_Hill and TG_Inherit.
++# The separate autopool route above still needs its hook.
+ 
+ # Spell dummies live until their spell's damage is over. A dummy that is gone when a later tick kills leaves no
+ # killer at all, so the game gives no kill, XP or gold. Each life = the spell's duration at the cast level + 1 s.
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -1,4 +1,7 @@
+ globals
++    unit array TG_Pending
++    integer TG_Size = 0
++    timer TG_Timer = null
+     hashtable DraftStock = InitHashtable()
+     unit array DraftShop
+     unit array DraftWisp
+@@ -24995,6 +24998,157 @@
+     call TriggerAddAction(gg_trg_Vote_Timer_Expires, function Trig_Vote_Timer_Expires_Actions)
+ endfunction
+ 
++// A computer or departed player can own a standing base without being a payee.
++function TG_Eligible takes integer pn returns boolean
++    if pn < 1 or pn > 12 or not udg_player_active[pn] or udg_AI_player[pn] or udg_leave_or_votekick[pn] or FF_LG_testLeaver[pn] then
++        return false
++    endif
++    return GetPlayerController(Player(pn-1)) == MAP_CONTROL_USER and GetPlayerSlotState(Player(pn-1)) == PLAYER_SLOT_STATE_PLAYING and FF_UnitAlive(udg_base[pn]) and GetWidgetLife(udg_base[pn]) > 0.405
++endfunction
++
++function TG_Count takes integer team, integer exclude returns integer
++    local integer pn = 1
++    local integer count = 0
++    loop
++        exitwhen pn > 12
++        if pn != exclude and udg_teamnumber[pn] == team and TG_Eligible(pn) then
++            set count = count + 1
++        endif
++        set pn = pn + 1
++    endloop
++    return count
++endfunction
++
++function TG_Credit takes integer pn, integer amount returns integer
++    local integer old = GetPlayerState(Player(pn-1), PLAYER_STATE_RESOURCE_GOLD)
++    call AdjustPlayerStateBJ(amount, Player(pn-1), PLAYER_STATE_RESOURCE_GOLD)
++    return GetPlayerState(Player(pn-1), PLAYER_STATE_RESOURCE_GOLD) - old
++endfunction
++
++// Both capture and periodic gold use the same ceiling division and eligibility.
++function TG_Hill takes integer team, integer reward returns integer
++    local integer pn = 1
++    local integer paid = 0
++    local integer amount
++    local integer share
++    local integer count = TG_Count(team, 0)
++    set udg_KOTH_Team_Size = count
++    set udg_KOTH_Gold_To_Add = 0
++    if count == 0 or reward <= 0 then
++        return 0
++    endif
++    set share = (reward + count - 1) / count
++    set udg_KOTH_Gold_To_Add = share
++    loop
++        exitwhen pn > 12
++        if udg_teamnumber[pn] == team and TG_Eligible(pn) then
++            set amount = TG_Credit(pn, share)
++            set FF_st_kothGold[pn] = FF_st_kothGold[pn] + amount
++            set paid = paid + amount
++        endif
++        set pn = pn + 1
++    endloop
++    set udg_KOTH_Team_Gold_Earned_Total[team] = udg_KOTH_Team_Gold_Earned_Total[team] + paid
++    return paid
++endfunction
++
++// Inheritance transfers existing gold. Preserve odd gold while the base stands.
++// On elimination the last eligible slot gets the remaining coin.
++function TG_Inherit takes integer sourceSlot, boolean finalPay, boolean announce returns integer
++    local integer team = udg_teamnumber[sourceSlot]
++    local integer count = TG_Count(team, sourceSlot)
++    local integer gold = GetPlayerState(Player(sourceSlot-1), PLAYER_STATE_RESOURCE_GOLD)
++    local integer share
++    local integer amount
++    local integer paid = 0
++    local integer pn = 1
++    if gold <= 0 or count == 0 then
++        return 0
++    endif
++    set share = gold / count
++    loop
++        exitwhen pn > 12
++        if pn != sourceSlot and udg_teamnumber[pn] == team and TG_Eligible(pn) then
++            if finalPay and count == 1 then
++                set share = gold - paid
++            endif
++            set amount = TG_Credit(pn, share)
++            set paid = paid + amount
++            set FF_st_inhIn[pn] = FF_st_inhIn[pn] + amount
++            if announce then
++                call DisplayTimedTextToPlayer(Player(pn-1), 0, 0, 12.0, GetPlayerName(Player(sourceSlot-1)) + " |cffffcc00+" + I2S(amount) + " gold|r. Balance: " + I2S(GetPlayerState(Player(pn-1), PLAYER_STATE_RESOURCE_GOLD)))
++            endif
++            set count = count - 1
++        endif
++        set pn = pn + 1
++    endloop
++    call SetPlayerState(Player(sourceSlot-1), PLAYER_STATE_RESOURCE_GOLD, gold-paid)
++    set FF_st_inhOut[sourceSlot] = FF_st_inhOut[sourceSlot] + paid
++    return paid
++endfunction
++
++// Disable abandoned units immediately. Spread their death callbacks over frames.
++function TG_Drain takes nothing returns nothing
++    local integer budget = 6
++    local unit u
++    loop
++        exitwhen budget == 0 or TG_Size == 0
++        set TG_Size = TG_Size - 1
++        set u = TG_Pending[TG_Size]
++        set TG_Pending[TG_Size] = null
++        if FF_UnitAlive(u) then
++            call KillUnit(u)
++        endif
++        set budget = budget - 1
++    endloop
++    if TG_Size == 0 then
++        call PauseTimer(TG_Timer)
++    endif
++    set u = null
++endfunction
++
++function TG_Retire takes unit u returns nothing
++    if not FF_UnitAlive(u) or GetUnitTypeId(u) == 'h04R' then
++        return
++    endif
++    call PauseUnit(u, true)
++    call ShowUnit(u, false)
++    if not IsUnitType(u, UNIT_TYPE_HERO) then
++        if TG_Size >= 8190 then
++            call KillUnit(u)
++            return
++        endif
++        set TG_Pending[TG_Size] = u
++        set TG_Size = TG_Size + 1
++        if TG_Timer == null then
++            set TG_Timer = CreateTimer()
++        endif
++        if TG_Size == 1 then
++            call TimerStart(TG_Timer, 0.03125, true, function TG_Drain)
++        endif
++    endif
++endfunction
++
++function TG_Cleanup takes integer pn, boolean stagger returns nothing
++    local group owned = GetUnitsOfPlayerAll(Player(pn-1))
++    local unit u
++    loop
++        set u = FirstOfGroup(owned)
++        exitwhen u == null
++        call GroupRemoveUnit(owned, u)
++        if GetUnitTypeId(u) != 'h04R' and FF_UnitAlive(u) then
++            if stagger or IsUnitType(u, UNIT_TYPE_HERO) then
++                call TG_Retire(u)
++            else
++                call KillUnit(u)
++            endif
++        endif
++    endloop
++    call DestroyGroup(owned)
++    set owned = null
++    set u = null
++endfunction
++
+ function Trig_KOTH_Setup_Func012C takes nothing returns boolean
+     if ( not ( udg_mode_overdrive == true ) ) then
+         return false
+@@ -25035,6 +25189,9 @@
+     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+     call CreateNUnitsAtLoc(1, 'koth', udg_KOTH_Player, udg_centermap, bj_UNIT_FACING)
+     set udg_KOTH_Hill=GetLastCreatedUnit()
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, 0)
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
+     call SetUnitVertexColorBJ(udg_KOTH_Hill, 100, 100, 100, 100.00)
+     //                                                                                                     
+     // Create the starting text:
+@@ -25781,32 +25938,6 @@
+     set confirmTrigger=null
+ endfunction
+ 
+-function Trig_KOTH_Income_Func006Func001C takes nothing returns boolean
+-    if ( not SoloSub_IsEffectivePlayer(GetEnumPlayer()) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_KOTH_Income_Func006A takes nothing returns nothing
+-    if ( Trig_KOTH_Income_Func006Func001C() ) then
+-        set udg_KOTH_Team_Size=( udg_KOTH_Team_Size + 1 )
+-    else
+-    endif
+-endfunction
+-
+-function Trig_KOTH_Income_Func010C takes nothing returns boolean
+-    if ( not ( udg_KOTH_Team_Size == 2 ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_KOTH_Income_Func014A takes nothing returns nothing
+-    call AdjustPlayerStateBJ(( udg_KOTH_Gold_To_Add + udg_KOTH_Gold_Division_To_Add ), GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD)
+-    set udg_KOTH_Gold_Division_To_Add=0
+-endfunction
+-
+ function Trig_KOTH_Income_Func024Func002C takes nothing returns boolean
+     if ( not ( udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] >= udg_KOTH_Gold_Reset_Amount ) ) then
+         return false
+@@ -25829,28 +25960,14 @@
+ endfunction
+ 
+ function Trig_KOTH_Income_Actions takes nothing returns nothing
+-    // Adjust the hill gold remaining:
+-    set udg_KOTH_Gold_Remaining=( udg_KOTH_Gold_Remaining - udg_KOTH_Gold_Rewarded )
+-    //                                                                                                     
+-    // Count how many active players are in the killing team:
+-    set udg_KOTH_Team_Size=0
+-    call ForForce(udg_KOTH_Team, function Trig_KOTH_Income_Func006A)
+-    //                                                                                                     
+-    // Calculate how much gold each player should earn:
+-    set udg_KOTH_Gold_Division_To_Add=0
+-    if ( Trig_KOTH_Income_Func010C() ) then
+-        set udg_KOTH_Gold_Division_To_Add=udg_KOTH_Gold_Division_Bonus
+-    else
+-    endif
+-    set udg_KOTH_Gold_To_Add=( udg_KOTH_Gold_Rewarded / udg_KOTH_Team_Size )
+-    //                                                                                                     
+-    // Add the gold to each player:
+-    call ForForce(udg_KOTH_Team, function Trig_KOTH_Income_Func014A)
+-    //                                                                                                     
+-    // Calculate the total amount of gold that team has earned:
+-    set udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number]=( udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] + udg_KOTH_Gold_Rewarded )
+-    set udg_KOTH_Team_Gold_Earned_Total[udg_KOTH_Team_Number]=( udg_KOTH_Team_Gold_Earned_Total[udg_KOTH_Team_Number] + udg_KOTH_Gold_Rewarded )
+-    //                                                                                                     
++    local integer paid = TG_Hill(udg_KOTH_Team_Number, udg_KOTH_Gold_Rewarded)
++    if udg_KOTH_Team_Size == 0 then
++        call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
++        call TriggerExecute(gg_trg_KOTH_Reset_Hill)
++        return
++    endif
++    set udg_KOTH_Gold_Remaining = udg_KOTH_Gold_Remaining - paid
++    set udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] = udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] + paid
+     call TriggerExecute(gg_trg_KOTH_Update_Board_Gold)
+     call TriggerExecute(gg_trg_KOTH_Update_Text)
+     //                                                                                                     
+@@ -25924,6 +26041,9 @@
+     // Let's make sure that the hill goes back to Neutral if we can't find the Player that killed it:
+     if ( Trig_KOTH_Hill_Dies_Func002C() ) then
+         call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
++    elseif not wasNeutral and previousTeam == udg_teamnumber[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))] then
++        // Recreate the neutral physical hill below without changing ownership, income or hold progress.
++        call DoNothing()
+     else
+         // An actual Player killed the Hill - Let's give them control:
+         set udg_KOTH_Player=GetOwningPlayer(GetKillingUnitBJ())
+@@ -25933,10 +26053,14 @@
+             set DPS_Caps[slot] = DPS_Caps[slot] + 1
+         endif
+         set udg_KOTH_Team=udg_team[udg_KOTH_Team_Number]
+-        set udg_KOTH_Team_Gold_Earned_Total[udg_KOTH_Team_Number]=( udg_KOTH_Team_Gold_Earned_Total[udg_KOTH_Team_Number] + udg_KOTH_Gold_Bounty )
++        call TG_Hill(udg_KOTH_Team_Number, udg_KOTH_Gold_Bounty)
+         call TriggerExecute(gg_trg_KOTH_Update_Board_Gold)
+         set udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number]=0
+-        call StartTimerBJ(udg_KOTH_Income_Timer, true, 3.00)
++        if udg_KOTH_Team_Size > 0 then
++            call StartTimerBJ(udg_KOTH_Income_Timer, true, 3.00)
++        else
++            call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
++        endif
+         call PingMinimapLocForForceEx(GetPlayersAll(), udg_centermap, 1, bj_MINIMAPPINGSTYLE_SIMPLE, 100, 0.00, 0.00)
+     endif
+     //                                                                                                     
+@@ -26023,9 +26147,11 @@
+     // Recreate the hill:
+     call CreateNUnitsAtLoc(1, 'koth', Player(PLAYER_NEUTRAL_PASSIVE), udg_centermap, bj_UNIT_FACING)
+     set udg_KOTH_Hill=GetLastCreatedUnit()
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, 0)
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
+     call BlzSetUnitMaxHP(udg_KOTH_Hill, udg_KOTH_HP)
+     call SetUnitLifePercentBJ(udg_KOTH_Hill, 100)
+-    call BlzSetUnitIntegerFieldBJ(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_KOTH_Gold_Bounty)
+     call SetUnitVertexColorBJ(udg_KOTH_Hill, 100, 100, 100, 100.00)
+     call DestroyEffectBJ(udg_KOTH_Invul)
+     //                                                                                                     
+@@ -26146,46 +26272,10 @@
+ endfunction
+ 
+ function Trig_KOTH_Update_Text_Actions takes nothing returns nothing
+-    // UPDATE TEXT BASED ON LEVEL:
+-    if ( Trig_KOTH_Update_Text_Func002C() ) then
+-        set udg_KOTH_Text="Income: 6g"
+-    else
+-        if ( Trig_KOTH_Update_Text_Func002Func001C() ) then
+-            set udg_KOTH_Text="Income: 9g"
+-        else
+-            if ( Trig_KOTH_Update_Text_Func002Func001Func001C() ) then
+-                set udg_KOTH_Text="Income: 12g"
+-            else
+-                if ( Trig_KOTH_Update_Text_Func002Func001Func001Func002C() ) then
+-                    set udg_KOTH_Text="Income: 18g"
+-                else
+-                    set udg_KOTH_Text="Income: 18g"
+-                endif
+-            endif
+-        endif
+-    endif
+-    //                                                                                                     
+-    // Update the Owner portion of the hill text:
+-    if ( Trig_KOTH_Update_Text_Func005C() ) then
+-        if ( Trig_KOTH_Update_Text_Func005Func001C() ) then
+-            set udg_KOTH_Text="Income: 6g"
+-        else
+-            if ( Trig_KOTH_Update_Text_Func005Func001Func001C() ) then
+-                set udg_KOTH_Text="Income: 9g"
+-            else
+-                if ( Trig_KOTH_Update_Text_Func005Func001Func001Func001C() ) then
+-                    set udg_KOTH_Text="Income: 12g"
+-                else
+-                    if ( Trig_KOTH_Update_Text_Func005Func001Func001Func001Func002C() ) then
+-                        set udg_KOTH_Text="Income: 30g"
+-                    else
+-                        set udg_KOTH_Text="Income: 30g"
+-                    endif
+-                endif
+-            endif
+-        endif
+-    else
+-        call DoNothing()
++    local integer count = TG_Count(udg_KOTH_Team_Number, 0)
++    set udg_KOTH_Text = "Income: " + I2S(udg_KOTH_Gold_Rewarded) + "g"
++    if udg_KOTH_Player != Player(PLAYER_NEUTRAL_PASSIVE) and count > 0 then
++        set udg_KOTH_Text = "Income: " + I2S((udg_KOTH_Gold_Rewarded + count - 1) / count) + "g each"
+     endif
+     if ( Trig_KOTH_Update_Text_Func006C() ) then
+         set udg_KOTH_Text=( ( udg_KOTH_Text + "|n|cff00ff00Owner|r: " ) + "|cff808080Neutral|r" )
+@@ -49582,58 +49672,13 @@
+     return true
+ endfunction
+ 
+-function Trig_BASE_collect_gold_Func007C takes nothing returns boolean
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_1] == false ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_BASE_collect_gold_Func008C takes nothing returns boolean
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_2] == false ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_BASE_collect_gold_Func012Func003A takes nothing returns nothing
+-    call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / udg_activeplayersinteam ), GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD)
+-endfunction
+-
+-function Trig_BASE_collect_gold_Func012C takes nothing returns boolean
+-    if ( not ( udg_leaving_gold[udg_temp_playernumber] > 0 ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_activeplayersinteam > 0 ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+ function Trig_BASE_collect_gold_Actions takes nothing returns nothing
+-    set udg_temp_playernumber=udg_Destroyer_Player_Number[GetUnitUserData(GetTriggerUnit())]
+-    set udg_temp_player=ConvertedPlayer(udg_temp_playernumber)
+-    set udg_temp_playernumber_ally_1=GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])
+-    set udg_temp_playernumber_ally_2=GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])
+-    set udg_temp_playergroup=GetPlayersAllies(udg_temp_player)
+-    call ForceRemovePlayerSimple(udg_temp_player, udg_temp_playergroup)
+-    if ( Trig_BASE_collect_gold_Func007C() ) then
+-        call ForceRemovePlayerSimple(ConvertedPlayer(udg_temp_playernumber_ally_1), udg_temp_playergroup)
+-    else
+-    endif
+-    if ( Trig_BASE_collect_gold_Func008C() ) then
+-        call ForceRemovePlayerSimple(ConvertedPlayer(udg_temp_playernumber_ally_2), udg_temp_playergroup)
+-    else
+-    endif
+-    set udg_activeplayersinteam=CountPlayersInForceBJ(udg_temp_playergroup)
+-    set udg_leaving_gold[udg_temp_playernumber]=GetPlayerState(udg_temp_player, PLAYER_STATE_RESOURCE_GOLD)
+-    call SetPlayerStateBJ(udg_temp_player, PLAYER_STATE_RESOURCE_GOLD, 0)
+-    if ( Trig_BASE_collect_gold_Func012C() ) then
+-        call DisplayTextToForce(udg_temp_playergroup, ( "You receive " + ( I2S(( udg_leaving_gold[udg_temp_playernumber] / udg_activeplayersinteam )) + " Gold." ) ))
+-        call ForForce(udg_temp_playergroup, function Trig_BASE_collect_gold_Func012Func003A)
+-    else
+-    endif
+-    call DestroyForce(udg_temp_playergroup)
++    local integer pn = udg_Destroyer_Player_Number[GetUnitUserData(GetTriggerUnit())]
++    local integer caster = GetConvertedPlayerId(GetTriggerPlayer())
++    if pn < 1 or pn > 12 or not TG_Eligible(caster) or udg_teamnumber[pn] != udg_teamnumber[caster] or not udg_leave_or_votekick[pn] or not FF_UnitAlive(udg_base[pn]) then
++        return
++    endif
++    call TG_Inherit(pn, false, true)
+ endfunction
+ 
+ function InitTrig_BASE_collect_gold takes nothing returns nothing
+@@ -49650,83 +49695,14 @@
+     return true
+ endfunction
+ 
+-function Trig_BASE_destroy_Func004002 takes nothing returns nothing
+-    call KillUnit(GetEnumUnit())
+-endfunction
+-
+-function Trig_BASE_destroy_Func012C takes nothing returns boolean
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_1] == true ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_2] == true ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_leaving_gold[udg_temp_playernumber] > 0 ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_BASE_destroy_Func013C takes nothing returns boolean
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_1] == true ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_2] == false ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_leaving_gold[udg_temp_playernumber] > 0 ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_BASE_destroy_Func014C takes nothing returns boolean
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_1] == false ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_2] == true ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_leaving_gold[udg_temp_playernumber] > 0 ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+ function Trig_BASE_destroy_Actions takes nothing returns nothing
+-    set udg_X=udg_Destroyer_Player_Number[GetUnitUserData(GetTriggerUnit())]
+-    // Clear the destroyed base handle before projectile/ability resolution can observe it.
+-    set udg_base[udg_X]=null
+-    set udg_temp_player=ConvertedPlayer(udg_X)
+-    set udg_unitgroup_kill=GetUnitsOfPlayerAll(ConvertedPlayer(udg_X))
+-    call ForGroupBJ(udg_unitgroup_kill, function Trig_BASE_destroy_Func004002)
+-    call DestroyGroup(udg_unitgroup_kill)
+-    call RemoveLocation(udg_temp_point)
+-    set udg_temp_playernumber=udg_X
+-    set udg_temp_playernumber_ally_1=GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])
+-    set udg_temp_playernumber_ally_2=GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])
+-    set udg_leaving_gold[udg_temp_playernumber]=GetPlayerState(ConvertedPlayer(udg_temp_playernumber), PLAYER_STATE_RESOURCE_GOLD)
+-    call SetPlayerStateBJ(ConvertedPlayer(udg_temp_playernumber), PLAYER_STATE_RESOURCE_GOLD, 0)
+-    if ( Trig_BASE_destroy_Func012C() ) then
+-        call DisplayTextToForce(GetForceOfPlayer(ConvertedPlayer(udg_temp_playernumber_ally_1)), ( "You receive " + ( I2S(( udg_leaving_gold[udg_temp_playernumber] / 2 )) + " Gold." ) ))
+-        call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
+-        call DisplayTextToForce(GetForceOfPlayer(ConvertedPlayer(udg_temp_playernumber_ally_2)), ( "You receive " + ( I2S(( udg_leaving_gold[udg_temp_playernumber] / 2 )) + " Gold." ) ))
+-        call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
+-    else
+-        call DoNothing()
+-    endif
+-    if ( Trig_BASE_destroy_Func013C() ) then
+-        call DisplayTextToForce(GetForceOfPlayer(ConvertedPlayer(udg_temp_playernumber_ally_1)), ( "You receive " + ( I2S(udg_leaving_gold[udg_temp_playernumber]) + " Gold." ) ))
+-        call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
+-    else
+-        call DoNothing()
+-    endif
+-    if ( Trig_BASE_destroy_Func014C() ) then
+-        call DisplayTextToForce(GetForceOfPlayer(ConvertedPlayer(udg_temp_playernumber_ally_2)), ( "You receive " + ( I2S(udg_leaving_gold[udg_temp_playernumber]) + " Gold." ) ))
+-        call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
+-    else
+-        call DoNothing()
+-    endif
++    local integer pn = udg_Destroyer_Player_Number[GetUnitUserData(GetTriggerUnit())]
++    local integer caster = GetConvertedPlayerId(GetTriggerPlayer())
++    if pn < 1 or pn > 12 or not TG_Eligible(caster) or udg_teamnumber[pn] != udg_teamnumber[caster] or not udg_leave_or_votekick[pn] or not FF_UnitAlive(udg_base[pn]) then
++        return
++    endif
++    // The town hall death handler owns payment and retirement, exactly once.
++    call KillUnit(udg_base[pn])
+     call RemoveUnit(GetTriggerUnit())
+ endfunction
+ 
+@@ -54469,10 +54445,7 @@
+ endfunction
+ 
+ function Trig_player_leaves_Func009Func003Func001C takes nothing returns boolean
+-    if ( not SoloSub_IsEffectivePlayer(GetEnumPlayer()) ) then
+-        return false
+-    endif
+-    return true
++    return GetConvertedPlayerId(GetEnumPlayer()) != udg_temp_playernumber and TG_Eligible(GetConvertedPlayerId(GetEnumPlayer()))
+ endfunction
+ 
+ function Trig_player_leaves_Func009Func003A takes nothing returns nothing
+@@ -54698,10 +54671,7 @@
+ endfunction
+ 
+ function Trig_player_destroyed_Func013Func003Func001C takes nothing returns boolean
+-    if ( not SoloSub_IsEffectivePlayer(GetEnumPlayer()) ) then
+-        return false
+-    endif
+-    return true
++    return GetConvertedPlayerId(GetEnumPlayer()) != udg_temp_playernumber and TG_Eligible(GetConvertedPlayerId(GetEnumPlayer()))
+ endfunction
+ 
+ function Trig_player_destroyed_Func013Func003A takes nothing returns nothing
+@@ -54728,101 +54698,24 @@
+     return true
+ endfunction
+ 
+-function Trig_player_destroyed_Func015Func010002002 takes nothing returns boolean
+-    return ( GetUnitTypeId(GetFilterUnit()) != 'h04R' )
+-endfunction
+-
+-function Trig_player_destroyed_Func015Func011002 takes nothing returns nothing
+-    if IsUnitType(GetEnumUnit(), UNIT_TYPE_HERO) then
+-        call PauseUnit(GetEnumUnit(), true)
+-        call ShowUnit(GetEnumUnit(), false)
+-    else
+-        call KillUnit(GetEnumUnit())
+-    endif
+-endfunction
+-
+-function Trig_player_destroyed_Func015C takes nothing returns boolean
+-    if ( not ( udg_player_active[udg_temp_playernumber] == true ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_player_destroyed_Func016Func003C takes nothing returns boolean
+-    if ( not ( udg_leaving_gold[udg_temp_playernumber] > 0 ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_1] == true ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_2] == true ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_player_destroyed_Func016Func004C takes nothing returns boolean
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_1] == true ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_2] == false ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_player_destroyed_Func016Func005C takes nothing returns boolean
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_1] == false ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_player_active[udg_temp_playernumber_ally_2] == true ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_player_destroyed_Func016Func006Func001C takes nothing returns boolean
+-    if ( ( udg_player_active[udg_temp_playernumber_ally_2] == false ) ) then
+-        return true
+-    endif
+-    if ( ( udg_leave_or_votekick[udg_temp_playernumber_ally_2] == true ) ) then
+-        return true
+-    endif
+-    return false
+-endfunction
+-
+-function Trig_player_destroyed_Func016Func006Func002C takes nothing returns boolean
+-    if ( ( udg_player_active[udg_temp_playernumber_ally_1] == false ) ) then
+-        return true
+-    endif
+-    if ( ( udg_leave_or_votekick[udg_temp_playernumber_ally_1] == true ) ) then
+-        return true
+-    endif
+-    return false
+-endfunction
+-
+-function Trig_player_destroyed_Func016Func006C takes nothing returns boolean
+-    if ( not Trig_player_destroyed_Func016Func006Func001C() ) then
+-        return false
+-    endif
+-    if ( not Trig_player_destroyed_Func016Func006Func002C() ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_player_destroyed_Func016C takes nothing returns boolean
+-    if ( not Trig_player_destroyed_Func016Func006C() ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+ function Trig_player_destroyed_Actions takes nothing returns nothing
++    local integer pn = GetConvertedPlayerId(GetOwningPlayer(GetDyingUnit()))
++    local integer a = GetConvertedPlayerId(udg_ally1[pn])
++    local integer b = GetConvertedPlayerId(udg_ally2[pn])
++    local boolean stagger = udg_AI_player[pn] or udg_leave_or_votekick[pn] or GetPlayerSlotState(Player(pn-1)) != PLAYER_SLOT_STATE_PLAYING
++    local force allies
++    if pn < 1 or pn > 12 or not udg_player_active[pn] or GetDyingUnit() != udg_base[pn] then
++        return
++    endif
+     call SoloSub_OnPositionDestroyed(GetConvertedPlayerId(GetOwningPlayer(GetDyingUnit())))
++    set udg_player_active[pn] = false
++    call TG_Inherit(pn, true, true)
++    set allies = GetPlayersAllies(Player(pn-1))
+     // Uncle: Remove Pub Defender:
+     set udg_Pub_Defenders_Remove=true
+-    call ForForce(GetPlayersAllies(GetOwningPlayer(GetTriggerUnit())), function Trig_player_destroyed_Func003A)
++    call ForForce(allies, function Trig_player_destroyed_Func003A)
++    call DestroyForce(allies)
++    set allies = null
+     if ( Trig_player_destroyed_Func004C() ) then
+         call RemoveUnit(udg_Pub_Defenders[( GetPlayerTeam(GetOwningPlayer(GetTriggerUnit())) + 1 )])
+     else
+@@ -54847,57 +54740,18 @@
+     else
+     endif
+     //                                                                                                     
+-    if ( Trig_player_destroyed_Func015C() ) then
+-        set udg_player_active[udg_temp_playernumber]=false
+-        call ForceRemovePlayerSimple(GetTriggerPlayer(), udg_Active_PlayGroup)
+-        set SafeRemoval_GraceTicks=0
+-        call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
+-        call EnableTrigger(gg_trg_Visibility)
+-        call ConditionalTriggerExecute(gg_trg_Visibility)
+-        call ConditionalTriggerExecute(gg_trg_END)
+-        //                                                                                                     
+-        // Uncle: Some units shouldn't get killed:
+-        set udg_unitgroup_kill=GetUnitsOfPlayerMatching(ConvertedPlayer(udg_temp_playernumber), Condition(function Trig_player_destroyed_Func015Func010002002))
+-        call ForGroupBJ(udg_unitgroup_kill, function Trig_player_destroyed_Func015Func011002)
+-        call DestroyGroup(udg_unitgroup_kill)
+-    else
+-        call DoNothing()
+-    endif
+-    if ( Trig_player_destroyed_Func016C() ) then
+-        set udg_player_active[udg_temp_playernumber]=false
+-        set udg_player_active[udg_temp_playernumber_ally_1]=false
+-        set udg_player_active[udg_temp_playernumber_ally_2]=false
+-        set SafeRemoval_GraceTicks=0
+-        call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
+-        call ConditionalTriggerExecute(gg_trg_Kill_units_of_inactive_player)
+-        call EnableTrigger(gg_trg_Visibility)
+-        call ConditionalTriggerExecute(gg_trg_Visibility)
+-        call ConditionalTriggerExecute(gg_trg_END)
+-    else
+-        set udg_leaving_gold[udg_temp_playernumber]=GetPlayerState(ConvertedPlayer(udg_temp_playernumber), PLAYER_STATE_RESOURCE_GOLD)
+-        call SetPlayerStateBJ(ConvertedPlayer(udg_temp_playernumber), PLAYER_STATE_RESOURCE_GOLD, 0)
+-        if ( Trig_player_destroyed_Func016Func003C() ) then
+-            call DisplayTextToForce(GetForceOfPlayer(ConvertedPlayer(udg_temp_playernumber_ally_1)), ( "You receive " + ( I2S(( udg_leaving_gold[udg_temp_playernumber] / 2 )) + " Gold." ) ))
+-            call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
+-            call DisplayTextToForce(GetForceOfPlayer(ConvertedPlayer(udg_temp_playernumber_ally_2)), ( "You receive " + ( I2S(( udg_leaving_gold[udg_temp_playernumber] / 2 )) + " Gold." ) ))
+-            call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
+-        else
+-            call DoNothing()
+-        endif
+-        if ( Trig_player_destroyed_Func016Func004C() ) then
+-            call DisplayTextToForce(GetForceOfPlayer(ConvertedPlayer(udg_temp_playernumber_ally_1)), ( "You receive " + ( I2S(udg_leaving_gold[udg_temp_playernumber]) + " Gold." ) ))
+-            call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
+-        else
+-            call DoNothing()
+-        endif
+-        if ( Trig_player_destroyed_Func016Func005C() ) then
+-            call DisplayTextToForce(GetForceOfPlayer(ConvertedPlayer(udg_temp_playernumber_ally_2)), ( "You receive " + ( I2S(udg_leaving_gold[udg_temp_playernumber]) + " Gold." ) ))
+-            call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
+-        else
+-            call DoNothing()
+-        endif
+-    endif
+-    call EnableTrigger(gg_trg_check_if_team_active)
++
++    call ForceRemovePlayerSimple(Player(pn-1), udg_Active_PlayGroup)
++    if (not udg_player_active[a] or udg_leave_or_votekick[a]) and (not udg_player_active[b] or udg_leave_or_votekick[b]) then
++        set udg_player_active[a] = false
++        set udg_player_active[b] = false
++    endif
++    set SafeRemoval_GraceTicks=0
++    call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
++    call EnableTrigger(gg_trg_Visibility)
++    call ConditionalTriggerExecute(gg_trg_Visibility)
++    call ConditionalTriggerExecute(gg_trg_END)
++    call TG_Cleanup(pn, stagger)
+ endfunction
+ 
+ function InitTrig_player_destroyed takes nothing returns nothing
+diff --git a/tests/simulation/scenarios/799x_debug_leaver.lua b/tests/simulation/scenarios/799x_debug_leaver.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_debug_leaver.lua
+@@ -0,0 +1,52 @@
++-- Our -leaver (projects/799x/addons/50-debug.j): in debug mode it marks a teammate as a leaver for the Leaver Gold
++-- bar, so the bar can be tried without anyone leaving; Split then moves that player's gold. Without debug mode it
++-- does nothing.
++local M = require("modes")
++T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" } }, 1)
++T.boot()
++T.advance(2)
++M.startPro()
++T.advance(10)
++T.pickHeroes()
++
++T.chat(1, "-leaver")
++T.advance(2)
++T.check("-leaver does nothing without debug mode", function()
++    T.ok(not FF_LG_testLeaver[2], "slot 2 not marked")
++    T.ok(not FF_LG_show[1], "no bar")
++end)
++
++-- Pro pooling is already open when a debug leaver is marked.
++T.chat(1, "-debug")
++T.advance(1)
++T.chat(1, "-leaver")
++T.advance(2)
++T.check("in debug mode -leaver marks the teammate; the bar is available immediately", function()
++    T.ok(FF_DBG_on, "debug mode on")
++    T.ok(FF_LG_testLeaver[2], "slot 2 marked")
++    T.ok(FF_LG_show[1], "Pro leaver bar available")
++end)
++
++M.untilPoolOpen()
++T.gold(1, 0); T.gold(2, 1000); T.gold(3, 0)
++T.advance(2)
++T.check("in debug mode -leaver brings up the bar for the teammate", function()
++    T.ok(FF_DBG_on, "debug mode on")
++    T.ok(FF_LG_testLeaver[2], "slot 2 marked")
++    T.ok(FF_LG_show[1], "team 1 has the bar")
++    T.ok(T.frameVisible(FF_LG_bar), "the local player sees it")
++    T.eq(T.saw(1, "slot 2 counts as a leaver"), 1, "told")
++end)
++
++T.clickFrame(1, FF_LG_splitBtn)
++T.advance(1)
++T.check("Split moves the marked player's gold to the others", function()
++    T.eq(T.gold(1), 500, "slot 1"); T.eq(T.gold(3), 500, "slot 3"); T.eq(T.gold(2), 0, "slot 2")
++end)
++
++T.chat(1, "-leaver 2")
++T.advance(2)
++T.check("-leaver 2 unmarks the player and the bar goes away", function()
++    T.ok(not FF_LG_testLeaver[2], "slot 2 unmarked")
++    T.ok(not T.frameVisible(FF_LG_bar), "bar hidden")
++end)
+diff --git a/tests/simulation/scenarios/799x_leaver_gold.lua b/tests/simulation/scenarios/799x_leaver_gold.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_leaver_gold.lua
+@@ -0,0 +1,100 @@
++-- The Leaver Gold bar (projects/799x/addons/49-leavergold.j) with one leaver: shown to the leaver's team only while
++-- the leaver's base stands, from the moment pooling opens. Split moves the leaver's gold at once, Auto every second
++-- while it is on; the gold counts as inherited, no building changes owner, and the result file counts who used which
++-- way (cmd counters).
++local M = require("modes")
++T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" },
++          [4] = { name = "Delta#4444" } }, 1)
++T.boot()
++T.advance(2)
++M.startPub(true, "SD")
++T.advance(10)
++T.pickHeroes()
++T.advance(5)
++
++T.check("no bar without a leaver", function()
++    T.ok(FF_LG_bar == nil or not T.frameVisible(FF_LG_bar), "bar hidden")
++end)
++
++local function buildings(slot)
++    local n = 0
++    for _, u in ipairs(T.unitsOf(slot)) do
++        if IsUnitType(u, UNIT_TYPE_STRUCTURE) then n = n + 1 end
++    end
++    return n
++end
++local built = buildings(2)
++T.leave(2)
++T.advance(2)
++T.check("no bar before pooling opens", function()
++    T.ok(not FFR4_PoolingAllowed(), "pooling still locked")
++    T.ok(not FF_LG_show[1], "team 1 has no bar yet")
++end)
++
++M.untilPoolOpen()
++T.gold(1, 0); T.gold(2, 1000); T.gold(3, 0)
++T.advance(2)
++T.check("the leaver's team sees the bar, with Auto off", function()
++    T.eq(T.saw(1, "bar above the minimap is ready"), 1, "slot 1 is told once")
++    T.ok(FF_LG_show[1], "team 1 has the bar")
++    T.ok(not FF_LG_show[2], "team 2 has none")
++    T.ok(T.frameVisible(FF_LG_bar), "the local player (team 1) sees it")
++    T.ok(BlzFrameGetText(FF_LG_autoText):find("Auto", 1, true) and BlzFrameGetText(FF_LG_autoText):find("909090", 1, true), "Auto gray")
++    T.eq(T.gold(2), 1000, "nothing moves by itself")
++    T.eq(T.saw(1, "gold coin|r bar"), 1, "told once about the bar")
++end)
++
++T.clickFrame(1, FF_LG_splitBtn)
++T.advance(1)
++T.check("Split moves the leaver's gold to both allies", function()
++    T.eq(T.gold(1), 500, "slot 1"); T.eq(T.gold(3), 500, "slot 3"); T.eq(T.gold(2), 0, "leaver")
++end)
++
++T.gold(2, 301)
++T.clickFrame(3, FF_LG_autoBtn)
++T.advance(1)
++T.check("Auto on: green, and the gold follows", function()
++    T.ok(FF_LG_auto[1], "Auto on for team 1")
++    T.ok(BlzFrameGetText(FF_LG_autoText):find("00ff00", 1, true), "Auto green")
++    T.eq(T.gold(2), 1, "what does not divide stays")
++    T.eq(T.gold(1), 650, "slot 1"); T.eq(T.gold(3), 650, "slot 3")
++end)
++local before = T.gold(1)
++T.gold(2, 200)
++T.advance(2)
++T.check("Auto keeps moving new gold", function()
++    T.ok(T.gold(2) < 2, "the leaver keeps at most what does not divide")
++    T.ok(T.gold(1) - before >= 100, "slot 1 gets its share")
++end)
++T.clickFrame(1, FF_LG_autoBtn)
++T.gold(2, 400)
++T.advance(2)
++T.check("Auto off: gray, the gold stays", function()
++    T.ok(not FF_LG_auto[1], "Auto off")
++    T.ok(BlzFrameGetText(FF_LG_autoText):find("909090", 1, true), "Auto gray")
++    T.eq(T.gold(2), 400, "leaver keeps it")
++end)
++
++T.check("no building changes owner", function()
++    T.ok(built > 0, "the leaver has buildings")
++    T.eq(buildings(2), built, "the leaver's buildings stay the leaver's")
++    T.ok(GetOwningPlayer(udg_base[2]) == Player(1), "the base stays the leaver's")
++end)
++
++local destroyer = T.unitsOf(1, "h02Q")[1]
++T.cast(destroyer, "A06W")
++T.advance(2)
++T.flush()
++T.check("destroying the base still splits the gold and hides the bar", function()
++    T.eq(T.gold(2), 0, "leaver's gold paid out")
++    T.ok(not FF_LG_show[1], "no bar for team 1")
++    T.ok(not T.frameVisible(FF_LG_bar), "bar hidden")
++end)
++T.check("inherited gold and usage counters in the result file", function()
++    T.ok(T.stats(2).inh_out >= 1000 + 300 + 200 + 400, "inh_out(2): Split, Auto and the destroyed base")
++    T.eq(T.stats(1).inh_in + T.stats(3).inh_in, T.stats(2).inh_out, "inh_in(1) + inh_in(3) = inh_out(2)")
++    T.eq(T.use(1, "cmd").lgsplit, 1, "lgsplit(1)")
++    T.eq(T.use(3, "cmd").lgauto, 1, "lgauto(3)")
++    T.eq(T.use(1, "cmd").lgauto, nil, "switching Auto off is not counted")
++    T.eq(T.use(1, "cmd").lgdestroy, 1, "lgdestroy(1)")
++end)
+diff --git a/tests/simulation/scenarios/799x_leaver_gold_two.lua b/tests/simulation/scenarios/799x_leaver_gold_two.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_leaver_gold_two.lua
+@@ -0,0 +1,33 @@
++-- The Leaver Gold bar (projects/799x/addons/49-leavergold.j) with two leavers on one team: one bar, and Split moves
++-- both leavers' gold to the one player left. Played from another team, whose player never sees the bar.
++local M = require("modes")
++T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" },
++          [4] = { name = "Delta#4444" } }, 4)
++T.boot()
++T.advance(2)
++M.startPro()
++T.advance(10)
++T.pickHeroes()
++M.untilPoolOpen()
++
++T.leave(2)
++T.leave(3)
++T.gold(1, 0); T.gold(2, 700); T.gold(3, 500)
++T.advance(2)
++T.check("one bar for the team, never for another team's player", function()
++    T.ok(FF_LG_show[1], "team 1 has the bar")
++    T.ok(FF_LG_bar ~= nil, "the bar exists on every game")
++    T.ok(not T.frameVisible(FF_LG_bar), "slot 4 (team 2) does not see it")
++end)
++
++T.clickFrame(4, FF_LG_splitBtn)
++T.advance(1)
++T.check("another team's click moves nothing", function()
++    T.eq(T.gold(1), 0, "slot 1"); T.eq(T.gold(2), 700, "slot 2"); T.eq(T.gold(4) >= 0, true, "slot 4")
++end)
++
++T.clickFrame(1, FF_LG_splitBtn)
++T.advance(1)
++T.check("Split gives both leavers' gold to the last player", function()
++    T.eq(T.gold(1), 1200, "slot 1"); T.eq(T.gold(2), 0, "slot 2"); T.eq(T.gold(3), 0, "slot 3")
++end)
+diff --git a/tests/simulation/scenarios/799x_same_team_hill.lua b/tests/simulation/scenarios/799x_same_team_hill.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_same_team_hill.lua
+@@ -0,0 +1,31 @@
++-- The RC6 bounty timer, ordinary Public after mass, and the separate Team Gold capture path.
++local M = require("modes")
++M.boot()
++M.pick("pub")
++M.untilStarted(30)
++T.advance(2)
++T.pickHeroes()
++T.advance(2)
++
++T.check("same-team hill death preserves ownership and the hold counter", function()
++    local team=udg_teamnumber[1]
++    local killer=T.unit(1,T.footman())
++    local caps, a,b=DPS_Caps[1],T.gold(1),T.gold(2)
++    local total=udg_KOTH_Team_Gold_Earned_Total[team]
++    GetKillingUnitBJ=function() return killer end
++    local resets=0
++    TriggerExecute=function(t) if t==gg_trg_KOTH_Reset_Hill then resets=resets+1 end end
++    StartTimerBJ=function() error("income timer restarted") end
++    udg_KOTH_Player=Player(1)
++    udg_KOTH_Team_Number=team
++    udg_KOTH_Gold_Bounty=20
++    udg_KOTH_Team_Gold_Earned_Reset[team]=297
++    Trig_KOTH_Hill_Dies_Actions()
++    T.eq(resets,1,"hill recreated")
++    T.eq(udg_KOTH_Player,Player(1),"owner")
++    T.eq(DPS_Caps[1]-caps,0,"capture counter")
++    T.eq(T.gold(1)-a,0,"capturer")
++    T.eq(T.gold(2)-b,0,"ally")
++    T.eq(udg_KOTH_Team_Gold_Earned_Total[team]-total,0,"actual team payout")
++    T.eq(udg_KOTH_Team_Gold_Earned_Reset[team],297,"income counter")
++end)
+diff --git a/tests/simulation/scenarios/799x_team_gold.lua b/tests/simulation/scenarios/799x_team_gold.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_team_gold.lua
+@@ -0,0 +1,54 @@
++-- The attacking team must not lose gold to a computer or a dead base.
++local M = require("modes")
++local lobby = T.defaultLobby()
++lobby[3] = { name = "Computer", computer = true }
++T.lobby(lobby, 1)
++T.boot()
++T.advance(2)
++M.startPro()
++T.advance(10)
++T.pickHeroes()
++T.advance(5)
++
++T.gold(1, 0)
++T.gold(2, 0)
++T.gold(3, 1921)
++local first = FF_st_kothGold[1]
++local second = FF_st_kothGold[2]
++local bot = FF_st_kothGold[3]
++local team = udg_teamnumber[1]
++T.check("a computer is never a third recipient, even with a live base", function()
++    T.ok(FF_UnitAlive(udg_base[3]), "the computer starts with a living base")
++    T.eq(TG_Count(team, 0), 2, "two humans")
++    T.eq(TG_Hill(team, 9), 10, "9 gold rounds to 5 each")
++    T.eq(T.gold(1), 5, "first ally")
++    T.eq(T.gold(2), 5, "second ally")
++    T.eq(T.gold(3), 1921, "computer excluded")
++    T.eq(FF_st_kothGold[1] - first, 5, "first credit counted once")
++    T.eq(FF_st_kothGold[2] - second, 5, "second credit counted once")
++    T.eq(FF_st_kothGold[3] - bot, 0, "no computer credit")
++end)
++
++local sent, received = FF_st_inhOut[3], FF_st_inhIn[1] + FF_st_inhIn[2]
++for i = 1, 32 do T.unit(3, T.footman()) end
++T.kill(udg_base[3], T.unit(4, T.footman()))
++T.check("a computer base pays once before its troops are cleared", function()
++    T.eq(T.gold(1), 965, "first ally gets 960")
++    T.eq(T.gold(2), 966, "second ally gets 961")
++    T.eq(T.gold(3), 0, "computer paid in full")
++    T.eq(FF_st_inhOut[3] - sent, 1921, "debited once")
++    T.eq(FF_st_inhIn[1] + FF_st_inhIn[2] - received, 1921, "credited once")
++    T.eq(TG_Inherit(3, true, true), 0, "no second collection")
++    T.ok(TG_Size >= 32, "pending cleanup after payment")
++end)
++T.advance(2)
++T.check("cleanup finishes and a departed player stops sharing", function()
++    T.eq(TG_Size, 0, "all batches drained")
++    T.eq(TG_Count(team, 0), 2, "dead base excluded")
++    T.leave(2)
++    T.eq(TG_Count(team, 0), 1, "leaver excluded with a living base")
++    local before = T.gold(1)
++    T.eq(TG_Hill(team, 9), 9, "one recipient")
++    T.eq(T.gold(1) - before, 9, "all nine to the remaining player")
++    T.eq(TG_Hill(4, 9), 0, "no recipients")
++end)

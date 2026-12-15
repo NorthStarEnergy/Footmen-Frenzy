@@ -1,0 +1,1 @@
+Restore W-RC6 miRaculix item names, brew, dust, recipe requirements and Mad Wizard name. Verify the lobby and Credits display RJE, miRaculix, Cptbeefheart & OH.noes. Only strings and archive metadata changed between packed builds. No live testing.

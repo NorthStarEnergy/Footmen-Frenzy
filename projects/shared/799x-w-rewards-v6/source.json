@@ -1,0 +1,12 @@
+{
+  "filename": "799X W-RC6 Rewards v6.w3x",
+  "sha256": "46beebbc855f4a55f0d77ccfebb872a51db8217f0f034f11c2c9bd16bc6faaa4",
+  "entries": 1445,
+  "changed": [
+    "(attributes)",
+    "war3map.wts",
+    "war3mapSkin.w3t"
+  ],
+  "author": "RJE, miRaculix, Cptbeefheart & OH.noes",
+  "script_identical": true
+}

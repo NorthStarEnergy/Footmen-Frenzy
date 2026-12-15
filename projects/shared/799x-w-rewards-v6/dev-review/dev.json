@@ -1,0 +1,12 @@
+{
+  "filename": "799X W-RC6 Dev review v6.w3x",
+  "sha256": "1536dd95c05ad499ebd40964be8ae6f6e49dd9160ef31ccbd8eb696ab32f2ef1",
+  "entries": 1446,
+  "changed": [
+    "(attributes)",
+    "war3map.wts",
+    "war3mapSkin.w3t"
+  ],
+  "author": "RJE, miRaculix, Cptbeefheart & OH.noes",
+  "script_identical": true
+}

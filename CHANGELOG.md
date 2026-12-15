@@ -113,3 +113,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X W-RC6 Rewards v5. Fixed the 22 W spawn level overrides and blocked duplicate same-team hill rewards without resetting control or progress. Verified both copies, both v4 archives, 1445 entries and 204 simulation checks. Prepared six dev review branches separately with 199 simulation checks and 9 unit tests. No live Warcraft test. See projects/shared/799x-w-rewards-v5.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T13:16:15+00:00 · Source checkpoint
+
+Installed 799X League Rewards v6. Restored W-RC6 miRaculix item and Mad Wizard names and credited RJE, miRaculix, Cptbeefheart & OH.noes. Verified both v6 copies, both v5 archives and unchanged packed scripts on main and dev. No live test. Seven review patches under projects/shared/799x-w-rewards-v6.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

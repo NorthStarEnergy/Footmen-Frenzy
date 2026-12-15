@@ -1,0 +1,72 @@
+[
+  {
+    "branch": "codex/799x-rewards-v5",
+    "commit": "eccacdba3ccb10ff70420242d5b76673812c1741",
+    "title": "Restore W-RC6 spawn XP and bounties",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "1-rewards.patch",
+    "body": "1-rewards.md",
+    "sha256": "4c2d17a08aa7713b17e1d67f369335aea5ffe50c8e1630bf2609233ddb06f55d"
+  },
+  {
+    "branch": "codex/799x-team-gold-v5",
+    "commit": "e017fbd85beba46f1d82a4d5dc5cac80eb26437d",
+    "title": "Protect hill income and distribute leaver gold",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "2-team-gold.patch",
+    "body": "2-team-gold.md",
+    "sha256": "ec56cf1c689123784a1cb54015bc2199734ef1f200c627b24d575e42c73ae96d"
+  },
+  {
+    "branch": "codex/799x-private-mode-v5",
+    "commit": "c7bcb024c1e1945acadebe2381a9d84cc098254e",
+    "title": "Add Private wave voting and immediate pooling",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "3-private-mode.patch",
+    "body": "3-private-mode.md",
+    "sha256": "d9f53c3ee696a78ac1ace67275127ce41cfeb46b8cdb0a39c31abbbd5ce1ce58"
+  },
+  {
+    "branch": "codex/799x-troops-v5",
+    "commit": "69366d4782efc3c874e67b0603e00edfcf6a39a9",
+    "title": "Restore Fortification and tune troop production",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "4-troops.patch",
+    "body": "4-troops.md",
+    "sha256": "5b91d63d9e4b624e59685e4529b8e9d3bb48d3434417a1b4db0ab0148139ead6"
+  },
+  {
+    "branch": "codex/799x-ring-v5",
+    "commit": "cc97d20b059f1ca1d4f0d9d415238ef72fd785f4",
+    "title": "Set Ring of J33bus to 40000 gold",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "5-ring.patch",
+    "body": "5-ring.md",
+    "sha256": "62cdb4e8ff31a6e68a9eb1cbe490e559cdeec2ad253a2edce8bdae9bcaf991a3"
+  },
+  {
+    "branch": "codex/799x-release-check-v5",
+    "commit": "592ae0ce71388cb5558fce7689146150351d7f16",
+    "title": "Verify the packaged League release",
+    "target": "dev",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "patch": "6-release-check.patch",
+    "body": "6-release-check.md",
+    "sha256": "e30a2923c7a25791a7b95c6d5846ba1a0c3dc72c86be795fff88975eea0ccef1"
+  },
+  {
+    "branch": "codex/799x-names-v6",
+    "commit": "ab9654aa888f9109f48de9ccbc9315c4e720e9da",
+    "title": "Restore original item names and align map author credits",
+    "base": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "target": "dev",
+    "body": "7-names.md",
+    "patch": "7-names.patch",
+    "sha256": "c2aa401b0690fb425652245459fc95be283e6b115f5fa8e5b68a20ff59c2fad2"
+  }
+]
