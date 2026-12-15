@@ -161,3 +161,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Published separate League v6 hero drafts 54 through 80 with tests and CptBeef's merge instructions. Keep 20 earlier drafts and replace 27 and 31 through 42.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T22:15:17+00:00 · Source checkpoint
+
+Verified the 50-PR 799X handoff for CptBeef. Fixed All Random and repicks, restored the Chemical Rage bounty and League troop values, aligned Ratling food and added final release checks. Merge PR 80 last.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

@@ -1,0 +1,254 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..8c60851 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -175,21 +175,21 @@ upgr string = "Rhme,Rhar"               # Upgrades Used
+ ufoo int = 0                            # Food Cost
+ ugol int = 170                          # Gold Cost
+ ua1r int = 0                            # Attack 1 - Range
+-uhpm int = 535                          # Hit Points Maximum (Base)
++uhpm int = 540                          # Hit Points Maximum (Base)
+ ua1s int = 4                            # Attack 1 - Damage Sides per Die
+ ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
+ ua1b int = 19                           # Attack 1 - Damage Base
+-udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
++udp1 unreal = 0.1                       # Attack 1 - Animation Damage Point
+ umvr unreal = 0.7                       # Turn Rate
+ umvs int = 330                          # Speed Base
+ ulbs int = 100                          # Lumber Bounty Awarded - Sides per Die
+-ua1z int = 1750                         # Attack 1 - Projectile Speed
++ua1z int = 2000                         # Attack 1 - Projectile Speed
+ uacq unreal = 650                       # Acquisition Range
+ usid int = 1500                         # Sight Radius (Day)
+ usin int = 900                          # Sight Radius (Night)
+ ubba int = 36                           # Gold Bounty Awarded - Base
+ ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
+-ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
++ubs1 unreal = 0.1                       # Attack 1 - Animation Backswing Point
+ ucol unreal = 30                        # Collision Size
+ ucpt unreal = 0.1                       # Animation - Cast Point
+ ucbs unreal = 0.1                       # Animation - Cast Backswing
+@@ -287,8 +287,8 @@ ua1t string = "normal"                  # Attack 1 - Attack Type
+ udty string = "large"                   # Defense Type
+ ua1r int = 0 @0                         # Attack 1 - Range
+ umvr unreal = 0.7                       # Turn Rate
+-udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
+-ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
++udp1 unreal = 0.25                      # Attack 1 - Animation Damage Point
++ubs1 unreal = 0.25                      # Attack 1 - Animation Backswing Point
+ uhpr unreal = 1.5                       # Hit Points Regeneration Rate
+ ucol unreal = 30                        # Collision Size
+ ulbs int = 100                          # Lumber Bounty Awarded - Sides per Die
+@@ -339,8 +339,8 @@ ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
+ ua1r int = 0                            # Attack 1 - Range
+ udty string = "medium"                  # Defense Type
+ ua1g string = "air,debris,ground,item,structure,ward" # Attack 1 - Targets Allowed
+-ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
+-udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
++ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
++udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
+ ua1z int = 1200                         # Attack 1 - Projectile Speed
+ umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+@@ -361,7 +361,7 @@ ulum int = 0                            # Lumber Cost
+ ubba int = 30                           # Gold Bounty Awarded - Base
+ upgr string = "Rhar,Rhme"               # Upgrades Used
+ ua1b int = 20                           # Attack 1 - Damage Base
+-ua1c unreal = 1.1                       # Attack 1 - Cooldown Time
++ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ uhrt string = "always"                  # Hit Points Regeneration Type
+ udaa string = "_" @0                    # Default Active Ability
+ ucol unreal = 31                        # Collision Size
+@@ -635,7 +635,7 @@ umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
+ ua1z int = 1100                         # Attack 1 - Projectile Speed
+ upri int = 3                            # Priority
+ uacq unreal = 600                       # Acquisition Range
+-uhpm int = 700                          # Hit Points Maximum (Base)
++uhpm int = 680                          # Hit Points Maximum (Base)
+ 
+ [nfac]
+ end = base
+@@ -976,8 +976,8 @@ end = base
+ uabi string = "A0HY,A071,A0A2,Aslo"     # Normal
+ udaa string = "Aslo"                    # Default Active Ability
+ uarm string = "Flesh"                   # Armor Type
+-ubs1 unreal = 0.25                      # Attack 1 - Animation Backswing Point
+-udp1 unreal = 0.25                      # Attack 1 - Animation Damage Point
++ubs1 unreal = 0.1                       # Attack 1 - Animation Backswing Point
++udp1 unreal = 0.1                       # Attack 1 - Animation Damage Point
+ ua1b int = 20                           # Attack 1 - Damage Base
+ ua1s int = 2                            # Attack 1 - Damage Sides per Die
+ udea int = 3                            # Death Type
+@@ -1005,15 +1005,13 @@ ua1r int = 0                            # Attack 1 - Range
+ udty string = "none"                    # Defense Type
+ ulbs int = 170                          # Lumber Bounty Awarded - Sides per Die
+ uacq unreal = 645                       # Acquisition Range
+-ua1z int = 1600                         # Attack 1 - Projectile Speed
++ua1z int = 1950                         # Attack 1 - Projectile Speed
+ ucbs unreal = 0                         # Animation - Cast Backswing
+ ucpt unreal = 0                         # Animation - Cast Point
+ umvs int = 335                          # Speed Base
+ ubba int = 36                           # Gold Bounty Awarded - Base
+ ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
+ ua1t string = "magic"                   # Attack 1 - Attack Type
+-udp2 unreal = 0.25                      # Attack 2 - Animation Damage Point
+-ubs2 unreal = 0.25                      # Attack 2 - Animation Backswing Point
+ 
+ [hdhw]
+ end = base
+@@ -1600,8 +1598,8 @@ ugol int = 220                          # Gold Cost
+ urun real = 300                         # Animation - Run Speed
+ uwal real = 300                         # Animation - Walk Speed
+ uacq unreal = 650                       # Acquisition Range
+-ubs1 unreal = 0.25                      # Attack 1 - Animation Backswing Point
+-udp1 unreal = 0.25                      # Attack 1 - Animation Damage Point
++ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
++udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
+ umvs int = 350                          # Speed Base
+ ucol unreal = 29                        # Collision Size
+ umpi int = 100                          # Mana Initial Amount
+@@ -1614,14 +1612,12 @@ ufoo int = 0                            # Food Cost
+ udea int = 3                            # Death Type
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ uhpr unreal = 1.25                      # Hit Points Regeneration Rate
+-ua1z int = 1700                         # Attack 1 - Projectile Speed
++ua1z int = 1900                         # Attack 1 - Projectile Speed
+ ubba int = 30                           # Gold Bounty Awarded - Base
+ ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
+ uarm string = "Flesh" @0                # Armor Type
+ udty string = "none" @0                 # Defense Type
+ ua1t string = "magic"                   # Attack 1 - Attack Type
+-udp2 unreal = 0.25                      # Attack 2 - Animation Damage Point
+-ubs2 unreal = 0.25                      # Attack 2 - Animation Backswing Point
+ 
+ [owtw]
+ end = base
+@@ -5143,8 +5139,8 @@ umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
+ end = base
+ uabi string = "A0A3,A06S,Afbb,A03T,A00L,A0H0" # Normal
+ uacq unreal = 740                       # Acquisition Range
+-ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
+-udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
++ubs1 unreal = 0.28                      # Attack 1 - Animation Backswing Point
++udp1 unreal = 0.5                       # Attack 1 - Animation Damage Point
+ ua1t string = "normal"                  # Attack 1 - Attack Type
+ ua1c unreal = 1                         # Attack 1 - Cooldown Time
+ ua1b int = 100                          # Attack 1 - Damage Base
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..3fe8a46 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -51254,7 +51254,7 @@ set udg_unit_att_CD[1]=1.15
+ set udg_unit_bounty_base[1]=55
+ set udg_unit_bounty_num_dice[1]=1
+ set udg_unit_bounty_dice_sides[1]=4
+-set udg_unit_range[1]=135
++set udg_unit_range[1]=130
+ set udg_unit_level[1]=4
+ 
+ // Dark Knight
+@@ -51274,7 +51274,7 @@ set udg_unit_level[2]=6
+ 
+ // Archer
+ set udg_spawn_unit[3]='earc'
+-set udg_unit_HP[3]=535
++set udg_unit_HP[3]=540
+ set udg_unit_armor_type[3]=1
+ set udg_unit_armor[3]=0
+ set udg_unit_att_base[3]=35
+@@ -51431,7 +51431,7 @@ set udg_unit_armor[13]=2
+ set udg_unit_att_base[13]=47
+ set udg_unit_att_num_dice[13]=1
+ set udg_unit_att_dice_sides[13]=2
+-set udg_unit_att_CD[13]=1.1
++set udg_unit_att_CD[13]=1.2
+ set udg_unit_bounty_base[13]=40
+ set udg_unit_bounty_num_dice[13]=1
+ set udg_unit_bounty_dice_sides[13]=3
+@@ -51440,7 +51440,7 @@ set udg_unit_level[13]=3
+ 
+ // Spellbreaker
+ set udg_spawn_unit[14]='hspt'
+-set udg_unit_HP[14]=700
++set udg_unit_HP[14]=680
+ set udg_unit_armor_type[14]=7
+ set udg_unit_armor[14]=1
+ set udg_unit_att_base[14]=39
+@@ -51696,7 +51696,7 @@ set udg_unit_level[30]=6
+ 
+ // [31] Archer (from 3)
+ set udg_spawn_unit[31]='earc'
+-set udg_unit_HP[31]=535
++set udg_unit_HP[31]=540
+ set udg_unit_armor_type[31]=1
+ set udg_unit_armor[31]=0
+ set udg_unit_att_base[31]=35
+@@ -51751,7 +51751,7 @@ set udg_unit_att_CD[34]=1.15
+ set udg_unit_bounty_base[34]=55
+ set udg_unit_bounty_num_dice[34]=1
+ set udg_unit_bounty_dice_sides[34]=4
+-set udg_unit_range[34]=135
++set udg_unit_range[34]=130
+ set udg_unit_level[34]=4
+ 
+ // [35] Dark Knight (from 2)
+@@ -51777,7 +51777,7 @@ set udg_unit_armor[36]=2
+ set udg_unit_att_base[36]=47
+ set udg_unit_att_num_dice[36]=1
+ set udg_unit_att_dice_sides[36]=2
+-set udg_unit_att_CD[36]=1.1
++set udg_unit_att_CD[36]=1.2
+ set udg_unit_bounty_base[36]=40
+ set udg_unit_bounty_num_dice[36]=1
+ set udg_unit_bounty_dice_sides[36]=3
+@@ -51966,7 +51966,7 @@ set udg_unit_level[48]=2
+ 
+ // [49] Spellbreaker (from 14)
+ set udg_spawn_unit[49]='hspt'
+-set udg_unit_HP[49]=700
++set udg_unit_HP[49]=680
+ set udg_unit_armor_type[49]=7
+ set udg_unit_armor[49]=1
+ set udg_unit_att_base[49]=39
+diff --git a/tests/test_troop_balance.py b/tests/test_troop_balance.py
+index 0299203..90553a4 100644
+--- a/tests/test_troop_balance.py
++++ b/tests/test_troop_balance.py
+@@ -17,9 +17,11 @@ class TroopBalanceTest(unittest.TestCase):
+                 project = ROOT / 'projects' / family
+                 units = {row.code: {cell.field: cell.value for cell in row.cells}
+                          for row in read(project / 'objects/war3map.w3u.txt')}
+-                for unit, speed in [('uban', 1600), ('earc', 1750), ('ngh2', 1700), ('o019', 1300)]:
++                speeds = (1950, 2000, 1900, 1400) if family == '799x' else (1600, 1750, 1700, 1300)
++                for unit, speed in zip(('uban', 'earc', 'ngh2', 'o019'), speeds):
+                     self.assertEqual(units[unit]['ua1z'], speed)
+-                self.assertEqual((units['o019']['udef'], units['o019']['uhpm']), (0, 725))
++                self.assertEqual((units['o019']['udef'], units['o019']['uhpm']),
++                                 (2, 750) if family == '799x' else (0, 725))
+                 self.assertEqual(struct.pack('<f', units['ugho']['ua1c']), struct.pack('<f', 1.1 / 1.05))
+                 self.assertEqual(struct.pack('<f', units['ugho']['ua2c']), struct.pack('<f', 1.0 / 1.05))
+                 script = (project / 'src/war3map.j').read_text(encoding='utf-8')
+@@ -28,3 +30,23 @@ class TroopBalanceTest(unittest.TestCase):
+                 for slot in slots:
+                     value = re.search(rf'set udg_unit_att_CD\[{slot}\]\s*=\s*([\d.]+)', script)
+                     self.assertEqual(struct.pack('<f', float(value[1])), struct.pack('<f', units['ugho']['ua1c']))
++
++    def test_799x_league_spawn_and_attack_timing(self):
++        project = ROOT / 'projects' / '799x'
++        script = (project / 'src/war3map.j').read_text(encoding='utf-8')
++        units = {row.code: {cell.field: cell.value for cell in row.cells}
++                 for row in read(project / 'objects/war3map.w3u.txt')}
++        for field, slots, value in [('range', (1, 34), 130), ('HP', (3, 31), 540),
++                                    ('att_CD', (13, 36), 1.2), ('HP', (14, 49), 680)]:
++            for slot in slots:
++                self.assertIn(f'set udg_unit_{field}[{slot}]={value}\n', script)
++        for code, point, back in [('earc', .10, .10), ('esen', .15, .15), ('uban', .1, .1),
++                                  ('ngh2', .15, .15), ('orai', .25, .25), ('h018', .50, .28)]:
++            self.assertAlmostEqual(units[code]['udp1'], point)
++            self.assertAlmostEqual(units[code]['ubs1'], back)
++        for code in ('uban', 'ngh2'):
++            for field in ('ubs2', 'udp2'):
++                self.assertNotIn(field, units[code])
++        self.assertEqual(units['earc']['uhpm'], 540)
++        self.assertEqual(units['hspt']['uhpm'], 680)
++        self.assertAlmostEqual(units['ucry']['ua1c'], 1.2)

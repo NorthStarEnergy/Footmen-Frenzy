@@ -1,0 +1,59 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..426c51e 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -43170,15 +43170,26 @@ function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Conditions takes nothing retur
+     return true
+ endfunction
+ 
+-//! shared overnight-hero-spells/FFR9_ApplyAlchemistBounty.j
+-
+-//! shared overnight-hero-spells/FFR9_AlchemistBeforeDamage.j
++// W-RC6 applies the morph bounty on Chemical Rage only. Ordinary damage must not reset it.
++function FFR9_ApplyAlchemistBounty takes unit u returns nothing
++    if u == null or not IsUnitType(u, UNIT_TYPE_HERO) or GetUnitAbilityLevel(u, 'ANcr') == 0 then
++        return
++    endif
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_hero_bounty_base[GetHeroLevel(u)])
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 8)
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 3)
++endfunction
+ 
+ function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions takes nothing returns nothing
+     call FFR9_ApplyAlchemistBounty(GetTriggerUnit())
+ endfunction
+ 
+-//! shared overnight-hero-spells/InitTrig_HERO_Alchemist_Chemical_Rage_Bounty.j
++function InitTrig_HERO_Alchemist_Chemical_Rage_Bounty takes nothing returns nothing
++    set gg_trg_HERO_Alchemist_Chemical_Rage_Bounty=CreateTrigger()
++    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Alchemist_Chemical_Rage_Bounty, EVENT_PLAYER_UNIT_SPELL_EFFECT)
++    call TriggerAddCondition(gg_trg_HERO_Alchemist_Chemical_Rage_Bounty, Condition(function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Conditions))
++    call TriggerAddAction(gg_trg_HERO_Alchemist_Chemical_Rage_Bounty, function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions)
++endfunction
+ 
+ function Trig_HERO_Archangel_Smite_Conditions takes nothing returns boolean
+     if ( not ( GetSpellAbilityId() == 'A0EE' ) ) then
+diff --git a/tests/simulation/scenarios/799x_handoff_rage.lua b/tests/simulation/scenarios/799x_handoff_rage.lua
+new file mode 100644
+index 0000000..f3a705f
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_handoff_rage.lua
+@@ -0,0 +1,18 @@
++T.lobby({[1]={name="Alchemist"}})
++T.boot()
++T.advance(2)
++T.check("Chemical Rage restores the W-RC6 level base plus eight three-sided dice",function()
++    local u = T.unit(1,"Nalc")
++    UnitAddAbility(u,T.id("ANcr"))
++    local original = GetTriggerUnit
++    GetTriggerUnit = function() return u end
++    for _,level in ipairs({1,4,12,18}) do
++        u.level = level
++        Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions()
++        T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_BASE),udg_hero_bounty_base[level],"level "..level)
++        T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE),8,"dice")
++        T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE),3,"sides")
++    end
++    GetTriggerUnit = original
++    T.ok(FFR9_AlchemistBeforeDamage == nil,"ordinary damage cannot reset the roll")
++end)

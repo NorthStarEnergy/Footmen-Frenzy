@@ -1,0 +1,302 @@
+{
+  "21": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/21",
+    "branch": "codex/799x-rewards-v5",
+    "sha": "eccacdba3ccb10ff70420242d5b76673812c1741",
+    "title": "799X: Restore W-RC6 spawn XP and bounties"
+  },
+  "22": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/22",
+    "branch": "codex/799x-names-v6",
+    "sha": "ab9654aa888f9109f48de9ccbc9315c4e720e9da",
+    "title": "799X: Restore original item names and align map author credits"
+  },
+  "23": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/23",
+    "branch": "codex/799x-private-mode-v5",
+    "sha": "c7bcb024c1e1945acadebe2381a9d84cc098254e",
+    "title": "799X: Add Private wave voting and immediate pooling"
+  },
+  "24": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/24",
+    "branch": "codex/799x-team-gold-v5",
+    "sha": "e017fbd85beba46f1d82a4d5dc5cac80eb26437d",
+    "title": "799X: Protect hill income and distribute leaver gold"
+  },
+  "25": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/25",
+    "branch": "codex/799x-troops-v5",
+    "sha": "69366d4782efc3c874e67b0603e00edfcf6a39a9",
+    "title": "799X: Restore Fortification and tune troop production"
+  },
+  "26": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/26",
+    "branch": "codex/799x-ring-v5",
+    "sha": "cc97d20b059f1ca1d4f0d9d415238ef72fd785f4",
+    "title": "799X: Set Ring of J33bus to 40,000 gold"
+  },
+  "28": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/28",
+    "branch": "codex/799x-taverns-v7",
+    "sha": "b62c45c3afe6fb8d50224a2474cab1eff3abf2b4",
+    "title": "799X: Remove guaranteed tavern picks and move Random Hero to the carry page at Z"
+  },
+  "29": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/29",
+    "branch": "codex/799x-stats-hotkeys",
+    "sha": "0887074e5b99dda344605d61cd20055038fabc97",
+    "title": "799X: Open Hotkeys from the Stats panel to keep one minimap button"
+  },
+  "30": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/30",
+    "branch": "codex/hero-guldan",
+    "sha": "2cdbb3ac52494ddacbd6c757e1b73d47c11c9768",
+    "title": "799X: Gul'dan \u2014 Hide orb effects in fog and pull flying targets"
+  },
+  "43": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/43",
+    "branch": "codex/hero-wards",
+    "sha": "c69d60cd4b655667b88530f74650ba233ab37cec",
+    "title": "799X: Witch Doctor \u2014 Use dedicated wards with 60 HP sentries at every rank"
+  },
+  "44": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/44",
+    "branch": "codex/hero-native",
+    "sha": "7412710e491c9ba8fbaaae389698e8a21086f14c",
+    "title": "799X: Scripted spells \u2014 Clear unintended native effects on 27 abilities"
+  },
+  "45": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/45",
+    "branch": "codex/hero-food",
+    "sha": "62fc692d50170a807957f9a86ea9711d7bd8a0d2",
+    "title": "799X: Hero food costs \u2014 Restore zero food on 91 heroes"
+  },
+  "46": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/46",
+    "branch": "codex/799x-southwest-upgrades",
+    "sha": "ca1d3f83158784390bf66941ce2ef8b4b02f778e",
+    "title": "799X: Restore the three Team 4 Upgrades Shops"
+  },
+  "47": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/47",
+    "branch": "codex/799x-southwest-waveplayers",
+    "sha": "5dcc384ed12673def8cd58af8365f94ab48328e6",
+    "title": "799X: Restore the southwest Waveplayers Shop"
+  },
+  "48": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/48",
+    "branch": "codex/799x-seat-six-selector",
+    "sha": "91284978de9ca1745542a2455cfa287b75438bad",
+    "title": "799X: Restore the mode selector for seat 6"
+  },
+  "49": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/49",
+    "branch": "codex/799x-opening-debug-vote",
+    "sha": "d867823b495429625ebd1814cb87067d7e109a70",
+    "title": "799X: Require an opening vote to unlock debug mode"
+  },
+  "50": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/50",
+    "branch": "codex/799x-restrict-votekicks",
+    "sha": "05880955ad2a9fa087626569099eec84f4597b3b",
+    "title": "799X: Block ally votekicks in Public and EFL games"
+  },
+  "51": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/51",
+    "branch": "codex/799x-leaver-reminders",
+    "sha": "02bc60c428174de128817e994d061be9af657557",
+    "title": "799X: Stop stale leaver reminders and explain pooling"
+  },
+  "52": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/52",
+    "branch": "codex/799x-random-used-heroes",
+    "sha": "426ba985f7cbd644aeb611c77caf06b463cd1d67",
+    "title": "799X: Exclude claimed heroes from manual Single Draft Random"
+  },
+  "53": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/53",
+    "branch": "codex/799x-guard-damage-table",
+    "sha": "2b1fd41498fd0c16046f1009cc96830eddcfb26c",
+    "title": "799X: Skip Refuse Death lookups until its table exists"
+  },
+  "54": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/54",
+    "branch": "codex/league-v6-sniper",
+    "sha": "6bf720dc4dded502fb6ce50ca473980457767eda",
+    "title": "799X: Soviet Sniper shots, stuns and Reposition (supersedes #31)"
+  },
+  "55": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/55",
+    "branch": "codex/league-v6-ratling",
+    "sha": "f75dc3e47ec0fa4ad535b4b9acf0b3b46ac48ed7",
+    "title": "799X: Ratling Gunner spell costs and three-rank ultimate (supersedes #32)"
+  },
+  "56": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/56",
+    "branch": "codex/league-v6-ravage",
+    "sha": "6db54f3af359665edf23013b3ba22d2f5d0373a8",
+    "title": "799X: Ravage\u2019s dedicated Entangling Roots (supersedes #33)"
+  },
+  "57": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/57",
+    "branch": "codex/league-v6-jaina",
+    "sha": "416e570da4bc18551e58f53625de1e537e2849c4",
+    "title": "799X: Jaina\u2019s Breath of Frost damage and range (supersedes #34)"
+  },
+  "58": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/58",
+    "branch": "codex/league-v6-firelord",
+    "sha": "0fa18858b658ff6477d95b0a28be595c1a35261c",
+    "title": "799X: Firelord recruitment, Volcano, Incinerate and Lava Spawn (supersedes #35)"
+  },
+  "59": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/59",
+    "branch": "codex/league-v6-khan",
+    "sha": "543cf2ac88f657b1d88e487d076d3f691fe6b1ae",
+    "title": "799X: Shere-Khan recruitment, Tiger Strike and Tiger Swipe (supersedes #36)"
+  },
+  "60": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/60",
+    "branch": "codex/league-v6-zeus",
+    "sha": "6f75e49f0e5d80c7eea0065d2e0ead42cff24b82",
+    "title": "799X: Zeus Monsoon and shared Chain Lightning (supersedes #37)"
+  },
+  "61": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/61",
+    "branch": "codex/league-v6-dino",
+    "sha": "5566aec2d9eeeb5106244397739227ba4bf3125c",
+    "title": "799X: Dino Din\u2019s Firebolt speed and damage (supersedes #38)"
+  },
+  "62": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/62",
+    "branch": "codex/league-v6-clockwerks",
+    "sha": "ae61cb29c939d89dfbd38440b940175201128b73",
+    "title": "799X: Architect and Shredder Clockwerk summons (supersedes #39)"
+  },
+  "63": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/63",
+    "branch": "codex/league-v6-blink",
+    "sha": "6cad1228eedd2d6c5de9ed778edd599a0a05ea1f",
+    "title": "799X: Keep the rank-six Blink minimum at 200 (supersedes #40)"
+  },
+  "64": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/64",
+    "branch": "codex/league-v6-pact",
+    "sha": "fd341aa6bd2f66357467499ee4160f49f7b1cd8d",
+    "title": "799X: Keep Death Pact at 50 mana for ranks five and six (supersedes #41)"
+  },
+  "65": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/65",
+    "branch": "codex/league-v6-rage",
+    "sha": "565bca427792d5c5f992d03bf6045c7c74fa90f3",
+    "title": "799X: Keep Chemical Rage late-rank cost and duration (supersedes #42)"
+  },
+  "66": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/66",
+    "branch": "codex/league-v6-charge",
+    "sha": "d000f5cfd3ab063e8fc8b07de87eac44eafeba8b",
+    "title": "799X: Avalanche and Warlock charge movement"
+  },
+  "67": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/67",
+    "branch": "codex/league-v6-staff",
+    "sha": "2f8f6b28fb1150740f88a78c6f43990270b9bbaa",
+    "title": "799X: Monkey King staff travel and Fury Dive"
+  },
+  "68": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/68",
+    "branch": "codex/league-v6-queen",
+    "sha": "6a91956ddf432eedc3b13e8531e2828439db47c5",
+    "title": "799X: Nerubian Queen attack, Web and Spiderling Swarm"
+  },
+  "69": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/69",
+    "branch": "codex/league-v6-guard",
+    "sha": "e3056bd3844d29e8050dfd476fe9afd8cd4ebf36",
+    "title": "799X: The Guard\u2019s four ability costs"
+  },
+  "70": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/70",
+    "branch": "codex/league-v6-moonwalk",
+    "sha": "51ac7a92495524605834546303d67c1cf765d908",
+    "title": "799X: Moon Walk duration and final backstab"
+  },
+  "71": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/71",
+    "branch": "codex/league-v6-brewer",
+    "sha": "4445bcb78540e6fd963e92104ca7befc714f810c",
+    "title": "799X: Brewer panda health, attack and reach"
+  },
+  "72": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/72",
+    "branch": "codex/league-v6-absinthe",
+    "sha": "ea985cb41304eb9040cc208166cb5469de67a9ae",
+    "title": "799X: Drunken Templar Absinthe radius"
+  },
+  "73": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/73",
+    "branch": "codex/league-v6-hellfire",
+    "sha": "9feb5da759a0fadca3c95f8c11da9a9ba3a11db1",
+    "title": "799X: Elemental Spirit Hellfire cooldown and strike area"
+  },
+  "74": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/74",
+    "branch": "codex/league-v6-cleave",
+    "sha": "5cb9606e2fc0e44f3c642d71f9fe2fe25ed79975",
+    "title": "799X: Shared Cleaving Attack splash and damage"
+  },
+  "75": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/75",
+    "branch": "codex/league-v6-wolves",
+    "sha": "81608567b496024db3c76e2d01263c8646815a94",
+    "title": "799X: Feral Spirit pack size and wolf stats"
+  },
+  "76": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/76",
+    "branch": "codex/league-v6-summons",
+    "sha": "124c307390407d9e377a30a84b1d340c80f7b1dc",
+    "title": "799X: Falcon bears, Keeper treants and Summoner quilbeasts"
+  },
+  "77": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/77",
+    "branch": "codex/league-v6-companions",
+    "sha": "542084259bbc13b83570deaffc4cd0d227945cba",
+    "title": "799X: Kodo, Nightmare and Frost Wyrm stats"
+  },
+  "78": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/78",
+    "branch": "codex/league-v6-casters",
+    "sha": "e079f0a9721b810de781249e6b7b5f9f7e4b53ec",
+    "title": "799X: Dark Binding, Forked Bolt and Doom"
+  },
+  "79": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/79",
+    "branch": "codex/league-v6-utility",
+    "sha": "159875d84ae2f57141c919e910a568bc8032b1d4",
+    "title": "799X: Immolation, aura and spell helper values"
+  },
+  "81": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/81",
+    "branch": "codex/799x-ar-draw-repick",
+    "sha": "7497ba695383666c8cfce9f3f5c956646a016332",
+    "title": "799X: Deal unique All Random heroes and replace eligible repicks immediately"
+  },
+  "82": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/82",
+    "branch": "codex/799x-chemical-rage-bounty",
+    "sha": "bf71a039e91df9b5af8e86453a5451d7de47fecb",
+    "title": "799X: Restore the W-RC6 Chemical Rage bounty on cast"
+  },
+  "83": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/83",
+    "branch": "codex/799x-league-troop-timing",
+    "sha": "3142dd225ec1b301f28f4e3a65661c9d1a889fc6",
+    "title": "799X: Match League troop spawn stats and attack timing"
+  },
+  "80": {
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/80",
+    "branch": "codex/league-v6-release",
+    "sha": "6013dea2ae5f34d72aa9a53666253299590f9ffe",
+    "title": "799X: Merge guide for the 50 selected PRs and final release checks (supersedes #27)"
+  }
+}

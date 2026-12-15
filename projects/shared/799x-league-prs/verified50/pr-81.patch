@@ -1,0 +1,234 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..606e283 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -28296,23 +28296,47 @@ function Trig_Start_AR_Func019A takes nothing returns nothing
+     call RemoveUnit(GetEnumUnit())
+ endfunction
+ 
+-function Trig_Start_AR_Func022Func001Func005A takes nothing returns nothing
+-    set udg_temp_unit=GetEnumUnit()
+-    call GroupRemoveUnitSimple(udg_temp_unit, udg_temp_unitgroup)
+-endfunction
+-
+-function Trig_Start_AR_Func022Func001C takes nothing returns boolean
+-    if ( not ( udg_player_active[udg_X] == true ) ) then
++// Keep the award and exclusion in one draw, including during synchronous arrival triggers.
++function FFAR_Available takes integer id returns boolean
++    local integer seat = 1
++    if id == 0 or MF_HeroDisabled(id) then
+         return false
+     endif
++    loop
++        exitwhen seat > 12
++        if udg_random_hero[seat] == id or (udg_herO[seat] != null and GetUnitTypeId(udg_herO[seat]) == id) then
++            return false
++        endif
++        set seat = seat + 1
++    endloop
+     return true
+ endfunction
+ 
+-function Trig_Start_AR_Func024A takes nothing returns nothing
+-    call RemoveUnit(GetEnumUnit())
++function FFAR_Draw takes nothing returns integer
++    local integer i = 1
++    local integer count = 0
++    local integer chosen = 0
++    loop
++        exitwhen i > udg_total_hero_count
++        if FFAR_Available(udg_hero_type[i]) then
++            set count = count + 1
++            if GetRandomInt(1, count) == 1 then
++                set chosen = udg_hero_type[i]
++            endif
++        endif
++        set i = i + 1
++    endloop
++    return chosen
++endfunction
++
++function FFAR_Grant takes integer seat, integer id returns nothing
++    set udg_random_hero[seat] = id
++    call CreateNUnitsAtLoc(1, id, ConvertedPlayer(seat), udg_loc_tavern, bj_UNIT_FACING)
+ endfunction
+ 
+ function Trig_Start_AR_Actions takes nothing returns nothing
++    local integer seat = 1
++    local integer id
+     set udg_Host_Picked_A_Game_Mode=true
+     //                                                                                                                                     
+     call EnableTrigger(gg_trg_swap_command)
+@@ -28340,30 +28364,16 @@ function Trig_Start_AR_Actions takes nothing returns nothing
+     call TimerDialogDisplayBJ(true, udg_timer_window_repick)
+     call DisplayTextToForce(GetPlayersAll(), "TRIGSTR_11524")
+     call ForGroupBJ(GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE)), function Trig_Start_AR_Func019A)
+-    set udg_X=1
+-    loop
+-        exitwhen udg_X > udg_total_hero_count
+-        call CreateNUnitsAtLoc(1, udg_hero_type[udg_X], Player(PLAYER_NEUTRAL_PASSIVE), GetRectCenter(gg_rct_EXILE), bj_UNIT_FACING)
+-        set udg_X=udg_X + 1
+-    endloop
+-    set udg_temp_unitgroup=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
+-    set udg_X=1
+     loop
+-        exitwhen udg_X > 12
+-        if ( Trig_Start_AR_Func022Func001C() ) then
+-            call CreateNUnitsAtLoc(1, GetUnitTypeId(GroupPickRandomUnit(udg_temp_unitgroup)), ConvertedPlayer(udg_X), udg_loc_tavern, bj_UNIT_FACING)
+-            set udg_temp_unit=GetLastCreatedUnit()
+-            call GroupRemoveUnitSimple(udg_temp_unit, udg_temp_unitgroup)
+-            set udg_random_hero[udg_X]=GetUnitTypeId(GroupPickRandomUnit(udg_temp_unitgroup))
+-            call ForGroupBJ(GetUnitsOfTypeIdAll(udg_random_hero[udg_X]), function Trig_Start_AR_Func022Func001Func005A)
+-        else
++        exitwhen seat > 12
++        if udg_player_active[seat] then
++            set id = FFAR_Draw()
++            if id != 0 then
++                call FFAR_Grant(seat, id)
++            endif
+         endif
+-        set udg_X=udg_X + 1
++        set seat = seat + 1
+     endloop
+-    // delete heros
+-    call ForGroupBJ(GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE)), function Trig_Start_AR_Func024A)
+-    call DestroyGroup(udg_temp_unitgroup)
+-    call RemoveLocation(udg_temp_point)
+     call DestroyTrigger(GetTriggeringTrigger())
+ endfunction
+ 
+@@ -33733,13 +33743,6 @@ function Trig_repick_command_Func002Func003002002 takes nothing returns boolean
+     return ( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true )
+ endfunction
+ 
+-function Trig_repick_command_Func002Func006Func002Func001Func012C takes nothing returns boolean
+-    if ( not ( udg_selected_mode == 1 ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+ function Trig_repick_command_Func002Func006Func002Func001C takes nothing returns boolean
+     if ( not ( UnitHasItemOfTypeBJ(GetEnumUnit(), 'stwp') == true ) ) then
+         return false
+@@ -33760,30 +33763,30 @@ function Trig_repick_command_Func002Func006Func002Func001C takes nothing returns
+ endfunction
+ 
+ function Trig_repick_command_Func002Func006Func002A takes nothing returns nothing
++    local integer seat = udg_temp_playernumber
++    local integer replacement = 0
+     if ( Trig_repick_command_Func002Func006Func002Func001C() ) then
++        // Check availability before consuming the only repick or taking the current hero.
++        if udg_selected_mode == 1 then
++            set replacement = FFAR_Draw()
++            if replacement == 0 then
++                call DisplayTextToPlayer(udg_temp_player, 0, 0, "No other eligible heroes remain.")
++                return
++            endif
++        endif
+         set udg_tp_kill[udg_temp_playernumber]=false
+         set udg_repicked[udg_temp_playernumber]=true
+         set udg_herO[udg_temp_playernumber]=null
+         call RemoveUnit(GetEnumUnit())
+         call SetPlayerName(udg_temp_player, udg_orig_player_name[udg_temp_playernumber])
+-        if ( Trig_repick_command_Func002Func006Func002Func001Func012C() ) then
+-            call T66_Position(udg_teamnumber[udg_temp_playernumber], false)
+-            call SelectUnitForPlayerSingle(DraftShop[DraftShopIndex(udg_temp_playernumber)], udg_temp_player)
+-            call PanCameraToTimedForPlayer(udg_temp_player, DraftX[DraftShopIndex(udg_temp_playernumber)], DraftY[DraftShopIndex(udg_temp_playernumber)], 0.25)
+-        else
++        if replacement != 0 then
++            call FFAR_Grant(seat, replacement)
+         endif
+     else
+         call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1692")
+     endif
+ endfunction
+ 
+-function Trig_repick_command_Func002Func006Func003Func001Func011C takes nothing returns boolean
+-    if ( not ( udg_selected_mode == 1 ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+ function Trig_repick_command_Func002Func006Func003Func001C takes nothing returns boolean
+     if ( not ( UnitHasItemOfTypeBJ(GetEnumUnit(), 'stwp') == true ) ) then
+         return false
+@@ -33801,17 +33804,24 @@ function Trig_repick_command_Func002Func006Func003Func001C takes nothing returns
+ endfunction
+ 
+ function Trig_repick_command_Func002Func006Func003A takes nothing returns nothing
++    local integer seat = udg_temp_playernumber
++    local integer replacement = 0
+     if ( Trig_repick_command_Func002Func006Func003Func001C() ) then
++        // Check availability before consuming the only repick or taking the current hero.
++        if udg_selected_mode == 1 then
++            set replacement = FFAR_Draw()
++            if replacement == 0 then
++                call DisplayTextToPlayer(udg_temp_player, 0, 0, "No other eligible heroes remain.")
++                return
++            endif
++        endif
+         set udg_tp_kill[udg_temp_playernumber]=false
+         set udg_repicked[udg_temp_playernumber]=true
+         set udg_herO[udg_temp_playernumber]=null
+         call RemoveUnit(GetEnumUnit())
+         call SetPlayerName(udg_temp_player, udg_orig_player_name[udg_temp_playernumber])
+-        if ( Trig_repick_command_Func002Func006Func003Func001Func011C() ) then
+-            call T66_Position(udg_teamnumber[udg_temp_playernumber], false)
+-            call SelectUnitForPlayerSingle(DraftShop[DraftShopIndex(udg_temp_playernumber)], udg_temp_player)
+-            call PanCameraToTimedForPlayer(udg_temp_player, DraftX[DraftShopIndex(udg_temp_playernumber)], DraftY[DraftShopIndex(udg_temp_playernumber)], 0.25)
+-        else
++        if replacement != 0 then
++            call FFAR_Grant(seat, replacement)
+         endif
+     else
+         call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1693")
+diff --git a/tests/simulation/scenarios/799x_handoff_ar.lua b/tests/simulation/scenarios/799x_handoff_ar.lua
+new file mode 100644
+index 0000000..4b2108a
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_handoff_ar.lua
+@@ -0,0 +1,42 @@
++local M = require("modes")
++local lobby = {}
++for i=1,12 do lobby[i] = {name="Seat"..i} end
++M.boot(lobby)
++SetRandomSeed(6)
++M.startPub(false,"AR")
++T.advance(1)
++local function verify()
++    local seen = {}
++    for seat=1,12 do
++        local count, id = 0, 0
++        for _,u in ipairs(T.unitsOf(seat)) do
++            if IsUnitType(u,UNIT_TYPE_HERO) then
++                count = count + 1
++                id = GetUnitTypeId(u)
++            end
++        end
++        T.eq(count,1,"hero count "..seat)
++        T.eq(udg_random_hero[seat],id,"reserved type "..seat)
++        T.ok(not seen[id] and not MF_HeroDisabled(id),"unique enabled hero "..seat)
++        seen[id] = true
++    end
++end
++T.check("All Random awards twelve distinct enabled heroes and records the actual types",verify)
++T.check("an exhausted draw leaves the original hero and repick intact",function()
++    local n, old = udg_total_hero_count, udg_herO[1]
++    udg_total_hero_count = 0
++    T.chat(1,"-repick")
++    udg_total_hero_count = n
++    T.eq(udg_herO[1],old,"hero retained")
++    T.ok(not udg_repicked[1],"repick retained")
++end)
++T.check("AR repick replaces immediately, only once, without consuming SD Random",function()
++    local old, charges = udg_random_hero[1], T66_RandomLeft[1]
++    T.chat(1,"-repick")
++    local new = udg_random_hero[1]
++    T.ok(new ~= old and udg_repicked[1],"new type")
++    T.chat(1,"-repick")
++    T.eq(udg_random_hero[1],new,"second repick blocked")
++    T.eq(T66_RandomLeft[1],charges,"shared uses")
++    verify()
++end)

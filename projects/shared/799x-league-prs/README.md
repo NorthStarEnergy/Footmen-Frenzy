@@ -1,3 +1,9 @@
+# Current 799X handoff
+
+Use the [50-PR merge guide](verified50/README.md) and [verified commit list](verified50/verified-50.json). The files below document the earlier review only. For #30, #55, #59 and #80 use the updated versions under verified50. Include #81–83 before #80.
+
+---
+
 # 799X League v6 merge guide
 
 Use **47 drafts** for the tested combination. The [upstream guide](https://github.com/CptBeefheart42/footmen-frenzy/pull/80) includes the full handoff for CptBeef.
