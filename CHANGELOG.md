@@ -143,3 +143,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Saved eight separate 799X review patches for the southwest shops, seat six selector, debug vote, ally votes, leaver notices, duplicate Random picks and the damage table guard, plus the matching release check.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T19:47:22+00:00 · Source checkpoint
+
+Prepared a source-only 799X League v6 hero balance follow-up for the combined 33 drafts. Preserved current kits and repaired scripted hero stats, spell values and summons with the matching Brewer release check.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

@@ -1,0 +1,13 @@
+diff --git a/.github/scripts/reviewed-799x.json b/.github/scripts/reviewed-799x.json
+index c4dee9a..479773e 100644
+--- a/.github/scripts/reviewed-799x.json
++++ b/.github/scripts/reviewed-799x.json
+@@ -82,7 +82,7 @@
+     "Trig_HERO_BM_Illusion_Bounty_adjust_Func007A": "caf94f4b9774bb2a53c2ec8ed1ce1b8d6b9ec8221134d40baa72ffe387bba586",
+     "Trig_HERO_Blademaster_Illusions_Actions": "3e2d048347e2d5e926a42db4a4508c09f24f2ca3e81991a6c43008013694f107",
+     "Trig_HERO_Death_Wards_Actions": "dcf96a34b146308050fb89895f74714a82b9b70299587a18e5aa5dcecc0b9682",
+-    "Trig_HERO_Summon_Brewer_Stats_Actions": "872bfb03a31fceb93479b8636f4d9dfa73c1a8fc8197ac638208b376b41a764d",
++    "Trig_HERO_Summon_Brewer_Stats_Actions": "dfd822dae459b0b0e102ec4ceb7435dd34340dbf7ee79b7a828d960d1e9f8a76",
+     "Trig_KOTH_Hill_Dies_Actions": "b02d98853656246c91786fc8ee402cb87e028860dc7a7827d6e7ad03aa910900",
+     "Trig_KOTH_Income_Actions": "bb2b0cc9b560120a93e1b8e418539fbf23f10e511c441fd687d999a791b24be4",
+     "Trig_KOTH_Reset_Hill_Actions": "ddd9d9f2e1b7ca1f1cbaba173269dd2d53dbef8b5ce6b119c5ba83997c3c3575",

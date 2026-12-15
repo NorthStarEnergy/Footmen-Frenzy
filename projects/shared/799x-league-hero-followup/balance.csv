@@ -1,0 +1,323 @@
+﻿Hero or spell,ID or hero slot,Field,Rank,After 33 PRs,League candidate
+Avalanche,26,STR base,0,20,21
+Firelord,34,AGI base,0,20,21
+Firelord,34,INT base,0,17,19
+Firelord,34,STR base,0,18,19
+Shere-Khan,71,AGI base,0,19,20
+Shere-Khan,71,AGI inc,0,2.5,2.4
+Shere-Khan,71,INT base,0,15,17
+Shere-Khan,71,STR base,0,17,19
+Moon Walk,A019,Owk3,6,450,500
+Moon Walk,A019,adur,1,15,16
+Moon Walk,A019,adur,2,16,20
+Moon Walk,A019,adur,3,17,22
+Moon Walk,A019,adur,4,18,25
+Moon Walk,A019,adur,5,19,27
+Moon Walk,A019,adur,6,20,30
+Moon Walk,A019,ahdu,1,15,16
+Moon Walk,A019,ahdu,2,16,20
+Moon Walk,A019,ahdu,3,17,23
+Moon Walk,A019,ahdu,4,18,25
+Moon Walk,A019,ahdu,5,19,27
+Moon Walk,A019,ahdu,6,20,30
+Entangling Roots,A02A,Eer1,1,57,55
+Entangling Roots,A02A,Eer1,2,73,70
+Entangling Roots,A02A,Eer1,3,87,85
+Entangling Roots,A02A,Eer1,4,115,110
+Entangling Roots,A02A,Eer1,5,130,125
+Entangling Roots,A02A,Eer1,6,135,130
+Entangling Roots,A02A,aare,1,130,125
+Entangling Roots,A02A,aare,2,130,125
+Entangling Roots,A02A,aare,3,130,125
+Entangling Roots,A02A,aare,4,130,125
+Entangling Roots,A02A,aare,5,130,125
+Entangling Roots,A02A,aare,6,130,125
+Entangling Roots,A02A,acdn,5,8,0
+Entangling Roots,A02A,acdn,6,8,0
+Entangling Roots,A02A,amcs,5,75,0
+Entangling Roots,A02A,amcs,6,75,0
+Dark Binding,A03B,aran,2,850,800
+Dark Binding,A03B,aran,3,875,825
+Dark Binding,A03B,aran,4,900,850
+Dark Binding,A03B,aran,5,925,875
+Dark Binding,A03B,aran,6,950,900
+Breath of Frost,A046,Ucs1,1,80,85
+Breath of Frost,A046,Ucs1,3,190,200
+Breath of Frost,A046,Ucs1,4,250,275
+Breath of Frost,A046,Ucs1,5,325,350
+Breath of Frost,A046,Ucs1,6,570,575
+Breath of Frost,A046,aran,1,500,525
+Breath of Frost,A046,aran,2,525,540
+Breath of Frost,A046,aran,3,550,590
+Breath of Frost,A046,aran,4,575,640
+Breath of Frost,A046,aran,5,600,740
+Breath of Frost,A046,aran,6,650,780
+Cleaving Attack,A05W,aare,2,260,250
+Cleaving Attack,A05W,aare,3,270,250
+Cleaving Attack,A05W,aare,4,280,250
+Cleaving Attack,A05W,aare,5,290,250
+Cleaving Attack,A05W,aare,6,300,250
+Cleaving Attack,A05W,nca1,4,0.55,0.6
+Cleaving Attack,A05W,nca1,6,0.75,0.8
+Charge,A08G,aran,1,1000,1100
+Charge,A08G,aran,2,1000,1100
+Charge,A08G,aran,3,1000,1100
+Charge,A08G,aran,4,1100,1200
+Charge,A08G,aran,5,1100,1200
+Charge,A08G,aran,6,1100,1200
+Cleaving Attack,A08O,aare,2,260,250
+Cleaving Attack,A08O,aare,3,270,250
+Cleaving Attack,A08O,aare,4,280,250
+Cleaving Attack,A08O,aare,5,290,250
+Cleaving Attack,A08O,aare,6,300,250
+Cleaving Attack,A08O,nca1,4,0.55,0.6
+Cleaving Attack,A08O,nca1,6,0.75,0.8
+Golovu Shot,A08W,acdn,1,300,220
+Golovu Shot,A08W,acdn,2,300,210
+Golovu Shot,A08W,acdn,3,300,200
+Golovu Shot,A08W,amcs,1,200,150
+Golovu Shot,A08W,amcs,2,225,175
+Golovu Shot,A08W,amcs,3,250,200
+Legal Research,A08Y,acdn,4,6.5*,6
+Charge,A0AP,aran,1,1000,1100
+Charge,A0AP,aran,2,1000,1100
+Charge,A0AP,aran,3,1000,1100
+Charge,A0AP,aran,4,1100,1200
+Charge,A0AP,aran,5,1100,1200
+Charge,A0AP,aran,6,1100,1200
+Holy Dog Aura,A0CA,Had1,2,3*,3.5
+Hellfire,A0CC,acdn,1,220,200
+Hellfire,A0CC,acdn,2,210,190
+Hellfire,A0CC,acdn,3,200,180
+Flame Strike,A0CD,aare,1,202.5,225
+Flame Strike,A0CD,aare,2,225,250
+Flame Strike,A0CD,aare,3,247.5,275
+Tiger Strike,A0CT,Ocr2,2,2.5,3
+Tiger Strike,A0CT,Ocr2,3,3,4
+Tiger Strike,A0CT,Ocr2,4,4,5.5
+Tiger Strike,A0CT,Ocr2,5,5,6
+Tiger Strike,A0CT,Ocr2,6,6,6.5
+Tiger Strike,A0CT,Ocr4,3,0.25,0.3
+Tiger Strike,A0CT,Ocr4,4,0.3,0.4
+Tiger Strike,A0CT,Ocr4,5,0.4,0.5
+Tiger Strike,A0CT,Ocr4,6,0.5,0.6
+Blink,A0D5,Ebl2,6,0,200
+Tiger Swipe,A0DG,amcs,2,110,100
+Tiger Swipe,A0DG,amcs,3,125,100
+Tiger Swipe,A0DG,amcs,4,135,100
+Tiger Swipe,A0DG,amcs,5,150,100
+Tiger Swipe,A0DG,amcs,6,150,100
+Devour Magic,A0DT,aran,1,900,800
+Devour Magic,A0DU,aran,1,900,800
+Prison Cell,A0GL,amcs,1,150,200
+Prison Cell,A0GL,amcs,2,150,200
+Prison Cell,A0GL,amcs,3,150,200
+Justice Hook,A0GU,amcs,1,75,100
+Justice Hook,A0GU,amcs,2,75,100
+Justice Hook,A0GU,amcs,3,75,100
+Justice Hook,A0GU,amcs,4,75,100
+Justice Hook,A0GU,amcs,5,75,100
+Justice Hook,A0GU,amcs,6,75,100
+Invisibility,A0H8,amcs,1,55,75
+Invisibility,A0H8,amcs,2,55,75
+Invisibility,A0H8,amcs,3,55,75
+Invisibility,A0H8,amcs,4,55,75
+Invisibility,A0H8,amcs,5,55,75
+Invisibility,A0H8,amcs,6,55,75
+Spirit Link,A0KE,amcs,1,50,75
+Spirit Link,A0KE,spl1,1,0.4,0.5
+Web,A0LB,aran,1,650,700
+Web,A0LB,aran,2,750,800
+Web,A0LB,aran,3,750,800
+Web,A0LB,aran,4,775,825
+Web,A0LB,aran,5,800,850
+Web,A0LB,aran,6,850,900
+Staff of the Jungle,A0LO,aran,1,1050,1100
+Staff of the Jungle,A0LO,aran,2,1050,1100
+Staff of the Jungle,A0LO,aran,3,1050,1100
+Staff of the Jungle,A0LO,aran,4,1050,1100
+Staff of the Jungle,A0LO,aran,5,1050,1100
+Staff of the Jungle,A0LO,aran,6,1050,1100
+Blink,A0LZ,Ebl2,6,0,200
+Spiderling Swarm,A0NF,aare,1,200,225
+Spiderling Swarm,A0NF,aare,2,225,250
+Spiderling Swarm,A0NF,aare,3,250,275
+Spiderling Swarm,A0NF,acdn,1,220,200
+Spiderling Swarm,A0NF,acdn,2,210,190
+Spiderling Swarm,A0NF,acdn,3,200,180
+Sniper stun,A0OF,ahdu,1,1,1.5
+Sniper stun,A0OF,ahdu,2,1.25,1.75
+Sniper stun,A0OF,ahdu,3,1.5,2
+Sniper stun,A0OF,ahdu,4,1.75,2.25
+Sniper stun,A0OF,ahdu,5,2,2.5
+Sniper stun,A0OF,ahdu,6,2,3
+Forked Bolt,A0SA,amcs,1,50,100
+Forked Bolt,A0SA,amcs,2,50,100
+Forked Bolt,A0SA,amcs,3,50,100
+Forked Bolt,A0SA,amcs,4,50,100
+Forked Bolt,A0SA,amcs,5,50,100
+Forked Bolt,A0SA,amcs,6,50,100
+Trample,A0ST,aran,1,1000,1100
+Trample,A0ST,aran,2,1000,1100
+Trample,A0ST,aran,3,1000,1100
+Trample,A0ST,aran,4,1100,1200
+Trample,A0ST,aran,5,1100,1200
+Trample,A0ST,aran,6,1100,1200
+Monsoon,A0U6,Hbz2,1,50,42
+Monsoon,A0U6,Hbz2,2,75,62
+Monsoon,A0U6,Hbz2,3,85,75
+Decoy Bomb,ADEC,Ncs5,1,0.1,1
+Decoy Bomb,ADEC,Ncs5,2,0.1,1
+Decoy Bomb,ADEC,Ncs5,3,0.1,1
+Decoy Bomb,ADEC,Ncs5,4,0.1,1
+Blink,AEbl,Ebl2,6,0,200
+Immolation,AEim,aare,1,235,210
+Immolation,AEim,aare,2,240,215
+Immolation,AEim,aare,3,250,225
+Fury Dive,AHCR,aare,1,375,400
+Fury Dive,AHCR,aare,2,450,500
+Fury Dive,AHCR,aare,3,550,600
+Fury Dive,AHCR,acdn,1,270,260
+Fury Dive,AHCR,acdn,2,250,240
+Fury Dive,AHCR,acdn,3,230,220
+Cleaving Attack,ANca,aare,2,260,250
+Cleaving Attack,ANca,aare,3,270,250
+Cleaving Attack,ANca,aare,4,280,250
+Cleaving Attack,ANca,aare,5,290,250
+Cleaving Attack,ANca,aare,6,300,250
+Cleaving Attack,ANca,nca1,4,0.55,0.6
+Cleaving Attack,ANca,nca1,6,0.75,0.8
+Chemical Rage,ANcr,adur,5,0,0.35
+Chemical Rage,ANcr,adur,6,0,0.35
+Chemical Rage,ANcr,amcs,5,0,25
+Chemical Rage,ANcr,amcs,6,0,25
+Doom,ANdo,Ndo3,1,65,70
+Doom,ANdo,Ndo3,2,65,70
+Doom,ANdo,Ndo3,3,65,70
+Doom,ANdo,acdn,1,220,180
+Doom,ANdo,acdn,2,220,170
+Doom,ANdo,acdn,3,220,160
+Incinerate,ANic,Nic2,2,50,55
+Incinerate,ANic,Nic3,2,130,150
+Volcano,ANvc,aran,1,1300,1400
+Volcano,ANvc,aran,2,1400,1500
+Volcano,ANvc,aran,3,1500,1600
+Chain Lightning,AOcl,Ocl1,4,275,265
+Chain Lightning,AOcl,Ocl1,5,350,330
+Chain Lightning,AOcl,Ocl1,6,580,575
+Chain Lightning,AOcl,Ocl2,1,6,5
+Feral Spirit,AOsf,Osf2,5,7,6
+Feral Spirit,AOsf,Osf2,6,8,7
+Reposition,AREW,Owk1,1,0.75,0
+Reposition,AREW,Owk1,2,0.75,0
+Reposition,AREW,Owk1,3,0.75,0
+Reposition,AREW,Owk1,4,0.75,0
+Reposition,AREW,Owk1,5,0.75,0
+Reposition,AREW,Owk1,6,0.75,0
+Reposition,AREW,Owk3,2,140,150
+Reposition,AREW,Owk3,3,180,200
+Reposition,AREW,Owk3,4,225,250
+Reposition,AREW,Owk3,5,275,300
+Reposition,AREW,Owk3,6,325,350
+Reposition,AREW,adur,1,14,15
+Reposition,AREW,adur,2,14,16
+Reposition,AREW,adur,3,15,18
+Reposition,AREW,adur,4,15,19
+Reposition,AREW,adur,5,16,20
+Reposition,AREW,adur,6,17,23
+Reposition,AREW,ahdu,1,14,15
+Reposition,AREW,ahdu,2,14,16
+Reposition,AREW,ahdu,3,15,18
+Reposition,AREW,ahdu,4,15,19
+Reposition,AREW,ahdu,5,16,20
+Reposition,AREW,ahdu,6,17,23
+Death Pact,AUdp,amcs,5,0,50
+Death Pact,AUdp,amcs,6,0,50
+Nerubian Queen,H04X,ua1c,0,1.9,1.8
+Nerubian Queen,H04X,ua1r,0,600,650
+Avalanche,N00O,ustr,0,19,20
+Firelord,N01D,uagi,0,20,24
+Firelord,N01D,ustr,0,17,18
+Shere-Khan,O00X,uagi,0,19,20
+Shere-Khan,O00X,uagp,0,2.5,2.6
+Shere-Khan,O00X,uinp,0,1.7,1.2
+Shere-Khan,O00X,uint,0,15,14
+Shere-Khan,O00X,ustp,0,1.8,2.2
+Shere-Khan,O00X,ustr,0,17,18
+panda3,n00J,ua1r,0,250,200
+panda2,n00L,ua1r,0,600,550
+panda1,n00Y,ua1r,0,300,250
+Nightmare 1,n05K,ua1b,0,16,17
+lavaspawn,nlv1,ua1b,0,10,7
+lavaspawn,nlv1,ua1d,0,3,6
+lavaspawn,nlv1,ua1s,0,8,5
+lavaspawn,nlv1,uhpm,0,700,800
+lavaspawn2,nlv2,ua1b,0,19,15
+lavaspawn2,nlv2,ua1d,0,1,6
+lavaspawn2,nlv2,ua1s,0,24,5
+lavaspawn2,nlv2,uhpm,0,750,851
+Big Bad Wolf,o001,ua1b,0,50,45
+Big Bad Wolf,o001,uhpm,0,1100,1000
+spiritwolf3,o007,ua1b,0,42,38
+spiritwolf3,o007,uhpm,0,1000,950
+spiritwolf3,o014,ua1b,0,46,42
+spiritwolf3,o014,uhpm,0,1050,975
+spiritwolf3,o015,ua1b,0,39,35
+spiritwolf3,o015,uhpm,0,950,900
+kotobeast,o019,ua1z,0,1300,1400
+kotobeast,o019,udef,0,0,2
+kotobeast,o019,uhpm,0,725,750
+spiritwolf2,osw2,ua1b,0,20,18
+spiritwolf2,osw2,uhpm,0,600,550
+spiritwolf3,osw3,ua1b,0,35,32
+spiritwolf3,osw3,uhpm,0,800,750
+frostwyrm,u00O,udef,0,5,2
+frostwyrm,u00P,udef,0,4,1
+The Guard • ANht → Howl of Terror,Agh4,amcs,1,50,70
+The Guard • ANht → Howl of Terror,Agh4,amcs,2,60,80
+The Guard • ANht → Howl of Terror,Agh4,amcs,3,70,90
+The Guard • ANht → Howl of Terror,Agh4,amcs,4,80,100
+The Guard • ANht → Howl of Terror,Agh4,amcs,5,90,110
+The Guard • ANht → Howl of Terror,Agh4,amcs,6,100,125
+Ratling Gunner • Cannon Ball Rain → Cannon Ball Rain,Ar5u,alev,0,6,3
+Ratling Gunner • Bloodlust → Bloodlust,Ar5b,amcs,1,30,40
+Soviet Sniper • Faerie Fire → Faerie Fire,Asnf,Fae1,2,4,5
+Soviet Sniper • Faerie Fire → Faerie Fire,Asnf,Fae1,3,5,7
+Soviet Sniper • Faerie Fire → Faerie Fire,Asnf,Fae1,4,6,10
+Soviet Sniper • Faerie Fire → Faerie Fire,Asnf,Fae1,5,8,12
+Soviet Sniper • Faerie Fire → Faerie Fire,Asnf,Fae1,6,10,16
+Ravage • Entangling Roots → Entangling Roots,Arv2,acdn,4,9.5,9
+Ravage • Entangling Roots → Entangling Roots,Arv2,acdn,5,9.5,8
+Ravage • Entangling Roots → Entangling Roots,Arv2,acdn,6,9.5,8
+Ravage • Entangling Roots → Entangling Roots,Arv2,aran,1,600,650
+Ravage • Entangling Roots → Entangling Roots,Arv2,aran,2,625,700
+Ravage • Entangling Roots → Entangling Roots,Arv2,aran,3,650,750
+Ravage • Entangling Roots → Entangling Roots,Arv2,aran,4,700,800
+Ravage • Entangling Roots → Entangling Roots,Arv2,aran,5,750,850
+Ravage • Entangling Roots → Entangling Roots,Arv2,aran,6,800,875
+Dino Din • Firebolt → Firebolt,Ad5f,Htb1,1,125,100
+Dino Din • Firebolt → Firebolt,Ad5f,Htb1,2,175,150
+Dino Din • Firebolt → Firebolt,Ad5f,Htb1,3,225,200
+Dino Din • Firebolt → Firebolt,Ad5f,Htb1,4,285,250
+Dino Din • Firebolt → Firebolt,Ad5f,Htb1,5,350,300
+Dino Din • Firebolt → Firebolt,Ad5f,Htb1,6,600,550
+Dino Din • Firebolt → Firebolt,Ad5f,amsp,0,1200,1100
+Falcon,n5b1,uhpm,0,1100,1000
+Falcon,n5b3,uhpm,0,1650,1500
+Falcon,n5b4,uhpm,0,2475,2250
+Keeper,n5t1,umvs,0,340,320
+Keeper,n5t2,umvs,0,370,350
+Keeper,n5t3,umvs,0,395,375
+Summoner,n5p1,umvs,0,320,300
+Summoner,n5p2,umvs,0,320,300
+Summoner,n5p3,umvs,0,320,300
+Summoner,n5p4,umvs,0,320,300
+Summoner,n5p5,umvs,0,320,300
+Summoner,n5p6,umvs,0,320,300
+Summon Clockwerks,A0AH,Hwe1,1,ncgb,n037
+Summon Clockwerks,A0AH,Hwe1,2,ncgb,n037
+Summon Clockwerks,A0AH,Hwe1,3,ncg1,n036
+Summon Clockwerks,A0AH,Hwe1,4,ncg1,n03A
+Summon Clockwerks,A0AH,Hwe1,5,ncg2,n06B
+Summon Clockwerks,A0AH,Hwe1,6,ncg2,n06C
+Summon Clockwerks,A0KJ,Hwe1,1,ncgb,n037
