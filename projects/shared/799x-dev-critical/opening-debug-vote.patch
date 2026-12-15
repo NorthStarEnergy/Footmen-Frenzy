@@ -1,0 +1,172 @@
+diff --git a/docs/result-contract.md b/docs/result-contract.md
+index 8054d9b..f317ce8 100644
+--- a/docs/result-contract.md
++++ b/docs/result-contract.md
+@@ -68,7 +68,7 @@ go away; a key whose meaning changes gets a new name instead.
+ 
+ `modes,<k>=<v>,...` (written once, when the modes are final): `sel`, `pub`, `inhouse`, `koth`, `club777`, `madness`,
+ `mirror`, `overdrive`, `colossal`, `onev1`, `debug`, `nomass`, `strong`. 799X adds `pro`, `notransmute`, `4k` and
+-`ffdebug` (our `-debug` was used: the row is written again with `ffdebug=1` when it comes after the modes were final);
++`ffdebug` (the `-debug` vote passed: the row is written again with `ffdebug=1` when it comes after the modes were final);
+ Solo adds `nopool`. All are 0/1 except `sel` (the selected mode) and `colossal` (`0` = off, positive integer = capped wave
+ count, `-1` = endless).
+ 
+diff --git a/projects/799x/addons/50-debug.j b/projects/799x/addons/50-debug.j
+index 39df415..000b689 100644
+--- a/projects/799x/addons/50-debug.j
++++ b/projects/799x/addons/50-debug.j
+@@ -1,6 +1,6 @@
+ // FF addons, main (9v3) map only (FF_JASS_MAP_ADDONS) — a debug switch for testing heroes quickly.
+ //
+-//   -debug     anyone, except in a game a hosting bot is in (FF_hostBotGame: the games the EFL bots score). Switches
++//   -debug     vote within the first minute. Four active humans, or one if fewer than four. Never on EFL bots. Switches
+ //              debug mode on for EVERYONE in this game, announced to all, and marks the game in the result file's
+ //              modes row (ffdebug=1, 45-modes.j):
+ //   -lvl N     sets your selected heroes (or, with none selected, your picked hero) to level N (1-100);
+@@ -10,10 +10,11 @@
+ //              init gives each player exactly 5), and the tavern's "already picked" flag (udg_tp_kill, set by the
+ //              map's TP hero trigger) is cleared every 0.25s, so every hero you buy is teleported out and becomes
+ //              your hero.
+-// Until someone types -debug nothing changes; the map's own -lvl (admin level 105, unit level) and -debug stay as they are.
++// Until the vote passes nothing changes; the map's own -lvl (admin level 105, unit level) and -debug stay as they are.
+ 
+ globals
+     boolean FF_DBG_on = false
++    boolean array FF_DBG_voted
+     integer FF_DBG_want = 0
+     integer FF_DBG_count = 0
+ endglobals
+@@ -106,6 +107,41 @@ function FF_DBG_Gold takes nothing returns nothing
+     call SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + amount)
+ endfunction
+ 
++// Recount active voters on every new vote so leavers no longer count.
++function FF_DBG_Vote takes player p returns boolean
++    local integer slot = GetPlayerId(p) + 1
++    local integer i = 1
++    local integer humans = 0
++    local integer votes = 0
++    if slot < 1 or slot > 12 or not FFMode_IsActiveHuman(p) then
++        return false
++    endif
++    if TimerGetElapsed(FF_gameTimer) > FF_CFG_DEBUG_VOTE_WINDOW_S then
++        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-debug voting is only open for the first " + I2S(FF_CFG_DEBUG_VOTE_WINDOW_S) + " seconds.")
++        return false
++    endif
++    if FF_DBG_voted[slot] then
++        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "You already voted for debug mode.")
++        return false
++    endif
++    set FF_DBG_voted[slot] = true
++    loop
++        exitwhen i > 12
++        if FFMode_IsActiveHuman(Player(i - 1)) then
++            set humans = humans + 1
++            if FF_DBG_voted[i] then
++                set votes = votes + 1
++            endif
++        endif
++        set i = i + 1
++    endloop
++    if humans < FF_CFG_DEBUG_VOTE_PLAYERS or votes >= FF_CFG_DEBUG_VOTE_PLAYERS then
++        return true
++    endif
++    call DisplayTimedTextToForce(GetPlayersAll(), 5.0, "Debug mode votes " + I2S(votes) + "/" + I2S(FF_CFG_DEBUG_VOTE_PLAYERS) + ". Type -debug to vote.")
++    return false
++endfunction
++
+ function FF_DBG_Cmd takes nothing returns nothing
+     local player p = GetTriggerPlayer()
+     if not FF_DBG_Allowed() then
+@@ -116,10 +152,13 @@ function FF_DBG_Cmd takes nothing returns nothing
+         call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "Debug mode is already on.")
+         return
+     endif
++    if not FF_DBG_Vote(p) then
++        return
++    endif
+     set FF_DBG_on = true
+     call FF_DBG_Keep()
+     call TimerStart(CreateTimer(), 0.25, true, function FF_DBG_Keep)
+-    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by " + udg_orig_player_name[GetPlayerId(p) + 1] + ": everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes.")
++    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r vote passed. Final voter was " + udg_orig_player_name[GetPlayerId(p) + 1] + ": everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes.")
+     // a modes row already written (the modes are final) is rebuilt with ffdebug=1
+     if FF_us_modes != null then
+         call FF_us_OnModesFinal()
+diff --git a/projects/799x/project.json b/projects/799x/project.json
+index 051ff4f..3928ae3 100644
+--- a/projects/799x/project.json
++++ b/projects/799x/project.json
+@@ -15,6 +15,10 @@
+     "source_roundtrip/globals.j"
+   ],
+   "settings": {
++    "debug": {
++      "vote_players": 4,
++      "vote_window_s": 60
++    },
+     "pooling": {
+       "pub_open_s": 230,
+       "pub_voted_open_s": 230,
+diff --git a/tests/simulation/scenarios/799x_debug.lua b/tests/simulation/scenarios/799x_debug.lua
+index 4dba0cc..378ecd2 100644
+--- a/tests/simulation/scenarios/799x_debug.lua
++++ b/tests/simulation/scenarios/799x_debug.lua
+@@ -1,16 +1,18 @@
+--- Our -debug (projects/799x/addons/50-debug.j): any player may switch it on, and the modes row then says ffdebug=1,
++-- Our -debug (projects/799x/addons/50-debug.j): one vote in a small lobby can switch it on, and the modes row then says ffdebug=1,
+ -- also when the row was written before -debug.
+ local M = require("modes")
+ T.lobby()
+ T.boot()
+-T.advance(40)                                  -- the modes are final (AI hero-pick timer) before -debug
++T.advance(2)
++M.startPub(true, "SD")
++T.advance(12)                                  -- flush advances another 31 seconds before the vote
+ T.flush()
+ local before = M.modes()
+ T.chat(4, "-debug")
+ T.advance(1)
+ T.flush()
+ 
+-T.check("any player switches debug mode on", function()
++T.check("one small-lobby vote switches debug mode on", function()
+     T.ok(FF_DBG_on, "FF_DBG_on")
+     T.eq(T.saw(4, "not in games hosted by the EFL bots"), 0, "no refusal")
+ end)
+diff --git a/tests/simulation/scenarios/799x_late_debug_vote.lua b/tests/simulation/scenarios/799x_late_debug_vote.lua
+new file mode 100644
+index 0000000..a02bbf3
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_late_debug_vote.lua
+@@ -0,0 +1,7 @@
++T.lobby()
++T.boot()
++T.advance(75)
++T.chat(4, "-debug")
++T.check("even a small lobby cannot activate debug late", function()
++    T.ok(not FF_DBG_on, "vote window closed")
++end)
+diff --git a/tests/simulation/scenarios/799x_opening_debug_vote.lua b/tests/simulation/scenarios/799x_opening_debug_vote.lua
+new file mode 100644
+index 0000000..e7f60d0
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_opening_debug_vote.lua
+@@ -0,0 +1,17 @@
++local lobby = {}
++for i = 1, 12 do lobby[i] = { name = "Seat" .. i } end
++T.lobby(lobby)
++T.boot()
++
++T.advance(10)
++T.chat(1, "-debug")
++T.chat(1, "-debug")
++T.chat(2, "-debug")
++T.chat(3, "-debug")
++T.check("repeated votes cannot unlock debug", function()
++    T.ok(not FF_DBG_on, "only three distinct voters")
++end)
++T.chat(4, "-debug")
++T.check("four different active humans can enable debug", function()
++    T.ok(FF_DBG_on, "four votes")
++end)

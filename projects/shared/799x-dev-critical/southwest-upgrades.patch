@@ -1,0 +1,48 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..feb1e43 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -8842,6 +8842,8 @@ function CreateBuildingsForPlayer9 takes nothing returns nothing
+     set u=BlzCreateUnitWithSkin(p, 'h01G', - 3008.0, - 576.0, 270.000, 'h01G')
+     set gg_unit_hwtw_0131=BlzCreateUnitWithSkin(p, 'hwtw', - 2240.0, - 3264.0, 270.000, 'hwtw')
+     set gg_unit_hwtw_0132=BlzCreateUnitWithSkin(p, 'hwtw', - 3008.0, - 2496.0, 270.000, 'hwtw')
++    set u=BlzCreateUnitWithSkin(p, 'n003', - 3264.0, - 3008.0, 230.962, 'n003')
++    call SetUnitColor(u, ConvertPlayerColor(12))
+ endfunction
+ 
+ function CreateUnitsForPlayer9 takes nothing returns nothing
+@@ -8864,6 +8866,8 @@ function CreateBuildingsForPlayer10 takes nothing returns nothing
+     set u=BlzCreateUnitWithSkin(p, 'h01G', - 3008.0, - 448.0, 270.000, 'h01G')
+     set u=BlzCreateUnitWithSkin(p, 'hwtw', - 3008.0, - 1984.0, 270.000, 'hwtw')
+     set u=BlzCreateUnitWithSkin(p, 'hwtw', - 3008.0, - 1472.0, 270.000, 'hwtw')
++    set u=BlzCreateUnitWithSkin(p, 'n003', - 3264.0, - 3008.0, 230.962, 'n003')
++    call SetUnitColor(u, ConvertPlayerColor(12))
+ endfunction
+ 
+ function CreateBuildingsForPlayer11 takes nothing returns nothing
+@@ -8876,6 +8880,8 @@ function CreateBuildingsForPlayer11 takes nothing returns nothing
+     set u=BlzCreateUnitWithSkin(p, 'h01G', - 2880.0, - 576.0, 270.000, 'h01G')
+     set u=BlzCreateUnitWithSkin(p, 'hwtw', - 1216.0, - 3264.0, 270.000, 'hwtw')
+     set u=BlzCreateUnitWithSkin(p, 'hwtw', - 1728.0, - 3264.0, 270.000, 'hwtw')
++    set u=BlzCreateUnitWithSkin(p, 'n003', - 3264.0, - 3008.0, 230.962, 'n003')
++    call SetUnitColor(u, ConvertPlayerColor(12))
+ endfunction
+ 
+ function CreateNeutralPassiveBuildings takes nothing returns nothing
+diff --git a/tests/simulation/scenarios/799x_southwest_upgrades.lua b/tests/simulation/scenarios/799x_southwest_upgrades.lua
+new file mode 100644
+index 0000000..6c46c48
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_southwest_upgrades.lua
+@@ -0,0 +1,11 @@
++local lobby = {}
++for i = 1, 12 do lobby[i] = { name = "Seat" .. i } end
++T.lobby(lobby)
++T.boot()
++
++T.advance(75)
++T.check("each occupied seat owns one Upgrades Shop after setup", function()
++    for slot = 1, 12 do
++        T.eq(#T.unitsOf(slot, "n003"), 1, "Upgrades Shops for seat " .. slot)
++    end
++end)

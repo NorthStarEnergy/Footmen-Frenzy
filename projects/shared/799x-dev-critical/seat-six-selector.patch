@@ -1,0 +1,30 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..ced23f8 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -8778,6 +8778,7 @@ function CreateBuildingsForPlayer5 takes nothing returns nothing
+     set u=BlzCreateUnitWithSkin(p, 'hwtw', 3008.0, 1472.0, 270.000, 'hwtw')
+     set u=BlzCreateUnitWithSkin(p, 'n003', 3264.0, 2496.0, 270.000, 'n003')
+     call SetUnitColor(u, ConvertPlayerColor(12))
++    set u=BlzCreateUnitWithSkin(p, 'h01G', - 2367.4, - 63.2, 270.000, 'h01G')
+ endfunction
+ 
+ function CreateBuildingsForPlayer6 takes nothing returns nothing
+diff --git a/tests/simulation/scenarios/799x_seat_six_selector.lua b/tests/simulation/scenarios/799x_seat_six_selector.lua
+new file mode 100644
+index 0000000..1f9a589
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_seat_six_selector.lua
+@@ -0,0 +1,12 @@
++local lobby = {}
++for i = 1, 12 do lobby[i] = { name = "Seat" .. i } end
++T.lobby(lobby)
++T.boot()
++
++T.check("seat six has its selector during mode selection", function()
++    T.eq(#T.unitsOf(6, "h01G"), 1, "initial selector")
++end)
++T.advance(40)
++T.check("the seat six selector clears when selection ends", function()
++    T.eq(#T.unitsOf(6, "h01G"), 0, "leftover selector")
++end)

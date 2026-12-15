@@ -1,0 +1,78 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..cddb5cf 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -11446,9 +11446,19 @@ function LGOLD_TellOne takes player ally,string msg returns nothing
+     call DisplayTimedTextToPlayer(ally, 0, 0, LGOLD_SHOW_SECONDS, msg)
+ endfunction
+ 
++// Pooling can be enabled but still waiting on its opening timer.
++function LGOLD_PoolGame takes nothing returns boolean
++    return not FFPool_PubClosed() and not FFR4NoPool and not udg_mode_promode
++endfunction
++
+ function LGOLD_Tell takes integer pn returns nothing
+     local string msg
+-    set msg="|cffffcc00" + GetPlayerName(ConvertedPlayer(pn)) + "|r left with |cffffcc00" + I2S(GetPlayerState(ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)) + "|r gold. Destroy their base to split it."
++    set msg="|cffffcc00" + GetPlayerName(ConvertedPlayer(pn)) + "|r left with |cffffcc00" + I2S(GetPlayerState(ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)) + "|r gold."
++    if LGOLD_PoolGame() then
++        set msg=msg + " Use the Leaver Gold bar when available, or destroy their base to split it."
++    else
++        set msg=msg + " Destroy their base to split it."
++    endif
+     call LGOLD_TellOne(udg_ally1[pn] , msg)
+     call LGOLD_TellOne(udg_ally2[pn] , msg)
+     set msg=null
+@@ -11459,16 +11469,17 @@ function LGOLD_Sweep takes nothing returns nothing
+     loop
+         exitwhen pn > 12
+         if LGOLD_active[pn] then
+-            // Trig_BASE_destroy_Actions nulls udg_base[] the moment the base
+-            // dies, which is also when the gold is paid out - nothing left to
+-            // report. Self-terminating, so the four payout sites stay untouched.
+-            if udg_base[pn] == null then
++            // A destroyed base can still have a non-null handle.
++            if udg_base[pn] == null or GetWidgetLife(udg_base[pn]) <= 0.405 or IsUnitType(udg_base[pn], UNIT_TYPE_DEAD) then
+                 call LGOLD_Stop(pn)
+             else
+                 set LGOLD_ticks[pn]=LGOLD_ticks[pn] - 1
+                 if LGOLD_ticks[pn] <= 0 then
+                     set LGOLD_ticks[pn]=LGOLD_PERIOD_SECONDS
+                     call LGOLD_Tell(pn)
++                    if LGOLD_PoolGame() then
++                        call LGOLD_Stop(pn)
++                    endif
+                 endif
+             endif
+         endif
+diff --git a/tests/simulation/scenarios/799x_leaver_reminders.lua b/tests/simulation/scenarios/799x_leaver_reminders.lua
+new file mode 100644
+index 0000000..257be9e
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_leaver_reminders.lua
+@@ -0,0 +1,25 @@
++local M = require("modes")
++M.boot()
++M.startPub(true, "SD")
++T.advance(2)
++LGOLD_Watch(2)
++LGOLD_Sweep()
++T.check("a pooling game points to the bar once", function()
++    T.ok(T.saw(1, "Use the Leaver Gold bar") > 0, "pooling hint")
++    T.ok(not LGOLD_active[2], "one notice")
++end)
++FFR4NoPool = true
++LGOLD_Watch(2)
++LGOLD_Sweep()
++T.check("a live no-pool base stays watched", function()
++    T.ok(LGOLD_active[2], "still watching")
++end)
++local base = udg_base[2]
++local corpse = T.unit(2, "hfoo")
++T.kill(corpse, T.unit(4, "hfoo"))
++udg_base[2] = corpse
++LGOLD_Sweep()
++T.check("a dead handle stops reminders before it is cleared", function()
++    T.ok(not LGOLD_active[2], "watch stopped")
++end)
++udg_base[2] = base

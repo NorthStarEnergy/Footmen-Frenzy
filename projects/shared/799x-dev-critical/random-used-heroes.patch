@@ -1,0 +1,67 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..3d0bbbf 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -27747,6 +27747,17 @@ function FF_GiveRandomBoots takes unit hero returns nothing
+     call PBI_BindOwner(GetOwningPlayer(hero), CreateItem('bspd', GetUnitX(hero), GetUnitY(hero)))
+ endfunction
+ 
++function FFRandom_Eligible takes integer team, integer i returns boolean
++    if udg_hero_type[i] == 0 or MF_HeroDisabled(udg_hero_type[i]) or (udg_hero_category[i] >= 12 and CarryTav_locked[team]) then
++        return false
++    endif
++    if udg_selected_mode != 3 then
++        return true
++    endif
++    // Match the Single Draft draw and also reject picks recorded by unit type.
++    return udg_hero_category[i] > 0 and not FFR_Used[i] and FFR_Allowed(team, i) and not FF_AutoPick_HeroTaken(udg_hero_type[i])
++endfunction
++
+ function FFRandom_Sold takes nothing returns nothing
+     local unit sold = GetSoldUnit()
+     local unit shop = GetSellingUnit()
+@@ -27770,7 +27781,7 @@ function FFRandom_Sold takes nothing returns nothing
+         set index = 0
+         loop
+             exitwhen i > udg_total_hero_count
+-            if udg_hero_type[i] != 0 and not MF_HeroDisabled(udg_hero_type[i]) and (udg_selected_mode != 3 or FFR_Allowed(team, i)) and (udg_hero_category[i] < 12 or not CarryTav_locked[team]) then
++            if FFRandom_Eligible(team, i) then
+                 set count = count + 1
+                 if GetRandomInt(1, count) == 1 then
+                     set index = i
+diff --git a/tests/simulation/scenarios/799x_random_used_heroes.lua b/tests/simulation/scenarios/799x_random_used_heroes.lua
+new file mode 100644
+index 0000000..fc4c040
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_random_used_heroes.lua
+@@ -0,0 +1,30 @@
++local M = require("modes")
++M.boot()
++M.startPub(true, "SD")
++T.advance(1)
++local index = DraftShopIndex(1)
++DraftPage[index] = 1
++local shop, buyer = DraftShop[index], T.unitsOf(1)[1]
++local candidates = {}
++for i = 1, udg_total_hero_count do
++    if udg_hero_category[i] > 0 and udg_hero_category[i] < 12 and FFR_Allowed(1, i) then
++        candidates[#candidates + 1] = i
++    end
++    FFR_Used[i] = true
++end
++-- One hero is held by an opponent but has no index flag. All others are marked used.
++local picked, free = candidates[1], candidates[2]
++FFR_Used[picked] = false
++udg_herO[4] = T.unit(4, T.str(udg_hero_type[picked]))
++local left = T66_RandomLeft[1]
++T.buyUnit(buyer, shop, "hTRZ")
++T.check("no eligible heroes preserves the shared charge", function()
++    T.eq(T66_RandomLeft[1], left, "remaining uses")
++    T.ok(T.saw(1, "No eligible heroes remain") > 0, "empty draw")
++end)
++FFR_Used[free] = false
++T.buyUnit(buyer, shop, "hTRZ")
++T.check("one available hero costs exactly one shared charge", function()
++    T.eq(T66_RandomLeft[1], left - 1, "remaining uses")
++    T.eq(GetUnitTypeId(GetLastCreatedUnit()), udg_hero_type[free], "the only free hero")
++end)

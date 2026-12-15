@@ -1,0 +1,114 @@
+{
+  "southwest-upgrades": {
+    "tree": "8ae9aead20f44cc0964b3bfc2f908c6dc0822a96",
+    "title": "Restore the three Team 4 Upgrades Shops",
+    "why": "Give seats 10 to 12 their own n003 at the shared southwest shop location, as on the other three teams.",
+    "files": [
+      "tests/simulation/scenarios/799x_southwest_upgrades.lua",
+      "projects/799x/src/war3map.j"
+    ],
+    "branch": "codex/799x-southwest-upgrades",
+    "parent": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "sha": "ca1d3f83158784390bf66941ce2ef8b4b02f778e"
+  },
+  "southwest-waveplayers": {
+    "tree": "2353bb651e2d110124f46aaab4d544615140f624",
+    "title": "Restore the southwest Waveplayers Shop",
+    "why": "Place the fourth neutral n045 beside the southwest shops. Leave the shop inventory and the other quadrants unchanged.",
+    "files": [
+      "tests/simulation/scenarios/799x_southwest_waveplayers.lua",
+      "projects/799x/src/war3map.j"
+    ],
+    "branch": "codex/799x-southwest-waveplayers",
+    "parent": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "sha": "5dcc384ed12673def8cd58af8365f94ab48328e6"
+  },
+  "seat-six-selector": {
+    "tree": "d0b0d6d7c02112be98b088255608e77748814dd0",
+    "title": "Restore the mode selector for seat 6",
+    "why": "Place the missing h01G for Player(5) with the other selectors. Use the existing host and cleanup rules.",
+    "files": [
+      "tests/simulation/scenarios/799x_seat_six_selector.lua",
+      "projects/799x/src/war3map.j"
+    ],
+    "branch": "codex/799x-seat-six-selector",
+    "parent": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "sha": "91284978de9ca1745542a2455cfa287b75438bad"
+  },
+  "opening-debug-vote": {
+    "tree": "0337688be402da95da9e848e53c9c514c62c30eb",
+    "title": "Require an opening vote to unlock debug mode",
+    "why": "Limit debug activation to the first 60 seconds. Count four different active humans, with one vote sufficient only below four humans. Keep the EFL block and result marker.",
+    "files": [
+      "projects/799x/addons/50-debug.j",
+      "projects/799x/project.json",
+      "docs/result-contract.md",
+      "tests/simulation/scenarios/799x_debug.lua",
+      "tests/simulation/scenarios/799x_opening_debug_vote.lua",
+      "tests/simulation/scenarios/799x_late_debug_vote.lua"
+    ],
+    "branch": "codex/799x-opening-debug-vote",
+    "parent": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "sha": "d867823b495429625ebd1814cb87067d7e109a70"
+  },
+  "restrict-votekicks": {
+    "tree": "1fa25e5849f525350747e5e8fef8abc5afa9d71c",
+    "title": "Block ally votekicks in Public and EFL games",
+    "why": "Reject both aliases before starting a vote or spending a cooldown. Keep the separate administrator kick command unchanged.",
+    "files": [
+      "tests/simulation/scenarios/799x_restrict_votekicks.lua",
+      "projects/799x/src/war3map.j"
+    ],
+    "branch": "codex/799x-restrict-votekicks",
+    "parent": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "sha": "05880955ad2a9fa087626569099eec84f4597b3b"
+  },
+  "leaver-reminders": {
+    "tree": "98dfdf731cd15b4cc3d38f5278119afef1f722f9",
+    "title": "Stop stale leaver reminders and explain pooling",
+    "why": "Stop watching destroyed bases even when the handle survives. Give a single pooling hint and keep periodic no-pool reminders. Payout logic stays separate.",
+    "files": [
+      "tests/simulation/scenarios/799x_leaver_reminders.lua",
+      "projects/799x/src/war3map.j"
+    ],
+    "branch": "codex/799x-leaver-reminders",
+    "parent": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "sha": "02bc60c428174de128817e994d061be9af657557"
+  },
+  "random-used-heroes": {
+    "tree": "5bf0ebbc2147d2a7478675de7a97b3075a895433",
+    "title": "Exclude claimed heroes from manual Single Draft Random",
+    "why": "Filter used indices and live picks from the existing hTRZ draw. Retain role locks, disabled heroes and the no-charge empty-pool path.",
+    "files": [
+      "tests/simulation/scenarios/799x_random_used_heroes.lua",
+      "projects/799x/src/war3map.j"
+    ],
+    "branch": "codex/799x-random-used-heroes",
+    "parent": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "sha": "426ba985f7cbd644aeb611c77caf06b463cd1d67"
+  },
+  "guard-damage-table": {
+    "tree": "f85d1cb9d2407818de254ce1f3772ef4ec4a2d28",
+    "title": "Skip Refuse Death lookups until its table exists",
+    "why": "Guard the damage callback before reading the uninitialized DK_Hash. Leave initialized lookups and survival mechanics untouched.",
+    "files": [
+      "tests/simulation/scenarios/799x_guard_damage_table.lua",
+      "projects/799x/src/war3map.j"
+    ],
+    "branch": "codex/799x-guard-damage-table",
+    "parent": "bcf2188cae28deceeaaa5165297716c67f5a6aed",
+    "sha": "2b1fd41498fd0c16046f1009cc96830eddcfb26c"
+  },
+  "release-check-v5": {
+    "tree": "cc8b14d8de0f534ac3b5e8aab7a85cf563e446a3",
+    "title": "Verify both the Random sale and its duplicate filter",
+    "why": "Review with the Single Draft Random fix and #28. Pin the updated combined sale and its eligibility helper. Keep every other reviewed function unchanged.",
+    "files": [
+      ".github/scripts/reviewed-799x.json",
+      ".github/scripts/check_799x.py"
+    ],
+    "branch": "codex/799x-release-check-v5",
+    "parent": "95373930ef41619aaf40240cfede2ec69fb1998c",
+    "sha": "108f6450ec16ef6bd5fa5e3c2576437f36df7bfb"
+  }
+}

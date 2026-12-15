@@ -1,0 +1,45 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..2ac8d1d 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -8330,8 +8330,14 @@ endfunction
+ 
+ function DR_Damage takes nothing returns nothing
+     local unit u = GetTriggerUnit()
+-    local integer i = LoadInteger(DK_Hash, GetHandleId(u), -40)
+-    local real damage = GetEventDamage()
++    local integer i
++    local real damage
++    if DK_Hash == null then
++        set u = null
++        return
++    endif
++    set i = LoadInteger(DK_Hash, GetHandleId(u), -40)
++    set damage = GetEventDamage()
+     if i != 0 and DK_Kind[i] == 10 and FS_Alive(u) and DK_End[i] > DK_Now and GetOwningPlayer(u) == DK_Owner[i] and damage > 0.0 then
+         if damage >= GetWidgetLife(u)-1.0 then
+             if DK_Stacks[i] == 0 then
+diff --git a/tests/simulation/scenarios/799x_guard_damage_table.lua b/tests/simulation/scenarios/799x_guard_damage_table.lua
+new file mode 100644
+index 0000000..4cc5c9a
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_guard_damage_table.lua
+@@ -0,0 +1,18 @@
++T.lobby()
++T.boot()
++local load, reads = LoadInteger, 0
++LoadInteger = function(tbl, key, child)
++    if tbl == nil and child == -40 then
++        reads = reads + 1
++        return 0
++    end
++    return load(tbl, key, child)
++end
++local saved = DK_Hash
++DK_Hash = nil
++DR_Damage()
++DK_Hash = saved
++LoadInteger = load
++T.check("Refuse Death skips a missing state table", function()
++    T.eq(reads, 0, "null state reads")
++end)

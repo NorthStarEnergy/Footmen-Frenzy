@@ -137,3 +137,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Audit 42 missing hero overrides against Recovery and preserve 16 separate 799X dev patches with tests for CptBeef. Packed integration matched all 317 review fields and 188 spell fixes.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T19:17:21+00:00 · Source checkpoint
+
+Saved eight separate 799X review patches for the southwest shops, seat six selector, debug vote, ally votes, leaver notices, duplicate Random picks and the damage table guard, plus the matching release check.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

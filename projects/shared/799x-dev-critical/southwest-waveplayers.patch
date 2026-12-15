@@ -1,0 +1,35 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..3c8fbef 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -8958,6 +8958,7 @@ function CreateNeutralPassiveBuildings takes nothing returns nothing
+     set u=BlzCreateUnitWithSkin(p, 'n046', 3277.5, - 3003.5, 225.963, 'n046')
+     set u=BlzCreateUnitWithSkin(p, 'n045', 2886.4, - 3509.8, 58.480, 'n045')
+     set u=BlzCreateUnitWithSkin(p, 'n046', - 2746.2, - 3504.1, 130.586, 'n046')
++    set u=BlzCreateUnitWithSkin(p, 'n045', - 3262.4, - 3117.6, 324.222, 'n045')
+ endfunction
+ 
+ function CreateNeutralPassive takes nothing returns nothing
+diff --git a/tests/simulation/scenarios/799x_southwest_waveplayers.lua b/tests/simulation/scenarios/799x_southwest_waveplayers.lua
+new file mode 100644
+index 0000000..45e5a1a
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_southwest_waveplayers.lua
+@@ -0,0 +1,17 @@
++local lobby = {}
++for i = 1, 12 do lobby[i] = { name = "Seat" .. i } end
++T.lobby(lobby)
++T.boot()
++
++T.advance(75)
++T.check("four Waveplayers Shops including one in the southwest", function()
++    local count, southwest = 0, 0
++    for slot = 25, 28 do
++        for _, shop in ipairs(T.unitsOf(slot, "n045")) do
++            count = count + 1
++            if shop.x < 0 and shop.y < 0 then southwest = southwest + 1 end
++        end
++    end
++    T.eq(count, 4, "neutral shops")
++    T.eq(southwest, 1, "southwest shops")
++end)

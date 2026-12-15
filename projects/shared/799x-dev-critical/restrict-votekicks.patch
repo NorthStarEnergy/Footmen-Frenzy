@@ -1,0 +1,65 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..fa621b3 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -33251,7 +33251,18 @@ function Trig_Votekick_Initiate_Func018C takes nothing returns boolean
+     return true
+ endfunction
+ 
++function FF_VoteKickPublic takes nothing returns boolean
++    return udg_mode_pub and not (FFR4Pro or udg_mode_promode)
++endfunction
++
+ function Trig_Votekick_Initiate_Actions takes nothing returns nothing
++    if FF_hostBotGame then
++        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 5.0, "Votekick is disabled in games hosted by the EFL bots.")
++        return
++    elseif FF_VoteKickPublic() then
++        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 5.0, "Votekick is disabled in Public games.")
++        return
++    endif
+     set udg_Votekick_Is_Active=true
+     //                                                                                                     
+     call ForForce(GetPlayersAll(), function Trig_Votekick_Initiate_Func003A)
+@@ -33664,7 +33675,10 @@ function Trig_show_commands_Actions takes nothing returns nothing
+     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-clear / -c / F2|r: clear text.  |cffffff00-cam / -scale / -bounds|r: camera controls.")
+     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-players / -status / -kd / -time|r: player, status, score, and time information.")
+     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-hero / -repick / -swap / -next|r: hero and draft commands.")
+-    call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-killme / -forfeit / -draw|r: end-game commands.  |cffffff00-votekick / -vk / -kick|r: ally removal.")
++    call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-killme / -forfeit / -draw|r: end-game commands.")
++    if not FF_hostBotGame and not FF_VoteKickPublic() then
++        call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-votekick / -vk|r: vote to remove an ally.")
++    endif
+     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-fog / -reveal / -message|r: display settings.  |cffffff00-bounty / -lvl / -ct / -t / -mhon / -mhoff / -debug|r: game options.")
+     set p=null
+ endfunction
+diff --git a/tests/simulation/scenarios/799x_restrict_votekicks.lua b/tests/simulation/scenarios/799x_restrict_votekicks.lua
+new file mode 100644
+index 0000000..ad2e16f
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_restrict_votekicks.lua
+@@ -0,0 +1,24 @@
++local M = require("modes")
++M.boot()
++M.startPub(true, "SD")
++T.advance(1)
++T.chat(1, "-vk")
++T.check("Public blocks ally votes", function()
++    T.ok(not udg_Votekick_Is_Active, "no vote")
++    T.ok(T.saw(1, "Votekick is disabled in Public") > 0, "explains rejection")
++    T.ok(not udg_Votekick_Player_Disabled[1], "no cooldown")
++end)
++-- Isolate the host guard from the Public guard, then test an allowed lobby.
++udg_mode_pub = false
++FFR4Pro = true
++FF_hostBotGame = true
++T.chat(1, "-votekick")
++T.check("EFL host blocks votes outside Public too", function()
++    T.ok(not udg_Votekick_Is_Active, "no vote")
++    T.ok(T.saw(1, "Votekick is disabled in games hosted") > 0, "host guard")
++end)
++FF_hostBotGame = false
++T.chat(1, "-vk")
++T.check("an ordinary private lobby can still vote", function()
++    T.ok(udg_Votekick_Is_Active, "vote started")
++end)
