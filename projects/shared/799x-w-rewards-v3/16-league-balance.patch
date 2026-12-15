@@ -1,0 +1,772 @@
+diff --git a/.github/scripts/check_799x.py b/.github/scripts/check_799x.py
+--- a/.github/scripts/check_799x.py
++++ b/.github/scripts/check_799x.py
+@@ -51,7 +51,7 @@
+ 
+     hashes = table(hp, slots, '(hash table)')
+     files = table(bp, blocks, '(block table)')
+-    for name in ('war3map.j', 'war3map.w3t', 'war3map.w3u'):
++    for name in ('war3map.j', 'war3map.w3t', 'war3map.w3u', 'war3map.w3a'):
+         key = [lookup.hash_string(name, x) for x in (1, 2)]
+         i = lookup.hash_string(name, 0) & (slots - 1)
+         found = []
+@@ -82,8 +82,8 @@
+             yield b''.join(uncompress(raw[offsets[k]:offsets[k+1]], min(sector, size-k*sector)) for k in range(n))
+ 
+ 
+-def field(data, code, key):
+-    """Read a single non-levelled object field. Require one unambiguous stored value."""
++def field(data, code, key, level=None):
++    """Read a single unit, item or levelled ability field. Require one unambiguous stored value."""
+     pos = 0
+     matches = []
+ 
+@@ -106,16 +106,26 @@
+             for _ in range(number()):
+                 name, kind = take(4), number()
+                 require(kind <= 3, 'Unknown field type')
++                rank = (number(), number()) if level is not None else None
+                 value = take(data.index(b'\0', pos)-pos+1)[:-1] if kind == 3 else take(4)
+                 take(4)
+-                if ids[table] == code and name == key:
++                if ids[table] == code and name == key and rank == level:
+                     matches.append((kind, value))
+     require(pos == len(data) and len(matches) == 1, f'Bad or missing {code!r} {key!r}')
+     return matches[0]
+ 
+ 
+ def check(data, lookup, manifest):
+-    jass, items, units = entries(data, lookup)
++    jass, items, units, abilities = entries(data, lookup)
++    require(re.search(rb'(?m)^\s*constant integer FF_CFG_POOLING_PRO_OPEN_S = 0\s*$', jass),
++            'Pro trading must open at the start')
++    require(field(units, b'hmil', b'uhpm') == (0, struct.pack('<i', 950)), 'Militia must have 950 HP')
++    for code in b'hbar h002 h00H h00W h00Z h022 h023 h02N h02O'.split():
++        kind, ids = field(units, code, b'uabi')
++        require(kind == 3 and b'ADEV' in ids.split(b','), 'Missing Fortification on ' + code.decode())
++    for key, pointer, amount in ((b'Had1', 1, 4.5), (b'aare', 0, 1000.0)):
++        require(field(abilities, b'ADEV', key, (1, pointer)) == (2, struct.pack('<f', amount)),
++                'Fortification Aura changed ' + key.decode())
+     for unit, level in ((b'n00U', 15), (b'n01P', 20)):
+         require(field(units, unit, b'ulev') == (0, struct.pack('<i', level)), 'W-RC6 level drift for ' + unit.decode())
+     require(not re.search(rb'\b(?:P78_|P79_|P80_|C77_|FF_RewardDeath|P67_(?!Enabled))', jass),
+@@ -129,7 +139,7 @@
+         require(m[1] not in funcs, 'Duplicate function ' + m[1])
+         funcs[m[1]] = m[0]
+     expected = manifest['functions']
+-    require(len(expected) >= 118, 'Incomplete review manifest')
++    require(len(expected) >= 127, 'Incomplete review manifest')
+     drift = [name for name, sha in expected.items() if digest(funcs.get(name, '').encode()) != sha]
+     require(not drift, 'Review missing or changed functions: ' + ', '.join(drift))
+     init = funcs['FF_Editor_InitTriggers']
+@@ -174,7 +184,9 @@
+     count = check(data, lookup, json.loads(manifest_bytes))
+     print(json.dumps(dict(result='PASS', map=candidate.name, sha256=sha, zip=archive.name,
+                           zip_sha256=digest(archive.read_bytes()), manifest_sha256=digest(manifest_bytes),
+-                          functions=count, rewards='799W-RC6 with level-four correction', ring_gold=40000, shop='n012', identical_zip_entry=True), sort_keys=True))
++                          functions=count, rewards='799W-RC6 with level-four correction', ring_gold=40000, shop='n012',
++                          pro_gold=140, pro_pool_delay=0, public_waves=10, militia_hp=950,
++                          fortification_armor=4.5, fortification_seconds=330, identical_zip_entry=True), sort_keys=True))
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/.github/scripts/reviewed-799x.json b/.github/scripts/reviewed-799x.json
+--- a/.github/scripts/reviewed-799x.json
++++ b/.github/scripts/reviewed-799x.json
+@@ -1,6 +1,6 @@
+ {
+-  "reference": "799X W-RC6 Rewards v2",
+-  "reference_sha256": "a4943eca1f67aed3f4aa01a3debc0db5cf2e6b61adb97a0921b2b15b3d32f48d",
++  "reference": "799X W-RC6 Rewards v3",
++  "reference_sha256": "92289e1ddae30bde637e7072691a4be8e47405a758a2211e69a99e4aea739154",
+   "functions": {
+     "TG_Eligible": "1590d0dfbf7f1e1e951432270a23f0f3e8c41fa13a6871864a5e5d55a703fcf9",
+     "TG_Count": "b47d7561fe331bebb7627da71b44cee38d571aea3282bb2ed738c1d58469bf2b",
+@@ -79,7 +79,7 @@
+     "Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A": "5a3393bf772f1c62080239b91f2a0e9415022bc325b6512ab21677902e59c4ec",
+     "Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002Func002C": "c981a993dc5d0a0b0f4af51dc300b518c270474e1946512761869d131d0772f7",
+     "Trig_Set_Exp_Bonus_Rate_Variables_Actions": "a6e92532a927e7721f222b6b2221ac059058011f92ecd53f679b75256ae98d8d",
+-    "Trig_Start_game_Actions": "acf6a8f68ede2b97c6d6a384dbabd44eb8eef74fff79cef6e64b7dd4ff04ce6e",
++    "Trig_Start_game_Actions": "dacc41dc01a37579a3d0045c16ae54a538488cf5d24fec47eae93bce7946b2f1",
+     "Trig_Tower_of_Terror_Limit_1_Actions": "d174445ce28eff7f6cc8cab3ff1ef81812738b547916764eb87a762413a67b0e",
+     "Trig_Tree_Tower_Limit_2_Actions": "03e2fffd185e27a030ee97db6b10a0db753f38a48c734b67b393a314861e7c9e",
+     "Trig_Turtle_bounty_Actions": "0294cdbfc4b7efb87016f1281945bf571db0cb4c35f2546bc127a7fbe8a5dd26",
+@@ -115,10 +115,19 @@
+     "Trig_set_hero_bounty_Actions": "902c821ef7df488710466de4e7e92aae3d64716f3bd85399f1f542facc6ecfd4",
+     "Trig_set_hero_bounty_update_Actions": "fd87fb2aba3968482f7da5e17eca2e5dc941658192d2e6dd42508843353588ed",
+     "Trig_set_hero_numbers_Actions": "22398ec0b44cce5c9351e7f49da2feb3a3417f05c0cb49377cd48d5aa86f23a4",
+-    "Trig_set_spawn_variables_Actions": "b2937b16da321d65c9a876258e32534981ae4d09a1ad3c17ca9c5eb68549351d",
++    "Trig_set_spawn_variables_Actions": "531af2b80195c9659fe1f332bf24a5b4d1a1bf86363fa7fc93348bd1ebe9f1a2",
+     "Trig_set_unit_info_Actions": "96071c510dce0520a409f156bf9f24f5a20b02d4990623200d3b3fc49a69d3fa",
+     "Trig_start_timers_Actions": "6cd1a6716e43a89ed255e00789a9bf9245608824b5257178cd9dca0c3f541936",
+     "Trig_ten_Actions": "34737df2e04111e94efc06ec8525437e0f3b943ed12a4039a880dfecbbe6f36f",
+-    "s__MMD__QueueNode_send": "7da5e2b9eaf05b039ac405eff4f70991f2f61f4a133111ccc603c98c4d0b37cd"
++    "s__MMD__QueueNode_send": "7da5e2b9eaf05b039ac405eff4f70991f2f61f4a133111ccc603c98c4d0b37cd",
++    "FFVote_Finish": "0eb5c467ab72745e072729d209ed296aa7b0d21d9d8328a650b8bebd3d1b0113",
++    "Trig_MODE_set_pub_game_default_Actions": "d4cb4bb2e8b6fedba2e81c4dd3266665486bcc36867985482874b337e28ac38d",
++    "Trig_Disable_Fort_Aura_Actions": "7e943d21162cde2ef1afdb8a9fbe25a183cebef35c368d022e70276f62cc2c0b",
++    "Trig_Disable_Fort_Aura_Func001A": "9c7fca98d0440c17d71275c1fb371464730990d2863dc30d87bddccd35001dec",
++    "InitTrig_Disable_Fort_Aura": "dc5a78e56f674d065e83925477b65e0bd842e09e0add4cf1a51e4c3e0e036523",
++    "Trig_colossal_spawn_Func028C": "f7c4806ff4c7f6a038538e5210a13946a5cad8459661fa7f61a2e43505f55e6a",
++    "Trig_turn_trading_ON_Actions": "8b190a0693fbe29a20fc17177e6af27b20e30b1d2ff06e939e50832483e8ba7d",
++    "FFR4_PoolingAllowed": "7d4ca9c3947c852925c7ae6d587b2a14490a74e71990092bad78f435e2995337",
++    "Trig_Start_game_Func036A": "ce85c3194f75e1822856ef1b998b062f015907c64b8cfda915ed1ad177973524"
+   }
+ }
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -22981,6 +22981,8 @@
+ 
+ [ADEV : AHad]
+ end = base
++Had1.1.1 unreal = 4.5                   # Armor Bonus
++aare.1.0 unreal = 1000                  # Area of Effect
+ Had1.4.1 unreal = 8                     # Armor Bonus
+ Had1.5.1 unreal = 11                    # Armor Bonus
+ aare.5.0 unreal = 1400                  # Area of Effect
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -58,7 +58,7 @@
+ uhpm int = 3750                         # Hit Points Maximum (Base)
+ utra string = ""
+ urev int = 1
+-uabi string = "A05N"                    # Normal
++uabi string = "ADEV,A05N"               # Normal
+ ulur int = 0                            # Repair Lumber Cost
+ utyp string = "mechanical,townhall"     # Unit Classification
+ ubld int = 30                           # Build Time
+@@ -418,7 +418,7 @@
+ ubui string = ""                        # Structures Built
+ upri int = 0                            # Priority
+ ufoo int = 0                            # Food Cost
+-uhpm int = 900                          # Hit Points Maximum (Base)
++uhpm int = 950                          # Hit Points Maximum (Base)
+ ua1b int = 19                           # Attack 1 - Damage Base
+ ua1c unreal = 1.2222222                 # Attack 1 - Cooldown Time
+ ubba int = 33                           # Gold Bounty Awarded - Base
+@@ -2793,7 +2793,7 @@
+ ucol unreal = 165                       # Collision Size
+ 
+ [h00H : hkee]
+-uabi string = "" @base                  # Normal
++uabi string = "ADEV" @base                  # Normal
+ uupt string = "h00C,h02N,h02O,h022,u011" @base
+ ures string = "Rhme,Rhar" @base
+ urev int = 1 @base
+@@ -3765,7 +3765,7 @@
+ end = base
+ urev int = 1
+ ures string = "Rhme,Rhar"
+-uabi string = ""                        # Normal
++uabi string = "ADEV"                        # Normal
+ udef int = 13                           # Defense Base
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ ua1b int = 55                           # Attack 1 - Damage Base
+@@ -3802,7 +3802,7 @@
+ end = base
+ urev int = 1
+ ures string = "Rhme,Rhar"
+-uabi string = ""                        # Normal
++uabi string = "ADEV"                        # Normal
+ udef int = 13                           # Defense Base
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ ua1b int = 55                           # Attack 1 - Damage Base
+@@ -3907,7 +3907,7 @@
+ udef int = 13 @base                     # Defense Base
+ uhrt string = "always" @base            # Hit Points Regeneration Type
+ uhpr unreal = 3 @base                   # Hit Points Regeneration Rate
+-uabi string = "" @base                  # Normal
++uabi string = "ADEV" @base                  # Normal
+ ufma int = 0 @base                      # Food Produced
+ ulur int = 0 @base                      # Repair Lumber Cost
+ ulum int = 0 @base                      # Lumber Cost
+@@ -14373,7 +14373,7 @@
+ udef int = 13 @base                     # Defense Base
+ uhrt string = "always" @base            # Hit Points Regeneration Type
+ uhpr unreal = 3 @base                   # Hit Points Regeneration Rate
+-uabi string = "" @base                  # Normal
++uabi string = "ADEV" @base                  # Normal
+ ufma int = 0 @base                      # Food Produced
+ ulur int = 0 @base                      # Repair Lumber Cost
+ ulum int = 0 @base                      # Lumber Cost
+@@ -14402,7 +14402,7 @@
+ uaen int = 1                            # Attacks Enabled
+ 
+ [h023 : hkee]
+-uabi string = "" @base                  # Normal
++uabi string = "ADEV" @base                  # Normal
+ uupt string = "h00C,h02N,h02O,h022,u011" @base
+ ures string = "Rhme,Rhar" @base
+ urev int = 1 @base
+@@ -14728,7 +14728,7 @@
+ end = base
+ urev int = 1
+ ures string = "Rhme,Rhar"
+-uabi string = ""                        # Normal
++uabi string = "ADEV"                        # Normal
+ udef int = 13                           # Defense Base
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ ua1b int = 55                           # Attack 1 - Damage Base
+@@ -14765,7 +14765,7 @@
+ end = base
+ urev int = 1
+ ures string = "Rhme,Rhar"
+-uabi string = ""                        # Normal
++uabi string = "ADEV"                        # Normal
+ udef int = 13                           # Defense Base
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ ua1b int = 55                           # Attack 1 - Damage Base
+diff --git a/projects/799x/project.json b/projects/799x/project.json
+--- a/projects/799x/project.json
++++ b/projects/799x/project.json
+@@ -19,7 +19,7 @@
+     "pooling": {
+       "pub_open_s": 230,
+       "pub_voted_open_s": 230,
+-      "pro_open_s": 230,
++      "pro_open_s": 0,
+       "pair_limit": 0
+     },
+     "modes": {
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -21476,7 +21476,7 @@
+         else
+             set FFR4NoPool=noPoolVotes > poolVotes
+         endif
+-        set udg_colossal_max_wave=0
++        set udg_colossal_max_wave=10
+         set udg_game_mode_display[1]=" Pub Mode"
+         if FFR4NoPool then
+             set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
+@@ -21982,11 +21982,7 @@
+     //   
+     // ENABLE DEFAULT PUB MODES & COLOSSAL
+     set udg_colossal_on=true
+-    if FFR4Pro then
+-        set udg_colossal_max_wave=10
+-    else
+-        set udg_colossal_max_wave=0
+-    endif
++    set udg_colossal_max_wave=10
+     //   
+     call EnableTrigger(gg_trg_Start_SD)
+     call ConditionalTriggerExecute(gg_trg_Start_SD)
+@@ -23800,7 +23796,10 @@
+         else
+             set udg_t_trading=I2R(FF_CFG_POOLING_PUB_VOTED_OPEN_S)
+         endif
+-        if not FFPool_PubClosed() and not FFR4NoPool then
++        if FFR4Pro and udg_t_trading <= 0.00 then
++            // Open allied trading and scripted pooling in this same start event.
++            call TriggerExecute(gg_trg_turn_trading_ON)
++        elseif not FFPool_PubClosed() and not FFR4NoPool then
+             call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
+             call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
+             set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+@@ -23860,7 +23859,9 @@
+     else
+         call ForForce(GetPlayersAll(), function Trig_Start_game_Func035Func001A)
+     endif
+-    if FFMode4K then
++    if FFR4Pro then
++        set udg_startgold=140
++    elseif FFMode4K then
+         set udg_startgold=4000
+     endif
+     call ForForce(udg_all_players, function Trig_Start_game_Func036A)
+@@ -49531,7 +49532,7 @@
+ 
+ // Milita
+ set udg_spawn_unit[18]='hmil'
+-set udg_unit_HP[18]=900
++set udg_unit_HP[18]=950
+ set udg_unit_armor_type[18]=2
+ set udg_unit_armor[18]=0
+ set udg_unit_att_base[18]=34
+@@ -49982,7 +49983,7 @@
+ 
+ // [48] Militia (from 18)
+ set udg_spawn_unit[48]='hmil'
+-set udg_unit_HP[48]=900
++set udg_unit_HP[48]=950
+ set udg_unit_armor_type[48]=2
+ set udg_unit_armor[48]=0
+ set udg_unit_att_base[48]=34
+diff --git a/projects/799x/src/war3map.wts b/projects/799x/src/war3map.wts
+--- a/projects/799x/src/war3map.wts
++++ b/projects/799x/src/war3map.wts
+@@ -27026,7 +27026,7 @@
+ |cff808080Range:|r Melee
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Heavy (10% Magic Resistance)
+-|cff808080Health:|r 900
++|cff808080Health:|r 950
+ |cff808080Spawn Interval:|r 6.25s
+ |cff808080Abilities:|r Feedback, Evasion, Bash (10%, units only for 1.5s)
+ }
+@@ -65137,7 +65137,7 @@
+ |cff808080Range:|r Melee
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Heavy (10% Magic Resistance)
+-|cff808080Health:|r 900
++|cff808080Health:|r 950
+ |cff808080Spawn Interval:|r 6.25s
+ |cff808080Abilities:|r Feedback, Evasion, Bash (10%, units only for 1.5s)
+ }
+@@ -71188,7 +71188,7 @@
+ STRING 11420
+ // Abilities: ADEV (Fortification Aura), Ubertip (Tooltip - Normal - Extended)
+ {
+-Gives 2 additional armor to nearby friendly units.
++Grants friendly units within 1,000 range +4.5 armor until 5:30 after the game starts.
+ }
+ 
+ STRING 11421
+diff --git a/tests/simulation/modes.lua b/tests/simulation/modes.lua
+--- a/tests/simulation/modes.lua
++++ b/tests/simulation/modes.lua
+@@ -366,7 +366,7 @@
+     end)
+ end
+ 
+---- Checks of pooling-enabled Pub/Pro gold rules: -pool and the autopool stay locked for 230 s, then open between
++--- Checks of pooling-enabled Pub gold rules: -pool and the autopool stay locked for 230 s, then open between
+ --- allies, and PBI is inactive.
+ function M.checkPoolAfter230()
+     T.check("pooling-enabled: PBI is inactive", function()
+diff --git a/tests/simulation/scenarios/799x_afk_kick_pro.lua b/tests/simulation/scenarios/799x_afk_kick_pro.lua
+--- a/tests/simulation/scenarios/799x_afk_kick_pro.lua
++++ b/tests/simulation/scenarios/799x_afk_kick_pro.lua
+@@ -1,10 +1,7 @@
+--- The AFK kick when there is no pooling timer to wait for (No-Pool Pub / Private): a player who has done nothing is
+--- removed 15 s after the mass began, as on Solo (afk_kick: Pro waits for the 230 s pool timer). Slot 2 never picks a
+--- hero and never does anything.
++-- Pro has no pooling delay. Slot 2 stays idle and is removed 15 seconds after the mass begins.
+ local M = require("modes")
+ M.boot()
+-M.pick("inhouse")
+-M.pickPrivateColos("off")
++M.startPro()
+ T.advance(5)
+ T.pickHero(1)
+ T.pickHero(4)
+diff --git a/tests/simulation/scenarios/799x_debug_leaver.lua b/tests/simulation/scenarios/799x_debug_leaver.lua
+--- a/tests/simulation/scenarios/799x_debug_leaver.lua
++++ b/tests/simulation/scenarios/799x_debug_leaver.lua
+@@ -16,15 +16,15 @@
+     T.ok(not FF_LG_show[1], "no bar")
+ end)
+ 
+--- the debug vote is open for the first 60 s; the bar itself waits for pooling to open
++-- Pro pooling is already open when a debug leaver is marked.
+ T.chat(1, "-debug")
+ T.advance(1)
+ T.chat(1, "-leaver")
+ T.advance(2)
+-T.check("in debug mode -leaver marks the teammate; the bar waits for pooling", function()
++T.check("in debug mode -leaver marks the teammate; the bar is available immediately", function()
+     T.ok(FF_DBG_on, "debug mode on")
+     T.ok(FF_LG_testLeaver[2], "slot 2 marked")
+-    T.ok(not FF_LG_show[1], "no bar while pooling is locked")
++    T.ok(FF_LG_show[1], "Pro leaver bar available")
+ end)
+ 
+ M.untilPoolOpen()
+diff --git a/tests/simulation/scenarios/799x_fort_militia.lua b/tests/simulation/scenarios/799x_fort_militia.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_fort_militia.lua
+@@ -0,0 +1,45 @@
++-- Verify the game-time cutoff and both Human Tier 2 spawn paths.
++local M = require("modes")
++local disabled = {}
++local original = SetPlayerAbilityAvailableBJ
++function SetPlayerAbilityAvailableBJ(available, ability, player)
++    if ability == FourCC("ADEV") and not available then
++        disabled[GetPlayerId(player)+1] = true
++    end
++    return original(available, ability, player)
++end
++M.boot()
++M.startPub(true, "SD")
++T.check("Fortification starts with a 330 second lifetime", function()
++    local left = TimerGetRemaining(udg_Fortification_Aura_Timer)
++    T.ok(left > 329.9 and left <= 330, "timer at game start " .. left)
++end)
++T.check("both unupgraded Militia paths apply 950 HP with existing armor and cooldown", function()
++    for _, idx in ipairs({18,48}) do
++        T.eq(udg_spawn_unit[idx], FourCC("hmil"), "Militia")
++        FFGS_ComputeStats(idx, 1)
++        T.eq(udg_unit_HP_actual[idx], 950, "computed HP slot " .. idx)
++        T.eq(udg_unit_armor_actual[idx], 0, "unmodified armor")
++        T.ok(math.abs(udg_unit_att_CD[idx] - 1.222222222) < 0.00001, "attack cooldown")
++        local u = T.unit(1,"hmil")
++        local native = BlzSetUnitMaxHP
++        local applied
++        BlzSetUnitMaxHP = function(target, hp)
++            if target == u then applied = hp end
++            return native(target, hp)
++        end
++        FFGS_ApplyUnit(u, idx, 1)
++        BlzSetUnitMaxHP = native
++        T.eq(applied, 950, "applied HP slot " .. idx)
++        RemoveUnit(u)
++    end
++end)
++T.pickHeroes()
++T.advance(TimerGetRemaining(udg_Fortification_Aura_Timer) - 0.1)
++T.check("Fortification still available before 5:30", function()
++    T.eq(next(disabled), nil, "early disable")
++end)
++T.advance(0.2)
++T.check("Fortification disabled for all participants at 5:30", function()
++    for _, slot in ipairs({1,2,4}) do T.ok(disabled[slot], "slot " .. slot) end
++end)
+diff --git a/tests/simulation/scenarios/799x_host_bot_nopool.lua b/tests/simulation/scenarios/799x_host_bot_nopool.lua
+--- a/tests/simulation/scenarios/799x_host_bot_nopool.lua
++++ b/tests/simulation/scenarios/799x_host_bot_nopool.lua
+@@ -1,6 +1,6 @@
+ -- Bot-hosted 799X game where a 2-1 majority votes No Pool: skips the game-type menu, shows only the Pooling vote
+ -- (no Hero Mode vote), fast-tracks immediately once all active humans click, and starts Pub No-Pool SD with PBI
+--- active and endless colossals.
++-- active and ten colossal waves.
+ local M = require("modes")
+ local lobby = T.defaultLobby()
+ lobby[13] = { name = "CoralShark#113567", observer = true }
+@@ -22,10 +22,10 @@
+     T.eq(M.starts(), 1, "started without waiting for 10 s timer")
+     T.ok(udg_mode_pub, "udg_mode_pub")
+     T.eq(udg_selected_mode, 3, "udg_selected_mode (SD)")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
+ end)
+ M.checkStart(gold, 100)
+ M.checkTaverns("SD")
+ M.checkNoPool()
+ T.flush()
+-M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = -1 })
++M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = 10 })
+diff --git a/tests/simulation/scenarios/799x_leaver_gold.lua b/tests/simulation/scenarios/799x_leaver_gold.lua
+--- a/tests/simulation/scenarios/799x_leaver_gold.lua
++++ b/tests/simulation/scenarios/799x_leaver_gold.lua
+@@ -7,7 +7,7 @@
+           [4] = { name = "Delta#4444" } }, 1)
+ T.boot()
+ T.advance(2)
+-M.startPro()
++M.startPub(true, "SD")
+ T.advance(10)
+ T.pickHeroes()
+ T.advance(5)
+diff --git a/tests/simulation/scenarios/799x_mode_afk.lua b/tests/simulation/scenarios/799x_mode_afk.lua
+--- a/tests/simulation/scenarios/799x_mode_afk.lua
++++ b/tests/simulation/scenarios/799x_mode_afk.lua
+@@ -1,5 +1,5 @@
+ -- The host picks no game type: after 10 s the map starts a Pub Pooling-ON SD game by itself, with PBI inactive and
+--- endless colossals.
++-- ten colossal waves.
+ local M = require("modes")
+ M.boot()
+ T.check("no game before the AFK default", function() T.eq(M.starts(), 0, "game starts") end)
+@@ -10,10 +10,15 @@
+ T.check("the AFK default starts the game", function() T.ok(started, "game started by 12 s") end)
+ T.advance(2)
+ M.checkStart(gold, 100)
+-T.check("endless colossals in Pub", function()
++T.check("ten colossal waves in Pub", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
+-    T.eq(Trig_colossal_spawn_Func028C(), true, "next wave always scheduled")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
++    local previous = udg_colossal_wave
++    for wave = 1, 10 do
++        udg_colossal_wave = wave
++        T.eq(Trig_colossal_spawn_Func028C(), wave < 10, "schedule next wave at " .. wave)
++    end
++    udg_colossal_wave = previous
+ end)
+ M.checkTaverns("SD")
+ M.checkPoolAfter230()
+diff --git a/tests/simulation/scenarios/799x_mode_pro.lua b/tests/simulation/scenarios/799x_mode_pro.lua
+--- a/tests/simulation/scenarios/799x_mode_pro.lua
++++ b/tests/simulation/scenarios/799x_mode_pro.lua
+@@ -1,5 +1,5 @@
+ -- Pro, the host's second button: all-player vote between 5 and 10 colossal waves (tie / default = 10), Single Draft,
+--- start gold 100, and pooling enabled after pro_open_s (230 s) with threshold support.
++-- 140 starting gold and immediate allied pooling with reserve support.
+ local M = require("modes")
+ M.boot()
+ M.pick("pro")
+@@ -10,15 +10,27 @@
+ local gold = T.gold(1)
+ 
+ T.check("Pro vote resolves on timer", function() T.ok(started, "game started") end)
+-M.checkStart(gold, 100)
++M.checkStart(gold, 140)
++T.check("Pro opens immediately for every player", function()
++    for _, slot in ipairs(M.activeHumans()) do
++        T.eq(T.gold(slot), 140, "gold for slot " .. slot)
++    end
++    T.eq(PBI_Active(), false, "items are not bound by No Pool")
++    T.ok(FFR4_PoolingAllowed(), "scripted pooling is enabled at start")
++    T.eq(udg_t_trading, 0, "no delay")
++    T.eq(udg_timer_window_trading, nil, "no unlock countdown")
++end)
++M.checkTradingOpen(true, "Pro start")
++M.checkAlliesOnly(true, "Pro start")
++M.checkPoolDialog(true, "Pro start")
++M.checkAutopool("Pro start")
+ T.check("tied colossal vote defaults to 10 waves", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+     T.eq(udg_colossal_max_wave, 10, "10 colossal waves")
+ end)
+ M.checkNoRandomHero()
+ M.checkTaverns("SD")
+-M.checkPoolAfter230()
+-T.check("after 230 s: the autopool keeps back the threshold the player set", function()
++T.check("Pro: the autopool keeps back the threshold the player set", function()
+     M.keep150(1)
+     local left, moved = M.autopool(1, 2, 1000)
+     T.eq(left, 150, "gold kept by slot 1")
+diff --git a/tests/simulation/scenarios/799x_mode_pro_5colos.lua b/tests/simulation/scenarios/799x_mode_pro_5colos.lua
+--- a/tests/simulation/scenarios/799x_mode_pro_5colos.lua
++++ b/tests/simulation/scenarios/799x_mode_pro_5colos.lua
+@@ -10,7 +10,18 @@
+ T.check("early-finish: Pro starts immediately once all active humans voted", function()
+     T.eq(M.starts(), 1, "started without waiting for 10 s timer")
+ end)
+-M.checkStart(gold, 100)
++M.checkStart(gold, 140)
++T.check("Pro opens immediately for every player", function()
++    for _, slot in ipairs(M.activeHumans()) do
++        T.eq(T.gold(slot), 140, "gold for slot " .. slot)
++    end
++    T.eq(PBI_Active(), false, "items are not bound by No Pool")
++    T.ok(FFR4_PoolingAllowed(), "scripted pooling is enabled at start")
++    T.eq(udg_t_trading, 0, "no delay")
++    T.eq(udg_timer_window_trading, nil, "no unlock countdown")
++end)
++M.checkTradingOpen(true, "Pro start")
++M.checkAlliesOnly(true, "Pro start")
+ T.check("5 colossal waves selected by vote", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+     T.eq(udg_colossal_max_wave, 5, "5 colossal waves")
+diff --git a/tests/simulation/scenarios/799x_mode_pub.lua b/tests/simulation/scenarios/799x_mode_pub.lua
+--- a/tests/simulation/scenarios/799x_mode_pub.lua
++++ b/tests/simulation/scenarios/799x_mode_pub.lua
+@@ -1,7 +1,7 @@
+ -- Public with tied/default votes: host picks Public, slot 1 votes Allow Pooling while slot 2 votes No Pool (1-1 tie ->
+ -- Pooling ON) and hero mode ties SD vs AP (tie -> SD); slot 4 doesn't vote so the 10 s timer resolves it. Verifies
+ -- per-player immediate progression (slot 1 gets Hero Mode dialog immediately after clicking Pooling, without waiting
+--- for slot 2 or slot 4), Pooling ON + PBI inactive, SD taverns, and endless colossals.
++-- for slot 2 or slot 4), Pooling ON + PBI inactive, SD taverns, and ten colossal waves.
+ local M = require("modes")
+ M.boot()
+ M.pick("pub")
+@@ -30,11 +30,11 @@
+ local gold = T.gold(1)
+ T.check("vote timer starts the game", function() T.ok(started, "game started") end)
+ M.checkStart(gold, 100)
+-T.check("endless colossals in Pub", function()
++T.check("ten colossal waves in Pub", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
+ end)
+ M.checkTaverns("SD")
+ M.checkPoolAfter230()
+ T.flush()
+-M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = -1 })
++M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = 10 })
+diff --git a/tests/simulation/scenarios/799x_mode_pub_pool.lua b/tests/simulation/scenarios/799x_mode_pub_pool.lua
+--- a/tests/simulation/scenarios/799x_mode_pub_pool.lua
++++ b/tests/simulation/scenarios/799x_mode_pub_pool.lua
+@@ -1,5 +1,5 @@
+ -- Public where No Pool wins the majority (2-1) and every active human finishes both votes: tests early-finish
+--- (starts immediately without waiting for the 10 s timer), No-Pool + PBI active, and endless colossals.
++-- (starts immediately without waiting for the 10 s timer), No-Pool + PBI active, and ten colossal waves.
+ local M = require("modes")
+ M.boot()
+ M.pick("pub")
+@@ -13,9 +13,9 @@
+     T.eq(M.starts(), 1, "started without waiting for 10 s timer")
+ end)
+ M.checkStart(gold, 100)
+-T.check("endless colossals in Pub", function()
++T.check("ten colossal waves in Pub", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
+ end)
+ M.checkTaverns("SD")
+ M.checkNoPool()
+diff --git a/tests/simulation/scenarios/799x_pool_fallen.lua b/tests/simulation/scenarios/799x_pool_fallen.lua
+--- a/tests/simulation/scenarios/799x_pool_fallen.lua
++++ b/tests/simulation/scenarios/799x_pool_fallen.lua
+@@ -9,7 +9,7 @@
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++T.advance(225)  -- Play until enemy Footmen are present for the base kill.
+ 
+ T.chat(2, "-pool"); T.click(2, "Alpha")
+ T.chat(3, "-pool"); T.click(3, "Alpha")
+diff --git a/tests/simulation/scenarios/799x_pool_leaver.lua b/tests/simulation/scenarios/799x_pool_leaver.lua
+--- a/tests/simulation/scenarios/799x_pool_leaver.lua
++++ b/tests/simulation/scenarios/799x_pool_leaver.lua
+@@ -8,7 +8,7 @@
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++M.checkTradingOpen(true, "Pro after selection")
+ 
+ T.chat(1, "-pool"); T.click(1, "Bravo")
+ T.gold(1, 0); T.gold(2, 0)
+diff --git a/tests/simulation/scenarios/799x_pool_net.lua b/tests/simulation/scenarios/799x_pool_net.lua
+--- a/tests/simulation/scenarios/799x_pool_net.lua
++++ b/tests/simulation/scenarios/799x_pool_net.lua
+@@ -9,11 +9,12 @@
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++M.checkTradingOpen(true, "Pro after selection")
+ 
+ T.chat(1, "-pool"); T.click(1, "Bravo")
+ T.chat(2, "-pool"); T.click(2, "Alpha")
+ T.gold(1, 1000); T.gold(2, 0); T.gold(3, 0)
++T.advance(22)  -- Allow at least ten two-second transfers before reading the next stats report.
+ T.flush()
+ 
+ local function net(slot)
+diff --git a/tests/simulation/scenarios/799x_pro_opening.lua b/tests/simulation/scenarios/799x_pro_opening.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_pro_opening.lua
+@@ -0,0 +1,35 @@
++-- Run the first transfer immediately after the last vote, before the first income tick.
++local M = require("modes")
++local lobby = {}
++for slot = 1, 12 do
++    lobby[slot] = { name = "Player_" .. slot .. "#1111" }
++end
++M.boot(lobby)
++M.startPro(10)
++M.checkTradingOpen(true, "Pro, twelve players")
++M.checkAlliesOnly(true, "Pro, twelve players")
++T.check("all twelve Pro slots start with 140 gold and no trading timer", function()
++    T.eq(M.starts(), 1, "one start")
++    T.eq(#M.activeHumans(), 12, "twelve humans")
++    for slot = 1, 12 do
++        T.eq(T.gold(slot), 140, "starting gold, slot " .. slot)
++    end
++    T.eq(TimerGetRemaining(udg_timer_trading), 0, "no trading timer")
++    T.eq(udg_timer_window_trading, nil, "no pooling countdown")
++    T.ok(FFR4_PoolingAllowed(), "pooling available")
++end)
++T.check("F3 sends the original 140 to an ally immediately", function()
++    T.key(1, OSKEY_F3)
++    T.advance(0)
++    T.click(1, GetPlayerName(T.player(2)))
++    T.advance(0)
++    T.key(1, OSKEY_F3)
++    T.advance(0)
++    T.eq(T.gold(1), 0, "sender")
++    T.eq(T.gold(2), 280, "ally")
++    T.eq(T.gold(4), 140, "enemy")
++end)
++M.checkPoolDialog(true, "Pro, opening -pool")
++T.advance(231)
++M.checkTradingOpen(true, "past the former Pro delay")
++M.checkAlliesOnly(true, "past the former Pro delay")
+diff --git a/tests/simulation/scenarios/799x_pub_wave_limit.lua b/tests/simulation/scenarios/799x_pub_wave_limit.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_pub_wave_limit.lua
+@@ -0,0 +1,24 @@
++-- Exercise the real spawn handler: wave nine schedules wave ten, wave ten ends the sequence.
++local M = require("modes")
++M.boot()
++M.startPub(true, "SD")
++T.check("Public schedules wave 10 and never schedules 11", function()
++    local real = StartTimerBJ
++    local scheduled = 0
++    StartTimerBJ = function(timer, periodic, delay)
++        if timer == udg_timer_colossal then
++            scheduled = scheduled + 1
++            return
++        end
++        return real(timer, periodic, delay)
++    end
++    udg_colossal_wave = 9
++    udg_colossal_wave_id = 4
++    Trig_colossal_spawn_Actions()
++    T.eq(udg_colossal_wave, 10, "next wave")
++    T.eq(scheduled, 1, "one more timer")
++    Trig_colossal_spawn_Actions()
++    T.eq(udg_colossal_wave, 10, "final wave")
++    T.eq(scheduled, 1, "no eleventh timer")
++    StartTimerBJ = real
++end)
+diff --git a/tests/simulation/scenarios/799x_trade.lua b/tests/simulation/scenarios/799x_trade.lua
+--- a/tests/simulation/scenarios/799x_trade.lua
++++ b/tests/simulation/scenarios/799x_trade.lua
+@@ -9,7 +9,7 @@
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++M.checkTradingOpen(true, "Pro after selection")
+ 
+ local CANCEL = "TRIGSTR_1684"                      -- the pool dialog's cancel button (map strings stay unresolved)
+ 
+diff --git a/tests/simulation/scenarios/afk_kick.lua b/tests/simulation/scenarios/afk_kick.lua
+--- a/tests/simulation/scenarios/afk_kick.lua
++++ b/tests/simulation/scenarios/afk_kick.lua
+@@ -30,7 +30,7 @@
+ if T.map == "799x" then
+     local M = require("modes")
+     T.advance(2)
+-    M.pick("pro")
++    M.startPub(true, "SD")
+     M.untilStarted(12)
+     T.advance(5)
+ else
+diff --git a/tests/simulation/scenarios/host_bot.lua b/tests/simulation/scenarios/host_bot.lua
+--- a/tests/simulation/scenarios/host_bot.lua
++++ b/tests/simulation/scenarios/host_bot.lua
+@@ -1,6 +1,6 @@
+ -- A lobby hosted by one of our bots (the bot watches from observer slot 13): the human host never gets the
+ -- game-type dialog. On Solo the map starts Pub immediately; on 799X it opens the fast-track Pooling vote (10 s,
+--- tie/timeout = Pooling ON) and starts Pub SD with endless colossals.
++-- tie/timeout = Pooling ON) and starts Pub SD with ten colossal waves.
+ local lobby = T.defaultLobby()
+ local bot = T.map == "799x" and "CoralShark#113567" or "OhNaahs#1537"
+ lobby[13] = { name = bot, observer = true }
+@@ -32,7 +32,7 @@
+     if T.map == "799x" then
+         T.ok(not FFR4NoPool, "bot-hosted Pub defaults to Pooling ON on timeout/tie")
+         T.ok(not PBI_Active(), "PBI is inactive when Pooling is ON")
+-        T.eq(udg_colossal_max_wave, 0, "endless colossals in bot-hosted Pub")
++        T.eq(udg_colossal_max_wave, 10, "ten colossal waves in bot-hosted Pub")
+     end
+ end)
+ 
+diff --git a/tests/test_ff.py b/tests/test_ff.py
+--- a/tests/test_ff.py
++++ b/tests/test_ff.py
+@@ -100,7 +100,7 @@
+         text = build.settings_addon(projects()['799x'])
+         self.assertIn('constant integer FF_CFG_POOLING_PUB_OPEN_S = 230', text)
+         self.assertIn('constant integer FF_CFG_POOLING_PUB_VOTED_OPEN_S = 230', text)
+-        self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 230', text)
++        self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 0', text)
+         self.assertIn('constant boolean FF_CFG_MODES_4K = false', text)
+         self.assertTrue(text.splitlines()[1] == 'globals' and text.rstrip().endswith('endglobals'))
+ 

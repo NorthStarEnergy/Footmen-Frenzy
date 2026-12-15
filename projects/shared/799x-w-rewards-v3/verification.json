@@ -1,0 +1,43 @@
+{
+  "reference": "799X W-RC6 Rewards v3.w3x",
+  "sha256": "92289e1ddae30bde637e7072691a4be8e47405a758a2211e69a99e4aea739154",
+  "from_sha256": "a4943eca1f67aed3f4aa01a3debc0db5cf2e6b61adb97a0921b2b15b3d32f48d",
+  "archive_entries": 1445,
+  "archive_changes": [
+    "(attributes)",
+    "war3map.j",
+    "war3map.w3a",
+    "war3map.w3u",
+    "war3map.wts"
+  ],
+  "jass_sha256": "abe8ba1678be474f20127f98adec022b77601505097c5fb5fed6a0704b8f791f",
+  "changed_functions": [
+    "FFVote_Finish",
+    "Trig_MODE_set_pub_game_default_Actions",
+    "Trig_Start_game_Actions",
+    "Trig_set_spawn_variables_Actions"
+  ],
+  "jass_compiled": true,
+  "gameplay_tested_in_warcraft": false,
+  "local_fixture": {
+    "fortification_armor": 4.5,
+    "fortification_seconds": 330,
+    "functions": 127,
+    "identical_zip_entry": true,
+    "manifest_sha256": "bb0abcca78eab17d02473430881c90357f50aeedb7c524df0f57ab33b7449e8d",
+    "map": "799X W-RC6 Rewards v3.w3x",
+    "militia_hp": 950,
+    "pro_gold": 140,
+    "pro_pool_delay": 0,
+    "public_waves": 10,
+    "result": "PASS",
+    "rewards": "799W-RC6 with level-four correction",
+    "ring_gold": 40000,
+    "sha256": "92289e1ddae30bde637e7072691a4be8e47405a758a2211e69a99e4aea739154",
+    "shop": "n012",
+    "zip": "test-release.zip",
+    "zip_sha256": "6109e55f390e1cb27a85fbc104124e87e2cfad71043bdd468d3ebff52b43946f"
+  },
+  "reject_v2": "BLOCK RELEASE: Pro trading must open at the start",
+  "reject_partial": "BLOCK RELEASE: Militia must have 950 HP"
+}
