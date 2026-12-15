@@ -1,0 +1,194 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..988db2f 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -2624,7 +2624,7 @@ udty string = "hero"                    # Defense Type
+ udef int = 13                           # Defense Base
+ ulev int = 7                            # Level
+ umvs int = 350                          # Speed Base
+-ua1r int = 250                            # Attack 1 - Range
++ua1r int = 200                            # Attack 1 - Range
+ umvr unreal = 0.63                      # Turn Rate
+ ucpt unreal = 0.2                       # Animation - Cast Point
+ ucbs unreal = 0.2                       # Animation - Cast Backswing
+@@ -2643,7 +2643,7 @@ uabi string = "ACmi,ACrk,A02V,Asp4"       # Normal
+ ua1t string = "normal"                  # Attack 1 - Attack Type
+ udty string = "hero"                    # Defense Type
+ ulev int = 5                            # Level
+-ua1r int = 600                            # Attack 1 - Range
++ua1r int = 550                            # Attack 1 - Range
+ umvs int = 330                          # Speed Base
+ umvr unreal = 0.7                       # Turn Rate
+ ucpt unreal = 0.2                       # Animation - Cast Point
+@@ -4225,7 +4225,7 @@ uabi string = "A0E5,A0DU,A057,A02E,ACrk,A01A,ACmi" # Normal
+ ulev int = 10                           # Level
+ ua1d int = 3                            # Attack 1 - Damage Number of Dice
+ ua1s int = 5                            # Attack 1 - Damage Sides per Die
+-ua1r int = 300                            # Attack 1 - Range
++ua1r int = 250                            # Attack 1 - Range
+ ua1g string = "ground,structure,debris,item,ward" # Attack 1 - Targets Allowed
+ ucpt unreal = 0.2                       # Animation - Cast Point
+ ucbs unreal = 0.2                       # Animation - Cast Backswing
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..b12c4e6 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -44700,7 +44700,102 @@ function Trig_HERO_Summon_Brewer_Stats_Func040C takes nothing returns boolean
+     return true
+ endfunction
+ 
+-//! shared overnight-hero-spells/Trig_HERO_Summon_Brewer_Stats_Actions.j
++function Trig_HERO_Summon_Brewer_Stats_Actions takes nothing returns nothing
++    local unit summoner= GetSummoningUnit()
++    local unit summoned= GetSummonedUnit()
++    // Event responses are not reliable after a wait: if this trigger fires again while this
++    // thread sleeps, the natives below return the NEWER event. Locals are per-thread, so the
++    // values are captured up front and the shared globals rebuilt from them after the wait.
++    call TriggerSleepAction(0.50)
++    set udg_temp_unit=summoner
++    set udg_spawned_unit[1]=summoned
++    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
++    set udg_temp_playernumber=GetConvertedPlayerId(udg_temp_player)
++    set udg_abilitylevel=GetUnitAbilityLevelSwapped('A0F2', udg_herO[udg_temp_playernumber])
++    set udg_temp_int=1
++    set udg_summon_hp[1]=700
++    set udg_summon_hp[2]=950
++    set udg_summon_hp[3]=1500
++    set udg_summon_hp[4]=2000
++    set udg_summon_hp[5]=2400
++    set udg_summon_hp[6]=3000
++    set udg_summon_att_base[1]=15
++    set udg_summon_att_base[2]=25
++    set udg_summon_att_base[3]=40
++    set udg_summon_att_base[4]=50
++    set udg_summon_att_base[5]=65
++    set udg_summon_att_base[6]=95
++    set udg_summon_bounty[1]=20
++    set udg_summon_bounty[2]=25
++    set udg_summon_bounty[3]=30
++    set udg_summon_bounty[4]=40
++    set udg_summon_bounty[5]=50
++    set udg_summon_bounty[6]=60
++    set udg_summon_armor[1]=3.00
++    set udg_summon_armor[2]=5.00
++    set udg_summon_armor[3]=6.00
++    set udg_summon_armor[4]=9.00
++    set udg_summon_armor[5]=10.00
++    set udg_summon_armor[6]=13.00
++    // ability levels
++    if ( Trig_HERO_Summon_Brewer_Stats_Func035C() ) then
++        call UnitAddAbilityBJ('A0BU', udg_spawned_unit[1])
++        call BlzSetUnitAttackCooldown(udg_spawned_unit[udg_temp_int], 1.25, 1)
++        call BlzSetUnitWeaponIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_IF_ATTACK_ATTACK_TYPE, 0, 4)
++    else
++        call DoNothing()
++    endif
++    if ( Trig_HERO_Summon_Brewer_Stats_Func036C() ) then
++        call UnitAddAbilityBJ('ACce', udg_spawned_unit[1])
++        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 1.40)
++    else
++        call DoNothing()
++    endif
++    if ( Trig_HERO_Summon_Brewer_Stats_Func037C() ) then
++        call UnitAddAbilityBJ('A0FW', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('A0F4', udg_spawned_unit[1])
++        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 1.70)
++        call UnitAddAbilityBJ('A0GF', udg_spawned_unit[1])
++    else
++        call DoNothing()
++    endif
++    if ( Trig_HERO_Summon_Brewer_Stats_Func038C() ) then
++        call UnitAddAbilityBJ('A08R', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('A0F4', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('ANta', udg_spawned_unit[1])
++        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 1.85)
++        call UnitAddAbilityBJ('A0GF', udg_spawned_unit[1])
++    else
++        call DoNothing()
++    endif
++    if ( Trig_HERO_Summon_Brewer_Stats_Func039C() ) then
++        call UnitAddAbilityBJ('A08Q', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('A0F4', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('ANta', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('A0GF', udg_spawned_unit[1])
++        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 2.00)
++    else
++        call DoNothing()
++    endif
++    if ( Trig_HERO_Summon_Brewer_Stats_Func040C() ) then
++        call UnitAddAbilityBJ('A02E', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('A0F4', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('ANta', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('ACmi', udg_spawned_unit[1])
++        call UnitAddAbilityBJ('A0GF', udg_spawned_unit[1])
++        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 2.25)
++    else
++        call DoNothing()
++    endif
++    // unit stats
++    call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], udg_summon_hp[udg_abilitylevel])
++    call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, I2R(BlzGetUnitMaxHP(udg_spawned_unit[udg_temp_int])))
++    call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_summon_armor[udg_abilitylevel])
++    call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_summon_att_base[udg_abilitylevel], 0)
++    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_summon_bounty[udg_abilitylevel])
++    set summoner=null
++    set summoned=null
++endfunction
+ 
+ function InitTrig_HERO_Summon_Brewer_Stats takes nothing returns nothing
+     set gg_trg_HERO_Summon_Brewer_Stats=CreateTrigger()
+diff --git a/tests/test_799x_league_brewer.py b/tests/test_799x_league_brewer.py
+new file mode 100644
+index 0000000..79689ab
+--- /dev/null
++++ b/tests/test_799x_league_brewer.py
+@@ -0,0 +1,49 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('n00J', 'ua1r', {0: 200.0}),
++            ('n00L', 'ua1r', {0: 550.0}),
++            ('n00Y', 'ua1r', {0: 250.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)
++
++    def test_script(self):
++        script = (MAP / 'src' / 'war3map.j').read_text(encoding='utf-8')
++        self.assertIn('set udg_summon_hp[1]=700', script)
++        self.assertIn('set udg_summon_hp[2]=950', script)
++        self.assertIn('set udg_summon_hp[3]=1500', script)
++        self.assertIn('set udg_summon_hp[4]=2000', script)
++        self.assertIn('set udg_summon_hp[5]=2400', script)
++        self.assertIn('set udg_summon_hp[6]=3000', script)
++        self.assertIn('set udg_summon_att_base[1]=15', script)
++        self.assertIn('set udg_summon_att_base[2]=25', script)
++        self.assertIn('set udg_summon_att_base[3]=40', script)
++        self.assertIn('set udg_summon_att_base[4]=50', script)
++        self.assertIn('set udg_summon_att_base[5]=65', script)
++        self.assertIn('set udg_summon_att_base[6]=95', script)

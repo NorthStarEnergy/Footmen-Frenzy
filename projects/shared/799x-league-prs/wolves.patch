@@ -1,0 +1,171 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..4f0a71d 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -1023,8 +1023,8 @@ amcs.5.0 int = 75                       # Mana Cost
+ Osf2.4.2 int = 5                        # Number of Summoned Units
+ amcs.6.0 int = 75                       # Mana Cost
+ Osf1.6.0 string = "o001"                # Summoned Unit
+-Osf2.6.2 int = 8                          # Number of Summoned Units
+-Osf2.5.2 int = 7                          # Number of Summoned Units
++Osf2.6.2 int = 7                          # Number of Summoned Units
++Osf2.5.2 int = 6                          # Number of Summoned Units
+ Osf1.5.0 string = "o014"                # Summoned Unit
+ Osf2.2.2 int = 3                        # Number of Summoned Units
+ Osf2.3.2 int = 4                        # Number of Summoned Units
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..6eac865 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -769,9 +769,9 @@ udef int = 3                            # Defense Base
+ 
+ [osw3]
+ end = base
+-uhpm int = 800                            # Hit Points Maximum (Base)
++uhpm int = 750                            # Hit Points Maximum (Base)
+ uabi string = "ACct,Apiv,A07U"          # Normal
+-ua1b int = 35                             # Attack 1 - Damage Base
++ua1b int = 32                             # Attack 1 - Damage Base
+ udef int = 7                            # Defense Base
+ ubba int = 22                           # Gold Bounty Awarded - Base
+ ulev int = 2                            # Level
+@@ -785,9 +785,9 @@ end = base
+ uabi string = "ACct,A07U"               # Normal
+ ua1t string = "magic"                   # Attack 1 - Attack Type
+ udef int = 5                            # Defense Base
+-uhpm int = 600                            # Hit Points Maximum (Base)
++uhpm int = 550                            # Hit Points Maximum (Base)
+ ubba int = 15                           # Gold Bounty Awarded - Base
+-ua1b int = 20                             # Attack 1 - Damage Base
++ua1b int = 18                             # Attack 1 - Damage Base
+ ulev int = 2                            # Level
+ ua1r int = 100                          # Attack 1 - Range
+ udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
+@@ -1977,12 +1977,12 @@ ubpy int = 1 @new                       # Button Position (Y)
+ 
+ [o001 : osw3]
+ umvs int = 380                          # Speed Base
+-uhpm int = 1100                           # Hit Points Maximum (Base)
++uhpm int = 1000                           # Hit Points Maximum (Base)
+ ua1t string = "chaos"                   # Attack 1 - Attack Type
+ uhpr unreal = 1                         # Hit Points Regeneration Rate
+ uabi string = "ACmi,Afbk,ACct,Apiv,ACev" # Normal
+ udef int = 8                            # Defense Base
+-ua1b int = 50                             # Attack 1 - Damage Base
++ua1b int = 45                             # Attack 1 - Damage Base
+ ubba int = 35                           # Gold Bounty Awarded - Base
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ umvr unreal = 0.7                       # Turn Rate
+@@ -2336,10 +2336,10 @@ ua1s int = 5                            # Attack 1 - Damage Sides per Die
+ ucbs unreal = 0.75                      # Animation - Cast Backswing
+ 
+ [o007 : osw3]
+-uhpm int = 1000                           # Hit Points Maximum (Base)
++uhpm int = 950                           # Hit Points Maximum (Base)
+ uhpr unreal = 1                         # Hit Points Regeneration Rate
+ uabi string = "Afbk,ACct,Apiv,ACev"     # Normal
+-ua1b int = 42                             # Attack 1 - Damage Base
++ua1b int = 38                             # Attack 1 - Damage Base
+ udef int = 6                            # Defense Base
+ ubba int = 22                           # Gold Bounty Awarded - Base
+ ua1c unreal = 1.1                       # Attack 1 - Cooldown Time
+@@ -11759,10 +11759,10 @@ util string = "L,V,Q,*"                 # Tilesets
+ ufoo int = 0                            # Food Cost
+ 
+ [o014 : osw3]
+-uhpm int = 1050                           # Hit Points Maximum (Base)
++uhpm int = 975                           # Hit Points Maximum (Base)
+ uhpr unreal = 1                         # Hit Points Regeneration Rate
+ uabi string = "Afbk,ACct,Apiv,ACev"     # Normal
+-ua1b int = 46                             # Attack 1 - Damage Base
++ua1b int = 42                             # Attack 1 - Damage Base
+ udef int = 7                            # Defense Base
+ ubba int = 25                           # Gold Bounty Awarded - Base
+ ua1c unreal = 1.1                       # Attack 1 - Cooldown Time
+@@ -11776,9 +11776,9 @@ ucbs unreal = 0.3                       # Animation - Cast Backswing
+ ulev int = 3                            # Level
+ 
+ [o015 : osw3]
+-uhpm int = 950                            # Hit Points Maximum (Base)
++uhpm int = 900                            # Hit Points Maximum (Base)
+ uabi string = "ACct,Apiv,A07U" @base    # Normal
+-ua1b int = 39                             # Attack 1 - Damage Base
++ua1b int = 35                             # Attack 1 - Damage Base
+ udef int = 5 @base                      # Defense Base
+ ubba int = 22 @base                     # Gold Bounty Awarded - Base
+ ulev int = 2 @base                      # Level
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..b7a4ef0 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -381,13 +381,13 @@ end = base
+ atp1.4.0 string = "TRIGSTR_10857" @0    # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_10858" @0    # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_10859" @0    # Tooltip - Normal
+-aub1.1.0 string = "Summons reinforcements.|n|nDire Wolf  ×2|nEach: 600 HP, 5 armor|nAttack 21–22 magic every 1s, range 100|nLifetime 60s|nMovement 350|nAbilities: Critical Strike, Evasion|nMana 75  •  Cooldown (s) 20  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Summons reinforcements.|n|nShadow Wolf  ×3|nEach: 800 HP, 7 armor|nAttack 36–37 normal every 1s, range 125|nLifetime 60s|nMovement 350|nAbilities: Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 20  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Summons reinforcements.|n|nShadow Wolf  ×4|nEach: 950 HP, 5 armor|nAttack 40–41 normal every 1.1s, range 125|nLifetime 60s|nMovement 360|nAbilities: Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 30  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.4.0 string = "Summons reinforcements.|n|nShadow Wolf  ×5|nEach: 1000 HP, 6 armor|nAttack 43–44 normal every 1.1s, range 125|nLifetime 60s|nMovement 370|nAbilities: Feedback, Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 30  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Summons reinforcements.|n|nShadow Wolf  ×7|nEach: 1050 HP, 7 armor|nAttack 47–48 normal every 1.1s, range 125|nLifetime 60s|nMovement 375|nAbilities: Feedback, Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 30  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Summons reinforcements.|n|nBig Bad Wolf  ×8|nEach: 1100 HP, 8 armor|nAttack 51–52 chaos every 1.2s, range 125|nLifetime 60s|nMovement 380|nAbilities: Spell Immunity, Feedback, Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 30  •  Cast range 800"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Summons reinforcements. Stats by rank:|n1. Dire Wolf  ×2 — 600 HP, 5 armor|n2. Shadow Wolf  ×3 — 800 HP, 7 armor|n3. Shadow Wolf  ×4 — 950 HP, 5 armor|n4. Shadow Wolf  ×5 — 1000 HP, 6 armor|n5. Shadow Wolf  ×7 — 1050 HP, 7 armor|n6. Big Bad Wolf  ×8 — 1100 HP, 8 armor|n|nMana 75|nCooldown (s) 20 / 20 / 30 / 30 / 30 / 30|nCast range 800"  # Tooltip - Learn - Extended
++aub1.1.0 string = "Summons reinforcements.|n|nDire Wolf  ×2|nEach: 550 HP, 5 armor|nLifetime 60s|nMovement 350|nAbilities: Critical Strike, Evasion|nMana 75  •  Cooldown (s) 20  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Summons reinforcements.|n|nShadow Wolf  ×3|nEach: 750 HP, 7 armor|nLifetime 60s|nMovement 350|nAbilities: Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 20  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Summons reinforcements.|n|nShadow Wolf  ×4|nEach: 900 HP, 5 armor|nLifetime 60s|nMovement 360|nAbilities: Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 30  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Summons reinforcements.|n|nShadow Wolf  ×5|nEach: 950 HP, 6 armor|nLifetime 60s|nMovement 370|nAbilities: Feedback, Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 30  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Summons reinforcements.|n|nShadow Wolf  ×6|nEach: 975 HP, 7 armor|nLifetime 60s|nMovement 375|nAbilities: Feedback, Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 30  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Summons reinforcements.|n|nBig Bad Wolf  ×7|nEach: 1000 HP, 8 armor|nLifetime 60s|nMovement 380|nAbilities: Spell Immunity, Feedback, Critical Strike, Permanent Invisibility, Evasion|nMana 75  •  Cooldown (s) 30  •  Cast range 800"  # Tooltip - Normal - Extended
++arut.0.0 string = "Summon 2/3/4/5/6/7 wolves with 550/750/900/950/975/1000 HP each.|nMana 75|nCooldown 20/20/30/30/30/30 seconds|nCast range 800"  # Tooltip - Learn - Extended
+ ahky.0.0 string = "TRIGSTR_4291"        # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_3273"        # Hotkey - Learn
+ 
+diff --git a/tests/test_799x_league_wolves.py b/tests/test_799x_league_wolves.py
+new file mode 100644
+index 0000000..f748e5c
+--- /dev/null
++++ b/tests/test_799x_league_wolves.py
+@@ -0,0 +1,44 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('AOsf', 'Osf2', {5: 6.0, 6: 7.0}),
++            ('o001', 'ua1b', {0: 45.0}),
++            ('o001', 'uhpm', {0: 1000.0}),
++            ('o007', 'ua1b', {0: 38.0}),
++            ('o007', 'uhpm', {0: 950.0}),
++            ('o014', 'ua1b', {0: 42.0}),
++            ('o014', 'uhpm', {0: 975.0}),
++            ('o015', 'ua1b', {0: 35.0}),
++            ('o015', 'uhpm', {0: 900.0}),
++            ('osw2', 'ua1b', {0: 18.0}),
++            ('osw2', 'uhpm', {0: 550.0}),
++            ('osw3', 'ua1b', {0: 32.0}),
++            ('osw3', 'uhpm', {0: 750.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

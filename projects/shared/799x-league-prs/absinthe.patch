@@ -1,0 +1,46 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..dd57982 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -44729,7 +44729,18 @@ function Trig_HERO_Absinthe_Func009A takes nothing returns nothing
+     call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy)
+ endfunction
+ 
+-//! shared overnight-hero-spells/Trig_HERO_Absinthe_Actions.j
++function Trig_HERO_Absinthe_Actions takes nothing returns nothing
++    set udg_temp_unit=GetTriggerUnit()
++    set udg_temp_point=GetSpellTargetLoc()
++    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
++    set udg_temp_AoE_array[1]=350.00
++    set udg_temp_AoE_array[2]=400.00
++    set udg_temp_AoE_array[3]=500.00
++    set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(udg_temp_AoE_array[udg_abilitylevel], udg_temp_point, Condition(function Trig_HERO_Absinthe_Func008002003))
++    call ForGroupBJ(udg_temp_unitgroup, function Trig_HERO_Absinthe_Func009A)
++    call RemoveLocation(udg_temp_point)
++    call DestroyGroup(udg_temp_unitgroup)
++endfunction
+ 
+ function InitTrig_HERO_Absinthe takes nothing returns nothing
+     set gg_trg_HERO_Absinthe=CreateTrigger()
+diff --git a/tests/test_799x_league_absinthe.py b/tests/test_799x_league_absinthe.py
+new file mode 100644
+index 0000000..744e731
+--- /dev/null
++++ b/tests/test_799x_league_absinthe.py
+@@ -0,0 +1,16 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_script(self):
++        script = (MAP / 'src' / 'war3map.j').read_text(encoding='utf-8')
++        self.assertIn('set udg_temp_AoE_array[1]=350.00', script)
++        self.assertIn('set udg_temp_AoE_array[2]=400.00', script)
++        self.assertIn('set udg_temp_AoE_array[3]=500.00', script)

@@ -1,0 +1,93 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..193bda8 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -47996,12 +47996,12 @@ atar.5.0 string = "_"                     # Targets Allowed
+ atar.6.0 string = "_"                     # Targets Allowed
+ 
+ [Ad5f : ANfb]
+-Htb1.1.1 unreal = 125                     # Damage
+-Htb1.2.1 unreal = 175                     # Damage
+-Htb1.3.1 unreal = 225                     # Damage
+-Htb1.4.1 unreal = 285                     # Damage
+-Htb1.5.1 unreal = 350                     # Damage
+-Htb1.6.1 unreal = 600                     # Damage
++Htb1.1.1 unreal = 100                     # Damage
++Htb1.2.1 unreal = 150                     # Damage
++Htb1.3.1 unreal = 200                     # Damage
++Htb1.4.1 unreal = 250                     # Damage
++Htb1.5.1 unreal = 300                     # Damage
++Htb1.6.1 unreal = 550                     # Damage
+ acdn.1.0 unreal = 9                       # Cooldown
+ acdn.2.0 unreal = 9.5                     # Cooldown
+ acdn.3.0 unreal = 10                      # Cooldown
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..106fcdd 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -18000,19 +18000,19 @@ ahky.0.0 string = "Z"                     # Hotkey - Normal
+ ansf.0.0 string = "(Pos 1 Q/Z)"           # Editor Suffix
+ aret.0.0 string = "Learn Firebolt - [|cffffcc00Level %d|r]"  # Tooltip - Learn
+ arhk.0.0 string = "Q"                     # Hotkey - Learn
+-arut.0.0 string = "Hit one enemy for 125/175/225/285/350/600 damage. Stuns units for 4/5/6/7/8/15s and heroes for 2/2.25/2.5/2.75/3/3.5s.|nMana 75/75/75/75/75/85|nCooldown (s) 9/9.5/10/10.5/11/11|nCast range 750/775/775/800/825/850"  # Tooltip - Learn - Extended
++arut.0.0 string = "Hit one enemy for 100/150/200/250/300/550 damage. Stuns units for 4/5/6/7/8/15s and heroes for 2/2.25/2.5/2.75/3/3.5s.|nMana 75/75/75/75/75/85|nCooldown (s) 9/9.5/10/10.5/11/11|nCast range 750/775/775/800/825/850"  # Tooltip - Learn - Extended
+ atp1.1.0 string = "Firebolt - [|cffffcc00Level 1|r]"  # Tooltip - Normal
+ atp1.2.0 string = "Firebolt - [|cffffcc00Level 2|r]"  # Tooltip - Normal
+ atp1.3.0 string = "Firebolt - [|cffffcc00Level 3|r]"  # Tooltip - Normal
+ atp1.4.0 string = "Firebolt - [|cffffcc00Level 4|r]"  # Tooltip - Normal
+ atp1.5.0 string = "Firebolt - [|cffffcc00Level 5|r]"  # Tooltip - Normal
+ atp1.6.0 string = "Firebolt - [|cffffcc00Level 6|r]"  # Tooltip - Normal
+-aub1.1.0 string = "Hit one enemy for 125 damage. Stuns units for 4s and heroes for 2s.|nMana 75  •  Cooldown (s) 9  •  Cast range 750"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Hit one enemy for 175 damage. Stuns units for 5s and heroes for 2.25s.|nMana 75  •  Cooldown (s) 9.5  •  Cast range 775"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Hit one enemy for 225 damage. Stuns units for 6s and heroes for 2.5s.|nMana 75  •  Cooldown (s) 10  •  Cast range 775"  # Tooltip - Normal - Extended
+-aub1.4.0 string = "Hit one enemy for 285 damage. Stuns units for 7s and heroes for 2.75s.|nMana 75  •  Cooldown (s) 10.5  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Hit one enemy for 350 damage. Stuns units for 8s and heroes for 3s.|nMana 75  •  Cooldown (s) 11  •  Cast range 825"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Hit one enemy for 600 damage. Stuns units for 15s and heroes for 3.5s.|nMana 85  •  Cooldown (s) 11  •  Cast range 850"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Hit one enemy for 100 damage. Stuns units for 4s and heroes for 2s.|nMana 75  •  Cooldown (s) 9  •  Cast range 750"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Hit one enemy for 150 damage. Stuns units for 5s and heroes for 2.25s.|nMana 75  •  Cooldown (s) 9.5  •  Cast range 775"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Hit one enemy for 200 damage. Stuns units for 6s and heroes for 2.5s.|nMana 75  •  Cooldown (s) 10  •  Cast range 775"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Hit one enemy for 250 damage. Stuns units for 7s and heroes for 2.75s.|nMana 75  •  Cooldown (s) 10.5  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Hit one enemy for 300 damage. Stuns units for 8s and heroes for 3s.|nMana 75  •  Cooldown (s) 11  •  Cast range 825"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Hit one enemy for 550 damage. Stuns units for 15s and heroes for 3.5s.|nMana 85  •  Cooldown (s) 11  •  Cast range 850"  # Tooltip - Normal - Extended
+ 
+ [Ar5b : Ablo]
+ ahky.0.0 string = "C"                     # Hotkey - Normal
+diff --git a/tests/test_799x_league_dino.py b/tests/test_799x_league_dino.py
+new file mode 100644
+index 0000000..7aa173d
+--- /dev/null
++++ b/tests/test_799x_league_dino.py
+@@ -0,0 +1,33 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('Ad5f', 'Htb1', {1: 100.0, 2: 150.0, 3: 200.0, 4: 250.0, 5: 300.0, 6: 550.0}),
++            ('Ad5f', 'amsp', {0: 1100.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

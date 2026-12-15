@@ -1,0 +1,191 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..ba089b3 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -3909,7 +3909,7 @@ Nic5.3.5 unreal = 280                   # Death Damage Half Area
+ Nic5.4.5 unreal = 330                   # Death Damage Half Area
+ Nic5.5.5 unreal = 380                   # Death Damage Half Area
+ Nic5.6.5 unreal = 450                   # Death Damage Half Area
+-Nic3.2.3 unreal = 130                     # Death Damage Full Area
++Nic3.2.3 unreal = 150                     # Death Damage Full Area
+ Nic1.3.1 unreal = 6                     # Bonus Damage Multiplier
+ Nic1.1.1 unreal = 1.5                   # Bonus Damage Multiplier
+ aare.1.0 unreal = 10 @0                 # Area of Effect
+@@ -3935,7 +3935,7 @@ adur.1.0 unreal = 4.5                   # Duration - Normal
+ ahdu.1.0 unreal = 4                     # Duration - Hero
+ Nic5.1.5 unreal = 200                   # Death Damage Half Area
+ Nic3.1.3 unreal = 100                   # Death Damage Full Area
+-Nic2.2.2 unreal = 50                      # Death Damage Full Amount
++Nic2.2.2 unreal = 55                      # Death Damage Full Amount
+ Nic4.1.4 unreal = 20                    # Death Damage Half Amount
+ atar.5.0 string = "enemy,neutral,organic,nonancient" @0 # Targets Allowed
+ atar.6.0 string = "enemy,neutral,organic,nonancient" @0 # Targets Allowed
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..3271a44 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -1064,27 +1064,27 @@ ulbs int = 285                          # Lumber Bounty Awarded - Sides per Die
+ [nlv1]
+ end = base
+ udef int = 2                            # Defense Base
+-uhpm int = 700                            # Hit Points Maximum (Base)
++uhpm int = 800                            # Hit Points Maximum (Base)
+ ua1t string = "magic"                   # Attack 1 - Attack Type
+ ubdi int = 3                            # Gold Bounty Awarded - Number of Dice
+ ubba int = 28                           # Gold Bounty Awarded - Base
+ ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
+-ua1b int = 10                             # Attack 1 - Damage Base
+-ua1d int = 3                              # Attack 1 - Damage Number of Dice
+-ua1s int = 8                              # Attack 1 - Damage Sides per Die
++ua1b int = 7                             # Attack 1 - Damage Base
++ua1d int = 6                              # Attack 1 - Damage Number of Dice
++ua1s int = 5                              # Attack 1 - Damage Sides per Die
+ 
+ [nlv2]
+ end = base
+-uhpm int = 750                            # Hit Points Maximum (Base)
++uhpm int = 851                            # Hit Points Maximum (Base)
+ ubba int = 31                           # Gold Bounty Awarded - Base
+ ubdi int = 3                            # Gold Bounty Awarded - Number of Dice
+ ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
+ udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
+ ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
+ ua1r int = 500                          # Attack 1 - Range
+-ua1b int = 19                             # Attack 1 - Damage Base
+-ua1d int = 1                              # Attack 1 - Damage Number of Dice
+-ua1s int = 24                             # Attack 1 - Damage Sides per Die
++ua1b int = 15                             # Attack 1 - Damage Base
++ua1d int = 6                              # Attack 1 - Damage Number of Dice
++ua1s int = 5                             # Attack 1 - Damage Sides per Die
+ 
+ [nlv3]
+ end = base
+@@ -4378,12 +4378,12 @@ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+ ustr int = 18
+-uagi int = 20                             # Starting Agility
++uagi int = 24                             # Starting Agility
+ uagp unreal = 1.75
+ ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
+ uhab string = "ANso,ANlm,ANic,ANvc"
+ uinp unreal = 2.25
+-uint int = 17                             # Starting Intelligence
++uint int = 16                             # Starting Intelligence
+ ucpt unreal = 0.3                       # Animation - Cast Point
+ ua1s int = 6                            # Attack 1 - Damage Sides per Die
+ ucbs unreal = 0.3                       # Animation - Cast Backswing
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..affb8e9 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -1777,10 +1777,10 @@ atp1.6.0 string = "TRIGSTR_990"         # Tooltip - Normal
+ aub1.4.0 string = "Each successive hit on the same target adds 9 damage. If the target dies while marked, the explosion deals 200 within 250 and 90 in the outer ring out to 330. Lasts 6s on units and 5s on heroes."  # Tooltip - Normal - Extended
+ aub1.5.0 string = "Each successive hit on the same target adds 12 damage. If the target dies while marked, the explosion deals 250 within 300 and 140 in the outer ring out to 380. Lasts 6.5s on units and 5.5s on heroes."  # Tooltip - Normal - Extended
+ aub1.6.0 string = "Each successive hit on the same target adds 20 damage. If the target dies while marked, the explosion deals 325 within 375 and 175 in the outer ring out to 450. Lasts 7s on units and 6s on heroes."  # Tooltip - Normal - Extended
+-arut.0.0 string = "Each successive hit on the same target adds 1.5/2/6/9/12/20 damage. If the target dies while marked, the explosion deals 35/50/165/200/250/325 within 100/130/200/250/300/375 and 20/40/75/90/140/175 in the outer ring out to 200/230/280/330/380/450. Lasts 4.5/5/5/6/6.5/7s on units and 4/4.5/4.5/5/5.5/6s on heroes."  # Tooltip - Learn - Extended
++arut.0.0 string = "Each successive hit on the same target adds 1.5/2/6/9/12/20 damage. If the target dies while marked, the explosion deals 35/55/165/200/250/325 within 100/150/200/250/300/375 and 20/40/75/90/140/175 in the outer ring out to 200/230/280/330/380/450. Lasts 4.5/5/5/6/6.5/7s on units and 4/4.5/4.5/5/5.5/6s on heroes."  # Tooltip - Learn - Extended
+ arhk.0.0 string = "TRIGSTR_3986" @base  # Hotkey - Learn
+ ansf.0.0 string = "TRIGSTR_5026" @base  # Editor Suffix
+-aub1.2.0 string = "Each successive hit on the same target adds 2 damage. If the target dies while marked, the explosion deals 50 within 130 and 40 in the outer ring out to 230. Lasts 5s on units and 4.5s on heroes."  # Tooltip - Normal - Extended
++aub1.2.0 string = "Each successive hit on the same target adds 2 damage. If the target dies while marked, the explosion deals 55 within 150 and 40 in the outer ring out to 230. Lasts 5s on units and 4.5s on heroes."  # Tooltip - Normal - Extended
+ aub1.3.0 string = "Each successive hit on the same target adds 6 damage. If the target dies while marked, the explosion deals 165 within 200 and 75 in the outer ring out to 280. Lasts 5s on units and 4.5s on heroes."  # Tooltip - Normal - Extended
+ aub1.1.0 string = "Each successive hit on the same target adds 1.5 damage. If the target dies while marked, the explosion deals 35 within 100 and 20 in the outer ring out to 200. Lasts 4.5s on units and 4s on heroes."  # Tooltip - Normal - Extended
+ 
+@@ -1814,13 +1814,13 @@ ahky.0.0 string = "TRIGSTR_5017" @base  # Hotkey - Normal
+ [ANvc]
+ atp1.2.0 string = "TRIGSTR_6963"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_6964"        # Tooltip - Normal
+-arut.0.0 string = "Channel a volcano with 11/13/15 waves of 7/8/9 projectiles. Each hit deals 275/375/450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 400/450/500.|nMana 150|nCooldown (s) 181/180/180|nCast range 1400/1500/1600"  # Tooltip - Learn - Extended
++arut.0.0 string = "Create a volcano at the target point.|nCast range 1400/1500/1600" @base
+ atp1.1.0 string = "TRIGSTR_6966"        # Tooltip - Normal
+-aub1.2.0 string = "Channel a volcano with 13 waves of 8 projectiles. Each hit deals 375 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 450.|nMana 150  •  Cooldown (s) 180  •  Cast range 1500"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Channel a volcano with 15 waves of 9 projectiles. Each hit deals 450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 500.|nMana 150  •  Cooldown (s) 180  •  Cast range 1600"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Channel a volcano with 13 waves of 8 projectiles. Each hit deals 375 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 450.|n|n|cffffff00Cast range:|r 1500"
++aub1.3.0 string = "Channel a volcano with 15 waves of 9 projectiles. Each hit deals 450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 500.|n|n|cffffff00Cast range:|r 1600"
+ aret.0.0 string = "TRIGSTR_6969" @base  # Tooltip - Learn
+ arhk.0.0 string = "TRIGSTR_4149" @base  # Hotkey - Learn
+-aub1.1.0 string = "Channel a volcano with 11 waves of 7 projectiles. Each hit deals 275 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 400.|nMana 150  •  Cooldown (s) 181  •  Cast range 1400"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Channel a volcano with 11 waves of 7 projectiles. Each hit deals 275 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 400.|n|n|cffffff00Cast range:|r 1400" @base
+ 
+ [Apxf]
+ 
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..287f5dc 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -22042,11 +22042,11 @@ set udg_hero_turnrate[33]=0.6
+ 
+ //Firelord
+ set udg_hero_category[34]=10
+-set udg_hero_STR_base[34]=18
++set udg_hero_STR_base[34]=19
+ set udg_hero_STR_inc[34]=1.9
+-set udg_hero_AGI_base[34]=20
++set udg_hero_AGI_base[34]=21
+ set udg_hero_AGI_inc[34]=2.4
+-set udg_hero_INT_base[34]=17
++set udg_hero_INT_base[34]=19
+ set udg_hero_INT_inc[34]=1.7
+ set udg_hero_move_base[34]=320
+ set udg_hero_turnrate[34]=0.7
+diff --git a/tests/test_799x_league_firelord.py b/tests/test_799x_league_firelord.py
+new file mode 100644
+index 0000000..ff8b8aa
+--- /dev/null
++++ b/tests/test_799x_league_firelord.py
+@@ -0,0 +1,54 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('ANic', 'Nic2', {2: 55.0}),
++            ('ANic', 'Nic3', {2: 150.0}),
++            ('ANvc', 'aran', {1: 1400.0, 2: 1500.0, 3: 1600.0}),
++            ('N01D', 'uagi', {0: 24.0}),
++            ('N01D', 'uint', {0: 16}),
++            ('N01D', 'ustr', {0: 18.0}),
++            ('nlv1', 'ua1b', {0: 7.0}),
++            ('nlv1', 'ua1d', {0: 6.0}),
++            ('nlv1', 'ua1s', {0: 5.0}),
++            ('nlv1', 'uhpm', {0: 800.0}),
++            ('nlv2', 'ua1b', {0: 15.0}),
++            ('nlv2', 'ua1d', {0: 6.0}),
++            ('nlv2', 'ua1s', {0: 5.0}),
++            ('nlv2', 'uhpm', {0: 851.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)
++
++    def test_script(self):
++        script = (MAP / 'src' / 'war3map.j').read_text(encoding='utf-8')
++        self.assertIn('set udg_hero_STR_base[34]=19', script)
++        self.assertIn('set udg_hero_STR_inc[34]=1.9', script)
++        self.assertIn('set udg_hero_AGI_base[34]=21', script)
++        self.assertIn('set udg_hero_AGI_inc[34]=2.4', script)
++        self.assertIn('set udg_hero_INT_base[34]=19', script)
++        self.assertIn('set udg_hero_INT_inc[34]=1.7', script)

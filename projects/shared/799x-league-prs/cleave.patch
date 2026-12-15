@@ -1,0 +1,202 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..5aec022 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -2786,19 +2786,19 @@ Roa1.5.1 unreal = 0.45 @0               # Damage Increase (%)
+ end = base
+ alsk.0.0 int = 3                        # Level Skip Requirement
+ alev.0.0 int = 6                        # Levels
+-nca1.4.1 unreal = 0.550000012             # Distributed Damage Factor
+-aare.2.0 unreal = 260                     # Area of Effect
+-aare.3.0 unreal = 270                     # Area of Effect
+-aare.4.0 unreal = 280                     # Area of Effect
+-aare.5.0 unreal = 290                     # Area of Effect
+-aare.6.0 unreal = 300                     # Area of Effect
++nca1.4.1 unreal = 0.6             # Distributed Damage Factor
++aare.2.0 unreal = 250                     # Area of Effect
++aare.3.0 unreal = 250                     # Area of Effect
++aare.4.0 unreal = 250                     # Area of Effect
++aare.5.0 unreal = 250                     # Area of Effect
++aare.6.0 unreal = 250                     # Area of Effect
+ nca1.2.1 unreal = 0.4                   # Distributed Damage Factor
+ nca1.3.1 unreal = 0.5                   # Distributed Damage Factor
+ aare.1.0 unreal = 250 @0                # Area of Effect
+ nca1.5.1 unreal = 0.699999988             # Distributed Damage Factor
+ atar.5.0 string = "ground,enemy,neutral" @0 # Targets Allowed
+ atar.6.0 string = "ground,enemy,neutral" @0 # Targets Allowed
+-nca1.6.1 unreal = 0.75                    # Distributed Damage Factor
++nca1.6.1 unreal = 0.8                    # Distributed Damage Factor
+ nca1.1.1 unreal = 0.300000012             # Distributed Damage Factor
+ 
+ [ANdo]
+@@ -9453,12 +9453,12 @@ abuf.6.0 string = "BUcs"                # Buffs
+ end = base
+ alsk.0.0 int = 3                        # Level Skip Requirement
+ alev.0.0 int = 6                        # Levels
+-nca1.4.1 unreal = 0.550000012             # Distributed Damage Factor
+-nca1.6.1 unreal = 0.75                    # Distributed Damage Factor
+-aare.2.0 unreal = 260                     # Area of Effect
+-aare.4.0 unreal = 280                     # Area of Effect
+-aare.5.0 unreal = 290                     # Area of Effect
+-aare.6.0 unreal = 300                     # Area of Effect
++nca1.4.1 unreal = 0.6             # Distributed Damage Factor
++nca1.6.1 unreal = 0.8                    # Distributed Damage Factor
++aare.2.0 unreal = 250                     # Area of Effect
++aare.4.0 unreal = 250                     # Area of Effect
++aare.5.0 unreal = 250                     # Area of Effect
++aare.6.0 unreal = 250                     # Area of Effect
+ nca1.5.1 unreal = 0.7                   # Distributed Damage Factor
+ nca1.2.1 unreal = 0.4                   # Distributed Damage Factor
+ nca1.3.1 unreal = 0.5                   # Distributed Damage Factor
+@@ -9466,7 +9466,7 @@ arac.0.0 string = "other" @0            # Race
+ atar.5.0 string = "ground,enemy,neutral" @0 # Targets Allowed
+ atar.6.0 string = "ground,enemy,neutral" @0 # Targets Allowed
+ aare.1.0 unreal = 250 @0                # Area of Effect
+-aare.3.0 unreal = 270                     # Area of Effect
++aare.3.0 unreal = 250                     # Area of Effect
+ nca1.1.1 unreal = 0.3 @0                # Distributed Damage Factor
+ 
+ [A05Y : ANto]
+@@ -14822,12 +14822,12 @@ abuf.6.0 string = "BOae" @0             # Buffs
+ end = base
+ alsk.0.0 int = 3                        # Level Skip Requirement
+ alev.0.0 int = 6                        # Levels
+-nca1.4.1 unreal = 0.550000012             # Distributed Damage Factor
+-aare.2.0 unreal = 260                     # Area of Effect
+-aare.3.0 unreal = 270                     # Area of Effect
+-aare.4.0 unreal = 280                     # Area of Effect
+-aare.5.0 unreal = 290                     # Area of Effect
+-aare.6.0 unreal = 300                     # Area of Effect
++nca1.4.1 unreal = 0.6             # Distributed Damage Factor
++aare.2.0 unreal = 250                     # Area of Effect
++aare.3.0 unreal = 250                     # Area of Effect
++aare.4.0 unreal = 250                     # Area of Effect
++aare.5.0 unreal = 250                     # Area of Effect
++aare.6.0 unreal = 250                     # Area of Effect
+ nca1.2.1 unreal = 0.4                   # Distributed Damage Factor
+ nca1.3.1 unreal = 0.5                   # Distributed Damage Factor
+ arac.0.0 string = "other" @0            # Race
+@@ -14835,7 +14835,7 @@ aare.1.0 unreal = 250 @0                # Area of Effect
+ nca1.5.1 unreal = 0.699999988             # Distributed Damage Factor
+ atar.5.0 string = "ground,enemy,neutral" @0 # Targets Allowed
+ atar.6.0 string = "ground,enemy,neutral" @0 # Targets Allowed
+-nca1.6.1 unreal = 0.75                    # Distributed Damage Factor
++nca1.6.1 unreal = 0.8                    # Distributed Damage Factor
+ nca1.1.1 unreal = 0.300000012             # Distributed Damage Factor
+ 
+ [A0BB : Absk]
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..bb8b2a2 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -1143,14 +1143,14 @@ ansf.0.0 string = "TRIGSTR_8551"        # Editor Suffix
+ atp1.4.0 string = "TRIGSTR_684"         # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_685"         # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_686"         # Tooltip - Normal
+-aub1.4.0 string = "Basic attacks deal 55% secondary damage to eligible enemies within 280 of the target.|n|nSecondary damage (%) 55, Radius 280"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Basic attacks deal 70% secondary damage to eligible enemies within 290 of the target.|n|nSecondary damage (%) 70, Radius 290"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Basic attacks deal 75% secondary damage to eligible enemies within 300 of the target.|n|nSecondary damage (%) 75, Radius 300"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Cleaving Attack|n|n|cffffcc00Level 1|r - Basic attacks deal 30% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 2|r - Basic attacks deal 40% secondary damage to eligible enemies within 260 of the target.|n|cffffcc00Level 3|r - Basic attacks deal 50% secondary damage to eligible enemies within 270 of the target.|n|cffffcc00Level 4|r - Basic attacks deal 55% secondary damage to eligible enemies within 280 of the target.|n|cffffcc00Level 5|r - Basic attacks deal 70% secondary damage to eligible enemies within 290 of the target.|n|cffffcc00Level 6|r - Basic attacks deal 75% secondary damage to eligible enemies within 300 of the target.|n|n6 ranks"  # Tooltip - Learn - Extended
++aub1.4.0 string = "Basic attacks deal 60% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 55, Radius 280"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Basic attacks deal 70% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 70, Radius 290"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Basic attacks deal 80% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 75, Radius 300"  # Tooltip - Normal - Extended
++arut.0.0 string = "Cleaving Attack|n|n|cffffcc00Level 1|r - Basic attacks deal 30% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 2|r - Basic attacks deal 40% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 3|r - Basic attacks deal 50% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 4|r - Basic attacks deal 60% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 5|r - Basic attacks deal 70% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 6|r - Basic attacks deal 80% secondary damage to eligible enemies within 250 of the target.|n|n6 ranks"  # Tooltip - Learn - Extended
+ arhk.0.0 string = "TRIGSTR_3806" @base  # Hotkey - Learn
+ aub1.1.0 string = "Basic attacks deal 30% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 30, Radius 250"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Basic attacks deal 40% secondary damage to eligible enemies within 260 of the target.|n|nSecondary damage (%) 40, Radius 260"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Basic attacks deal 50% secondary damage to eligible enemies within 270 of the target.|n|nSecondary damage (%) 50, Radius 270"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Basic attacks deal 40% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 40, Radius 260"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Basic attacks deal 50% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 50, Radius 270"  # Tooltip - Normal - Extended
+ ansf.0.0 string = "TRIGSTR_1464"        # Editor Suffix
+ 
+ [ANdo]
+@@ -4695,16 +4695,16 @@ anam.0.0 string = "TRIGSTR_4478"        # Name
+ atp1.4.0 string = "TRIGSTR_1953"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_1954"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_1955"        # Tooltip - Normal
+-aub1.4.0 string = "Basic attacks deal 55% secondary damage to eligible enemies within 280 of the target.|n|nSecondary damage (%) 55, Radius 280"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Basic attacks deal 70% secondary damage to eligible enemies within 290 of the target.|n|nSecondary damage (%) 70, Radius 290"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Basic attacks deal 75% secondary damage to eligible enemies within 300 of the target.|n|nSecondary damage (%) 75, Radius 300"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Cleaving Attack|n|n|cffffcc00Level 1|r - Basic attacks deal 30% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 2|r - Basic attacks deal 40% secondary damage to eligible enemies within 260 of the target.|n|cffffcc00Level 3|r - Basic attacks deal 50% secondary damage to eligible enemies within 270 of the target.|n|cffffcc00Level 4|r - Basic attacks deal 55% secondary damage to eligible enemies within 280 of the target.|n|cffffcc00Level 5|r - Basic attacks deal 70% secondary damage to eligible enemies within 290 of the target.|n|cffffcc00Level 6|r - Basic attacks deal 75% secondary damage to eligible enemies within 300 of the target.|n|n6 ranks"  # Tooltip - Learn - Extended
++aub1.4.0 string = "Basic attacks deal 60% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 55, Radius 280"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Basic attacks deal 70% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 70, Radius 290"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Basic attacks deal 80% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 75, Radius 300"  # Tooltip - Normal - Extended
++arut.0.0 string = "Cleaving Attack|n|n|cffffcc00Level 1|r - Basic attacks deal 30% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 2|r - Basic attacks deal 40% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 3|r - Basic attacks deal 50% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 4|r - Basic attacks deal 60% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 5|r - Basic attacks deal 70% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 6|r - Basic attacks deal 80% secondary damage to eligible enemies within 250 of the target.|n|n6 ranks"  # Tooltip - Learn - Extended
+ ansf.0.0 string = "TRIGSTR_9590"        # Editor Suffix
+ arar.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNSeaGiantPulverize.blp" # Icon - Research
+ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNSeaGiantPulverize.blp" # Icon - Normal
+ aub1.1.0 string = "Basic attacks deal 30% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 30, Radius 250"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Basic attacks deal 40% secondary damage to eligible enemies within 260 of the target.|n|nSecondary damage (%) 40, Radius 260"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Basic attacks deal 50% secondary damage to eligible enemies within 270 of the target.|n|nSecondary damage (%) 50, Radius 270"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Basic attacks deal 40% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 40, Radius 260"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Basic attacks deal 50% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 50, Radius 270"  # Tooltip - Normal - Extended
+ atp1.1.0 string = "TRIGSTR_4497"        # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_4498"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_4499"        # Tooltip - Normal
+@@ -7367,17 +7367,17 @@ aub1.3.0 string = "Allies within 950 gain 25% movement speed and 20% attack spee
+ atp1.4.0 string = "TRIGSTR_5176"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_5395"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_5396"        # Tooltip - Normal
+-aub1.4.0 string = "Basic attacks deal 55% secondary damage to eligible enemies within 280 of the target.|n|nSecondary damage (%) 55, Radius 280"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Basic attacks deal 70% secondary damage to eligible enemies within 290 of the target.|n|nSecondary damage (%) 70, Radius 290"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Basic attacks deal 75% secondary damage to eligible enemies within 300 of the target.|n|nSecondary damage (%) 75, Radius 300"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Cleaving Attack|n|n|cffffcc00Level 1|r - Basic attacks deal 30% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 2|r - Basic attacks deal 40% secondary damage to eligible enemies within 260 of the target.|n|cffffcc00Level 3|r - Basic attacks deal 50% secondary damage to eligible enemies within 270 of the target.|n|cffffcc00Level 4|r - Basic attacks deal 55% secondary damage to eligible enemies within 280 of the target.|n|cffffcc00Level 5|r - Basic attacks deal 70% secondary damage to eligible enemies within 290 of the target.|n|cffffcc00Level 6|r - Basic attacks deal 75% secondary damage to eligible enemies within 300 of the target.|n|n6 ranks"  # Tooltip - Learn - Extended
++aub1.4.0 string = "Basic attacks deal 60% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 55, Radius 280"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Basic attacks deal 70% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 70, Radius 290"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Basic attacks deal 80% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 75, Radius 300"  # Tooltip - Normal - Extended
++arut.0.0 string = "Cleaving Attack|n|n|cffffcc00Level 1|r - Basic attacks deal 30% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 2|r - Basic attacks deal 40% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 3|r - Basic attacks deal 50% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 4|r - Basic attacks deal 60% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 5|r - Basic attacks deal 70% secondary damage to eligible enemies within 250 of the target.|n|cffffcc00Level 6|r - Basic attacks deal 80% secondary damage to eligible enemies within 250 of the target.|n|n6 ranks"  # Tooltip - Learn - Extended
+ ansf.0.0 string = "TRIGSTR_9910"        # Editor Suffix
+ abpx.0.0 int = 1                        # Button Position - Normal (X)
+ arpx.0.0 int = 1                        # Button Position - Research (X)
+ arhk.0.0 string = "TRIGSTR_6634"        # Hotkey - Learn
+ aub1.1.0 string = "Basic attacks deal 30% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 30, Radius 250"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Basic attacks deal 40% secondary damage to eligible enemies within 260 of the target.|n|nSecondary damage (%) 40, Radius 260"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Basic attacks deal 50% secondary damage to eligible enemies within 270 of the target.|n|nSecondary damage (%) 50, Radius 270"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Basic attacks deal 40% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 40, Radius 260"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Basic attacks deal 50% secondary damage to eligible enemies within 250 of the target.|n|nSecondary damage (%) 50, Radius 270"  # Tooltip - Normal - Extended
+ 
+ [A0BB : Absk]
+ ahky.0.0 string = "TRIGSTR_7683" @base  # Hotkey - Normal
+diff --git a/tests/test_799x_league_cleave.py b/tests/test_799x_league_cleave.py
+new file mode 100644
+index 0000000..31f4383
+--- /dev/null
++++ b/tests/test_799x_league_cleave.py
+@@ -0,0 +1,37 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A05W', 'aare', {2: 250.0, 3: 250.0, 4: 250.0, 5: 250.0, 6: 250.0}),
++            ('A05W', 'nca1', {4: 0.6, 6: 0.8}),
++            ('A08O', 'aare', {2: 250.0, 3: 250.0, 4: 250.0, 5: 250.0, 6: 250.0}),
++            ('A08O', 'nca1', {4: 0.6, 6: 0.8}),
++            ('ANca', 'aare', {2: 250.0, 3: 250.0, 4: 250.0, 5: 250.0, 6: 250.0}),
++            ('ANca', 'nca1', {4: 0.6, 6: 0.8}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

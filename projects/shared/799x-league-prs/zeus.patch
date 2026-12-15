@@ -1,0 +1,116 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..204e637 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -1157,14 +1157,14 @@ amcs.1.0 int = 175                      # Mana Cost
+ [AOcl]
+ end = base
+ alev.0.0 int = 6                        # Levels
+-Ocl1.4.1 unreal = 275                     # Damage per Target
+-Ocl1.5.1 unreal = 350                     # Damage per Target
++Ocl1.4.1 unreal = 265                     # Damage per Target
++Ocl1.5.1 unreal = 330                     # Damage per Target
+ aare.5.0 unreal = 650                   # Area of Effect
+ Ocl2.4.2 int = 11                       # Number of Targets Hit
+ Ocl2.5.2 int = 13                       # Number of Targets Hit
+ alsk.0.0 int = 3                        # Level Skip Requirement
+ Ocl3.6.3 unreal = 0.01                  # Damage Reduction per Target
+-Ocl1.6.1 unreal = 580                     # Damage per Target
++Ocl1.6.1 unreal = 575                     # Damage per Target
+ Ocl2.6.2 int = 15                       # Number of Targets Hit
+ aare.6.0 unreal = 800                   # Area of Effect
+ amcs.6.0 int = 150                      # Mana Cost
+@@ -1189,7 +1189,7 @@ aare.1.0 unreal = 550                   # Area of Effect
+ amcs.1.0 int = 100                      # Mana Cost
+ amcs.2.0 int = 110 @0                   # Mana Cost
+ amcs.3.0 int = 115 @0                   # Mana Cost
+-Ocl2.1.2 int = 6                          # Number of Targets Hit
++Ocl2.1.2 int = 5                          # Number of Targets Hit
+ Ocl2.3.2 int = 9                        # Number of Targets Hit
+ Ocl3.1.3 unreal = 0.1                   # Damage Reduction per Target
+ acdn.6.0 unreal = 12                    # Cooldown
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..115c429 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -433,12 +433,12 @@ aub1.1.0 string = "Spin for 7s, gaining spell immunity and dealing 135 damage pe
+ atp1.4.0 string = "TRIGSTR_040"         # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_052"         # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_053"         # Tooltip - Normal
+-aub1.4.0 string = "Strike up to 11 enemies. The first hit deals 275 damage. Each bounce loses 9% damage and can reach 625.|nMana 125  •  Cooldown (s) 12  •  Cast range 775"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Strike up to 13 enemies. The first hit deals 350 damage. Each bounce loses 7% damage and can reach 650.|nMana 140  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Strike up to 15 enemies. The first hit deals 580 damage. Each bounce loses 1% damage and can reach 800.|nMana 150  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Strike up to 6/8/9/11/13/15 enemies. The first hit deals 115/155/220/275/350/580 damage. Each bounce loses 10/10/10/9/7/1% damage and can reach 550/575/600/625/650/800.|nMana 100/110/115/125/140/150|nCooldown (s) 9/9/11/12/12/12|nCast range 700/725/750/775/800/850"  # Tooltip - Learn - Extended
++aub1.4.0 string = "Strike up to 11 enemies. The first hit deals 265 damage. Each bounce loses 9% damage and can reach 625.|nMana 125  •  Cooldown (s) 12  •  Cast range 775"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Strike up to 13 enemies. The first hit deals 330 damage. Each bounce loses 7% damage and can reach 650.|nMana 140  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Strike up to 15 enemies. The first hit deals 575 damage. Each bounce loses 1% damage and can reach 800.|nMana 150  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
++arut.0.0 string = "Strike up to 5/8/9/11/13/15 enemies. The first hit deals 115/155/220/265/330/575 damage. Each bounce loses 10/10/10/9/7/1% damage and can reach 550/575/600/625/650/800.|nMana 100/110/115/125/140/150|nCooldown (s) 9/9/11/12/12/12|nCast range 700/725/750/775/800/850"  # Tooltip - Learn - Extended
+ arhk.0.0 string = "TRIGSTR_2232" @base  # Hotkey - Learn
+-aub1.1.0 string = "Strike up to 6 enemies. The first hit deals 115 damage. Each bounce loses 10% damage and can reach 550.|nMana 100  •  Cooldown (s) 9  •  Cast range 700"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Strike up to 5 enemies. The first hit deals 115 damage. Each bounce loses 10% damage and can reach 550.|nMana 100  •  Cooldown (s) 9  •  Cast range 700"  # Tooltip - Normal - Extended
+ aub1.2.0 string = "Strike up to 8 enemies. The first hit deals 155 damage. Each bounce loses 10% damage and can reach 575.|nMana 110  •  Cooldown (s) 9  •  Cast range 725"  # Tooltip - Normal - Extended
+ aub1.3.0 string = "Strike up to 9 enemies. The first hit deals 220 damage. Each bounce loses 10% damage and can reach 600.|nMana 115  •  Cooldown (s) 11  •  Cast range 750"  # Tooltip - Normal - Extended
+ ahky.0.0 string = "Z" @base             # Hotkey - Normal
+@@ -15418,15 +15418,15 @@ acat.0.0 string = ""                    # Caster
+ atp1.4.0 string = "TRIGSTR_16977"       # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_16978"       # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_16979"       # Tooltip - Normal
+-aub1.4.0 string = "TRIGSTR_14450"       # Tooltip - Normal - Extended
+-aub1.5.0 string = "TRIGSTR_14451"       # Tooltip - Normal - Extended
+-aub1.6.0 string = "TRIGSTR_14452"       # Tooltip - Normal - Extended
+-arut.0.0 string = "Channel 12/14/16 waves within 250/275/300 of the target point. Each wave deals 42/62/75 damage. Wave interval 0.3s. The lingering effect deals 10/15/20 damage per second for 3s.|nMana 200/225/250|nCooldown (s) 220|nCast range 850/900/950"  # Tooltip - Learn - Extended
++aub1.4.0 string = "Calls down <AHbz,DataA4> waves of freezing ice shards that deal <AHbz,DataB4> damage to units in a target area."
++aub1.5.0 string = "Calls down <AHbz,DataA5> waves of freezing ice shards that deal <AHbz,DataB5> damage to units in a target area."
++aub1.6.0 string = "Calls down <AHbz,DataA6> waves of freezing ice shards that deal <AHbz,DataB6> damage to units in a target area."
++arut.0.0 string = "Channel 12 waves within 250 of the target point. Each wave deals 42 damage. Wave interval 0.3s. The lingering effect deals 10 damage per second for 3s.|n|n|cff808080Level 1 -|r |cffffff00Waves|r 12 | |cffffff00Channel waves within|r 250 | |cffffff00Damage|r 42 | |cffffff00Damage|r 10|n|cff808080Level 2 -|r |cffffff00Waves|r 14 | |cffffff00Channel waves within|r 275 | |cffffff00Damage|r 62 | |cffffff00Damage|r 15|n|cff808080Level 3 -|r |cffffff00Waves|r 16 | |cffffff00Channel waves within|r 300 | |cffffff00Damage|r 75 | |cffffff00Damage|r 20" @base
+ ahky.0.0 string = "TRIGSTR_13710" @base # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_11143" @base # Hotkey - Learn
+-aub1.1.0 string = "Channel 12 waves within 250 of the target point. Each wave deals 42 damage. Wave interval 0.3s. The lingering effect deals 10 damage per second for 3s.|nMana 200  •  Cooldown (s) 220  •  Cast range 850"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Channel 14 waves within 275 of the target point. Each wave deals 62 damage. Wave interval 0.3s. The lingering effect deals 15 damage per second for 3s.|nMana 225  •  Cooldown (s) 220  •  Cast range 900"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Channel 16 waves within 300 of the target point. Each wave deals 75 damage. Wave interval 0.3s. The lingering effect deals 20 damage per second for 3s.|nMana 250  •  Cooldown (s) 220  •  Cast range 950"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Channel 12 waves within 250 of the target point. Each wave deals 42 damage. Wave interval 0.3s. The lingering effect deals 10 damage per second for 3s.|nMana 200  •  |cffffff00Cooldown (s)|r 220  •  |cffffff00Cast range|r 850" @base
++aub1.2.0 string = "Channel 14 waves within 275 of the target point. Each wave deals 62 damage. Wave interval 0.3s. The lingering effect deals 15 damage per second for 3s.|nMana 225  •  |cffffff00Cooldown (s)|r 220  •  |cffffff00Cast range|r 900" @base
++aub1.3.0 string = "Channel 16 waves within 300 of the target point. Each wave deals 75 damage. Wave interval 0.3s. The lingering effect deals 20 damage per second for 3s.|nMana 250  •  |cffffff00Cooldown (s)|r 220  •  |cffffff00Cast range|r 950" @base
+ ansf.0.0 string = "TRIGSTR_14971"       # Editor Suffix
+ abpx.0.0 int = 3                        # Button Position - Normal (X)
+ arpx.0.0 int = 3                        # Button Position - Research (X)
+diff --git a/tests/test_799x_league_zeus.py b/tests/test_799x_league_zeus.py
+new file mode 100644
+index 0000000..c67d7aa
+--- /dev/null
++++ b/tests/test_799x_league_zeus.py
+@@ -0,0 +1,34 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A0U6', 'Hbz2', {1: 42.0, 2: 62.0, 3: 75.0}),
++            ('AOcl', 'Ocl1', {4: 265.0, 5: 330.0, 6: 575.0}),
++            ('AOcl', 'Ocl2', {1: 5.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

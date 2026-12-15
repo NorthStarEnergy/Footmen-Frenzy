@@ -1,0 +1,101 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..ffaaa72 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -10972,7 +10972,7 @@ udty string = "fort"                    # Defense Type
+ uabi string = "Amim,Afrb"               # Normal
+ ubba int = 140                          # Gold Bounty Awarded - Base
+ ulev int = 15                           # Level
+-udef int = 5                              # Defense Base
++udef int = 2                              # Defense Base
+ ua1d int = 3                            # Attack 1 - Damage Number of Dice
+ ua1q int = 275                          # Attack 1 - Area of Effect (Small Damage)
+ utyp string = "ancient,undead"          # Unit Classification
+@@ -11021,7 +11021,7 @@ ua1z int = 1000                         # Attack 1 - Projectile Speed
+ uhpm int = 1400                         # Hit Points Maximum (Base)
+ umvh unreal = 300                       # Height
+ umvf unreal = 120                       # Height Minimum
+-udef int = 4                              # Defense Base
++udef int = 1                              # Defense Base
+ 
+ [u00Q : ufro]
+ ubs1 unreal = 0.4                       # Attack 1 - Animation Backswing Point
+@@ -12460,7 +12460,7 @@ uabi string = "" @base                  # Normal
+ uhpm int = 500 @base                    # Hit Points Maximum (Base)
+ udup int = 0 @base                      # Defense Upgrade Bonus
+ udaa string = ""                        # Default Active Ability
+-ua1b int = 16                             # Attack 1 - Damage Base
++ua1b int = 17                             # Attack 1 - Damage Base
+ udp1 unreal = 0.2 @base                 # Attack 1 - Animation Damage Point
+ ubs1 unreal = 0.2 @base                 # Attack 1 - Animation Backswing Point
+ ua1z int = 700                          # Attack 1 - Projectile Speed
+@@ -13936,7 +13936,7 @@ udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
+ ua1t string = "normal"                  # Attack 1 - Attack Type
+ ua1b int = 32                           # Attack 1 - Damage Base
+ ua1r int = 0                            # Attack 1 - Range
+-udef int = 0                            # Defense Base
++udef int = 2                            # Defense Base
+ umvs int = 330                          # Speed Base
+ ucol unreal = 30                        # Collision Size
+ ubld int = 35                           # Build Time
+@@ -13944,7 +13944,7 @@ ufoo int = 0                            # Food Cost
+ ufor int = 0                            # Formation Rank
+ ubba int = 38                           # Gold Bounty Awarded - Base
+ ugol int = 230                          # Gold Cost
+-uhpm int = 725                          # Hit Points Maximum (Base)
++uhpm int = 750                          # Hit Points Maximum (Base)
+ ulev int = 3                            # Level
+ upri int = 6                            # Priority
+ ugor int = 180                          # Repair Gold Cost
+@@ -13963,7 +13963,7 @@ umpr unreal = 0.5 @0                    # Mana Regeneration
+ ubdi int = 1 @0                         # Gold Bounty Awarded - Number of Dice
+ ubsi int = 2 @0                         # Gold Bounty Awarded - Sides per Die
+ uacq unreal = 450 @0                    # Acquisition Range
+-ua1z int = 1300 @0                      # Attack 1 - Projectile Speed
++ua1z int = 1400 @0                      # Attack 1 - Projectile Speed
+ umh1 int = 1 @0                         # Attack 1 - Projectile Homing Enabled
+ umvr unreal = 0.7 @0                    # Turn Rate
+ urun real = 250 @0                      # Animation - Run Speed
+diff --git a/tests/test_799x_league_companions.py b/tests/test_799x_league_companions.py
+new file mode 100644
+index 0000000..74ad82d
+--- /dev/null
++++ b/tests/test_799x_league_companions.py
+@@ -0,0 +1,37 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('n05K', 'ua1b', {0: 17.0}),
++            ('o019', 'ua1z', {0: 1400.0}),
++            ('o019', 'udef', {0: 2.0}),
++            ('o019', 'uhpm', {0: 750.0}),
++            ('u00O', 'udef', {0: 2.0}),
++            ('u00P', 'udef', {0: 1.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

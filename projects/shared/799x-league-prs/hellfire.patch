@@ -1,0 +1,117 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..bdcdc32 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -15716,7 +15716,7 @@ aran.1.0 unreal = 800                   # Cast Range
+ [veng : SCc1]
+ 
+ [A0CC : ACt2]
+-acdn.1.0 unreal = 220                     # Cooldown
++acdn.1.0 unreal = 200                     # Cooldown
+ ahdu.1.0 unreal = 0                     # Duration - Hero
+ adur.1.0 unreal = 0                     # Duration - Normal
+ amcs.1.0 int = 175                      # Mana Cost
+@@ -15732,8 +15732,8 @@ arlv.0.0 int = 6                        # Required Level
+ atar.1.0 string = "ground,neutral"      # Targets Allowed
+ atar.2.0 string = "ground,neutral"      # Targets Allowed
+ atar.3.0 string = "ground,neutral"      # Targets Allowed
+-acdn.2.0 unreal = 210                     # Cooldown
+-acdn.3.0 unreal = 200                     # Cooldown
++acdn.2.0 unreal = 190                     # Cooldown
++acdn.3.0 unreal = 180                     # Cooldown
+ amcs.2.0 int = 200                      # Mana Cost
+ amcs.3.0 int = 225                      # Mana Cost
+ 
+@@ -15751,7 +15751,7 @@ Hfs5.5.5 unreal = 0.1 @base             # Building Reduction
+ Hfs5.6.5 unreal = 0.1 @base             # Building Reduction
+ aran.5.0 unreal = 900 @base             # Cast Range
+ aran.6.0 unreal = 925 @base             # Cast Range
+-aare.3.0 unreal = 247.5                   # Area of Effect
++aare.3.0 unreal = 275                   # Area of Effect
+ aare.4.0 unreal = 290 @base             # Area of Effect
+ aran.2.0 unreal = 9999 @base            # Cast Range
+ aran.3.0 unreal = 9999 @base            # Cast Range
+@@ -15768,7 +15768,7 @@ Hfs6.2.6 unreal = 0 @base               # Maximum Damage
+ Hfs6.3.6 unreal = 0 @base               # Maximum Damage
+ Hfs6.4.6 unreal = 0 @base               # Maximum Damage
+ Hfs1.3.1 unreal = 25 @base              # Full Damage Dealt
+-aare.2.0 unreal = 225                     # Area of Effect
++aare.2.0 unreal = 250                     # Area of Effect
+ Hfs6.1.6 unreal = 0 @base               # Maximum Damage
+ Hfs2.1.2 unreal = 0.1 @base             # Full Damage Interval
+ Hfs2.2.2 unreal = 0.1                   # Full Damage Interval
+@@ -15814,7 +15814,7 @@ acdn.2.0 unreal = 0                     # Cooldown
+ acdn.3.0 unreal = 0                     # Cooldown
+ Hfs1.1.1 unreal = 12                    # Full Damage Dealt
+ Hfs3.3.3 unreal = 9                     # Half Damage Dealt
+-aare.1.0 unreal = 202.5                   # Area of Effect
++aare.1.0 unreal = 225                   # Area of Effect
+ 
+ [A0CE : Apsh]
+ end = base
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..cf0dba4 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -7901,7 +7901,7 @@ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCyclone.blp" # Icon -
+ 
+ [A0CC : ACt2]
+ atp1.1.0 string = "TRIGSTR_8354"        # Tooltip - Normal
+-aub1.1.0 string = "Create six flame strikes around the caster. Each has radius 202.5. The initial flames deal 12 every 0.1s and the lingering flames deal 5 every 0.1s.|nMana 175  •  Cooldown (s) 220"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Create six flame strikes around the caster. Each has radius 225. The initial flames deal 12 every 0.1s and the lingering flames deal 5 every 0.1s.|nMana 175  •  Cooldown (s) 200"  # Tooltip - Normal - Extended
+ anam.0.0 string = "TRIGSTR_8328"        # Name
+ acat.0.0 string = ""                    # Caster
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNFireNovaIcon.blp" # Icon - Normal
+@@ -7910,10 +7910,10 @@ ahky.0.0 string = "TRIGSTR_8373"        # Hotkey - Normal
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNFireNovaIcon.blp" # Icon - Research
+ atp1.2.0 string = "TRIGSTR_8356"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_8357"        # Tooltip - Normal
+-aub1.2.0 string = "Create six flame strikes around the caster. Each has radius 225. The initial flames deal 20 every 0.1s and the lingering flames deal 7 every 0.1s.|nMana 200  •  Cooldown (s) 210"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Create six flame strikes around the caster. Each has radius 247.5. The initial flames deal 25 every 0.1s and the lingering flames deal 9 every 0.1s.|nMana 225  •  Cooldown (s) 200"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Create six flame strikes around the caster. Each has radius 250. The initial flames deal 20 every 0.1s and the lingering flames deal 7 every 0.1s.|nMana 200  •  Cooldown (s) 190"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Create six flame strikes around the caster. Each has radius 275. The initial flames deal 25 every 0.1s and the lingering flames deal 9 every 0.1s.|nMana 225  •  Cooldown (s) 180"  # Tooltip - Normal - Extended
+ aret.0.0 string = "TRIGSTR_8360"        # Tooltip - Learn
+-arut.0.0 string = "Create six flame strikes around the caster. Each has radius 202.5/225/247.5. The initial flames deal 12/20/25 every 0.1s and the lingering flames deal 5/7/9 every 0.1s.|nMana 175/200/225|nCooldown (s) 220/210/200"  # Tooltip - Learn - Extended
++arut.0.0 string = "Create six flame strikes around the caster. Each has radius 225/250/275. The initial flames deal 12/20/25 every 0.1s and the lingering flames deal 5/7/9 every 0.1s.|nMana 175/200/225|nCooldown (s) 200/190/180"  # Tooltip - Learn - Extended
+ arhk.0.0 string = "TRIGSTR_6739"        # Hotkey - Learn
+ abpx.0.0 int = 3                        # Button Position - Normal (X)
+ arpx.0.0 int = 3                        # Button Position - Research (X)
+diff --git a/tests/test_799x_league_hellfire.py b/tests/test_799x_league_hellfire.py
+new file mode 100644
+index 0000000..6751158
+--- /dev/null
++++ b/tests/test_799x_league_hellfire.py
+@@ -0,0 +1,33 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A0CC', 'acdn', {1: 200.0, 2: 190.0, 3: 180.0}),
++            ('A0CD', 'aare', {1: 225.0, 2: 250.0, 3: 275.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

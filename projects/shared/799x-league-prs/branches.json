@@ -1,0 +1,335 @@
+{
+  "sniper": {
+    "sha": "6bf720dc4dded502fb6ce50ca473980457767eda",
+    "title": "799X: Soviet Sniper shots, stuns and Reposition (supersedes #31)",
+    "branch": "codex/league-v6-sniper",
+    "files": [
+      "projects/799x/hotkeys.csv",
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3map.w3u.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "projects/799x/src/war3map.j",
+      "tests/test_799x_league_sniper.py"
+    ],
+    "prev": 31,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/54"
+  },
+  "ratling": {
+    "sha": "726e770a5c8279c4bc3f90c555618f8deba7364e",
+    "title": "799X: Ratling Gunner spell costs and three-rank ultimate (supersedes #32)",
+    "branch": "codex/league-v6-ratling",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3map.w3u.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "projects/799x/src/war3map.j",
+      "tests/test_799x_league_ratling.py"
+    ],
+    "prev": 32,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/55"
+  },
+  "ravage": {
+    "sha": "6db54f3af359665edf23013b3ba22d2f5d0373a8",
+    "title": "799X: Ravage\u2019s dedicated Entangling Roots (supersedes #33)",
+    "branch": "codex/league-v6-ravage",
+    "files": [
+      "projects/799x/hotkeys.csv",
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3map.w3u.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_ravage.py"
+    ],
+    "prev": 33,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/56"
+  },
+  "jaina": {
+    "sha": "416e570da4bc18551e58f53625de1e537e2849c4",
+    "title": "799X: Jaina\u2019s Breath of Frost damage and range (supersedes #34)",
+    "branch": "codex/league-v6-jaina",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_jaina.py"
+    ],
+    "prev": 34,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/57"
+  },
+  "firelord": {
+    "sha": "0fa18858b658ff6477d95b0a28be595c1a35261c",
+    "title": "799X: Firelord recruitment, Volcano, Incinerate and Lava Spawn (supersedes #35)",
+    "branch": "codex/league-v6-firelord",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3map.w3u.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "projects/799x/src/war3map.j",
+      "tests/test_799x_league_firelord.py"
+    ],
+    "prev": 35,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/58"
+  },
+  "khan": {
+    "sha": "a72f6a0f38c3c55d44ffd69c700cca35d1ab5be4",
+    "title": "799X: Shere-Khan recruitment, Tiger Strike and Tiger Swipe (supersedes #36)",
+    "branch": "codex/league-v6-khan",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3map.w3u.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3u.txt",
+      "projects/799x/src/war3map.j",
+      "tests/simulation/scenarios/overnight_hero_kits.lua",
+      "tests/test_799x_league_khan.py"
+    ],
+    "prev": 36,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/59"
+  },
+  "zeus": {
+    "sha": "6f75e49f0e5d80c7eea0065d2e0ead42cff24b82",
+    "title": "799X: Zeus Monsoon and shared Chain Lightning (supersedes #37)",
+    "branch": "codex/league-v6-zeus",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_zeus.py"
+    ],
+    "prev": 37,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/60"
+  },
+  "dino": {
+    "sha": "5566aec2d9eeeb5106244397739227ba4bf3125c",
+    "title": "799X: Dino Din\u2019s Firebolt speed and damage (supersedes #38)",
+    "branch": "codex/league-v6-dino",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_dino.py"
+    ],
+    "prev": 38,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/61"
+  },
+  "clockwerks": {
+    "sha": "ae61cb29c939d89dfbd38440b940175201128b73",
+    "title": "799X: Architect and Shredder Clockwerk summons (supersedes #39)",
+    "branch": "codex/league-v6-clockwerks",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_clockwerks.py"
+    ],
+    "prev": 39,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/62"
+  },
+  "blink": {
+    "sha": "6cad1228eedd2d6c5de9ed778edd599a0a05ea1f",
+    "title": "799X: Keep the rank-six Blink minimum at 200 (supersedes #40)",
+    "branch": "codex/league-v6-blink",
+    "files": [
+      "tests/test_799x_league_blink.py"
+    ],
+    "prev": 40,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/63"
+  },
+  "pact": {
+    "sha": "fd341aa6bd2f66357467499ee4160f49f7b1cd8d",
+    "title": "799X: Keep Death Pact at 50 mana for ranks five and six (supersedes #41)",
+    "branch": "codex/league-v6-pact",
+    "files": [
+      "tests/test_799x_league_pact.py"
+    ],
+    "prev": 41,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/64"
+  },
+  "rage": {
+    "sha": "565bca427792d5c5f992d03bf6045c7c74fa90f3",
+    "title": "799X: Keep Chemical Rage late-rank cost and duration (supersedes #42)",
+    "branch": "codex/league-v6-rage",
+    "files": [
+      "tests/test_799x_league_rage.py"
+    ],
+    "prev": 42,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/65"
+  },
+  "charge": {
+    "sha": "d000f5cfd3ab063e8fc8b07de87eac44eafeba8b",
+    "title": "799X: Avalanche and Warlock charge movement",
+    "branch": "codex/league-v6-charge",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3map.w3u.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "projects/799x/src/war3map.j",
+      "tests/test_799x_league_charge.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/66"
+  },
+  "staff": {
+    "sha": "2f8f6b28fb1150740f88a78c6f43990270b9bbaa",
+    "title": "799X: Monkey King staff travel and Fury Dive",
+    "branch": "codex/league-v6-staff",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "projects/799x/src/war3map.j",
+      "tests/test_799x_league_staff.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/67"
+  },
+  "queen": {
+    "sha": "6a91956ddf432eedc3b13e8531e2828439db47c5",
+    "title": "799X: Nerubian Queen attack, Web and Spiderling Swarm",
+    "branch": "codex/league-v6-queen",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3map.w3u.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_queen.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/68"
+  },
+  "guard": {
+    "sha": "e3056bd3844d29e8050dfd476fe9afd8cd4ebf36",
+    "title": "799X: The Guard\u2019s four ability costs",
+    "branch": "codex/league-v6-guard",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_guard.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/69"
+  },
+  "moonwalk": {
+    "sha": "51ac7a92495524605834546303d67c1cf765d908",
+    "title": "799X: Moon Walk duration and final backstab",
+    "branch": "codex/league-v6-moonwalk",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_moonwalk.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/70"
+  },
+  "brewer": {
+    "sha": "4445bcb78540e6fd963e92104ca7befc714f810c",
+    "title": "799X: Brewer panda health, attack and reach",
+    "branch": "codex/league-v6-brewer",
+    "files": [
+      "projects/799x/objects/war3map.w3u.txt",
+      "projects/799x/src/war3map.j",
+      "tests/test_799x_league_brewer.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/71"
+  },
+  "absinthe": {
+    "sha": "ea985cb41304eb9040cc208166cb5469de67a9ae",
+    "title": "799X: Drunken Templar Absinthe radius",
+    "branch": "codex/league-v6-absinthe",
+    "files": [
+      "projects/799x/src/war3map.j",
+      "tests/test_799x_league_absinthe.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/72"
+  },
+  "hellfire": {
+    "sha": "9feb5da759a0fadca3c95f8c11da9a9ba3a11db1",
+    "title": "799X: Elemental Spirit Hellfire cooldown and strike area",
+    "branch": "codex/league-v6-hellfire",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_hellfire.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/73"
+  },
+  "cleave": {
+    "sha": "5cb9606e2fc0e44f3c642d71f9fe2fe25ed79975",
+    "title": "799X: Shared Cleaving Attack splash and damage",
+    "branch": "codex/league-v6-cleave",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_cleave.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/74"
+  },
+  "wolves": {
+    "sha": "81608567b496024db3c76e2d01263c8646815a94",
+    "title": "799X: Feral Spirit pack size and wolf stats",
+    "branch": "codex/league-v6-wolves",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3map.w3u.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_wolves.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/75"
+  },
+  "summons": {
+    "sha": "124c307390407d9e377a30a84b1d340c80f7b1dc",
+    "title": "799X: Falcon bears, Keeper treants and Summoner quilbeasts",
+    "branch": "codex/league-v6-summons",
+    "files": [
+      "projects/799x/objects/war3map.w3u.txt",
+      "tests/test_799x_league_summons.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/76"
+  },
+  "companions": {
+    "sha": "542084259bbc13b83570deaffc4cd0d227945cba",
+    "title": "799X: Kodo, Nightmare and Frost Wyrm stats",
+    "branch": "codex/league-v6-companions",
+    "files": [
+      "projects/799x/objects/war3map.w3u.txt",
+      "tests/test_799x_league_companions.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/77"
+  },
+  "casters": {
+    "sha": "e079f0a9721b810de781249e6b7b5f9f7e4b53ec",
+    "title": "799X: Dark Binding, Forked Bolt and Doom",
+    "branch": "codex/league-v6-casters",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_casters.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/78"
+  },
+  "utility": {
+    "sha": "159875d84ae2f57141c919e910a568bc8032b1d4",
+    "title": "799X: Immolation, aura and spell helper values",
+    "branch": "codex/league-v6-utility",
+    "files": [
+      "projects/799x/objects/war3map.w3a.txt",
+      "projects/799x/objects/war3mapSkin.w3a.txt",
+      "tests/test_799x_league_utility.py"
+    ],
+    "prev": null,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/79"
+  },
+  "release": {
+    "sha": "b030d55cef4be6802e902288bddc249e9a69c539",
+    "title": "799X: Verify the League hero build and Brewer summon stats (supersedes #27)",
+    "branch": "codex/league-v6-release",
+    "files": [
+      ".github/scripts/check_799x.py",
+      ".github/scripts/reviewed-799x.json",
+      ".github/workflows/release.yml"
+    ],
+    "prev": 27,
+    "url": "https://github.com/CptBeefheart42/footmen-frenzy/pull/80"
+  }
+}

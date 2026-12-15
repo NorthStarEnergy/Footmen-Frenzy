@@ -1,0 +1,118 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..6d18c59 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -6324,9 +6324,9 @@ Owk3.4.3 unreal = 250 @base             # Backstab Damage
+ Owk3.5.3 unreal = 350 @base             # Backstab Damage
+ Owk2.4.2 unreal = 0.4 @base             # Movement Speed Increase (%)
+ Owk2.5.2 unreal = 0.45 @base            # Movement Speed Increase (%)
+-Owk3.6.3 unreal = 450                     # Backstab Damage
+-ahdu.6.0 unreal = 20                      # Duration - Hero
+-adur.6.0 unreal = 20                      # Duration - Normal
++Owk3.6.3 unreal = 500                     # Backstab Damage
++ahdu.6.0 unreal = 30                      # Duration - Hero
++adur.6.0 unreal = 30                      # Duration - Normal
+ Owk3.2.3 unreal = 140 @base             # Backstab Damage
+ Owk3.3.3 unreal = 200 @base             # Backstab Damage
+ Owk2.2.2 unreal = 0.25                  # Movement Speed Increase (%)
+@@ -6344,17 +6344,17 @@ acdn.4.0 unreal = 10                    # Cooldown
+ acdn.5.0 unreal = 10                    # Cooldown
+ acdn.6.0 unreal = 10                    # Cooldown
+ Owk2.6.2 unreal = 0.6                   # Movement Speed Increase (%)
+-ahdu.1.0 unreal = 15                      # Duration - Hero
+-ahdu.2.0 unreal = 16                      # Duration - Hero
+-ahdu.3.0 unreal = 17                      # Duration - Hero
+-ahdu.4.0 unreal = 18                      # Duration - Hero
+-adur.1.0 unreal = 15                      # Duration - Normal
+-adur.2.0 unreal = 16                      # Duration - Normal
+-adur.3.0 unreal = 17                      # Duration - Normal
+-adur.4.0 unreal = 18                      # Duration - Normal
+-arac.0.0 string = "other"               # Race
+-ahdu.5.0 unreal = 19                      # Duration - Hero
+-adur.5.0 unreal = 19                      # Duration - Normal
++ahdu.1.0 unreal = 16                      # Duration - Hero
++ahdu.2.0 unreal = 20                      # Duration - Hero
++ahdu.3.0 unreal = 23                      # Duration - Hero
++ahdu.4.0 unreal = 25                      # Duration - Hero
++adur.1.0 unreal = 16                      # Duration - Normal
++adur.2.0 unreal = 20                      # Duration - Normal
++adur.3.0 unreal = 22                      # Duration - Normal
++adur.4.0 unreal = 25                      # Duration - Normal
++arac.0.0 string = "other"               # Race
++ahdu.5.0 unreal = 27                      # Duration - Hero
++adur.5.0 unreal = 27                      # Duration - Normal
+ Owk2.1.2 unreal = 0.2                   # Movement Speed Increase (%)
+ Owk3.1.3 unreal = 75                    # Backstab Damage
+ atar.5.0 string = "air,ground,enemy,neutral" # Targets Allowed
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..985a501 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -2990,10 +2990,10 @@ ansf.0.0 string = "TRIGSTR_4443"        # Editor Suffix
+ atp1.4.0 string = "TRIGSTR_4622"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_4623"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_4624"        # Tooltip - Normal
+-aub1.4.0 string = "Become invisible for 18 seconds and move 40% faster. Breaking invisibility with an attack deals 250 bonus damage.|nMana 90  •  Cooldown 10s."  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Become invisible for 19 seconds and move 45% faster. Breaking invisibility with an attack deals 350 bonus damage.|nMana 90  •  Cooldown 10s."  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Become invisible for 20 seconds and move 60% faster. Breaking invisibility with an attack deals 450 bonus damage.|nMana 90  •  Cooldown 10s."  # Tooltip - Normal - Extended
+-arut.0.0 string = "1. Become invisible for 15 seconds and move 20% faster. Breaking invisibility with an attack deals 75 bonus damage.|nMana 90  •  Cooldown 8s.|n2. Become invisible for 16 seconds and move 25% faster. Breaking invisibility with an attack deals 140 bonus damage.|nMana 90  •  Cooldown 9s.|n3. Become invisible for 17 seconds and move 30% faster. Breaking invisibility with an attack deals 200 bonus damage.|nMana 90  •  Cooldown 10s.|n4. Become invisible for 18 seconds and move 40% faster. Breaking invisibility with an attack deals 250 bonus damage.|nMana 90  •  Cooldown 10s.|n5. Become invisible for 19 seconds and move 45% faster. Breaking invisibility with an attack deals 350 bonus damage.|nMana 90  •  Cooldown 10s.|n6. Become invisible for 20 seconds and move 60% faster. Breaking invisibility with an attack deals 450 bonus damage.|nMana 90  •  Cooldown 10s."  # Tooltip - Learn - Extended
++aub1.4.0 string = "Become invisible for 25 seconds and move 40% faster. Breaking invisibility with an attack deals 250 bonus damage.|nMana 90  •  Cooldown 10s."  # Tooltip - Normal - Extended
++aub1.5.0 string = "Become invisible for 27 seconds and move 45% faster. Breaking invisibility with an attack deals 350 bonus damage.|nMana 90  •  Cooldown 10s."  # Tooltip - Normal - Extended
++aub1.6.0 string = "Become invisible for 30 seconds and move 60% faster. Breaking invisibility with an attack deals 500 bonus damage.|nMana 90  •  Cooldown 10s."  # Tooltip - Normal - Extended
++arut.0.0 string = "Become invisible for 16/20/22/25/27/30 seconds and move faster. Breaking invisibility with an attack deals bonus damage, reaching 500 at rank 6."  # Tooltip - Learn - Extended
+ arhk.0.0 string = "TRIGSTR_4830"        # Hotkey - Learn
+ ahky.0.0 string = "TRIGSTR_4666"        # Hotkey - Normal
+ aret.0.0 string = "TRIGSTR_4833"        # Tooltip - Learn
+@@ -3001,9 +3001,9 @@ atp1.1.0 string = "TRIGSTR_4839"        # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_4845"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_4861"        # Tooltip - Normal
+ anam.0.0 string = "TRIGSTR_1418"        # Name
+-aub1.1.0 string = "Become invisible for 15 seconds and move 20% faster. Breaking invisibility with an attack deals 75 bonus damage.|nMana 90  •  Cooldown 8s."  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Become invisible for 16 seconds and move 25% faster. Breaking invisibility with an attack deals 140 bonus damage.|nMana 90  •  Cooldown 9s."  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Become invisible for 17 seconds and move 30% faster. Breaking invisibility with an attack deals 200 bonus damage.|nMana 90  •  Cooldown 10s."  # Tooltip - Normal - Extended
++aub1.1.0 string = "Become invisible for 16 seconds and move 20% faster. Breaking invisibility with an attack deals 75 bonus damage.|nMana 90  •  Cooldown 8s."  # Tooltip - Normal - Extended
++aub1.2.0 string = "Become invisible for 20 seconds and move 25% faster. Breaking invisibility with an attack deals 140 bonus damage.|nMana 90  •  Cooldown 9s."  # Tooltip - Normal - Extended
++aub1.3.0 string = "Become invisible for 22 seconds and move 30% faster. Breaking invisibility with an attack deals 200 bonus damage.|nMana 90  •  Cooldown 10s."  # Tooltip - Normal - Extended
+ 
+ [A01H : AUts]
+ atp1.4.0 string = "TRIGSTR_1422"        # Tooltip - Normal
+diff --git a/tests/test_799x_league_moonwalk.py b/tests/test_799x_league_moonwalk.py
+new file mode 100644
+index 0000000..0dea46f
+--- /dev/null
++++ b/tests/test_799x_league_moonwalk.py
+@@ -0,0 +1,34 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A019', 'Owk3', {6: 500.0}),
++            ('A019', 'adur', {1: 16.0, 2: 20.0, 3: 22.0, 4: 25.0, 5: 27.0, 6: 30.0}),
++            ('A019', 'ahdu', {1: 16.0, 2: 20.0, 3: 23.0, 4: 25.0, 5: 27.0, 6: 30.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

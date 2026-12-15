@@ -1,0 +1,161 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..bd44c3e 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -16135,7 +16135,7 @@ ubsi int = 5                              # Gold Bounty Awarded - Sides per Die
+ ucbs unreal = 0.300000012                 # Animation - Cast Backswing
+ udef int = 5                              # Defense Base
+ udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+-uhpm int = 1100                           # Hit Points Maximum (Base)
++uhpm int = 1000                           # Hit Points Maximum (Base)
+ ulev int = 2                              # Level
+ umvs int = 330                            # Speed Base
+ 
+@@ -16152,7 +16152,7 @@ ucol unreal = 40                          # Collision Size
+ ucpt unreal = 0.200000003                 # Animation - Cast Point
+ udef int = 5                              # Defense Base
+ udp1 unreal = 0.200000003                 # Attack 1 - Animation Damage Point
+-uhpm int = 1650                           # Hit Points Maximum (Base)
++uhpm int = 1500                           # Hit Points Maximum (Base)
+ ulev int = 4                              # Level
+ umvs int = 340                            # Speed Base
+ 
+@@ -16166,7 +16166,7 @@ ubdi int = 3                              # Gold Bounty Awarded - Number of Dice
+ ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
+ udef int = 7                              # Defense Base
+ udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+-uhpm int = 2475                           # Hit Points Maximum (Base)
++uhpm int = 2250                           # Hit Points Maximum (Base)
+ ulev int = 6                              # Level
+ umvs int = 310                            # Speed Base
+ 
+@@ -16183,7 +16183,7 @@ udp1 unreal = 0.400000006                 # Attack 1 - Animation Damage Point
+ udup int = 0                              # Defense Upgrade Bonus
+ uhpm int = 624                            # Hit Points Maximum (Base)
+ ulev int = 2                              # Level
+-umvs int = 320                            # Speed Base
++umvs int = 300                            # Speed Base
+ 
+ [n5p2 : nqb2]
+ ua1b int = 26                             # Attack 1 - Damage Base
+@@ -16200,7 +16200,7 @@ udty string = "large"                     # Defense Type
+ udup int = 0                              # Defense Upgrade Bonus
+ uhpm int = 700                            # Hit Points Maximum (Base)
+ ulev int = 2                              # Level
+-umvs int = 320                            # Speed Base
++umvs int = 300                            # Speed Base
+ 
+ [n5p3 : nqb3]
+ ua1b int = 42                             # Attack 1 - Damage Base
+@@ -16217,7 +16217,7 @@ udty string = "large"                     # Defense Type
+ udup int = 0                              # Defense Upgrade Bonus
+ uhpm int = 810                            # Hit Points Maximum (Base)
+ ulev int = 3                              # Level
+-umvs int = 320                            # Speed Base
++umvs int = 300                            # Speed Base
+ 
+ [n5p4 : nqb3]
+ ua1b int = 45                             # Attack 1 - Damage Base
+@@ -16236,7 +16236,7 @@ udty string = "large"                     # Defense Type
+ udup int = 0                              # Defense Upgrade Bonus
+ uhpm int = 850                            # Hit Points Maximum (Base)
+ ulev int = 3                              # Level
+-umvs int = 320                            # Speed Base
++umvs int = 300                            # Speed Base
+ 
+ [n5p5 : nqb4]
+ ua1b int = 58                             # Attack 1 - Damage Base
+@@ -16254,7 +16254,7 @@ udty string = "large"                     # Defense Type
+ udup int = 0                              # Defense Upgrade Bonus
+ uhpm int = 900                            # Hit Points Maximum (Base)
+ ulev int = 3                              # Level
+-umvs int = 320                            # Speed Base
++umvs int = 300                            # Speed Base
+ 
+ [n5p6 : nqb4]
+ ua1b int = 62                             # Attack 1 - Damage Base
+@@ -16272,7 +16272,7 @@ udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+ udty string = "large"                     # Defense Type
+ uhpm int = 1000                           # Hit Points Maximum (Base)
+ ulev int = 4                              # Level
+-umvs int = 320                            # Speed Base
++umvs int = 300                            # Speed Base
+ 
+ [n5t1 : efon]
+ ua1b int = 24                             # Attack 1 - Damage Base
+@@ -16285,7 +16285,7 @@ ubsi int = 2                              # Gold Bounty Awarded - Sides per Die
+ udef int = 2                              # Defense Base
+ udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+ uhpm int = 585                            # Hit Points Maximum (Base)
+-umvs int = 340                            # Speed Base
++umvs int = 320                            # Speed Base
+ 
+ [n5t2 : efon]
+ ua1b int = 30                             # Attack 1 - Damage Base
+@@ -16299,7 +16299,7 @@ udef int = 3                              # Defense Base
+ udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+ uhpm int = 700                            # Hit Points Maximum (Base)
+ umvr unreal = 0.600000024                 # Turn Rate
+-umvs int = 370                            # Speed Base
++umvs int = 350                            # Speed Base
+ 
+ [n5t3 : efon]
+ ua1b int = 40                             # Attack 1 - Damage Base
+@@ -16316,7 +16316,7 @@ uhpm int = 800                            # Hit Points Maximum (Base)
+ uhpr unreal = 2                           # Hit Points Regeneration Rate
+ uhrt string = "always"                    # Hit Points Regeneration Type
+ umvr unreal = 0.600000024                 # Turn Rate
+-umvs int = 395                            # Speed Base
++umvs int = 375                            # Speed Base
+ 
+ [oh71 : ohwd]
+ uabi string = "Ah71"                      # Normal
+diff --git a/tests/test_799x_league_summons.py b/tests/test_799x_league_summons.py
+new file mode 100644
+index 0000000..7ccb65b
+--- /dev/null
++++ b/tests/test_799x_league_summons.py
+@@ -0,0 +1,43 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('n5b1', 'uhpm', {0: 1000.0}),
++            ('n5b3', 'uhpm', {0: 1500.0}),
++            ('n5b4', 'uhpm', {0: 2250.0}),
++            ('n5p1', 'umvs', {0: 300.0}),
++            ('n5p2', 'umvs', {0: 300.0}),
++            ('n5p3', 'umvs', {0: 300.0}),
++            ('n5p4', 'umvs', {0: 300.0}),
++            ('n5p5', 'umvs', {0: 300.0}),
++            ('n5p6', 'umvs', {0: 300.0}),
++            ('n5t1', 'umvs', {0: 320.0}),
++            ('n5t2', 'umvs', {0: 350.0}),
++            ('n5t3', 'umvs', {0: 375.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

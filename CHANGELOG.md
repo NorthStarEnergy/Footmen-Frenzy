@@ -155,3 +155,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Include the verified Shere-Khan recruitment expectations for 799X League in the hero follow-up. Solo expectations remain unchanged.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T20:30:37+00:00 · Source checkpoint
+
+Published separate League v6 hero drafts 54 through 80 with tests and CptBeef's merge instructions. Keep 20 earlier drafts and replace 27 and 31 through 42.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

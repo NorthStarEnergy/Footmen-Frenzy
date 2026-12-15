@@ -1,0 +1,233 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..bbcc058 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -19611,8 +19611,8 @@ Oeq2.2.2 unreal = 0 @base               # Damage per Second to Buildings
+ Oeq2.3.2 unreal = 0 @base               # Damage per Second to Buildings
+ acdn.2.0 unreal = 300 @base             # Cooldown
+ acdn.3.0 unreal = 300 @base             # Cooldown
+-amcs.2.0 int = 150                        # Mana Cost
+-amcs.3.0 int = 150                        # Mana Cost
++amcs.2.0 int = 200                        # Mana Cost
++amcs.3.0 int = 200                        # Mana Cost
+ Oeq3.2.3 unreal = 0 @base               # Units Slowed (%)
+ Oeq3.3.3 unreal = 0 @base               # Units Slowed (%)
+ aare.1.0 unreal = 400 @base             # Area of Effect
+@@ -19650,7 +19650,7 @@ aeff.1.0 string = ""                    # Effects
+ aeff.2.0 string = ""                    # Effects
+ aeff.3.0 string = ""                    # Effects
+ aeff.4.0 string = ""                    # Effects
+-amcs.1.0 int = 150                        # Mana Cost
++amcs.1.0 int = 200                        # Mana Cost
+ amcs.4.0 int = 65                       # Mana Cost
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+@@ -19778,12 +19778,12 @@ acdn.5.0 unreal = 12                    # Cooldown
+ acdn.6.0 unreal = 12                    # Cooldown
+ Ucs3.2.3 unreal = 1150                  # Distance
+ Ucs3.1.3 unreal = 700                   # Distance
+-amcs.6.0 int = 75                         # Mana Cost
+-amcs.5.0 int = 75                         # Mana Cost
+-amcs.4.0 int = 75                         # Mana Cost
+-amcs.3.0 int = 75                         # Mana Cost
+-amcs.1.0 int = 75                         # Mana Cost
+-amcs.2.0 int = 75                         # Mana Cost
++amcs.6.0 int = 100                         # Mana Cost
++amcs.5.0 int = 100                         # Mana Cost
++amcs.4.0 int = 100                         # Mana Cost
++amcs.3.0 int = 100                         # Mana Cost
++amcs.1.0 int = 100                         # Mana Cost
++amcs.2.0 int = 100                         # Mana Cost
+ atar.5.0 string = "ground,air,organic"  # Targets Allowed
+ atar.6.0 string = "ground,air,organic"  # Targets Allowed
+ aare.5.0 unreal = 100                   # Area of Effect
+@@ -20031,12 +20031,12 @@ adur.3.0 unreal = 65                    # Duration - Normal
+ adur.4.0 unreal = 75                    # Duration - Normal
+ adur.5.0 unreal = 85                    # Duration - Normal
+ adur.6.0 unreal = 95                    # Duration - Normal
+-amcs.1.0 int = 55                         # Mana Cost
+-amcs.2.0 int = 55                         # Mana Cost
+-amcs.3.0 int = 55                         # Mana Cost
+-amcs.4.0 int = 55                         # Mana Cost
+-amcs.5.0 int = 55                         # Mana Cost
+-amcs.6.0 int = 55                         # Mana Cost
++amcs.1.0 int = 75                         # Mana Cost
++amcs.2.0 int = 75                         # Mana Cost
++amcs.3.0 int = 75                         # Mana Cost
++amcs.4.0 int = 75                         # Mana Cost
++amcs.5.0 int = 75                         # Mana Cost
++amcs.6.0 int = 75                         # Mana Cost
+ atar.2.0 string = "air,allies,friend,ground,self" # Targets Allowed
+ atar.3.0 string = "air,allies,friend,ground,self" # Targets Allowed
+ atar.4.0 string = "air,allies,friend,ground,self" # Targets Allowed
+@@ -47862,12 +47862,12 @@ ahdu.5.0 unreal = 7                       # Duration - Hero
+ ahdu.6.0 unreal = 7                       # Duration - Hero
+ alev.0.0 int = 6                          # Levels
+ alsk.0.0 int = 3                          # Level Skip Requirement
+-amcs.1.0 int = 50                         # Mana Cost
+-amcs.2.0 int = 60                         # Mana Cost
+-amcs.3.0 int = 70                         # Mana Cost
+-amcs.4.0 int = 80                         # Mana Cost
+-amcs.5.0 int = 90                         # Mana Cost
+-amcs.6.0 int = 100                        # Mana Cost
++amcs.1.0 int = 70                         # Mana Cost
++amcs.2.0 int = 80                         # Mana Cost
++amcs.3.0 int = 90                         # Mana Cost
++amcs.4.0 int = 100                         # Mana Cost
++amcs.5.0 int = 110                         # Mana Cost
++amcs.6.0 int = 125                        # Mana Cost
+ atar.5.0 string = "air,ground,enemy,neutral"  # Targets Allowed
+ atar.6.0 string = "air,ground,enemy,neutral"  # Targets Allowed
+ 
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..2440bb8 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -9872,12 +9872,12 @@ ahky.0.0 string = "TRIGSTR_8113"        # Hotkey - Normal
+ [A0GL : AOeq]
+ atp1.2.0 string = "TRIGSTR_5996"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_6317"        # Tooltip - Normal
+-arut.0.0 string = "Rank 1: Creates four prison walls with 400 HP each for 6 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 4% of maximum life per second.|n|nMana 150  •  Cooldown (s) 300  •  Cast range 700|nRank 2: Creates four prison walls with 500 HP each for 6.5 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 5% of maximum life per second.|n|nMana 150  •  Cooldown (s) 300  •  Cast range 700|nRank 3: Creates four prison walls with 700 HP each for 7 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 6% of maximum life per second.|n|nMana 150  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Learn - Extended
++arut.0.0 string = "Rank 1: Creates four prison walls with 400 HP each for 6 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 4% of maximum life per second.|n|nMana 200  •  Cooldown (s) 300  •  Cast range 700|nRank 2: Creates four prison walls with 500 HP each for 6.5 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 5% of maximum life per second.|n|nMana 200  •  Cooldown (s) 300  •  Cast range 700|nRank 3: Creates four prison walls with 700 HP each for 7 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 6% of maximum life per second.|n|nMana 200  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Learn - Extended
+ atp1.1.0 string = "TRIGSTR_6498"        # Tooltip - Normal
+ aret.0.0 string = "TRIGSTR_6524" @base  # Tooltip - Learn
+ arhk.0.0 string = "TRIGSTR_7401" @base  # Hotkey - Learn
+ ahky.0.0 string = "TRIGSTR_10657" @base # Hotkey - Normal
+-aub1.1.0 string = "Creates four prison walls with 400 HP each for 6 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 4% of maximum life per second.|n|nMana 150  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Creates four prison walls with 400 HP each for 6 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 4% of maximum life per second.|n|nMana 200  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Normal - Extended
+ anam.0.0 string = "TRIGSTR_10488"       # Name
+ ansf.0.0 string = "TRIGSTR_9934"        # Editor Suffix
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNprison_cell.blp" # Icon - Research
+@@ -9888,8 +9888,8 @@ atp1.6.0 string = "TRIGSTR_10807"       # Tooltip - Normal
+ aub1.4.0 string = "TRIGSTR_10371"       # Tooltip - Normal - Extended
+ aub1.5.0 string = "TRIGSTR_10372"       # Tooltip - Normal - Extended
+ aub1.6.0 string = "TRIGSTR_10374"       # Tooltip - Normal - Extended
+-aub1.2.0 string = "Creates four prison walls with 500 HP each for 6.5 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 5% of maximum life per second.|n|nMana 150  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Creates four prison walls with 700 HP each for 7 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 6% of maximum life per second.|n|nMana 150  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Creates four prison walls with 500 HP each for 6.5 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 5% of maximum life per second.|n|nMana 200  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Creates four prison walls with 700 HP each for 7 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 6% of maximum life per second.|n|nMana 200  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Normal - Extended
+ 
+ [A0GM : AHfa]
+ atp1.4.0 string = "TRIGSTR_10827"       # Tooltip - Normal
+@@ -9967,11 +9967,11 @@ aub1.1.0 string = "TRIGSTR_10898"       # Tooltip - Normal - Extended
+ atp1.4.0 string = "TRIGSTR_9989"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_10905"       # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_10910"       # Tooltip - Normal
+-arut.0.0 string = "Pull the first eligible unit hit back toward the caster. Reach 700/1150/1200/1250/1300/1400. The impact spell deals 100/175/250/460/600/750 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 75|nCooldown (s) 8/12/12/12/12/12"  # Tooltip - Learn - Extended
++arut.0.0 string = "Pull the first eligible unit hit back toward the caster. Reach 700/1150/1200/1250/1300/1400. The impact spell deals 100/175/250/460/600/750 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 100|nCooldown (s) 8/12/12/12/12/12"  # Tooltip - Learn - Extended
+ arhk.0.0 string = "TRIGSTR_8695" @base  # Hotkey - Learn
+-aub1.1.0 string = "Pull the first eligible unit hit back toward the caster. Reach 700. The impact spell deals 100 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 75  •  Cooldown (s) 8"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1150. The impact spell deals 175 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 75  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1200. The impact spell deals 250 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 75  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Pull the first eligible unit hit back toward the caster. Reach 700. The impact spell deals 100 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 100  •  Cooldown (s) 8"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1150. The impact spell deals 175 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 100  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1200. The impact spell deals 250 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 100  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
+ anam.0.0 string = "TRIGSTR_14323"       # Name
+ ansf.0.0 string = "TRIGSTR_9936"        # Editor Suffix
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHookChain.blp" # Icon - Normal
+@@ -9982,9 +9982,9 @@ atp1.1.0 string = "TRIGSTR_10912"       # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_10913"       # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_10914"       # Tooltip - Normal
+ aret.0.0 string = "TRIGSTR_10915"       # Tooltip - Learn
+-aub1.4.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1250. The impact spell deals 460 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 75  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1300. The impact spell deals 600 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 75  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1400. The impact spell deals 750 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 75  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1250. The impact spell deals 460 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 100  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1300. The impact spell deals 600 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 100  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Pull the first eligible unit hit back toward the caster. Reach 1400. The impact spell deals 750 damage and stuns units for 0.5s or heroes for 0.2s.|nMana 100  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
+ ahky.0.0 string = "Z" @base             # Hotkey - Normal
+ 
+ [A0GV : AOae]
+@@ -10085,7 +10085,7 @@ ansf.0.0 string = "TRIGSTR_10823"       # Editor Suffix
+ 
+ [A0H8 : Aivs]
+ ahky.0.0 string = "TRIGSTR_8958" @base  # Hotkey - Normal
+-aub1.1.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 45s on units and 15s on heroes.|nMana 55  •  Cooldown (s) 20  •  Cast range 300"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 45s on units and 15s on heroes.|nMana 75  •  Cooldown (s) 20  •  Cast range 300"  # Tooltip - Normal - Extended
+ abpx.0.0 int = 2 @base                  # Button Position - Normal (X)
+ ansf.0.0 string = "TRIGSTR_9891" @base  # Editor Suffix
+ arhk.0.0 string = "TRIGSTR_8638"        # Hotkey - Learn
+@@ -10097,12 +10097,12 @@ atp1.4.0 string = "TRIGSTR_11040"       # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_11041"       # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_11042"       # Tooltip - Normal
+ aret.0.0 string = "TRIGSTR_11043"       # Tooltip - Learn
+-aub1.2.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 55s on units and 20s on heroes.|nMana 55  •  Cooldown (s) 15  •  Cast range 350"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 65s on units and 22s on heroes.|nMana 55  •  Cooldown (s) 15  •  Cast range 400"  # Tooltip - Normal - Extended
+-aub1.4.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 75s on units and 24s on heroes.|nMana 55  •  Cooldown (s) 15  •  Cast range 450"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 85s on units and 26s on heroes.|nMana 55  •  Cooldown (s) 15  •  Cast range 500"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 95s on units and 30s on heroes.|nMana 55  •  Cooldown (s) 15  •  Cast range 550"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 45/55/65/75/85/95s on units and 15/20/22/24/26/30s on heroes.|nMana 55|nCooldown (s) 20/15/15/15/15/15|nCast range 300/350/400/450/500/550"  # Tooltip - Learn - Extended
++aub1.2.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 55s on units and 20s on heroes.|nMana 75  •  Cooldown (s) 15  •  Cast range 350"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 65s on units and 22s on heroes.|nMana 75  •  Cooldown (s) 15  •  Cast range 400"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 75s on units and 24s on heroes.|nMana 75  •  Cooldown (s) 15  •  Cast range 450"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 85s on units and 26s on heroes.|nMana 75  •  Cooldown (s) 15  •  Cast range 500"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 95s on units and 30s on heroes.|nMana 75  •  Cooldown (s) 15  •  Cast range 550"  # Tooltip - Normal - Extended
++arut.0.0 string = "Make an ally invisible until it attacks or uses an ability. Lasts 45/55/65/75/85/95s on units and 15/20/22/24/26/30s on heroes.|nMana 75|nCooldown (s) 20/15/15/15/15/15|nCast range 300/350/400/450/500/550"  # Tooltip - Learn - Extended
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNInvisibility.blp" # Icon - Research
+ 
+ [A0H9 : Afae]
+@@ -17927,16 +17927,16 @@ aub1.6.0 string = "In a 550 radius, enemies move 60% slower and have a 60% chanc
+ ahky.0.0 string = "X"                     # Hotkey - Normal
+ ansf.0.0 string = "(Pos 2 W/X)"           # Editor Suffix
+ arhk.0.0 string = "W"                     # Hotkey - Learn
+-arut.0.0 string = "Reduce the attack damage of enemies within 600/700/900/900/950/1000 by 15/20/30/40/45/50% and their armor by 2/3/4/6/8/10. Lasts 7s on units and 7s on heroes.|nMana 50/60/70/80/90/100|nCooldown (s) 10/10/11/11/11/11"  # Tooltip - Learn - Extended
++arut.0.0 string = "Reduce the attack damage of enemies within 600/700/900/900/950/1000 by 15/20/30/40/45/50% and their armor by 2/3/4/6/8/10. Lasts 7s on units and 7s on heroes.|nMana 70/80/90/100/110/125|nCooldown (s) 10/10/11/11/11/11"  # Tooltip - Learn - Extended
+ atp1.4.0 string = "Howl of Terror - [|cffffcc00Level 4|r]"  # Tooltip - Normal
+ atp1.5.0 string = "Howl of Terror - [|cffffcc00Level 5|r]"  # Tooltip - Normal
+ atp1.6.0 string = "Howl of Terror - [|cffffcc00Level 6|r]"  # Tooltip - Normal
+-aub1.1.0 string = "Reduce the attack damage of enemies within 600 by 15% and their armor by 2. Lasts 7s on units and 7s on heroes.|nMana 50  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Reduce the attack damage of enemies within 700 by 20% and their armor by 3. Lasts 7s on units and 7s on heroes.|nMana 60  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Reduce the attack damage of enemies within 900 by 30% and their armor by 4. Lasts 7s on units and 7s on heroes.|nMana 70  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
+-aub1.4.0 string = "Reduce the attack damage of enemies within 900 by 40% and their armor by 6. Lasts 7s on units and 7s on heroes.|nMana 80  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Reduce the attack damage of enemies within 950 by 45% and their armor by 8. Lasts 7s on units and 7s on heroes.|nMana 90  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Reduce the attack damage of enemies within 1000 by 50% and their armor by 10. Lasts 7s on units and 7s on heroes.|nMana 100  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Reduce the attack damage of enemies within 600 by 15% and their armor by 2. Lasts 7s on units and 7s on heroes.|nMana 70  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Reduce the attack damage of enemies within 700 by 20% and their armor by 3. Lasts 7s on units and 7s on heroes.|nMana 80  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Reduce the attack damage of enemies within 900 by 30% and their armor by 4. Lasts 7s on units and 7s on heroes.|nMana 90  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Reduce the attack damage of enemies within 900 by 40% and their armor by 6. Lasts 7s on units and 7s on heroes.|nMana 100  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Reduce the attack damage of enemies within 950 by 45% and their armor by 8. Lasts 7s on units and 7s on heroes.|nMana 110  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Reduce the attack damage of enemies within 1000 by 50% and their armor by 10. Lasts 7s on units and 7s on heroes.|nMana 125  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
+ 
+ [Asp4 : Advm]
+ ahky.0.0 string = "Z"                     # Hotkey - Normal
+diff --git a/tests/test_799x_league_guard.py b/tests/test_799x_league_guard.py
+new file mode 100644
+index 0000000..45cb3d2
+--- /dev/null
++++ b/tests/test_799x_league_guard.py
+@@ -0,0 +1,35 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A0GL', 'amcs', {1: 200.0, 2: 200.0, 3: 200.0}),
++            ('A0GU', 'amcs', {1: 100.0, 2: 100.0, 3: 100.0, 4: 100.0, 5: 100.0, 6: 100.0}),
++            ('A0H8', 'amcs', {1: 75.0, 2: 75.0, 3: 75.0, 4: 75.0, 5: 75.0, 6: 75.0}),
++            ('Agh4', 'amcs', {1: 70.0, 2: 80.0, 3: 90.0, 4: 100.0, 5: 110.0, 6: 125.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

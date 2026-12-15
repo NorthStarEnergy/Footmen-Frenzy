@@ -1,0 +1,91 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..f8098f9 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -8947,8 +8947,8 @@ acdn.4.0 unreal = 12                    # Cooldown
+ acdn.3.0 unreal = 12                    # Cooldown
+ Ucs4.5.4 unreal = 300                   # Final Area
+ Ucs4.6.4 unreal = 300                   # Final Area
+-Nbf5.5.5 unreal = 21                    # Damage Per Second
+-Nbf5.6.5 unreal = 21                    # Damage Per Second
++Nbf5.5.5 unreal = 0                    # Damage Per Second
++Nbf5.6.5 unreal = 0                    # Damage Per Second
+ Ucs1.2.1 unreal = 135                   # Damage
+ 
+ [A048 : AHbz]
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..202522f 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -4402,13 +4402,13 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNVolcano.blp" # Icon -
+ ansf.0.0 string = "TRIGSTR_9387"        # Editor Suffix
+ 
+ [A046 : ANbf]
+-aub1.4.0 string = "Breathes a cone of frost at enemy units, dealing 275 initial damage.|n|nMana 145  •  Cooldown (s) 12  •  Cast range 640"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Breathes a cone of frost at enemy units, dealing 350 initial damage.|n|nMana 150  •  Cooldown (s) 12  •  Cast range 740"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Breathes a cone of frost at enemy units, dealing 575 initial damage.|n|nMana 175  •  Cooldown (s) 12  •  Cast range 780"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Breathes a cone of frost at enemy units, dealing 275 initial damage.|n|n|n|cffffff00Cast range:|r 640"
++aub1.5.0 string = "Breathes a cone of frost at enemy units, dealing 350 initial damage.|n|n|n|cffffff00Cast range:|r 740"
++aub1.6.0 string = "Breathes a cone of frost at enemy units, dealing 575 initial damage.|n|n|n|cffffff00Cast range:|r 780"
+ atp1.4.0 string = "TRIGSTR_7985"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_7986"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_7987" @base  # Tooltip - Normal
+-arut.0.0 string = "Breathes a cone of frost at enemy units which deals damage. |n|nImproving this skill will increase the damage, size and casting range of the spell. |n|cff808080Level 1 -|r |cffffff00Damage:|r 85 | |cffffff00Distance:|r 525 | |cffffff00Range:|r 525 |n|cff808080Level 2 -|r |cffffff00Damage:|r 135 | |cffffff00Distance:|r 550 | |cffffff00Range:|r 540 |n|cff808080Level 3 -|r |cffffff00Damage:|r 200 | |cffffff00Distance:|r 600 | |cffffff00Range:|r 590 |n|cff808080Level 4 -|r |cffffff00Damage:|r 275 | |cffffff00Distance:|r 650 | |cffffff00Range:|r 640 |n|cff808080Level 5 -|r |cffffff00Damage:|r 350 | |cffffff00Distance:|r 750 | |cffffff00Range:|r 740 |n|cff808080Level 6 -|r |cffffff00Damage:|r 575 | |cffffff00Distance:|r 800 | |cffffff00Range:|r 780|n|nMana 100 / 110 / 125 / 145 / 150 / 175|nCooldown (s) 10 / 10 / 12 / 12 / 12 / 12|nCast range 525 / 540 / 590 / 640 / 740 / 780"  # Tooltip - Learn - Extended
++arut.0.0 string = "Breathe frost in a cone, dealing 85/135/200/275/350/575 initial damage.|nCast range 525/540/590/640/740/780" @base
+ atp1.1.0 string = "TRIGSTR_7989"        # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_7990"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_7991"        # Tooltip - Normal
+@@ -4418,10 +4418,10 @@ anam.0.0 string = "TRIGSTR_16193"       # Name
+ amat.0.0 string = "Abilities\\Spells\\Other\\BreathOfFrost\\BreathOfFrostMissile.mdl" # Missile Art
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Icon - Research
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Icon - Normal
+-aub1.2.0 string = "Breathes a cone of frost at enemy units, dealing 135 initial damage.|n|nMana 110  •  Cooldown (s) 10  •  Cast range 540"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Breathes a cone of frost at enemy units, dealing 200 initial damage.|n|nMana 125  •  Cooldown (s) 12  •  Cast range 590"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Breathes a cone of frost at enemy units, dealing 135.0 initial damage.|n|n|n|cffffff00Cast range:|r 540"
++aub1.3.0 string = "Breathes a cone of frost at enemy units, dealing 200 initial damage.|n|n|n|cffffff00Cast range:|r 590"
+ aret.0.0 string = "TRIGSTR_7992"        # Tooltip - Learn
+-aub1.1.0 string = "Breathes a cone of frost at enemy units, dealing 85 initial damage.|n|nMana 100  •  Cooldown (s) 10  •  Cast range 525"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Breathes a cone of frost at enemy units, dealing 85 initial damage.|n|n|n|cffffff00Cast range:|r 525"
+ ansf.0.0 string = "TRIGSTR_9566"        # Editor Suffix
+ 
+ [A048 : AHbz]
+diff --git a/tests/test_799x_league_jaina.py b/tests/test_799x_league_jaina.py
+new file mode 100644
+index 0000000..89f92d9
+--- /dev/null
++++ b/tests/test_799x_league_jaina.py
+@@ -0,0 +1,34 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A046', 'Nbf5', {5: 0.0, 6: 0.0}),
++            ('A046', 'Ucs1', {1: 85.0, 3: 200.0, 4: 275.0, 5: 350.0, 6: 575.0}),
++            ('A046', 'aran', {1: 525.0, 2: 540.0, 3: 590.0, 4: 640.0, 5: 740.0, 6: 780.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

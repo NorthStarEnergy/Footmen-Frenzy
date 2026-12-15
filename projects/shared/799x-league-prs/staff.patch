@@ -1,0 +1,214 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..8b072bd 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -29815,9 +29815,9 @@ Ncl2.2.2 int = 2                        # Target Type
+ Ncl2.3.2 int = 2                        # Target Type
+ Ncl2.4.2 int = 2                        # Target Type
+ Ncl2.5.2 int = 2                        # Target Type
+-aare.1.0 unreal = 375                     # Area of Effect
+-aare.2.0 unreal = 450                     # Area of Effect
+-aare.3.0 unreal = 550                     # Area of Effect
++aare.1.0 unreal = 400                     # Area of Effect
++aare.2.0 unreal = 500                     # Area of Effect
++aare.3.0 unreal = 600                     # Area of Effect
+ aare.4.0 unreal = 250                   # Area of Effect
+ aare.5.0 unreal = 250                   # Area of Effect
+ aran.1.0 unreal = 700                   # Cast Range
+@@ -29825,9 +29825,9 @@ aran.2.0 unreal = 800                   # Cast Range
+ aran.3.0 unreal = 900                   # Cast Range
+ aran.4.0 unreal = 1000                  # Cast Range
+ aran.5.0 unreal = 1000                  # Cast Range
+-acdn.1.0 unreal = 270                     # Cooldown
+-acdn.2.0 unreal = 250                     # Cooldown
+-acdn.3.0 unreal = 230                     # Cooldown
++acdn.1.0 unreal = 260                     # Cooldown
++acdn.2.0 unreal = 240                     # Cooldown
++acdn.3.0 unreal = 220                     # Cooldown
+ acdn.4.0 unreal = 0.5                   # Cooldown
+ acdn.5.0 unreal = 0.5                   # Cooldown
+ Ncl4.6.4 unreal = 0.01                  # Art Duration
+@@ -29938,11 +29938,11 @@ Ucs4.2.4 unreal = 0                     # Final Area
+ Ucs4.3.4 unreal = 0                     # Final Area
+ Ucs4.4.4 unreal = 0                     # Final Area
+ Ucs1.4.1 unreal = 0 @base               # Damage
+-aran.5.0 unreal = 1050                    # Cast Range
+-aran.6.0 unreal = 1050                    # Cast Range
+-aran.2.0 unreal = 1050                    # Cast Range
+-aran.3.0 unreal = 1050                    # Cast Range
+-aran.4.0 unreal = 1050                    # Cast Range
++aran.5.0 unreal = 1100                    # Cast Range
++aran.6.0 unreal = 1100                    # Cast Range
++aran.2.0 unreal = 1100                    # Cast Range
++aran.3.0 unreal = 1100                    # Cast Range
++aran.4.0 unreal = 1100                    # Cast Range
+ Ucs2.4.2 unreal = 0 @base               # Max Damage
+ Ucs2.1.2 unreal = 0 @base               # Max Damage
+ Ucs2.2.2 unreal = 0 @base               # Max Damage
+@@ -29958,7 +29958,7 @@ abuf.1.0 string = ""                    # Buffs
+ abuf.2.0 string = ""                    # Buffs
+ abuf.3.0 string = ""                    # Buffs
+ abuf.4.0 string = ""                    # Buffs
+-aran.1.0 unreal = 1050                    # Cast Range
++aran.1.0 unreal = 1100                    # Cast Range
+ Ucs3.1.3 unreal = 900                   # Distance
+ Ucs3.2.3 unreal = 900                   # Distance
+ Ucs3.3.3 unreal = 900                   # Distance
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..2bd96b7 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -14537,14 +14537,14 @@ ahky.0.0 string = "TRIGSTR_12863"       # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_12925"       # Hotkey - Learn
+ anam.0.0 string = "TRIGSTR_15933"       # Name
+ aret.0.0 string = "TRIGSTR_766"         # Tooltip - Learn
+-arut.0.0 string = "Leap to the target area. On landing, knock enemies into the air and deal 225/325/425 damage within 375/450/550.|nMana 200/225/250|nCooldown (s) 270/250/230|nCast range 700/800/900"  # Tooltip - Learn - Extended
++arut.0.0 string = "Leap to the target area. On landing, knock enemies into the air and deal 225/325/425 damage within 400/500/600.|nMana 200/225/250|nCooldown (s) 260/240/220|nCast range 700/800/900"  # Tooltip - Learn - Extended
+ ansf.0.0 string = "TRIGSTR_14544"       # Editor Suffix
+ abpx.0.0 int = 3                        # Button Position - Normal (X)
+ abpy.0.0 int = 2                        # Button Position - Normal (Y)
+ arpx.0.0 int = 3                        # Button Position - Research (X)
+-aub1.1.0 string = "Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 375.|nMana 200  •  Cooldown (s) 270  •  Cast range 700"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Leap to the target area. On landing, knock enemies into the air and deal 325 damage within 450.|nMana 225  •  Cooldown (s) 250  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Leap to the target area. On landing, knock enemies into the air and deal 425 damage within 550.|nMana 250  •  Cooldown (s) 230  •  Cast range 900"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Leap to the target area. On landing, knock enemies into the air and deal 225 damage within 400.|nMana 200  •  Cooldown (s) 260  •  Cast range 700"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Leap to the target area. On landing, knock enemies into the air and deal 325 damage within 500.|nMana 225  •  Cooldown (s) 240  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Leap to the target area. On landing, knock enemies into the air and deal 425 damage within 600.|nMana 250  •  Cooldown (s) 220  •  Cast range 900"  # Tooltip - Normal - Extended
+ atp1.1.0 string = "TRIGSTR_3540"        # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_3552"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_3556"        # Tooltip - Normal
+@@ -14608,15 +14608,15 @@ ansf.0.0 string = "TRIGSTR_15960"       # Editor Suffix
+ atp1.4.0 string = "TRIGSTR_15961"       # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_15962"       # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_15963"       # Tooltip - Normal
+-aub1.4.0 string = "Throw the staff up to 900. On contact, teleport to the target and deal 230 damage within 300. Stun for 1.8s.|nMana 100  •  Cooldown (s) 13  •  Cast range 1050"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Throw the staff up to 900. On contact, teleport to the target and deal 300 damage within 325. Stun for 2s.|nMana 100  •  Cooldown (s) 13  •  Cast range 1050"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Throw the staff up to 900. On contact, teleport to the target and deal 500 damage within 350. Stun for 2.25s.|nMana 100  •  Cooldown (s) 13  •  Cast range 1050"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Throw the staff up to 900. On contact, teleport to the target and deal 75/125/175/230/300/500 damage within 275/300/300/300/325/350. Stun for 1/1.4/1.6/1.8/2/2.25s.|nMana 100|nCooldown (s) 11/12/13/13/13/13|nCast range 1050"  # Tooltip - Learn - Extended
++aub1.4.0 string = "Throw the staff up to 950. On contact, teleport to the target and deal 230 damage within 300. Stun for 1.8s.|nMana 100  •  Cooldown (s) 13  •  Cast range 1100"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Throw the staff up to 950. On contact, teleport to the target and deal 300 damage within 325. Stun for 2s.|nMana 100  •  Cooldown (s) 13  •  Cast range 1100"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Throw the staff up to 950. On contact, teleport to the target and deal 500 damage within 350. Stun for 2.25s.|nMana 100  •  Cooldown (s) 13  •  Cast range 1100"  # Tooltip - Normal - Extended
++arut.0.0 string = "Throw the staff up to 950. On contact, teleport to the target and deal 75/125/175/230/300/500 damage within 275/300/300/300/325/350. Stun for 1/1.4/1.6/1.8/2/2.25s.|nMana 100|nCooldown (s) 11/12/13/13/13/13|nCast range 1100"  # Tooltip - Learn - Extended
+ ahky.0.0 string = "TRIGSTR_11650" @base # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_13000" @base # Hotkey - Learn
+-aub1.1.0 string = "Throw the staff up to 900. On contact, teleport to the target and deal 75 damage within 275. Stun for 1s.|nMana 100  •  Cooldown (s) 11  •  Cast range 1050"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Throw the staff up to 900. On contact, teleport to the target and deal 125 damage within 300. Stun for 1.4s.|nMana 100  •  Cooldown (s) 12  •  Cast range 1050"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Throw the staff up to 900. On contact, teleport to the target and deal 175 damage within 300. Stun for 1.6s.|nMana 100  •  Cooldown (s) 13  •  Cast range 1050"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Throw the staff up to 950. On contact, teleport to the target and deal 75 damage within 275. Stun for 1s.|nMana 100  •  Cooldown (s) 11  •  Cast range 1100"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Throw the staff up to 950. On contact, teleport to the target and deal 125 damage within 300. Stun for 1.4s.|nMana 100  •  Cooldown (s) 12  •  Cast range 1100"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Throw the staff up to 950. On contact, teleport to the target and deal 175 damage within 300. Stun for 1.6s.|nMana 100  •  Cooldown (s) 13  •  Cast range 1100"  # Tooltip - Normal - Extended
+ anam.0.0 string = "TRIGSTR_12980"       # Name
+ ansf.0.0 string = "TRIGSTR_10524"       # Editor Suffix
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCapture.blp" # Icon - Normal
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..d538fc8 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -37329,7 +37329,12 @@ function Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func006C takes
+     return true
+ endfunction
+ 
+-//! shared overnight-hero-spells/Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func007C.j
++function Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func007C takes nothing returns boolean
++    if ( not ( DistanceBetweenPoints(udg_StaffJungle_start_location[udg_X], udg_StaffJungle_location[udg_X]) >= 950.00 ) ) then
++        return false
++    endif
++    return true
++endfunction
+ 
+ function Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001C takes nothing returns boolean
+     if ( not Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func001C() ) then
+@@ -37826,7 +37831,47 @@ function Trig_Staff_of_the_River_Conditions takes nothing returns boolean
+     return true
+ endfunction
+ 
+-//! shared overnight-hero-spells/Trig_Staff_of_the_River_Actions.j
++function Trig_Staff_of_the_River_Actions takes nothing returns nothing
++    local location jungleCastOrigin
++    set udg_MonkeyKing=GetTriggerUnit()
++    // DEFINE HEALING PER LEVEL:
++    set udg_Jungle_Heal[1]=85.00
++    set udg_Jungle_Heal[2]=125.00
++    set udg_Jungle_Heal[3]=180.00
++    set udg_Jungle_Heal[4]=225.00
++    set udg_Jungle_Heal[5]=275.00
++    set udg_Jungle_Heal[6]=375.00
++    //
++    set udg_Jungle_Point[0]=GetUnitLoc(GetTriggerUnit())
++    set udg_Jungle_Point[1]=GetSpellTargetLoc()
++    set udg_Jungle_Angle=AngleBetweenPoints(udg_Jungle_Point[0], udg_Jungle_Point[1])
++    //
++    // Missile Properties:
++    set udg_MissileSource=GetTriggerUnit()
++    set jungleCastOrigin=GetUnitLoc(GetTriggerUnit())
++    set udg_MissileStart=PolarProjectionBJ(jungleCastOrigin, 150.00, udg_Jungle_Angle)
++    call RemoveLocation(jungleCastOrigin)
++    set jungleCastOrigin=null
++    set udg_MissileFinish=PolarProjectionBJ(udg_Jungle_Point[0], 1000.00, udg_Jungle_Angle)
++    set udg_MissileOwner=GetOwningPlayer(udg_MissileSource)
++    set udg_MissileModel="war3mapImported\\Scepter of the Tides.mdx"
++    set udg_MissileScale=3.00
++    set udg_MissileCollision=90.00
++    set udg_MissileStartZ=90.00
++    set udg_MissileFinishZ=90.00
++    set udg_MissileSpeed=1300.00
++    set udg_MissileVision=300.00
++    set udg_MissileData=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_MissileSource)
++    //
++    // Missile Events:
++    set udg_Missile_onHit=gg_trg_Staff_of_the_River_OnHit
++    //
++    // Launch Missile:
++    call TriggerExecute(gg_trg_MissileCreate)
++    //
++    call RemoveLocation(udg_Jungle_Point[0])
++    call RemoveLocation(udg_Jungle_Point[1])
++endfunction
+ 
+ function InitTrig_Staff_of_the_River takes nothing returns nothing
+     set gg_trg_Staff_of_the_River=CreateTrigger()
+diff --git a/tests/test_799x_league_staff.py b/tests/test_799x_league_staff.py
+new file mode 100644
+index 0000000..3ee410c
+--- /dev/null
++++ b/tests/test_799x_league_staff.py
+@@ -0,0 +1,39 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A0LO', 'aran', {1: 1100.0, 2: 1100.0, 3: 1100.0, 4: 1100.0, 5: 1100.0, 6: 1100.0}),
++            ('AHCR', 'aare', {1: 400.0, 2: 500.0, 3: 600.0}),
++            ('AHCR', 'acdn', {1: 260.0, 2: 240.0, 3: 220.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)
++
++    def test_script(self):
++        script = (MAP / 'src' / 'war3map.j').read_text(encoding='utf-8')
++        self.assertIn('if ( not ( DistanceBetweenPoints(udg_StaffJungle_start_location[udg_X], udg_StaffJungle_location[udg_X]) >= 950.00 ) ) then', script)
++        self.assertIn('set udg_MissileFinish=PolarProjectionBJ(udg_Jungle_Point[0], 1000.00, udg_Jungle_Angle)', script)

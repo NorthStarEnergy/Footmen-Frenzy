@@ -1,0 +1,196 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..cd1accb 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -2805,23 +2805,23 @@ nca1.1.1 unreal = 0.300000012             # Distributed Damage Factor
+ end = base
+ alsk.0.0 int = 5                        # Level Skip Requirement
+ alev.0.0 int = 3                        # Levels
+-Ndo3.2.3 unreal = 65                      # Summoned Unit Duration (seconds)
+-Ndo3.3.3 unreal = 65                      # Summoned Unit Duration (seconds)
++Ndo3.2.3 unreal = 70                      # Summoned Unit Duration (seconds)
++Ndo3.3.3 unreal = 70                      # Summoned Unit Duration (seconds)
+ Ndo1.2.1 unreal = 75                    # Damage Per Second
+ Ndo1.3.1 unreal = 75                    # Damage Per Second
+ amcs.2.0 int = 150                      # Mana Cost
+ amcs.3.0 int = 150                      # Mana Cost
+ aran.2.0 unreal = 750                   # Cast Range
+ aran.3.0 unreal = 800                   # Cast Range
+-Ndo3.1.3 unreal = 65                      # Summoned Unit Duration (seconds)
+-acdn.2.0 unreal = 220                     # Cooldown
+-acdn.3.0 unreal = 220                     # Cooldown
++Ndo3.1.3 unreal = 70                      # Summoned Unit Duration (seconds)
++acdn.2.0 unreal = 170                     # Cooldown
++acdn.3.0 unreal = 160                     # Cooldown
+ atar.1.0 string = "air,ground,nonancient,nonhero,organic" # Targets Allowed
+ atar.2.0 string = "air,ground,nonancient,nonhero,organic" @0 # Targets Allowed
+ atar.3.0 string = "air,ground,nonancient,nonhero,organic" @0 # Targets Allowed
+ Ndo4.2.4 int = 5 @0                     # Maximum Creep Level
+ Ndo4.3.4 int = 5 @0                     # Maximum Creep Level
+-acdn.1.0 unreal = 220                     # Cooldown
++acdn.1.0 unreal = 180                     # Cooldown
+ Ndou.2.0 string = "test"                # Summoned Unit Type
+ Ndou.3.0 string = "n04P"                # Summoned Unit Type
+ Ndo2.1.2 int = 2                        # Number of Summoned Units
+@@ -31881,8 +31881,8 @@ aare.6.0 unreal = 175                   # Area of Effect
+ aare.5.0 unreal = 170                   # Area of Effect
+ aran.5.0 unreal = 800                   # Cast Range
+ aran.6.0 unreal = 800                   # Cast Range
+-amcs.6.0 int = 50                         # Mana Cost
+-amcs.5.0 int = 50                         # Mana Cost
++amcs.6.0 int = 100                         # Mana Cost
++amcs.5.0 int = 100                         # Mana Cost
+ aare.2.0 unreal = 150                   # Area of Effect
+ aare.3.0 unreal = 160                   # Area of Effect
+ aare.4.0 unreal = 165                   # Area of Effect
+@@ -31892,10 +31892,10 @@ Ucs3.2.3 unreal = 875                   # Distance
+ aran.2.0 unreal = 750                   # Cast Range
+ aran.3.0 unreal = 800                   # Cast Range
+ aran.4.0 unreal = 800                   # Cast Range
+-amcs.1.0 int = 50                         # Mana Cost
+-amcs.2.0 int = 50                         # Mana Cost
+-amcs.3.0 int = 50                         # Mana Cost
+-amcs.4.0 int = 50                         # Mana Cost
++amcs.1.0 int = 100                         # Mana Cost
++amcs.2.0 int = 100                         # Mana Cost
++amcs.3.0 int = 100                         # Mana Cost
++amcs.4.0 int = 100                         # Mana Cost
+ aare.1.0 unreal = 140                   # Area of Effect
+ Ocl1.1.1 unreal = 80                    # Damage per Target
+ aran.1.0 unreal = 750                   # Cast Range
+@@ -34195,11 +34195,11 @@ aare.4.0 unreal = 125                   # Area of Effect
+ aare.6.0 unreal = 125                   # Area of Effect
+ Oeq4.4.4 unreal = 125                   # Final Area
+ aran.1.0 unreal = 775                   # Cast Range
+-aran.2.0 unreal = 850                   # Cast Range
+-aran.3.0 unreal = 875                   # Cast Range
+-aran.4.0 unreal = 900                   # Cast Range
+-aran.5.0 unreal = 925                   # Cast Range
+-aran.6.0 unreal = 950                   # Cast Range
++aran.2.0 unreal = 800                   # Cast Range
++aran.3.0 unreal = 825                   # Cast Range
++aran.4.0 unreal = 850                   # Cast Range
++aran.5.0 unreal = 875                   # Cast Range
++aran.6.0 unreal = 900                   # Cast Range
+ arac.0.0 string = "creeps"              # Race
+ achd.0.0 int = 0                        # Check Dependencies
+ aord.0.0 string = ""                    # Order String - Use/Turn On
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..dc202fc 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -1156,14 +1156,14 @@ ansf.0.0 string = "TRIGSTR_1464"        # Editor Suffix
+ [ANdo]
+ atp1.2.0 string = "TRIGSTR_265"         # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_266"         # Tooltip - Normal
+-aub1.2.0 string = "Doom an eligible non-hero enemy. It cannot cast spells and takes 75 damage per second. Doom cannot be dispelled. Its death summons 2 demons for 65s.|nDoom King  •  3700 HP, 17 armor, 76–83 chaos damage every 1.15s at range 500. War Stomp, Resistant Skin, Cleaving Attack, Death Coil, Spiked Carapace.|nMana 150  •  Cooldown (s) 220  •  Cast range 750"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Doom an eligible non-hero enemy. It cannot cast spells and takes 75 damage per second. Doom cannot be dispelled. Its death summons 2 demons for 65s.|nDoom Lord  •  4200 HP, 20 armor, 121–128 chaos damage every 1.15s at range 600. War Stomp, Resistant Skin, Death Coil, Spiked Carapace, Cleaving Attack.|nMana 150  •  Cooldown (s) 220  •  Cast range 800"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Doom an eligible non-hero enemy. It cannot cast spells and takes 75 damage per second. Doom cannot be dispelled. Its death summons 2 demons for 65s.|nMana 150|nCooldown (s) 220|nCast range 700/750/800|nSummon HP  2750 / 3700 / 4200|nSummon armor  11 / 17 / 20|nSummon attack  47–61 / 76–83 / 121–128"  # Tooltip - Learn - Extended
++aub1.2.0 string = "Doom an eligible non-hero enemy. It cannot cast spells and takes 75 damage per second. Doom cannot be dispelled. Its death summons 2 demons for 70s.|nDoom King  •  3700 HP, 17 armor, 76–83 chaos damage every 1.15s at range 500. War Stomp, Resistant Skin, Cleaving Attack, Death Coil, Spiked Carapace.|nMana 150  •  Cooldown (s) 170  •  Cast range 750"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Doom an eligible non-hero enemy. It cannot cast spells and takes 75 damage per second. Doom cannot be dispelled. Its death summons 2 demons for 70s.|nDoom Lord  •  4200 HP, 20 armor, 121–128 chaos damage every 1.15s at range 600. War Stomp, Resistant Skin, Death Coil, Spiked Carapace, Cleaving Attack.|nMana 150  •  Cooldown (s) 160  •  Cast range 800"  # Tooltip - Normal - Extended
++arut.0.0 string = "Doom an eligible non-hero enemy. It cannot cast spells and takes 75 damage per second. Doom cannot be dispelled. Its death summons 2 demons for 70s.|nMana 150|nCooldown (s) 180/170/160|nCast range 700/750/800|nSummon HP  2750 / 3700 / 4200|nSummon armor  11 / 17 / 20|nSummon attack  47–61 / 76–83 / 121–128"  # Tooltip - Learn - Extended
+ ahky.0.0 string = "TRIGSTR_3734" @base  # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_4123" @base  # Hotkey - Learn
+ aret.0.0 string = "TRIGSTR_273" @base   # Tooltip - Learn
+ atp1.1.0 string = "TRIGSTR_274"         # Tooltip - Normal
+-aub1.1.0 string = "Doom an eligible non-hero enemy. It cannot cast spells and takes 75 damage per second. Doom cannot be dispelled. Its death summons 2 demons for 65s.|nDoom Guard  •  2750 HP, 11 armor, 47–61 chaos damage every 1.2s at range 400. Spiked Carapace, Death Coil, War Stomp, Resistant Skin, Cleaving Attack.|nMana 150  •  Cooldown (s) 220  •  Cast range 700"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Doom an eligible non-hero enemy. It cannot cast spells and takes 75 damage per second. Doom cannot be dispelled. Its death summons 2 demons for 70s.|nDoom Guard  •  2750 HP, 11 armor, 47–61 chaos damage every 1.2s at range 400. Spiked Carapace, Death Coil, War Stomp, Resistant Skin, Cleaving Attack.|nMana 150  •  Cooldown (s) 180  •  Cast range 700"  # Tooltip - Normal - Extended
+ 
+ [AIpl]
+ 
+@@ -15605,15 +15605,15 @@ ansf.0.0 string = "TRIGSTR_13157"       # Editor Suffix
+ atp1.4.0 string = "TRIGSTR_15467"       # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_15660"       # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_15683"       # Tooltip - Normal
+-aub1.4.0 string = "Strike up to 5 eligible enemies in a cone for 225 damage each.|nMana 50  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Strike up to 5 eligible enemies in a cone for 325 damage each.|nMana 50  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Strike up to 6 eligible enemies in a cone for 500 damage each.|nMana 50  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Strike up to 4/4/4/5/5/6 eligible enemies in a cone for 80/135/180/225/325/500 damage each.|nMana 50|nCooldown (s) 10/10/12/12/12/12|nCast range 750/750/800/800/800/800"  # Tooltip - Learn - Extended
++aub1.4.0 string = "Strike up to 5 eligible enemies in a cone for 225 damage each.|nMana 100  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Strike up to 5 eligible enemies in a cone for 325 damage each.|nMana 100  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Strike up to 6 eligible enemies in a cone for 500 damage each.|nMana 100  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
++arut.0.0 string = "Strike up to 4/4/4/5/5/6 eligible enemies in a cone for 80/135/180/225/325/500 damage each.|nMana 100|nCooldown (s) 10/10/12/12/12/12|nCast range 750/750/800/800/800/800"  # Tooltip - Learn - Extended
+ ahky.0.0 string = "TRIGSTR_12890" @base # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_13749" @base # Hotkey - Learn
+-aub1.1.0 string = "Strike up to 4 eligible enemies in a cone for 80 damage each.|nMana 50  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Strike up to 4 eligible enemies in a cone for 135 damage each.|nMana 50  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Strike up to 4 eligible enemies in a cone for 180 damage each.|nMana 50  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Strike up to 4 eligible enemies in a cone for 80 damage each.|nMana 100  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Strike up to 4 eligible enemies in a cone for 135 damage each.|nMana 100  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Strike up to 4 eligible enemies in a cone for 180 damage each.|nMana 100  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
+ ansf.0.0 string = "TRIGSTR_15691"       # Editor Suffix
+ anam.0.0 string = "TRIGSTR_15692"       # Name
+ alig.0.0 string = "AFOD"                # Lightning Effects
+@@ -16646,14 +16646,14 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBinding.blp" # Icon -
+ [A03B : AOeq]
+ atp1.2.0 string = "TRIGSTR_530"         # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_535"         # Tooltip - Normal
+-aub1.2.0 string = "Root eligible enemies within 125. They cannot move or attack and take 73 damage per second for 2.25s (2.25s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Root eligible enemies within 125. They cannot move or attack and take 87 damage per second for 2.5s (2.5s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 875"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Root eligible enemies within 125. They cannot move or attack and take 57/73/87/115/130/135 damage per second for 2/2.25/2.5/3/3.5/4s (2/2.25/2.5/3/3.25/3.5s on heroes).|nMana 75|nCooldown (s) 12|nCast range 775/850/875/900/925/950"  # Tooltip - Learn - Extended
++aub1.2.0 string = "Root eligible enemies within 130. They cannot move or attack and take 70 damage per second for 2.25s (2.25s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Root eligible enemies within 130. They cannot move or attack and take 85 damage per second for 2.5s (2.5s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 825"  # Tooltip - Normal - Extended
++arut.0.0 string = "Root eligible enemies within 130. They cannot move or attack and take 55/70/85/110/125/130 damage per second for 2/2.25/2.5/3/3.5/4s (2/2.25/2.5/3/3.25/3.5s on heroes).|nMana 75|nCooldown (s) 12|nCast range 775/800/825/850/875/900"  # Tooltip - Learn - Extended
+ atp1.1.0 string = "TRIGSTR_927"         # Tooltip - Normal
+ aret.0.0 string = "TRIGSTR_4297" @base  # Tooltip - Learn
+ arhk.0.0 string = "TRIGSTR_13330" @base # Hotkey - Learn
+ ahky.0.0 string = "TRIGSTR_12068" @base # Hotkey - Normal
+-aub1.1.0 string = "Root eligible enemies within 125. They cannot move or attack and take 57 damage per second for 2s (2s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 775"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Root eligible enemies within 130. They cannot move or attack and take 55 damage per second for 2s (2s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 775"  # Tooltip - Normal - Extended
+ anam.0.0 string = "TRIGSTR_4976"        # Name
+ ansf.0.0 string = "TRIGSTR_11449"       # Editor Suffix
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBinding.blp" # Icon - Research
+@@ -16661,9 +16661,9 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBinding.blp" # Icon -
+ atp1.4.0 string = "TRIGSTR_1020"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_1230"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_1231"        # Tooltip - Normal
+-aub1.4.0 string = "Root eligible enemies within 125. They cannot move or attack and take 115 damage per second for 3s (3s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 900"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Root eligible enemies within 125. They cannot move or attack and take 130 damage per second for 3.5s (3.25s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 925"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Root eligible enemies within 125. They cannot move or attack and take 135 damage per second for 4s (3.5s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 950"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Root eligible enemies within 130. They cannot move or attack and take 110 damage per second for 3s (3s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Root eligible enemies within 130. They cannot move or attack and take 125 damage per second for 3.5s (3.25s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 875"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Root eligible enemies within 130. They cannot move or attack and take 130 damage per second for 4s (3.5s on heroes).|nMana 75  •  Cooldown (s) 12  •  Cast range 900"  # Tooltip - Normal - Extended
+ arpx.0.0 int = 0                        # Button Position - Research (X)
+ abpx.0.0 int = 0                        # Button Position - Normal (X)
+ aani.0.0 string = "spell,throw"         # Animation Names
+diff --git a/tests/test_799x_league_casters.py b/tests/test_799x_league_casters.py
+new file mode 100644
+index 0000000..a86f527
+--- /dev/null
++++ b/tests/test_799x_league_casters.py
+@@ -0,0 +1,35 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A03B', 'aran', {2: 800.0, 3: 825.0, 4: 850.0, 5: 875.0, 6: 900.0}),
++            ('A0SA', 'amcs', {1: 100.0, 2: 100.0, 3: 100.0, 4: 100.0, 5: 100.0, 6: 100.0}),
++            ('ANdo', 'Ndo3', {1: 70.0, 2: 70.0, 3: 70.0}),
++            ('ANdo', 'acdn', {1: 180.0, 2: 170.0, 3: 160.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

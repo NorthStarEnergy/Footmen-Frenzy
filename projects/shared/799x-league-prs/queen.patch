@@ -1,0 +1,183 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..576d6be 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -25017,7 +25017,7 @@ Ihpg.6.1 int = 300                      # Hit Points Gained
+ 
+ [A0LB : Aweb]
+ amcs.1.0 int = 75 @base                 # Mana Cost
+-aran.1.0 unreal = 650                     # Cast Range
++aran.1.0 unreal = 700                     # Cast Range
+ ahdu.1.0 unreal = 2.5 @base             # Duration - Hero
+ adur.1.0 unreal = 3 @base               # Duration - Normal
+ achd.0.0 int = 0 @base                  # Check Dependencies
+@@ -25043,11 +25043,11 @@ Ens3.3.3 unreal = 128                   # Melee Attack Range
+ Ens3.4.3 unreal = 128                   # Melee Attack Range
+ Ens3.5.3 unreal = 128                   # Melee Attack Range
+ Ens3.6.3 unreal = 128                   # Melee Attack Range
+-aran.2.0 unreal = 750                     # Cast Range
+-aran.3.0 unreal = 750                     # Cast Range
+-aran.4.0 unreal = 775                     # Cast Range
+-aran.5.0 unreal = 800                     # Cast Range
+-aran.6.0 unreal = 850                     # Cast Range
++aran.2.0 unreal = 800                     # Cast Range
++aran.3.0 unreal = 800                     # Cast Range
++aran.4.0 unreal = 825                     # Cast Range
++aran.5.0 unreal = 850                     # Cast Range
++aran.6.0 unreal = 900                     # Cast Range
+ acdn.2.0 unreal = 10                    # Cooldown
+ acdn.3.0 unreal = 10                    # Cooldown
+ acdn.5.0 unreal = 10                    # Cooldown
+@@ -27007,7 +27007,7 @@ atar.1.0 string = "ground,friend,air,invulnerable,vulnerable" # Targets Allowed
+ [A0NF : ACsi]
+ amcs.1.0 int = 150 @base                # Mana Cost
+ ahdu.1.0 unreal = 0.01 @base            # Duration - Hero
+-acdn.1.0 unreal = 220                     # Cooldown
++acdn.1.0 unreal = 200                     # Cooldown
+ adur.1.0 unreal = 0.01                  # Duration - Normal
+ alev.0.0 int = 3                        # Levels
+ aher.0.0 int = 1                        # Hero Ability
+@@ -27015,9 +27015,9 @@ alsk.0.0 int = 5                        # Level Skip Requirement
+ arlv.0.0 int = 6                        # Required Level
+ aran.2.0 unreal = 800                   # Cast Range
+ aran.3.0 unreal = 850                   # Cast Range
+-aare.1.0 unreal = 200                     # Area of Effect
+-aare.2.0 unreal = 225                     # Area of Effect
+-aare.3.0 unreal = 250                     # Area of Effect
++aare.1.0 unreal = 225                     # Area of Effect
++aare.2.0 unreal = 250                     # Area of Effect
++aare.3.0 unreal = 275                     # Area of Effect
+ atar.2.0 string = "ground"              # Targets Allowed
+ atar.3.0 string = "ground"              # Targets Allowed
+ abuf.1.0 string = ""                    # Buffs
+@@ -27055,8 +27055,8 @@ aord.0.0 string = ""                    # Order String - Use/Turn On
+ Nsi1.1.1 int = 0                        # Attacks Prevented
+ Nsi1.4.1 int = 4                        # Attacks Prevented
+ aran.1.0 unreal = 750                   # Cast Range
+-acdn.2.0 unreal = 210                     # Cooldown
+-acdn.3.0 unreal = 200                     # Cooldown
++acdn.2.0 unreal = 190                     # Cooldown
++acdn.3.0 unreal = 180                     # Cooldown
+ 
+ [A0NG : Abgs]
+ aare.1.0 unreal = 300                   # Area of Effect
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..7124a56 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -12262,10 +12262,10 @@ ustr int = 21
+ uabi string = "AInv"                    # Normal
+ uint int = 14
+ umpi int = 100                          # Mana Initial Amount
+-ua1r int = 600                            # Attack 1 - Range
++ua1r int = 650                            # Attack 1 - Range
+ udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
+ ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
+-ua1c unreal = 1.89999998                  # Attack 1 - Cooldown Time
++ua1c unreal = 1.8                  # Attack 1 - Cooldown Time
+ ucbs unreal = 0.25                      # Animation - Cast Backswing
+ urun real = 125                         # Animation - Run Speed
+ uwal real = 150                         # Animation - Walk Speed
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..d1124e2 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -12376,24 +12376,24 @@ anam.0.0 string = "TRIGSTR_13123"       # Name
+ ahky.0.0 string = "TRIGSTR_10902" @base # Hotkey - Normal
+ auhk.0.0 string = "TRIGSTR_10903" @base # Hotkey - Turn Off
+ ansf.0.0 string = "TRIGSTR_13582" @base # Editor Suffix
+-aub1.1.0 string = "Web holds a unit for 3s or a hero for 2.5s. Faerie Fire reveals the target and reduces its armor by 3 for 5s.|nMana 75  •  Cooldown (s) 10  •  Cast range 650"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Web holds a unit for 3s or a hero for 2.5s. Faerie Fire reveals the target and reduces its armor by 3 for 5s.|nMana 75  •  Cooldown (s) 10  •  Cast range 700"  # Tooltip - Normal - Extended
+ atp1.2.0 string = "TRIGSTR_13517"       # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_13552"       # Tooltip - Normal
+ atp1.4.0 string = "TRIGSTR_13553"       # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_13554"       # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_13555"       # Tooltip - Normal
+-aub1.2.0 string = "Web holds a unit for 4s or a hero for 3s. Faerie Fire reveals the target and reduces its armor by 4 for 6s.|nMana 75  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Web holds a unit for 5s or a hero for 3.5s. Faerie Fire reveals the target and reduces its armor by 6 for 7s.|nMana 75  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
+-aub1.4.0 string = "Web holds a unit for 6s or a hero for 4s. Faerie Fire reveals the target and reduces its armor by 8 for 8s.|nMana 75  •  Cooldown (s) 10  •  Cast range 775"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Web holds a unit for 7s or a hero for 5s. Faerie Fire reveals the target and reduces its armor by 10 for 9s.|nMana 75  •  Cooldown (s) 10  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Web holds a unit for 8s or a hero for 6s. Faerie Fire reveals the target and reduces its armor by 12 for 10s.|nMana 75  •  Cooldown (s) 10  •  Cast range 850"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Web holds a unit for 4s or a hero for 3s. Faerie Fire reveals the target and reduces its armor by 4 for 6s.|nMana 75  •  Cooldown (s) 10  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Web holds a unit for 5s or a hero for 3.5s. Faerie Fire reveals the target and reduces its armor by 6 for 7s.|nMana 75  •  Cooldown (s) 10  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Web holds a unit for 6s or a hero for 4s. Faerie Fire reveals the target and reduces its armor by 8 for 8s.|nMana 75  •  Cooldown (s) 10  •  Cast range 825"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Web holds a unit for 7s or a hero for 5s. Faerie Fire reveals the target and reduces its armor by 10 for 9s.|nMana 75  •  Cooldown (s) 10  •  Cast range 850"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Web holds a unit for 8s or a hero for 6s. Faerie Fire reveals the target and reduces its armor by 12 for 10s.|nMana 75  •  Cooldown (s) 10  •  Cast range 900"  # Tooltip - Normal - Extended
+ aut1.1.0 string = ""                    # Tooltip - Turn Off
+ auu1.1.0 string = ""                    # Tooltip - Turn Off - Extended
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNWeb2-Spiderless.blp" # Icon - Normal
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNWeb2-Spiderless.blp" # Icon - Research
+ atp1.1.0 string = "TRIGSTR_13518"       # Tooltip - Normal
+ arhk.0.0 string = "TRIGSTR_11782"       # Hotkey - Learn
+-arut.0.0 string = "Web holds a unit for 3/4/5/6/7/8s or a hero for 2.5/3/3.5/4/5/6s. Faerie Fire reveals the target and reduces its armor by 3/4/6/8/10/12 for 5/6/7/8/9/10s.|nMana 75|nCooldown (s) 10|nCast range 650/750/750/775/800/850"  # Tooltip - Learn - Extended
++arut.0.0 string = "Web holds a unit for 3/4/5/6/7/8s or a hero for 2.5/3/3.5/4/5/6s. Faerie Fire reveals the target and reduces its armor by 3/4/6/8/10/12 for 5/6/7/8/9/10s.|nMana 75|nCooldown (s) 10|nCast range 700/800/800/825/850/900"  # Tooltip - Learn - Extended
+ atat.0.0 string = "Abilities\\Spells\\Undead\\Web\\WebTarget.mdl" # Target
+ ata0.0.0 string = "head"                # Target Attachment Point 1
+ ata1.0.0 string = "chest"               # Target Attachment Point 2
+@@ -13280,20 +13280,20 @@ arhk.0.0 string = "TRIGSTR_8852"        # Hotkey - Learn
+ ahky.0.0 string = "TRIGSTR_12116" @base # Hotkey - Normal
+ atp1.1.0 string = "TRIGSTR_14037" @base # Tooltip - Normal
+ abpx.0.0 int = 3                        # Button Position - Normal (X)
+-aub1.1.0 string = "Web enemies within 200 for 4s (2.5s on heroes). Summon 5 spiderlings for 9s.|nSpiderling  •  800 HP, 5 armor, 35–41 normal damage every 1s at range 150. Cleaving Attack, Spell Immunity, Evasion, Slow Poison.|nMana 150  •  Cooldown (s) 220  •  Cast range 750"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Web enemies within 225 for 4s (2.5s on heroes). Summon 5 spiderlings for 9s.|nSpiderling  •  800 HP, 5 armor, 35–41 normal damage every 1s at range 150. Cleaving Attack, Spell Immunity, Evasion, Slow Poison.|nMana 150  •  Cooldown (s) 200  •  Cast range 750"  # Tooltip - Normal - Extended
+ anam.0.0 string = "TRIGSTR_14234"       # Name
+ ansf.0.0 string = "TRIGSTR_14235"       # Editor Suffix
+ arhk.0.0 string = "TRIGSTR_8864"        # Hotkey - Learn
+ atp1.2.0 string = "TRIGSTR_14039"       # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_14040"       # Tooltip - Normal
+-aub1.2.0 string = "Web enemies within 225 for 5s (3s on heroes). Summon 6 spiderlings for 11s.|nSpiderling  •  900 HP, 7 armor, 42–54 normal damage every 1s at range 150. Cleaving Attack, Spell Immunity, Evasion, Slow Poison.|nMana 175  •  Cooldown (s) 210  •  Cast range 800"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Web enemies within 250 for 6s (4s on heroes). Summon 7 spiderlings for 14s.|nSpiderling  •  1000 HP, 15 armor, 44–56 normal damage every 1.1s at range 150. Cleaving Attack, Spell Immunity, Evasion, Slow Poison.|nMana 200  •  Cooldown (s) 200  •  Cast range 850"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Web enemies within 250 for 5s (3s on heroes). Summon 6 spiderlings for 11s.|nSpiderling  •  900 HP, 7 armor, 42–54 normal damage every 1s at range 150. Cleaving Attack, Spell Immunity, Evasion, Slow Poison.|nMana 175  •  Cooldown (s) 190  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Web enemies within 275 for 6s (4s on heroes). Summon 7 spiderlings for 14s.|nSpiderling  •  1000 HP, 15 armor, 44–56 normal damage every 1.1s at range 150. Cleaving Attack, Spell Immunity, Evasion, Slow Poison.|nMana 200  •  Cooldown (s) 180  •  Cast range 850"  # Tooltip - Normal - Extended
+ aeat.0.0 string = ""                    # Effect
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSpiders.blp" # Icon - Normal
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSpiders.blp" # Icon - Research
+ arpx.0.0 int = 3                        # Button Position - Research (X)
+ aret.0.0 string = "TRIGSTR_14043"       # Tooltip - Learn
+-arut.0.0 string = "Web enemies within 200/225/250 for 4/5/6s (2.5/3/4s on heroes). Summon 5/6/7 spiderlings for 9/11/14s.|nMana 150/175/200|nCooldown (s) 220/210/200|nCast range 750/800/850|nSummon HP  800 / 900 / 1000|nSummon armor  5 / 7 / 15|nSummon attack  35–41 / 42–54 / 44–56"  # Tooltip - Learn - Extended
++arut.0.0 string = "Web enemies within 225/250/275 for 4/5/6s (2.5/3/4s on heroes). Summon 5/6/7 spiderlings for 9/11/14s.|nMana 150/175/200|nCooldown (s) 200/190/180|nCast range 750/800/850|nSummon HP  800 / 900 / 1000|nSummon armor  5 / 7 / 15|nSummon attack  35–41 / 42–54 / 44–56"  # Tooltip - Learn - Extended
+ atp1.4.0 string = "TRIGSTR_14242"       # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_14243"       # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_14244"       # Tooltip - Normal
+diff --git a/tests/test_799x_league_queen.py b/tests/test_799x_league_queen.py
+new file mode 100644
+index 0000000..bad1e41
+--- /dev/null
++++ b/tests/test_799x_league_queen.py
+@@ -0,0 +1,36 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A0LB', 'aran', {1: 700.0, 2: 800.0, 3: 800.0, 4: 825.0, 5: 850.0, 6: 900.0}),
++            ('A0NF', 'aare', {1: 225.0, 2: 250.0, 3: 275.0}),
++            ('A0NF', 'acdn', {1: 200.0, 2: 190.0, 3: 180.0}),
++            ('H04X', 'ua1c', {0: 1.8}),
++            ('H04X', 'ua1r', {0: 650.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)

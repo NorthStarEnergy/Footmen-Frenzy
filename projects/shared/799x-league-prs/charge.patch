@@ -1,0 +1,453 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index a51fafb..21aa717 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -11834,9 +11834,9 @@ aare.2.0 unreal = 525                   # Area of Effect
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+ alev.0.0 int = 6 @base                  # Levels
+ Osh1.4.1 unreal = 0 @base               # Damage
+-aran.6.0 unreal = 1100                    # Cast Range
++aran.6.0 unreal = 1200                    # Cast Range
+ amcs.6.0 int = 150 @base                # Mana Cost
+-aran.5.0 unreal = 1100                    # Cast Range
++aran.5.0 unreal = 1200                    # Cast Range
+ acdn.5.0 unreal = 14 @base              # Cooldown
+ amcs.5.0 int = 125 @base                # Mana Cost
+ Osh3.2.3 unreal = 0 @base               # Distance
+@@ -11846,9 +11846,9 @@ acdn.6.0 unreal = 14 @base              # Cooldown
+ Osh4.2.4 unreal = 0 @base               # Final Area
+ Osh4.3.4 unreal = 0 @base               # Final Area
+ Osh4.4.4 unreal = 0 @base               # Final Area
+-aran.2.0 unreal = 1000                    # Cast Range
+-aran.3.0 unreal = 1000                    # Cast Range
+-aran.4.0 unreal = 1100                    # Cast Range
++aran.2.0 unreal = 1100                    # Cast Range
++aran.3.0 unreal = 1100                    # Cast Range
++aran.4.0 unreal = 1200                    # Cast Range
+ aare.2.0 unreal = 0 @base               # Area of Effect
+ aare.3.0 unreal = 0 @base               # Area of Effect
+ aare.4.0 unreal = 0 @base               # Area of Effect
+@@ -11874,7 +11874,7 @@ abuf.1.0 string = ""                    # Buffs
+ abuf.2.0 string = ""                    # Buffs
+ abuf.3.0 string = ""                    # Buffs
+ abuf.4.0 string = ""                    # Buffs
+-aran.1.0 unreal = 1000                    # Cast Range
++aran.1.0 unreal = 1100                    # Cast Range
+ amsp.0.0 int = 0                        # Missile Speed
+ atar.1.0 string = "none"                # Targets Allowed
+ atar.2.0 string = "none"                # Targets Allowed
+@@ -14300,9 +14300,9 @@ Htb1.1.1 unreal = 180 @0                # Damage
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+ alev.0.0 int = 6 @base                  # Levels
+ Osh1.4.1 unreal = 0 @base               # Damage
+-aran.6.0 unreal = 1100                    # Cast Range
++aran.6.0 unreal = 1200                    # Cast Range
+ amcs.6.0 int = 160 @base                # Mana Cost
+-aran.5.0 unreal = 1100                    # Cast Range
++aran.5.0 unreal = 1200                    # Cast Range
+ acdn.5.0 unreal = 10 @base              # Cooldown
+ amcs.5.0 int = 150 @base                # Mana Cost
+ Osh3.2.3 unreal = 0 @base               # Distance
+@@ -14312,9 +14312,9 @@ acdn.6.0 unreal = 10 @base              # Cooldown
+ Osh4.2.4 unreal = 0 @base               # Final Area
+ Osh4.3.4 unreal = 0 @base               # Final Area
+ Osh4.4.4 unreal = 0 @base               # Final Area
+-aran.2.0 unreal = 1000                    # Cast Range
+-aran.3.0 unreal = 1000                    # Cast Range
+-aran.4.0 unreal = 1100                    # Cast Range
++aran.2.0 unreal = 1100                    # Cast Range
++aran.3.0 unreal = 1100                    # Cast Range
++aran.4.0 unreal = 1200                    # Cast Range
+ aare.2.0 unreal = 0 @base               # Area of Effect
+ aare.3.0 unreal = 0 @base               # Area of Effect
+ aare.4.0 unreal = 0 @base               # Area of Effect
+@@ -14340,7 +14340,7 @@ abuf.1.0 string = ""                    # Buffs
+ abuf.2.0 string = ""                    # Buffs
+ abuf.3.0 string = ""                    # Buffs
+ abuf.4.0 string = ""                    # Buffs
+-aran.1.0 unreal = 1000                    # Cast Range
++aran.1.0 unreal = 1100                    # Cast Range
+ amsp.0.0 int = 0                        # Missile Speed
+ atar.1.0 string = "none"                # Targets Allowed
+ atar.2.0 string = "none"                # Targets Allowed
+@@ -31021,9 +31021,9 @@ aite.0.0 int = 0                        # Item Ability
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+ alev.0.0 int = 6 @base                  # Levels
+ Osh1.4.1 unreal = 0 @base               # Damage
+-aran.6.0 unreal = 1100                    # Cast Range
++aran.6.0 unreal = 1200                    # Cast Range
+ amcs.6.0 int = 150 @base                # Mana Cost
+-aran.5.0 unreal = 1100                    # Cast Range
++aran.5.0 unreal = 1200                    # Cast Range
+ acdn.5.0 unreal = 12 @base              # Cooldown
+ amcs.5.0 int = 145 @base                # Mana Cost
+ Osh3.2.3 unreal = 0 @base               # Distance
+@@ -31033,9 +31033,9 @@ acdn.6.0 unreal = 12 @base              # Cooldown
+ Osh4.2.4 unreal = 0 @base               # Final Area
+ Osh4.3.4 unreal = 0 @base               # Final Area
+ Osh4.4.4 unreal = 0 @base               # Final Area
+-aran.2.0 unreal = 1000                    # Cast Range
+-aran.3.0 unreal = 1000                    # Cast Range
+-aran.4.0 unreal = 1100                    # Cast Range
++aran.2.0 unreal = 1100                    # Cast Range
++aran.3.0 unreal = 1100                    # Cast Range
++aran.4.0 unreal = 1200                    # Cast Range
+ aare.2.0 unreal = 0 @base               # Area of Effect
+ aare.3.0 unreal = 0 @base               # Area of Effect
+ aare.4.0 unreal = 0 @base               # Area of Effect
+@@ -31060,7 +31060,7 @@ abuf.1.0 string = ""                    # Buffs
+ abuf.2.0 string = ""                    # Buffs
+ abuf.3.0 string = ""                    # Buffs
+ abuf.4.0 string = ""                    # Buffs
+-aran.1.0 unreal = 1000                    # Cast Range
++aran.1.0 unreal = 1100                    # Cast Range
+ amsp.0.0 int = 0                        # Missile Speed
+ atar.1.0 string = "none"                # Targets Allowed
+ atar.2.0 string = "none"                # Targets Allowed
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 0a459bb..5fd4e64 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -2690,7 +2690,7 @@ ustp unreal = 8
+ usst int = 0                            # Stock Start Delay
+ usrg int = 3600                         # Stock Replenish Interval
+ usma int = 3                            # Stock Maximum
+-ustr int = 19                             # Starting Strength
++ustr int = 20                             # Starting Strength
+ uagi int = 1
+ umpi int = 1                            # Mana Initial Amount
+ ulum int = 0                            # Lumber Cost
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index 0b475af..58fcdb4 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -5842,10 +5842,10 @@ ansf.0.0 string = "TRIGSTR_10850" @base # Editor Suffix
+ atp1.4.0 string = "TRIGSTR_8619"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_8620"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_8621"        # Tooltip - Normal
+-aub1.4.0 string = "Charge up to 780. Enemies within 185 take 220 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2.25s.|nMana 125  •  Cooldown (s) 14  •  Cast range 1100"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Charge up to 780. Enemies within 185 take 265 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2.5s.|nMana 125  •  Cooldown (s) 14  •  Cast range 1100"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Charge up to 780. Enemies within 185 take 310 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 3s.|nMana 150  •  Cooldown (s) 14  •  Cast range 1100"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Charge up to 780. Enemies within 185 take 85/130/175/220/265/310 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.5/1.75/2/2.25/2.5/3s.|nMana 110/110/125/125/125/150|nCooldown (s) 11/12/14/14/14/14|nCast range 1000/1000/1000/1100/1100/1100"  # Tooltip - Learn - Extended
++aub1.4.0 string = "Charge up to 880. Enemies within 185 take 220 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2.25s.|nMana 125  •  Cooldown (s) 14  •  Cast range 1200"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Charge up to 880. Enemies within 185 take 265 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2.5s.|nMana 125  •  Cooldown (s) 14  •  Cast range 1200"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Charge up to 880. Enemies within 185 take 310 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 3s.|nMana 150  •  Cooldown (s) 14  •  Cast range 1200"  # Tooltip - Normal - Extended
++arut.0.0 string = "Charge up to 880. Enemies within 185 take 85/130/175/220/265/310 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.5/1.75/2/2.25/2.5/3s.|nMana 110/110/125/125/125/150|nCooldown (s) 11/12/14/14/14/14|nCast range 1100/1100/1100/1200/1200/1200"  # Tooltip - Learn - Extended
+ atp1.1.0 string = "TRIGSTR_8626"        # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_8627"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_8628"        # Tooltip - Normal
+@@ -5853,9 +5853,9 @@ ahky.0.0 string = "TRIGSTR_6781" @base  # Hotkey - Normal
+ ansf.0.0 string = "TRIGSTR_9342" @base  # Editor Suffix
+ anam.0.0 string = "TRIGSTR_5545"        # Name
+ aret.0.0 string = "TRIGSTR_9799"        # Tooltip - Learn
+-aub1.1.0 string = "Charge up to 780. Enemies within 185 take 85 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.5s.|nMana 110  •  Cooldown (s) 11  •  Cast range 1000"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Charge up to 780. Enemies within 185 take 130 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.75s.|nMana 110  •  Cooldown (s) 12  •  Cast range 1000"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Charge up to 780. Enemies within 185 take 175 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2s.|nMana 125  •  Cooldown (s) 14  •  Cast range 1000"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Charge up to 880. Enemies within 185 take 85 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.5s.|nMana 110  •  Cooldown (s) 11  •  Cast range 1100"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Charge up to 880. Enemies within 185 take 130 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.75s.|nMana 110  •  Cooldown (s) 12  •  Cast range 1100"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Charge up to 880. Enemies within 185 take 175 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2s.|nMana 125  •  Cooldown (s) 14  •  Cast range 1100"  # Tooltip - Normal - Extended
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNFire_Siege.blp" # Icon - Normal
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNFire_Siege.blp" # Icon - Research
+ abpx.0.0 int = 1                        # Button Position - Normal (X)
+@@ -7058,10 +7058,10 @@ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrbOfLightning.blp" #
+ atp1.4.0 string = "TRIGSTR_9789"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_9790"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_9791"        # Tooltip - Normal
+-aub1.4.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.75 seconds and deals 225 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780."  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 2 seconds and deals 270 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780."  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 2.5 seconds and deals 315 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780."  # Tooltip - Normal - Extended
+-arut.0.0 string = "Gives the hero explosive speed doing damage to all units in the direct path. Stuns unists for 2(1) seconds.|nMaximum travel distance 780."  # Tooltip - Learn - Extended
++aub1.4.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.75 seconds and deals 225 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 880."  # Tooltip - Normal - Extended
++aub1.5.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 2 seconds and deals 270 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 880."  # Tooltip - Normal - Extended
++aub1.6.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 2.5 seconds and deals 315 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 880."  # Tooltip - Normal - Extended
++arut.0.0 string = "Gives the hero explosive speed doing damage to all units in the direct path. Stuns units for 2(1) seconds.|nMaximum travel distance 880."  # Tooltip - Learn - Extended
+ atp1.1.0 string = "TRIGSTR_9796"        # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_9797"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_9798"        # Tooltip - Normal
+@@ -7069,9 +7069,9 @@ ahky.0.0 string = "TRIGSTR_7110" @base  # Hotkey - Normal
+ ansf.0.0 string = "TRIGSTR_13126" @base # Editor Suffix
+ anam.0.0 string = "TRIGSTR_7246"        # Name
+ aret.0.0 string = "TRIGSTR_5543"        # Tooltip - Learn
+-aub1.1.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1 second and deals 90 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780."  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.25 seconds and deals 135 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780."  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.50 seconds and deals 180 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 780."  # Tooltip - Normal - Extended
++aub1.1.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1 second and deals 90 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 880."  # Tooltip - Normal - Extended
++aub1.2.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.25 seconds and deals 135 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 880."  # Tooltip - Normal - Extended
++aub1.3.0 string = "Charges in the targeted direction, releasing 5 pulses over the duration which stun for 1.50 seconds and deals 180 damage to nearby enemy units. A unit can only be damaged once per cast.|nMaximum travel distance 880."  # Tooltip - Normal - Extended
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNFire_Siege.blp" # Icon - Normal
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNFire_Siege.blp" # Icon - Research
+ abpx.0.0 int = 1                        # Button Position - Normal (X)
+@@ -15137,10 +15137,10 @@ aub1.1.0 string = "TRIGSTR_12939"       # Tooltip - Normal - Extended
+ atp1.4.0 string = "TRIGSTR_16502"       # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_16503"       # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_16504"       # Tooltip - Normal
+-aub1.4.0 string = "Charge up to 780. Enemies within 185 take 270 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2.25s.|nMana 125  •  Cooldown (s) 12  •  Cast range 1100"  # Tooltip - Normal - Extended
+-aub1.5.0 string = "Charge up to 780. Enemies within 185 take 325 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2.5s.|nMana 145  •  Cooldown (s) 12  •  Cast range 1100"  # Tooltip - Normal - Extended
+-aub1.6.0 string = "Charge up to 780. Enemies within 185 take 380 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 3s.|nMana 150  •  Cooldown (s) 12  •  Cast range 1100"  # Tooltip - Normal - Extended
+-arut.0.0 string = "Charge up to 780. Enemies within 185 take 105/160/215/270/325/380 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.5/1.75/2/2.25/2.5/3s.|nMana 100/110/115/125/145/150|nCooldown (s) 12|nCast range 1000/1000/1000/1100/1100/1100"  # Tooltip - Learn - Extended
++aub1.4.0 string = "Charge up to 880. Enemies within 185 take 270 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2.25s.|nMana 125  •  Cooldown (s) 12  •  Cast range 1200"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Charge up to 880. Enemies within 185 take 325 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2.5s.|nMana 145  •  Cooldown (s) 12  •  Cast range 1200"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Charge up to 880. Enemies within 185 take 380 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 3s.|nMana 150  •  Cooldown (s) 12  •  Cast range 1200"  # Tooltip - Normal - Extended
++arut.0.0 string = "Charge up to 880. Enemies within 185 take 105/160/215/270/325/380 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.5/1.75/2/2.25/2.5/3s.|nMana 100/110/115/125/145/150|nCooldown (s) 12|nCast range 1100/1100/1100/1200/1200/1200"  # Tooltip - Learn - Extended
+ atp1.1.0 string = "TRIGSTR_16509"       # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_16510"       # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_16511"       # Tooltip - Normal
+@@ -15148,9 +15148,9 @@ ahky.0.0 string = "TRIGSTR_11994" @base # Hotkey - Normal
+ ansf.0.0 string = "TRIGSTR_16512" @base # Editor Suffix
+ anam.0.0 string = "TRIGSTR_16533"       # Name
+ aret.0.0 string = "TRIGSTR_11139"       # Tooltip - Learn
+-aub1.1.0 string = "Charge up to 780. Enemies within 185 take 105 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.5s.|nMana 100  •  Cooldown (s) 12  •  Cast range 1000"  # Tooltip - Normal - Extended
+-aub1.2.0 string = "Charge up to 780. Enemies within 185 take 160 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.75s.|nMana 110  •  Cooldown (s) 12  •  Cast range 1000"  # Tooltip - Normal - Extended
+-aub1.3.0 string = "Charge up to 780. Enemies within 185 take 215 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2s.|nMana 115  •  Cooldown (s) 12  •  Cast range 1000"  # Tooltip - Normal - Extended
++aub1.1.0 string = "Charge up to 880. Enemies within 185 take 105 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.5s.|nMana 100  •  Cooldown (s) 12  •  Cast range 1100"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Charge up to 880. Enemies within 185 take 160 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 1.75s.|nMana 110  •  Cooldown (s) 12  •  Cast range 1100"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Charge up to 880. Enemies within 185 take 215 charge damage once per cast. Each stomp pulse deals 1 damage and stuns for 2s.|nMana 115  •  Cooldown (s) 12  •  Cast range 1100"  # Tooltip - Normal - Extended
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCharge2.blp" # Icon - Normal
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCharge2.blp" # Icon - Research
+ abpx.0.0 int = 1                        # Button Position - Normal (X)
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 496ad3d..6657e28 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -21954,7 +21954,7 @@ set udg_hero_turnrate[25]=0.6
+ 
+ //Avalanche
+ set udg_hero_category[26]=17
+-set udg_hero_STR_base[26]=20
++set udg_hero_STR_base[26]=21
+ set udg_hero_STR_inc[26]=2.6
+ set udg_hero_AGI_base[26]=18
+ set udg_hero_AGI_inc[26]=1.8
+@@ -39027,7 +39027,113 @@ function Trig_Avalanche_Trample_Loop_Func001Func031C takes nothing returns boole
+     return true
+ endfunction
+ 
+-//! shared overnight-hero-spells/Trig_Avalanche_Trample_Loop_Actions.j
++function Trig_Avalanche_Trample_Loop_Actions takes nothing returns nothing
++    set udg_Avalanche_TR_Loop=1
++    loop
++        exitwhen udg_Avalanche_TR_Loop > udg_Avalanche_TR_Index
++        // Get the current and next position:
++        set udg_Avalanche_TR_Point[0]=GetUnitLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop])
++        set udg_Avalanche_TR_Point[1]=PolarProjectionBJ(udg_Avalanche_TR_Point[0], udg_Avalanche_TR_Speed[udg_Avalanche_TR_Loop], udg_Avalanche_TR_Angle[udg_Avalanche_TR_Loop])
++        //
++        if ( Trig_Avalanche_Trample_Loop_Func001Func005C() ) then
++            call BlzPauseUnitEx(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], true)
++            call SetUnitAnimationByIndex(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], udg_Avalanche_TR_Animation[udg_Avalanche_TR_Loop])
++        else
++        endif
++        //
++        // Test the next position for cliffs/obstacles:
++        call SetItemVisibleBJ(true, udg_CPP_Pathing_Checker)
++        call SetItemPositionLoc(udg_CPP_Pathing_Checker, udg_Avalanche_TR_Point[1])
++        set udg_Avalanche_TR_Point[2]=GetItemLoc(udg_CPP_Pathing_Checker)
++        call SetItemVisibleBJ(false, udg_CPP_Pathing_Checker)
++        //
++        // Move our caster to the next position:
++        if ( Trig_Avalanche_Trample_Loop_Func001Func014C() ) then
++            call SetUnitPositionLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], udg_Avalanche_TR_Point[1])
++            call SetUnitX(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], GetLocationX(udg_Avalanche_TR_Point[1]))
++            call SetUnitY(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], GetLocationY(udg_Avalanche_TR_Point[1]))
++        else
++        endif
++        call RemoveLocation(udg_Avalanche_TR_Point[2])
++        //
++        // Calculate the total distance traveled in order to determine when the spell should end:
++        set udg_Avalanche_TR_Duration[udg_Avalanche_TR_Loop]=( udg_Avalanche_TR_Duration[udg_Avalanche_TR_Loop] + 1 )
++        //
++        // If Interval is setup correctly then this spell will periodically damage and stun nearby enemy units:
++        if ( Trig_Avalanche_Trample_Loop_Func001Func021C() ) then
++            set udg_Avalanche_TR_Point[2]=GetUnitLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop])
++            //
++            call SetUnitPositionLoc(udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Loop], udg_Avalanche_TR_Point[2])
++            call IssueImmediateOrderBJ(udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Loop], "stomp")
++            //
++            set udg_Avalanche_TR_Group=GetUnitsInRangeOfLocAll(185.00, udg_Avalanche_TR_Point[2])
++            call ForGroupBJ(udg_Avalanche_TR_Group, function Trig_Avalanche_Trample_Loop_Func001Func021Func007A)
++            //
++            call AddSpecialEffectLocBJ(udg_Avalanche_TR_Point[2], "Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl")
++            call DestroyEffectBJ(GetLastCreatedEffectBJ())
++            //
++            // Clean up your memory leaks:
++            call RemoveLocation(udg_Avalanche_TR_Point[2])
++            call DestroyGroup(udg_Avalanche_TR_Group)
++        else
++        endif
++        //
++        // Clean up your memory leaks:
++        call RemoveLocation(udg_Avalanche_TR_Point[0])
++        call RemoveLocation(udg_Avalanche_TR_Point[1])
++        //
++        // Wooj dash ends early if he's disabled:
++        if ( Trig_Avalanche_Trample_Loop_Func001Func028C() ) then
++            set udg_Avalanche_TR_Duration[udg_Avalanche_TR_Loop]=45
++        else
++        endif
++        //
++        // Check if the spell should end:
++        if ( Trig_Avalanche_Trample_Loop_Func001Func031C() ) then
++            // Height fix for w-a-r-l-o-c-k:
++            if ( Trig_Avalanche_Trample_Loop_Func001Func031Func002C() ) then
++                call AddSpecialEffectTargetUnitBJ("origin", udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], "Abilities\\Spells\\Orc\\FeralSpirit\\feralspirittarget.mdl")
++                call DestroyEffectBJ(GetLastCreatedEffectBJ())
++                //
++                call SetUnitFlyHeightBJ(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], 0.00, 0.00)
++            else
++            endif
++            //
++            call RemoveUnit(udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Loop])
++            if ( Trig_Avalanche_Trample_Loop_Func001Func031Func006C() ) then
++                call ResetUnitAnimation(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop])
++            else
++            endif
++            call BlzPauseUnitEx(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], false)
++            call DestroyGroup(udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Loop])
++            //
++            // NEW - Invulnerable:
++            call SetUnitInvulnerable(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], false)
++            //
++            // We swap the last index with the current one and then set the loop back a cycle in order to keep things running smoothly for our other instances:
++            set udg_Avalanche_TR_Angle[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Angle[udg_Avalanche_TR_Index]
++            set udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index]
++            set udg_Avalanche_TR_Duration[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Duration[udg_Avalanche_TR_Index]
++            set udg_Avalanche_TR_Damage[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Damage[udg_Avalanche_TR_Index]
++            set udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Index]
++            set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]
++            set udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Index]
++            set udg_Avalanche_TR_Interval[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Interval[udg_Avalanche_TR_Index]
++            set udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Index]
++            //
++            set udg_Avalanche_TR_Index=( udg_Avalanche_TR_Index - 1 )
++            set udg_Avalanche_TR_Loop=( udg_Avalanche_TR_Loop - 1 )
++            //
++            // Once Index hits 0 we know that there are no Dash instances left and can disable this trigger for now:
++            if ( Trig_Avalanche_Trample_Loop_Func001Func031Func028C() ) then
++                call DisableTrigger(GetTriggeringTrigger())
++            else
++            endif
++        else
++        endif
++        set udg_Avalanche_TR_Loop=udg_Avalanche_TR_Loop + 1
++    endloop
++endfunction
+ 
+ function InitTrig_Avalanche_Trample_Loop takes nothing returns nothing
+     set gg_trg_Avalanche_Trample_Loop=CreateTrigger()
+@@ -42139,7 +42245,65 @@ function Trig_Charge_Pos_2_and_Pos_3_Func034C takes nothing returns boolean
+     return true
+ endfunction
+ 
+-//! shared overnight-hero-spells/Trig_Charge_Pos_2_and_Pos_3_Actions.j
++function Trig_Charge_Pos_2_and_Pos_3_Actions takes nothing returns nothing
++    // Create a new instance of Trample:
++    set udg_Avalanche_TR_Index=( udg_Avalanche_TR_Index + 1 )
++    //
++    // DEFINE THE ANIMATION PLAYED WHILE CHARGING:
++    // Note: Each animation has it's own integer index. It starts at 0 and works it's way up.
++    if ( Trig_Charge_Pos_2_and_Pos_3_Func008C() ) then
++        set udg_Avalanche_TR_Animation[udg_Avalanche_TR_Index]=9
++    else
++        if ( Trig_Charge_Pos_2_and_Pos_3_Func008Func001C() ) then
++            set udg_Avalanche_TR_Animation[udg_Avalanche_TR_Index]=5
++            //
++            call AddSpecialEffectTargetUnitBJ("origin", GetTriggerUnit(), "Abilities\\Spells\\Orc\\FeralSpirit\\feralspirittarget.mdl")
++            call DestroyEffectBJ(GetLastCreatedEffectBJ())
++            //
++            // The Storm Crow Form ability allows a non-Flying unit to have it's Flying Height adjusted:
++            call UnitAddAbilityBJ('Arav', GetTriggerUnit())
++            call UnitRemoveAbilityBJ('Arav', GetTriggerUnit())
++            call SetUnitFlyHeightBJ(GetTriggerUnit(), 100.00, 0.00)
++        else
++        endif
++    endif
++    //
++    // Store data about Trample which we will reference in the For Loop:
++    set udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index]=GetTriggerUnit()
++    set udg_Avalanche_TR_Duration[udg_Avalanche_TR_Index]=0
++    set udg_Avalanche_TR_Damage[udg_Avalanche_TR_Index]=( 40.00 + ( 45.00 * I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())) ) )
++    set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]=40.00
++    set udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Index]=22
++    set udg_Avalanche_TR_Interval[udg_Avalanche_TR_Index]=5
++    if ( Trig_Charge_Pos_2_and_Pos_3_Func017C() ) then
++        set udg_Avalanche_TR_Damage[udg_Avalanche_TR_Index]=( 50.00 + ( 55.00 * I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())) ) )
++        set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]=40.00
++        set udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Index]=22
++        set udg_Avalanche_TR_Interval[udg_Avalanche_TR_Index]=9
++    else
++        call DoNothing()
++    endif
++    set udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Index]=CreateGroup()
++    //
++    set udg_Avalanche_TR_Point[0]=GetUnitLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index])
++    set udg_Avalanche_TR_Point[1]=GetSpellTargetLoc()
++    set udg_Avalanche_TR_Angle[udg_Avalanche_TR_Index]=AngleBetweenPoints(udg_Avalanche_TR_Point[0], udg_Avalanche_TR_Point[1])
++    //
++    // Create the Dummy unit that will Stun (cast War Stomp):
++    call CreateNUnitsAtLoc(1, 'dmmy', GetOwningPlayer(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index]), udg_Avalanche_TR_Point[0], bj_UNIT_FACING)
++    set udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Index]=GetLastCreatedUnit()
++    call UnitAddAbilityBJ('ATRS', udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Index])
++    call SetUnitAbilityLevelSwapped('ATRS', udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Index], GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index]))
++    //
++    call RemoveLocation(udg_Avalanche_TR_Point[0])
++    call RemoveLocation(udg_Avalanche_TR_Point[1])
++    //
++    // Start the Trample loop:
++    if ( Trig_Charge_Pos_2_and_Pos_3_Func034C() ) then
++        call EnableTrigger(gg_trg_Avalanche_Trample_Loop)
++    else
++    endif
++endfunction
+ 
+ function InitTrig_Charge_Pos_2_and_Pos_3 takes nothing returns nothing
+     set gg_trg_Charge_Pos_2_and_Pos_3=CreateTrigger()
+diff --git a/tests/test_799x_league_charge.py b/tests/test_799x_league_charge.py
+new file mode 100644
+index 0000000..0965b49
+--- /dev/null
++++ b/tests/test_799x_league_charge.py
+@@ -0,0 +1,45 @@
++"""League v6 regression checks for the 799X map."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++MAP = ROOT / 'projects' / '799x'
++
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class LeagueTest(unittest.TestCase):
++
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A08G', 'aran', {1: 1100.0, 2: 1100.0, 3: 1100.0, 4: 1200.0, 5: 1200.0, 6: 1200.0}),
++            ('A0AP', 'aran', {1: 1100.0, 2: 1100.0, 3: 1100.0, 4: 1200.0, 5: 1200.0, 6: 1200.0}),
++            ('A0ST', 'aran', {1: 1100.0, 2: 1100.0, 3: 1100.0, 4: 1200.0, 5: 1200.0, 6: 1200.0}),
++            ('N00O', 'ustr', {0: 20.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)
++
++    def test_script(self):
++        script = (MAP / 'src' / 'war3map.j').read_text(encoding='utf-8')
++        self.assertIn('set udg_hero_STR_base[26]=21', script)
++        self.assertIn('set udg_hero_STR_inc[26]=2.6', script)
++        self.assertIn('set udg_hero_AGI_base[26]=18', script)
++        self.assertIn('set udg_hero_AGI_inc[26]=1.8', script)
++        self.assertIn('set udg_hero_INT_base[26]=18', script)
++        self.assertIn('set udg_hero_INT_inc[26]=1.8', script)
++        self.assertIn('set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]=40.00', script)
