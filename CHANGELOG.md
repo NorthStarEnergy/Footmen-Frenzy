@@ -83,3 +83,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Installed 799X RC2 Team Gold v1 in both League folders from CptBeefheart42's verified 7.10.0-rc2. Split hill income and capture gold evenly among connected humans with living bases, rounding up. Pay inheritance before cleanup, show the credited amount and balance, and process computer and leaver troop deaths in batches. Match our 50,000-gold Ring of J33Bus. Compiled JASS, checked 1,445 archive entries, passed 8,586 simulated payout cases plus cap and departure checks, and verified both installs and both archived predecessors. Shared Balance unchanged. No live game or frame-time test. Source and verification in projects/shared/rc2-team-gold. SHA256 26278928d7d11240190e799d3e826550e56781bbf0e03eefce2fe92c2021bbda.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-15T10:20:14+00:00 · Source checkpoint
+
+Installed 799X W-RC6 Rewards v1 in both League locations and archived both copies of Team Gold v1. Used CptBeefheart42 main 8c04031 with our merged changes. Restored 799W-RC6 XP and native kill bounties in Public and Inhouse. After the first real hero reaches level four, trailing players get double XP until their own hero reaches four. Kept the 50,000-gold Ring, living human hill split, inheritance and batched cleanup. Shared Balance unchanged. Checked all 269 reward assignments and 1,445 archive entries, 56 simulations and 202 selected checks. Upstream pinned PJASS passed. The separate local compiler flags the unchanged upstream button parameter. No live game or frame-time test. Rebuild patch and verification in projects/shared/799x-w-rewards. Map SHA256 5768c0e2b0f876566e0ad52c5e5bea77f8d564a9469e4b302bbe4af9045951d7.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

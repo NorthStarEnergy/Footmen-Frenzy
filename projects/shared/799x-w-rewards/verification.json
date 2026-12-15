@@ -1,0 +1,36 @@
+{
+  "project": "799x",
+  "verified": true,
+  "output": "799X W-RC6 Rewards v1.w3x",
+  "sha256": "5768c0e2b0f876566e0ad52c5e5bea77f8d564a9469e4b302bbe4af9045951d7",
+  "reference_sha256": "830b60abd5c7cae999b5b562925d7a54c2b5ed96238277f7431eab9660bc409a",
+  "integration_control_sha256": "0894207620249a9135a83f6c7cbbe93ef7daa728387b57f9f1d4d400ab96c0f6",
+  "archive_entries": 1445,
+  "changed_entries": [
+    "(attributes)",
+    "war3map.j",
+    "war3map.w3u",
+    "war3map.wts"
+  ],
+  "xp_callbacks": 40,
+  "corrected_callbacks": [
+    "Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Actions",
+    "Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A"
+  ],
+  "footman_equivalent": "h060 matches hfoo",
+  "runtime_reward_writes": {
+    "unit_bounty_base": 98,
+    "hero_bounty_base": 18,
+    "unit_bounty_num_dice": 51,
+    "unit_bounty_dice_sides": 51,
+    "unit_level": 51
+  },
+  "shared_object_records": {
+    "war3map.w3u": 689,
+    "war3mapSkin.w3u": 689,
+    "war3map.w3a": 1476,
+    "war3mapSkin.w3a": 1475
+  },
+  "jass_sha256": "f16d93966652cfc3548fbed72c576490487513aca95559eee7b8778314ec3354",
+  "live_test": false
+}

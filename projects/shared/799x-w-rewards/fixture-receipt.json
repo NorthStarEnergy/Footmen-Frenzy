@@ -1,0 +1,21 @@
+{
+  "scope": "Local checks on constructed ZIPs only. No release or live test.",
+  "cases": {
+    "W-RC6 candidate": {
+      "functions": 118,
+      "identical_zip_entry": true,
+      "manifest_sha256": "d3d9d576927452487f4740dffa94f9dc9f6c13a2d5a74a834aa3f6030d7e4ee6",
+      "map": "799X W-RC6 Rewards v1.w3x",
+      "result": "PASS",
+      "rewards": "799W-RC6 with level-four correction",
+      "ring_gold": 50000,
+      "sha256": "5768c0e2b0f876566e0ad52c5e5bea77f8d564a9469e4b302bbe4af9045951d7",
+      "shop": "n012",
+      "zip": "fixture.zip",
+      "zip_sha256": "b7895b37aeed781ff52dd6c27c2de2b64a66aeeab68dc927da71ce392f792edd"
+    },
+    "Earlier integration": "BLOCK RELEASE: W-RC6 level drift for n00U",
+    "Wrong ZIP copy": "BLOCK RELEASE: ZIP and standalone maps differ",
+    "Unapproved file hash": "BLOCK RELEASE: Not the approved map SHA-256"
+  }
+}
