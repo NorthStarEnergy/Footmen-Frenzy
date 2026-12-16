@@ -6,6 +6,7 @@
 projects/**/src/** -text
 # These diffs contain literal CRLF context from the upstream Warcraft script and string table.
 projects/799x/features/hero-balance-set-*.patch -text
+projects/shared/799x-league-prs/main-8c04031/main-to-reviewed-50.patch -text -whitespace
 *.w3x filter=lfs diff=lfs merge=lfs -text
 *.w3m filter=lfs diff=lfs merge=lfs -text
 *.w3a filter=lfs diff=lfs merge=lfs -text
