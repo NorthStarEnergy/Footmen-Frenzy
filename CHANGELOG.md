@@ -185,3 +185,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Keep the 50-PR offline recovery patch byte-for-byte in Git using a root attributes rule. This supersedes the line-normalized Git copy at 932b7fa. No gameplay changes.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-16T04:06:22+00:00 · Source checkpoint
+
+Save the 54 reviewed CptBeef main revisions and the reversible source patch. Added neutral hill resets, fourth hill scheduling, inactive-army cleanup and portable tests in drafts 84 through 87. Updated the gold, spell, troop, repick and package reviews. Both full checks passed on main 8c04031 with 519 standard and 578 League simulation checks. No installed map changed.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
