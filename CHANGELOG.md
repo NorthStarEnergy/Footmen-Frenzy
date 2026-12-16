@@ -167,3 +167,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Verified the 50-PR 799X handoff for CptBeef. Fixed All Random and repicks, restored the Chemical Rage bounty and League troop values, aligned Ratling food and added final release checks. Merge PR 80 last.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-16T02:53:13+00:00 · Source checkpoint
+
+Resolve the 50 CptBeef drafts on main 8c04031 and preserve both merge orders, League opt-in rules, all reviewed revisions and the verified forward and reverse recovery patch. Standard and League simulations passed 497 and 556 checks. Windows tooling, external bot and live lobby verification remain open.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
