@@ -1,6 +1,6 @@
 # 799X main integration • December 15, 2026
 
-The [integration guide](https://github.com/CptBeefheart42/footmen-frenzy/pull/80) supersedes the older dev instructions. The 50 selected drafts were rebuilt on main 8c04031bfc592395e7d2a8a7af4ae88de56b9c2a. Both merge orders produced tree e2177daf9c1bea2e0cdd1457b76f5eb5b1e5d9db. See heads.csv for the full revision list.
+The [integration guide](https://github.com/CptBeefheart42/footmen-frenzy/pull/80) supersedes the older dev instructions. The 50 selected drafts were rebuilt on main 8c04031bfc592395e7d2a8a7af4ae88de56b9c2a. Each review carries a single commit. The linear import rehearsal and both merge orders produced tree e2177daf9c1bea2e0cdd1457b76f5eb5b1e5d9db. See heads.csv for the full revision list.
 
 For offline source recovery only, use a fresh CptBeefheart42/footmen-frenzy clone at that main commit. Apply main-to-reviewed-50.patch with `git apply --index --whitespace=nowarn` in a new checkout. Confirm `git write-tree` matches the tree above. This patch already includes the 50 reviews. Do not apply it on top of the merged PRs. The forward and reverse applications were verified locally. The patch SHA-256 is `7ffa0ded33e9871958cb2012aa8d44940fa2acb5e4bef93cee789bad14eb40ed`.
 

@@ -173,3 +173,9 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Resolve the 50 CptBeef drafts on main 8c04031 and preserve both merge orders, League opt-in rules, all reviewed revisions and the verified forward and reverse recovery patch. Standard and League simulations passed 497 and 556 checks. Windows tooling, external bot and live lobby verification remain open.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-16T02:58:16+00:00 · Source checkpoint
+
+Record all 50 verified single-commit PR revisions against CptBeef main 8c04031 and their GitHub merge status. Rehearsed the maintainer's linear import in order and verified the identical tested tree e2177daf. Preserve recovery patch line endings. The gameplay sources are unchanged from the previous checkpoint.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.
