@@ -1,0 +1,8 @@
+PASS 799x_reward_deaths :: kill events slot 3
+PASS 799x_reward_deaths :: kill events slot 9
+PASS 799x_reward_deaths :: kill events slot 21
+PASS 799x_reward_deaths :: kill events slot 22
+PASS 799x_reward_deaths :: kill events slot 23
+PASS 799x_reward_deaths :: kill events slot 6
+PASS 799x_reward_deaths :: kill events slot 10
+PASS 799x_reward_deaths :: kill events slot 16

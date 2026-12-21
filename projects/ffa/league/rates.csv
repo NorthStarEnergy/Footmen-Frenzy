@@ -1,0 +1,52 @@
+Slot,Troop,Unit,Seconds
+0,Footman,hfoo,8.00
+1,Knight,hkni,7.50
+2,Dark Knight,h014,8.00
+3,Archer,earc,6.50
+4,Dryad,e00I,7.50
+5,Dark Dryad,e004,8.00
+6,Raider,orai,7.50
+7,Abomination,uabo,7.50
+8,Dark Abomination,u009,8.00
+9,Banshee,uban,6.50
+10,Warlock,n04X,7.50
+11,Mortar Bombers,hdhw,7.50
+12,Dark Mortar Bombers,h018,8.00
+13,Crypt Fiend,ucry,6.50
+14,Spell Breaker,hspt,6.25
+15,Druid of the Talon,e00H,6.25
+16,Berserker,otbk,6.25
+17,Burning Archer,nskf,6.25
+18,Militia,hmil,6.25
+19,Skeletal Mage,uskm,6.25
+20,Wraith,ngh2,6.25
+21,Rifleman,hrif,7.25
+22,Huntress,esen,7.25
+23,Headhunter,ohun,7.25
+24,Tauren,otau,8.00
+25,Dark Tauren,o009,8.50
+26,Rifleman,hrif,7.25
+27,Headhunter,ohun,7.25
+28,Huntress,esen,7.25
+29,Tauren,otau,8.00
+30,Dark Tauren,o009,8.50
+31,Archer,earc,6.50
+32,Dryad,e00I,7.50
+33,Dark Dryad,e004,8.00
+34,Knight,hkni,7.50
+35,Dark Knight,h014,8.00
+36,Crypt Fiend,ucry,6.50
+37,Abomination,uabo,7.50
+38,Dark Abomination,u009,8.00
+39,Banshee,uban,6.50
+40,Warlock,n04X,7.50
+41,Mortar Bombers,hdhw,7.50
+42,Dark Mortar Bombers,h018,8.00
+43,Raider,orai,7.50
+44,Burning Archer,nskf,6.25
+45,Skeletal Mage,uskm,6.25
+46,Druid of the Talon,e00H,6.25
+47,Wraith,ngh2,6.25
+48,Militia,hmil,6.25
+49,Spell Breaker,hspt,6.25
+50,Berserker,otbk,6.25

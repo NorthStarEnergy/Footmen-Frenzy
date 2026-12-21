@@ -1,0 +1,4 @@
+# 799X League v10
+The v9 patch includes Guardian, captured hill ownership and allied attack protection, Student Debt, Breath of Frost, Scout and Holy Dog Aura. Stats and the hotkey editor remain disabled. The ten shop routes match CPT's 3bc401e. The only active zoom call is inlined.
+Apply v9-to-v10.patch from the v9 source directory with git apply --ignore-space-change. Run verify-cpt.py in the v10 checkout. The test runner run11.py is from the isolated verification directory. Place the three Lua files in build/cases and run it with the transpiled game script in build/lua. The script and 14 object files matched installed v10. The test fixture declares koth as a structure because it inherits from ngol. 142 checks passed. No live verification.
+SHA256 b0227be27abcd62b4f1443b368df216ffcb5c2df5597561fdcfc932908f829a1

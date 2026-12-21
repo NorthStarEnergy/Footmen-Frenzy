@@ -1,0 +1,91 @@
+PASS 799x_switch_combat :: switch 26 vs 21 tech 0
+PASS 799x_switch_combat :: switch 27 vs 23 tech 0
+PASS 799x_switch_combat :: switch 28 vs 22 tech 0
+PASS 799x_switch_combat :: switch 29 vs 24 tech 0
+PASS 799x_switch_combat :: switch 30 vs 25 tech 0
+PASS 799x_switch_combat :: switch 31 vs 3 tech 0
+FAIL 799x_switch_combat :: switch 32 vs 4 tech 0
+     defense: got 2, want 1
+PASS 799x_switch_combat :: switch 33 vs 5 tech 0
+PASS 799x_switch_combat :: switch 34 vs 1 tech 0
+PASS 799x_switch_combat :: switch 35 vs 2 tech 0
+PASS 799x_switch_combat :: switch 36 vs 13 tech 0
+PASS 799x_switch_combat :: switch 37 vs 7 tech 0
+PASS 799x_switch_combat :: switch 38 vs 8 tech 0
+FAIL 799x_switch_combat :: switch 39 vs 9 tech 0
+     medium armor: got 7, want 1
+PASS 799x_switch_combat :: switch 40 vs 10 tech 0
+PASS 799x_switch_combat :: switch 41 vs 11 tech 0
+PASS 799x_switch_combat :: switch 42 vs 12 tech 0
+PASS 799x_switch_combat :: switch 43 vs 6 tech 0
+PASS 799x_switch_combat :: switch 44 vs 17 tech 0
+PASS 799x_switch_combat :: switch 45 vs 19 tech 0
+PASS 799x_switch_combat :: switch 46 vs 15 tech 0
+FAIL 799x_switch_combat :: switch 47 vs 20 tech 0
+     medium armor: got 7, want 1
+FAIL 799x_switch_combat :: switch 48 vs 18 tech 0
+     medium armor: got 2, want 1
+PASS 799x_switch_combat :: switch 49 vs 14 tech 0
+PASS 799x_switch_combat :: switch 50 vs 16 tech 0
+PASS 799x_switch_combat :: switch 26 vs 21 tech 1
+PASS 799x_switch_combat :: switch 27 vs 23 tech 1
+PASS 799x_switch_combat :: switch 28 vs 22 tech 1
+PASS 799x_switch_combat :: switch 29 vs 24 tech 1
+PASS 799x_switch_combat :: switch 30 vs 25 tech 1
+FAIL 799x_switch_combat :: switch 31 vs 3 tech 1
+     range: got 655, want 755.0
+     Archer range upgrade: got 655, want 755
+FAIL 799x_switch_combat :: switch 32 vs 4 tech 1
+     defense: got 2, want 1
+PASS 799x_switch_combat :: switch 33 vs 5 tech 1
+PASS 799x_switch_combat :: switch 34 vs 1 tech 1
+PASS 799x_switch_combat :: switch 35 vs 2 tech 1
+PASS 799x_switch_combat :: switch 36 vs 13 tech 1
+PASS 799x_switch_combat :: switch 37 vs 7 tech 1
+PASS 799x_switch_combat :: switch 38 vs 8 tech 1
+FAIL 799x_switch_combat :: switch 39 vs 9 tech 1
+     medium armor: got 7, want 1
+PASS 799x_switch_combat :: switch 40 vs 10 tech 1
+PASS 799x_switch_combat :: switch 41 vs 11 tech 1
+PASS 799x_switch_combat :: switch 42 vs 12 tech 1
+PASS 799x_switch_combat :: switch 43 vs 6 tech 1
+PASS 799x_switch_combat :: switch 44 vs 17 tech 1
+PASS 799x_switch_combat :: switch 45 vs 19 tech 1
+PASS 799x_switch_combat :: switch 46 vs 15 tech 1
+FAIL 799x_switch_combat :: switch 47 vs 20 tech 1
+     medium armor: got 7, want 1
+FAIL 799x_switch_combat :: switch 48 vs 18 tech 1
+     medium armor: got 2, want 1
+PASS 799x_switch_combat :: switch 49 vs 14 tech 1
+PASS 799x_switch_combat :: switch 50 vs 16 tech 1
+PASS 799x_switch_combat :: switch 26 vs 21 tech 3
+PASS 799x_switch_combat :: switch 27 vs 23 tech 3
+PASS 799x_switch_combat :: switch 28 vs 22 tech 3
+PASS 799x_switch_combat :: switch 29 vs 24 tech 3
+PASS 799x_switch_combat :: switch 30 vs 25 tech 3
+FAIL 799x_switch_combat :: switch 31 vs 3 tech 3
+     range: got 655, want 865.0
+     Archer range upgrade: got 655, want 865
+FAIL 799x_switch_combat :: switch 32 vs 4 tech 3
+     defense: got 2, want 1
+PASS 799x_switch_combat :: switch 33 vs 5 tech 3
+PASS 799x_switch_combat :: switch 34 vs 1 tech 3
+PASS 799x_switch_combat :: switch 35 vs 2 tech 3
+PASS 799x_switch_combat :: switch 36 vs 13 tech 3
+PASS 799x_switch_combat :: switch 37 vs 7 tech 3
+PASS 799x_switch_combat :: switch 38 vs 8 tech 3
+FAIL 799x_switch_combat :: switch 39 vs 9 tech 3
+     medium armor: got 7, want 1
+PASS 799x_switch_combat :: switch 40 vs 10 tech 3
+PASS 799x_switch_combat :: switch 41 vs 11 tech 3
+PASS 799x_switch_combat :: switch 42 vs 12 tech 3
+PASS 799x_switch_combat :: switch 43 vs 6 tech 3
+PASS 799x_switch_combat :: switch 44 vs 17 tech 3
+PASS 799x_switch_combat :: switch 45 vs 19 tech 3
+PASS 799x_switch_combat :: switch 46 vs 15 tech 3
+FAIL 799x_switch_combat :: switch 47 vs 20 tech 3
+     medium armor: got 7, want 1
+FAIL 799x_switch_combat :: switch 48 vs 18 tech 3
+     medium armor: got 2, want 1
+PASS 799x_switch_combat :: switch 49 vs 14 tech 3
+PASS 799x_switch_combat :: switch 50 vs 16 tech 3

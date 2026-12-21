@@ -1,0 +1,1410 @@
+diff --git a/projects/799x/project.json b/projects/799x/project.json
+--- a/projects/799x/project.json
++++ b/projects/799x/project.json
+@@ -33,7 +33,7 @@
+       "stats_panel": false
+     },
+     "heroes": {
+-      "guardian": true
++      "guardian": false
+     },
+     "bounty": {
+       "pub_gold_catchup": false
+diff --git a/projects/799x/hotkeys.csv b/projects/799x/hotkeys.csv
+--- a/projects/799x/hotkeys.csv
++++ b/projects/799x/hotkeys.csv
+@@ -2598,10 +2598,6 @@
+ A,Aivs,ahky,Z
+ A,Ak5t,ahky,X
+ A,Ak5t,arhk,W
+-A,AkSv,abpx,3
+-A,AkSv,ahky,V
+-A,AkSv,arhk,R
+-A,AkSv,arpx,3
+ A,Aloa,ahky,Z
+ A,Ambb,ahky,Z
+ A,Ambd,ahky,Z
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -1,9 +1,4 @@
+ globals
+-boolean array AkamaDrainTick
+-hashtable AKV_Data=null
+-real array AkamaDrainPulse
+-trigger array AkamaDrainWatch
+-unit array AkamaDrainHero
+     unit array TG_Pending
+     integer TG_Size = 0
+     timer TG_Timer = null
+@@ -3003,6 +2998,7 @@
+ boolean array ffgs_obs_enabled
+ boolean array ffgs_han_enabled
+ integer array ffgs_han_hp_per_level
++integer array ffgs_combat_slot
+ boolean array ffgs_r004_enabled
+ boolean array ffgs_force_level_two
+ boolean array ffgs_footmen_rules
+@@ -8077,42 +8073,43 @@
+ function FFGS_ComputeStats takes integer idx,integer pn returns nothing
+     local player p= ConvertedPlayer(pn)
+     local integer lvl
+-
+-    set udg_unit_att_num_dice_actual[idx]=( udg_unit_att_num_dice[idx] + GetPlayerTechCountSimple('Rhme', p) )
+-    set udg_unit_armor_actual[idx]=( udg_unit_armor[idx] + ( I2R(GetPlayerTechCountSimple('Rhar', p)) * 2.00 ) )
+-    set udg_unit_att_actual[idx]=udg_unit_att_base[idx]
+-
+-    if ffgs_obs_enabled[idx] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
++    local integer src = ffgs_combat_slot[idx]
++
++    set udg_unit_att_num_dice_actual[idx]=( udg_unit_att_num_dice[src] + GetPlayerTechCountSimple('Rhme', p) )
++    set udg_unit_armor_actual[idx]=( udg_unit_armor[src] + ( I2R(GetPlayerTechCountSimple('Rhar', p)) * 2.00 ) )
++    set udg_unit_att_actual[idx]=udg_unit_att_base[src]
++
++    if ffgs_obs_enabled[src] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
+         set lvl=GetPlayerTechCountSimple('Robs', p)
+         if lvl == 1 then
+-            set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
++            set udg_unit_HP_actual[idx]=( udg_unit_HP[src] + 100 )
+             set udg_unit_att_actual[idx]=( udg_unit_att_actual[idx] + 3 )
+         else
+-            set udg_unit_HP_actual[idx]=( ( udg_unit_HP[idx] + 100 ) + ( 45 * ( lvl - 1 ) ) )
++            set udg_unit_HP_actual[idx]=( ( udg_unit_HP[src] + 100 ) + ( 45 * ( lvl - 1 ) ) )
+             set udg_unit_att_actual[idx]=( ( udg_unit_att_actual[idx] + 3 ) + ( 2 * ( lvl - 1 ) ) )
+         endif
+     else
+-        if ffgs_han_enabled[idx] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
++        if ffgs_han_enabled[src] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
+             set lvl=GetPlayerTechCountSimple('Rhan', p)
+             if lvl == 1 then
+-                set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
++                set udg_unit_HP_actual[idx]=( udg_unit_HP[src] + 100 )
+             else
+-                set udg_unit_HP_actual[idx]=( ( udg_unit_HP[idx] + 100 ) + ( ffgs_han_hp_per_level[idx] * ( lvl - 1 ) ) )
++                set udg_unit_HP_actual[idx]=( ( udg_unit_HP[src] + 100 ) + ( ffgs_han_hp_per_level[src] * ( lvl - 1 ) ) )
+             endif
+         else
+-            set udg_unit_HP_actual[idx]=udg_unit_HP[idx]
++            set udg_unit_HP_actual[idx]=udg_unit_HP[src]
+         endif
+     endif
+ 
+-    if ffgs_r004_enabled[idx] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
++    if ffgs_r004_enabled[src] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
+         set lvl=GetPlayerTechCountSimple('R004', p)
+         if lvl == 1 then
+-            set udg_unit_range_actual[idx]=( udg_unit_range[idx] + 100.00 )
++            set udg_unit_range_actual[idx]=( udg_unit_range[src] + 100.00 )
+         else
+-            set udg_unit_range_actual[idx]=( ( udg_unit_range[idx] + 100.00 ) + ( 55.00 * ( I2R(lvl) - 1 ) ) )
++            set udg_unit_range_actual[idx]=( ( udg_unit_range[src] + 100.00 ) + ( 55.00 * ( I2R(lvl) - 1 ) ) )
+         endif
+     else
+-        set udg_unit_range_actual[idx]=udg_unit_range[idx]
++        set udg_unit_range_actual[idx]=udg_unit_range[src]
+     endif
+ 
+     set p=null
+@@ -8125,11 +8122,12 @@
+ endfunction
+ 
+ function FFGS_ApplyUnit takes unit u, integer idx, integer pn returns nothing
++    local integer src = ffgs_combat_slot[idx]
+     if u == null then
+         return
+     endif
+     // xmas
+-    if ffgs_xmas_enabled[idx] and ( udg_xmas[pn] == true ) then
++    if ffgs_xmas_enabled[src] and ( udg_xmas[pn] == true ) then
+         call UnitAddAbility(u, 'A0DD')
+     endif
+     // stats
+@@ -8137,45 +8135,42 @@
+     call BlzSetUnitArmor(u, udg_unit_armor_actual[idx])
+     call BlzSetUnitMaxHP(u, R2I(( I2R(udg_unit_HP_actual[idx]) * udg_hp_buff )))
+     call BlzSetUnitRealField(u, UNIT_RF_HP, GetUnitState(u, UNIT_STATE_MAX_LIFE))
+-    call BlzSetUnitIntegerField(u, UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[idx])
++    call BlzSetUnitIntegerField(u, UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[src])
+     call BlzSetUnitBaseDamage(u, udg_unit_att_actual[idx], 0)
+     call BlzSetUnitDiceNumber(u, udg_unit_att_num_dice_actual[idx], 0)
+-    call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[idx], 0)
+-    call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[idx])
++    call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[src], 0)
++    call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[src])
+     call MF_SetAttackRange(u, udg_unit_range_actual[idx])
+     // W-RC6 eight-second spawn paths end at level two regardless of the configured tier.
+-    if (idx >= 1 and idx <= 2) or (idx >= 4 and idx <= 8) or (idx >= 10 and idx <= 13) or (idx >= 32 and idx <= 38) or (idx >= 40 and idx <= 43) then
++    if src != 0 and ffgs_force_level_two[src] then
+         call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 2)
+     else
+-        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[idx])
+-    endif
+-    if udg_mode_overdrive then
+-
++        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[src])
+     endif
+     // bounty
+     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[idx])
+     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[idx])
+     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[idx])
+     // footmen - invul premass
+-    if ffgs_footmen_rules[idx] and ( udg_spawnprotection == true ) then
++    if ffgs_footmen_rules[src] and ( udg_spawnprotection == true ) then
+         call UnitAddAbility(u, 'Avul')
+     endif
+     // Non-footmen send before mass; footmen wait for Mass START.
+-    if udg_mode_overdrive and ( ( not ffgs_footmen_rules[idx] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) then
++    if udg_mode_overdrive and ( ( not ffgs_footmen_rules[src] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) then
+         call IssuePointOrder(u, "attack", ffgs_center_x, ffgs_center_y)
+-    elseif ffgs_autosend_enabled[idx] and ( ( not ffgs_footmen_rules[idx] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) and ( ( ffgs_mass_mode == false ) or ( udg_mode_no_mass == false ) ) then
++    elseif ffgs_autosend_enabled[src] and ( ( not ffgs_footmen_rules[src] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) and ( ( ffgs_mass_mode == false ) or ( udg_mode_no_mass == false ) ) then
+         call IssuePointOrder(u, "attack", ffgs_center_x, ffgs_center_y)
+     else
+         call IssueImmediateOrder(u, "stop")
+     endif
+     // footmen level before 8 minutes
+-    if ffgs_force_level_two[idx] and ffgs_footmen_rules[idx] then
+-        if ( udg_Footmen_Is_Level_2 == false ) and ffgs_footmen_rules[idx] then
++    if ffgs_force_level_two[src] and ffgs_footmen_rules[src] then
++        if ( udg_Footmen_Is_Level_2 == false ) and ffgs_footmen_rules[src] then
+             call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 1)
+         else
+             call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 2)
+         endif
+-        if ( udg_Footmen_Is_Level_2 == false ) and ( udg_mode_overdrive == true ) and ffgs_footmen_rules[idx] then
++        if ( udg_Footmen_Is_Level_2 == false ) and ( udg_mode_overdrive == true ) and ffgs_footmen_rules[src] then
+             call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 1)
+         endif
+     endif
+@@ -28616,7 +28611,7 @@
+ set udg_colossal_unit_type[32]='n04J'
+ set udg_colossal_unit_hp_base[32]=1200
+ set udg_colossal_unit_mp_base[32]=0
+-set udg_unit_armor_type[32]=2
++set udg_colossal_unit_armor_type[32]=2
+ set udg_colossal_unit_armor[32]=4
+ set udg_colossal_unit_dmg_base[32]=50
+ set udg_colossal_unit_bounty_base[32]=35
+@@ -34747,216 +34742,6 @@
+     call EnableTrigger(gg_trg_Akama_Shadow_Clone_Akama_Dies)
+     call EnableTrigger(gg_trg_Akama_Shadow_Clone_Mimic_Start)
+     call EnableTrigger(gg_trg_Akama_Shadow_Clone_Mimic_Stop)
+-endfunction
+-
+-function AKV_EndTimer takes timer t returns nothing
+-    call FlushChildHashtable(AKV_Data, GetHandleId(t))
+-    call PauseTimer(t)
+-    call DestroyTimer(t)
+-endfunction
+-
+-function AKV_FogEnd takes nothing returns nothing
+-    local timer t=GetExpiredTimer()
+-    local integer key=GetHandleId(t)
+-    local fogmodifier fog=LoadFogModifierHandle(AKV_Data,key,0)
+-    local unit eye=LoadUnitHandle(AKV_Data,key,1)
+-    call FogModifierStop(fog)
+-    call DestroyFogModifier(fog)
+-    call RemoveUnit(eye)
+-    call AKV_EndTimer(t)
+-    set eye=null
+-    set fog=null
+-    set t=null
+-endfunction
+-
+-function AKV_Landed takes nothing returns nothing
+-    local timer t=GetExpiredTimer()
+-    local integer key=GetHandleId(t)
+-    local unit h=LoadUnitHandle(AKV_Data,key,2)
+-    local player p
+-    local real x
+-    local real y
+-    local fogmodifier fog
+-    local unit eye
+-    if GetUnitTypeId(h)!=0 then
+-        set p=GetOwningPlayer(h)
+-        set x=GetUnitX(h)
+-        set y=GetUnitY(h)
+-        set fog=CreateFogModifierRadius(p,FOG_OF_WAR_VISIBLE,x,y,562.5,true,false)
+-        set eye=CreateUnit(p,'hkRv',x,y,0.)
+-        call FogModifierStart(fog)
+-        call SaveFogModifierHandle(AKV_Data,key,0,fog)
+-        call SaveUnitHandle(AKV_Data,key,1,eye)
+-        call TimerStart(t,2.,false,function AKV_FogEnd)
+-    else
+-        call AKV_EndTimer(t)
+-    endif
+-    set p=null
+-    set fog=null
+-    set eye=null
+-    set h=null
+-    set t=null
+-endfunction
+-
+-function AKV_Pulse takes integer key, unit h, unit source, integer frame returns nothing
+-    local real x=GetUnitX(h)
+-    local real y=GetUnitY(h)
+-    local real z=BlzGetUnitZ(h)
+-    local real r=LoadReal(AKV_Data,key,4)
+-    local integer i=0
+-    local real a
+-    local effect fx
+-    call SetUnitX(source,x)
+-    call SetUnitY(source,y)
+-    call IssuePointOrder(source,"silence",x,y)
+-    loop
+-        exitwhen i==4
+-        set a=I2R(i)*1.57079633 + I2R(frame)*0.105
+-        set fx=LoadEffectHandle(AKV_Data,key,10+i)
+-        call BlzSetSpecialEffectPosition(fx,x+r*Cos(a),y+r*Sin(a),z+35.+12.*Sin(a*2.))
+-        set i=i+1
+-    endloop
+-    set fx=null
+-endfunction
+-
+-function AKV_Tick takes nothing returns nothing
+-    local timer t=GetExpiredTimer()
+-    local integer key=GetHandleId(t)
+-    local unit h=LoadUnitHandle(AKV_Data,key,0)
+-    local unit source=LoadUnitHandle(AKV_Data,key,1)
+-    local integer frame=LoadInteger(AKV_Data,key,2)+1
+-    local integer i=0
+-    if frame>=75 or GetUnitTypeId(h)==0 or IsUnitType(h,UNIT_TYPE_DEAD) then
+-        loop
+-            exitwhen i==4
+-            call DestroyEffect(LoadEffectHandle(AKV_Data,key,10+i))
+-            set i=i+1
+-        endloop
+-        call RemoveUnit(source)
+-        call AKV_EndTimer(t)
+-    else
+-        call SaveInteger(AKV_Data,key,2,frame)
+-        call AKV_Pulse(key,h,source,frame)
+-    endif
+-    set h=null
+-    set source=null
+-    set t=null
+-endfunction
+-
+-function AKV_Cast takes nothing returns nothing
+-    local unit h=GetTriggerUnit()
+-    local integer id=GetSpellAbilityId()
+-    local timer t
+-    local integer key
+-    local integer rank
+-    local unit source
+-    local integer i=0
+-    local effect fx
+-    if GetUnitTypeId(h)=='E00Z' and not IsUnitIllusion(h) then
+-        if id=='ASHS' or id=='ABLI' then
+-            set t=CreateTimer()
+-            call SaveUnitHandle(AKV_Data,GetHandleId(t),2,h)
+-            call TimerStart(t,0.,false,function AKV_Landed)
+-        elseif id=='AkSv' then
+-            set rank=GetUnitAbilityLevel(h,id)
+-            set t=CreateTimer()
+-            set key=GetHandleId(t)
+-            set source=CreateUnit(GetOwningPlayer(h),'h01K',GetUnitX(h),GetUnitY(h),0.)
+-            call UnitAddAbility(source,'AkSi')
+-            call SetUnitAbilityLevel(source,'AkSi',rank)
+-            call SaveUnitHandle(AKV_Data,key,0,h)
+-            call SaveUnitHandle(AKV_Data,key,1,source)
+-            call SaveReal(AKV_Data,key,4,0.78*(400.+100.*rank))
+-            loop
+-                exitwhen i==4
+-                set fx=AddSpecialEffect("Abilities\\Weapons\\AvengerMissile\\AvengerMissile.mdl",GetUnitX(h),GetUnitY(h))
+-                call BlzSetSpecialEffectColor(fx,40,35,48)
+-                call BlzSetSpecialEffectAlpha(fx,25)
+-                call BlzSetSpecialEffectScale(fx,0.6)
+-                call SaveEffectHandle(AKV_Data,key,10+i,fx)
+-                set i=i+1
+-            endloop
+-            call AKV_Pulse(key,h,source,0)
+-            call TimerStart(t,0.20,true,function AKV_Tick)
+-        endif
+-    endif
+-    set fx=null
+-    set source=null
+-    set t=null
+-    set h=null
+-endfunction
+-
+-function AKV_Init takes nothing returns nothing
+-    local trigger t=CreateTrigger()
+-    set AKV_Data=InitHashtable()
+-    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SPELL_EFFECT)
+-    call TriggerAddAction(t,function AKV_Cast)
+-    set t=null
+-endfunction
+-
+-function AkamaDrainClear takes unit caster returns nothing
+-    local integer i = GetUnitUserData(caster)
+-    if AkamaDrainWatch[i] != null then
+-        call DestroyTrigger(AkamaDrainWatch[i])
+-        set AkamaDrainWatch[i] = null
+-        set AkamaDrainHero[i] = null
+-        set AkamaDrainTick[i] = false
+-    endif
+-endfunction
+-
+-function AkamaDrainDamage takes nothing returns nothing
+-    local unit caster = GetEventDamageSource()
+-    local integer i = GetUnitUserData(caster)
+-    local unit target = GetTriggerUnit()
+-    local unit hero = AkamaDrainHero[i]
+-    local real amount = GetEventDamage()
+-    local real hp
+-    // Two channels can watch the same target. Only its own caster may claim this hit.
+-    if GetTriggeringTrigger() == AkamaDrainWatch[i] and not BlzGetEventIsAttack() and BlzGetEventDamageType() == DAMAGE_TYPE_MAGIC and BlzGetEventAttackType() == ATTACK_TYPE_NORMAL then
+-        if GetTriggerEventId() == EVENT_UNIT_DAMAGING then
+-            // Match the native ALDR pulse before resistance or shields change its size.
+-            set AkamaDrainTick[i] = RAbsBJ(amount - AkamaDrainPulse[i]) < 0.001 or RAbsBJ(amount - RMinBJ(AkamaDrainPulse[i], GetWidgetLife(target))) < 0.001
+-        elseif AkamaDrainTick[i] then
+-            set AkamaDrainTick[i] = false
+-            set hp = GetWidgetLife(hero)
+-            if amount > 0.0 and hp > 0.405 and hp < GetUnitState(hero, UNIT_STATE_MAX_LIFE) and IsUnitEnemy(target, GetOwningPlayer(caster)) then
+-                // Native Life Drain handles the base healing. Add the bonus once.
+-                call SetWidgetLife(hero, RMinBJ(GetUnitState(hero, UNIT_STATE_MAX_LIFE), hp + 0.20 * RMinBJ(amount, GetWidgetLife(target))))
+-            endif
+-        endif
+-    endif
+-    set caster = null
+-    set hero = null
+-    set target = null
+-endfunction
+-
+-function AkamaDrainCast takes nothing returns nothing
+-    local unit caster = GetTriggerUnit()
+-    local integer i = GetUnitUserData(caster)
+-    local unit target = GetSpellTargetUnit()
+-    if GetSpellAbilityId() == 'ALDR' and i > 0 then
+-        call AkamaDrainClear(caster)
+-        if GetTriggerEventId() == EVENT_PLAYER_UNIT_SPELL_EFFECT and target != null and IsUnitEnemy(target, GetOwningPlayer(caster)) then
+-            if GetUnitTypeId(caster) == 'E00Z' then
+-                set AkamaDrainHero[i] = caster
+-                set AkamaDrainPulse[i] = BlzGetAbilityRealLevelField(BlzGetUnitAbility(caster, 'ALDR'), ABILITY_RLF_HIT_POINTS_DRAINED, GetUnitAbilityLevel(caster, 'ALDR') - 1)
+-                set AkamaDrainWatch[i] = CreateTrigger()
+-                call TriggerRegisterUnitEvent(AkamaDrainWatch[i], target, EVENT_UNIT_DAMAGING)
+-                call TriggerRegisterUnitEvent(AkamaDrainWatch[i], target, EVENT_UNIT_DAMAGED)
+-                call TriggerAddAction(AkamaDrainWatch[i], function AkamaDrainDamage)
+-            endif
+-        endif
+-    endif
+-    set target = null
+-    set caster = null
+-endfunction
+-
+-function InitAkamaDrain takes nothing returns nothing
+-    local trigger t = CreateTrigger()
+-    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SPELL_EFFECT)
+-    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SPELL_ENDCAST)
+-    call TriggerAddAction(t, function AkamaDrainCast)
+-    set t = null
+ endfunction
+ 
+ function InitTrig_Akama_Shadow_Clone_Cast takes nothing returns nothing
+@@ -49596,6 +49381,8 @@
+ endfunction
+ 
+ function Trig_set_spawn_variables_Actions takes nothing returns nothing
++local integer slot=0
++local integer primary
+ 
+ // Footmen
+ set udg_spawn_unit[0]='h060'
+@@ -49736,7 +49523,7 @@
+ // Banshee
+ set udg_spawn_unit[9]='uban'
+ set udg_unit_HP[9]=540
+-set udg_unit_armor_type[9]=7
++set udg_unit_armor_type[9]=1
+ set udg_unit_armor[9]=1
+ set udg_unit_att_base[9]=35
+ set udg_unit_att_num_dice[9]=1
+@@ -49871,7 +49658,7 @@
+ // Milita
+ set udg_spawn_unit[18]='hmil'
+ set udg_unit_HP[18]=950
+-set udg_unit_armor_type[18]=2
++set udg_unit_armor_type[18]=1
+ set udg_unit_armor[18]=3
+ set udg_unit_att_base[18]=34
+ set udg_unit_att_num_dice[18]=1
+@@ -49901,7 +49688,7 @@
+ // Wraith
+ set udg_spawn_unit[20]='ngh2'
+ set udg_unit_HP[20]=680
+-set udg_unit_armor_type[20]=7
++set udg_unit_armor_type[20]=1
+ set udg_unit_armor[20]=0
+ set udg_unit_att_base[20]=44
+ set udg_unit_att_num_dice[20]=1
+@@ -50187,7 +49974,7 @@
+ // [39] Banshee (from 9)
+ set udg_spawn_unit[39]='uban'
+ set udg_unit_HP[39]=540
+-set udg_unit_armor_type[39]=7
++set udg_unit_armor_type[39]=1
+ set udg_unit_armor[39]=1
+ set udg_unit_att_base[39]=35
+ set udg_unit_att_num_dice[39]=1
+@@ -50307,7 +50094,7 @@
+ // [47] Wraith (from 20)
+ set udg_spawn_unit[47]='ngh2'
+ set udg_unit_HP[47]=680
+-set udg_unit_armor_type[47]=7
++set udg_unit_armor_type[47]=1
+ set udg_unit_armor[47]=0
+ set udg_unit_att_base[47]=44
+ set udg_unit_att_num_dice[47]=1
+@@ -50322,7 +50109,7 @@
+ // [48] Militia (from 18)
+ set udg_spawn_unit[48]='hmil'
+ set udg_unit_HP[48]=950
+-set udg_unit_armor_type[48]=2
++set udg_unit_armor_type[48]=1
+ set udg_unit_armor[48]=3
+ set udg_unit_att_base[48]=34
+ set udg_unit_att_num_dice[48]=1
+@@ -50365,6 +50152,18 @@
+ set udg_unit_level[50]=3
+ 
+ 
++// A switch changes the producing building. Use the original troop for
++// combat and upgrades, retaining the base's timer and RC3 bounty.
++loop
++    exitwhen slot > 50
++    set primary=0
++    loop
++        exitwhen primary == slot or udg_spawn_unit[primary] == udg_spawn_unit[slot]
++        set primary=primary+1
++    endloop
++    set ffgs_combat_slot[slot]=primary
++    set slot=slot+1
++endloop
+ call DestroyTrigger(GetTriggeringTrigger())
+ 
+ endfunction
+@@ -54124,8 +53923,12 @@
+     call InitTrig_Pounce_Loop()
+     call InitTrig_Staff_of_the_River()
+     call InitTrig_Staff_of_the_River_OnHit()
+-    call InitAkamaDrain()
+-    call AKV_Init()
++    call InitTrig_Akama_Shadow_Clone_Cast()
++    call InitTrig_Akama_Shadow_Clone_Loop()
++    call InitTrig_Akama_Shadow_Clone_Mimic_Start()
++    call InitTrig_Akama_Shadow_Clone_Mimic_Stop()
++    call InitTrig_Akama_Shadow_Clone_Akama_Dies()
++    call InitTrig_Akama_Shadow_Clone_Destroy_Clone()
+     call InitTrig_Akama_Learn_Blink()
+     call InitTrig_Akama_Blink_Start()
+     call InitTrig_Akama_Blink_Return()
+@@ -55699,9 +55502,6 @@
+     endif
+     call TFP_Init()
+     call FF_CompactHeroTooltips_Init()
+-    call GD_Init()
+-    call GPS_Init()
+-    call GTW_Init()
+     call ExecuteFunc("MF_InitHeroPolicy")
+ endfunction
+ 
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -1596,8 +1596,8 @@
+ abuf.6.0 string = "Bfro" @0             # Buffs
+ aare.5.0 unreal = 200 @0                # Area of Effect
+ aare.6.0 unreal = 200 @0                # Area of Effect
+-Ufn1.5.1 unreal = 150 @0                # Area of Effect Damage
+-Ufn1.6.1 unreal = 150 @0                # Area of Effect Damage
++Ufn1.5.1 unreal = 0 @0                # Area of Effect Damage
++Ufn1.6.1 unreal = 0 @0                # Area of Effect Damage
+ 
+ [AUim]
+ end = base
+@@ -8389,8 +8389,8 @@
+ aran.6.0 unreal = 800                   # Cast Range
+ abuf.5.0 string = "Bfro"                # Buffs
+ abuf.6.0 string = "Bfro"                # Buffs
+-Ufn1.5.1 unreal = 150                   # Area of Effect Damage
+-Ufn1.6.1 unreal = 150                   # Area of Effect Damage
++Ufn1.5.1 unreal = 0                   # Area of Effect Damage
++Ufn1.6.1 unreal = 0                   # Area of Effect Damage
+ 
+ [A051 : ANcs]
+ end = base
+@@ -10200,10 +10200,10 @@
+ atar.6.0 string = "ground,structure,debris,tree" # Targets Allowed
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                    # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                    # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                  # Units Slowed (%)
++Oeq3.6.3 unreal = 0                  # Units Slowed (%)
+ 
+ [A06P : AEer]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -11345,10 +11345,10 @@
+ Eim1.6.1 unreal = 13                    # Damage per Interval
+ atar.5.0 string = "ground,enemy,neutral,organic" # Targets Allowed
+ atar.6.0 string = "ground,enemy,neutral,organic" # Targets Allowed
+-Eim2.5.2 unreal = 7                     # Mana Drained per Second
+-Eim2.6.2 unreal = 7                     # Mana Drained per Second
+-Eim3.5.3 unreal = 10                    # Buffer Mana Required
+-Eim3.6.3 unreal = 10                    # Buffer Mana Required
++Eim2.5.2 unreal = 0                     # Mana Drained per Second
++Eim2.6.2 unreal = 0                     # Mana Drained per Second
++Eim3.5.3 unreal = 0                    # Buffer Mana Required
++Eim3.6.3 unreal = 0                    # Buffer Mana Required
+ 
+ [A07Y : AEim]
+ end = base
+@@ -11495,7 +11495,7 @@
+ adur.6.0 unreal = 0.33 @0               # Duration - Normal
+ aran.5.0 unreal = 99999 @0              # Cast Range
+ aran.6.0 unreal = 99999 @0              # Cast Range
+-Ebl2.6.2 unreal = 200 @0                # Minimum Range
++Ebl2.6.2 unreal = 0 @0                # Minimum Range
+ 
+ [A083 : AOws]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -12903,8 +12903,8 @@
+ Nab6.6.6 unreal = 1 @0                  # Damage Interval
+ amcs.5.0 int = 75 @0                    # Mana Cost
+ amcs.6.0 int = 75 @0                    # Mana Cost
+-Nab3.5.3 int = 4 @0                     # Armor Penalty
+-Nab3.6.3 int = 4 @0                     # Armor Penalty
++Nab3.5.3 int = 0 @0                     # Armor Penalty
++Nab3.6.3 int = 0 @0                     # Armor Penalty
+ 
+ [S000 : Scri]
+ alev.0.0 int = 3                        # Levels
+@@ -13068,8 +13068,8 @@
+ aare.5.0 unreal = 200                   # Area of Effect
+ abuf.5.0 string = "Bfro"                # Buffs
+ abuf.6.0 string = "Bfro"                # Buffs
+-Ufn2.5.2 unreal = 100                   # Specific Target Damage
+-Ufn2.6.2 unreal = 100                   # Specific Target Damage
++Ufn2.5.2 unreal = 0                   # Specific Target Damage
++Ufn2.6.2 unreal = 0                   # Specific Target Damage
+ 
+ [A09E : Alsh]
+ aher.0.0 int = 1                        # Hero Ability
+@@ -13429,10 +13429,10 @@
+ atar.6.0 string = "ground,structure,debris,tree" # Targets Allowed
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                    # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                    # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                  # Units Slowed (%)
++Oeq3.6.3 unreal = 0                  # Units Slowed (%)
+ 
+ [A09L : Amls]
+ atar.1.0 string = "enemies,organic" @base # Targets Allowed
+@@ -16366,14 +16366,14 @@
+ aare.6.0 unreal = 125                   # Area of Effect
+ abuf.5.0 string = "BOsh"                # Buffs
+ abuf.6.0 string = "BOsh"                # Buffs
+-Osh1.5.1 unreal = 200                   # Damage
+-Osh1.6.1 unreal = 200                   # Damage
+-Osh2.5.2 unreal = 2400                  # Maximum Damage
+-Osh2.6.2 unreal = 2400                  # Maximum Damage
+-Osh3.5.3 unreal = 800                   # Distance
+-Osh3.6.3 unreal = 800                   # Distance
+-Osh4.5.4 unreal = 125                   # Final Area
+-Osh4.6.4 unreal = 125                   # Final Area
++Osh1.5.1 unreal = 0                   # Damage
++Osh1.6.1 unreal = 0                   # Damage
++Osh2.5.2 unreal = 0                  # Maximum Damage
++Osh2.6.2 unreal = 0                  # Maximum Damage
++Osh3.5.3 unreal = 0                   # Distance
++Osh3.6.3 unreal = 0                   # Distance
++Osh4.5.4 unreal = 0                   # Final Area
++Osh4.6.4 unreal = 0                   # Final Area
+ 
+ [A0D4 : Aprg]
+ achd.0.0 int = 0                        # Check Dependencies
+@@ -16511,12 +16511,12 @@
+ Nab6.6.6 unreal = 1                     # Damage Interval
+ aare.5.0 unreal = 200                   # Area of Effect
+ aare.6.0 unreal = 200                   # Area of Effect
+-Nab3.5.3 int = 4                        # Armor Penalty
+-Nab3.6.3 int = 4                        # Armor Penalty
+-Nab4.5.4 unreal = 16                    # Primary Damage
+-Nab4.6.4 unreal = 16                    # Primary Damage
+-Nab5.5.5 unreal = 12                    # Secondary Damage
+-Nab5.6.5 unreal = 12                    # Secondary Damage
++Nab3.5.3 int = 0                        # Armor Penalty
++Nab3.6.3 int = 0                        # Armor Penalty
++Nab4.5.4 unreal = 0                    # Primary Damage
++Nab4.6.4 unreal = 0                    # Primary Damage
++Nab5.5.5 unreal = 0                    # Secondary Damage
++Nab5.6.5 unreal = 0                    # Secondary Damage
+ 
+ [A0D8 : ACsi]
+ amcs.1.0 int = 0 @base                  # Mana Cost
+@@ -16794,8 +16794,8 @@
+ abuf.6.0 string = "BOae"                # Buffs
+ aare.5.0 unreal = 900                   # Area of Effect
+ aare.6.0 unreal = 900                   # Area of Effect
+-Oae1.5.1 unreal = 0.3                   # Movement Speed Increase (%)
+-Oae1.6.1 unreal = 0.3                   # Movement Speed Increase (%)
++Oae1.5.1 unreal = 0                   # Movement Speed Increase (%)
++Oae1.6.1 unreal = 0                   # Movement Speed Increase (%)
+ 
+ [A0DK : AUin]
+ alev.0.0 int = 3 @base                  # Levels
+@@ -18270,10 +18270,10 @@
+ amcs.6.0 int = 90                       # Mana Cost
+ abuf.5.0 string = "BHtc"                # Buffs
+ abuf.6.0 string = "BHtc"                # Buffs
+-Htc3.5.3 unreal = 0.5                   # Movement Speed Reduction (%)
+-Htc3.6.3 unreal = 0.5                   # Movement Speed Reduction (%)
+-Htc4.5.4 unreal = 0.5                   # Attack Speed Reduction (%)
+-Htc4.6.4 unreal = 0.5                   # Attack Speed Reduction (%)
++Htc3.5.3 unreal = 0                   # Movement Speed Reduction (%)
++Htc3.6.3 unreal = 0                   # Movement Speed Reduction (%)
++Htc4.5.4 unreal = 0                   # Attack Speed Reduction (%)
++Htc4.6.4 unreal = 0                   # Attack Speed Reduction (%)
+ 
+ [A0F3 : Ansk]
+ Ssk1.1.1 unreal = 0                     # Chance to Reduce Damage (%)
+@@ -18522,8 +18522,8 @@
+ abuf.4.0 string = "B01E"                # Buffs
+ abuf.5.0 string = "B01E"                # Buffs
+ abuf.6.0 string = "B01E"                # Buffs
+-Uau1.5.1 unreal = 0.3                   # Movement Speed Increase (%)
+-Uau1.6.1 unreal = 0.3                   # Movement Speed Increase (%)
++Uau1.5.1 unreal = 0                   # Movement Speed Increase (%)
++Uau1.6.1 unreal = 0                   # Movement Speed Increase (%)
+ 
+ [A0FH : Aams]
+ Ams3.1.3 int = 1 @base                  # Shield Life
+@@ -19085,8 +19085,8 @@
+ acdn.6.0 unreal = 12 @0                 # Cooldown
+ amcs.5.0 int = 75 @0                    # Mana Cost
+ amcs.6.0 int = 75 @0                    # Mana Cost
+-Roa1.5.1 unreal = 0.45 @0               # Damage Increase (%)
+-Roa1.6.1 unreal = 0.45 @0               # Damage Increase (%)
++Roa1.5.1 unreal = 0 @0               # Damage Increase (%)
++Roa1.6.1 unreal = 0 @0               # Damage Increase (%)
+ 
+ [A0G4 : AHbn]
+ end = base
+@@ -19325,10 +19325,10 @@
+ acdn.6.0 unreal = 6                     # Cooldown
+ amcs.5.0 int = 90                       # Mana Cost
+ amcs.6.0 int = 90                       # Mana Cost
+-Htc1.5.1 unreal = 150                   # AOE Damage
+-Htc1.6.1 unreal = 150                   # AOE Damage
+-Htc4.5.4 unreal = 0.5                   # Attack Speed Reduction (%)
+-Htc4.6.4 unreal = 0.5                   # Attack Speed Reduction (%)
++Htc1.5.1 unreal = 0                   # AOE Damage
++Htc1.6.1 unreal = 0                   # AOE Damage
++Htc4.5.4 unreal = 0                   # Attack Speed Reduction (%)
++Htc4.6.4 unreal = 0                   # Attack Speed Reduction (%)
+ 
+ [A0GA : Apsh]
+ end = base
+@@ -20241,7 +20241,7 @@
+ adur.6.0 unreal = 0.33 @0               # Duration - Normal
+ aran.5.0 unreal = 99999 @0              # Cast Range
+ aran.6.0 unreal = 99999 @0              # Cast Range
+-Ebl2.6.2 unreal = 200 @0                # Minimum Range
++Ebl2.6.2 unreal = 0 @0                # Minimum Range
+ 
+ [A0HF : AEbl]
+ end = base
+@@ -20272,7 +20272,7 @@
+ adur.6.0 unreal = 0.33 @0               # Duration - Normal
+ aran.5.0 unreal = 99999 @0              # Cast Range
+ aran.6.0 unreal = 99999 @0              # Cast Range
+-Ebl2.6.2 unreal = 200 @0                # Minimum Range
++Ebl2.6.2 unreal = 0 @0                # Minimum Range
+ 
+ [A0HG : Arel]
+ aite.0.0 int = 0                        # Item Ability
+@@ -21099,12 +21099,12 @@
+ aare.6.0 unreal = 100                   # Area of Effect
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++Ucs1.5.1 unreal = 0                   # Damage
++Ucs1.6.1 unreal = 0                   # Damage
++Ucs2.5.2 unreal = 0                  # Max Damage
++Ucs2.6.2 unreal = 0                  # Max Damage
++Ucs4.5.4 unreal = 0                   # Final Area
++Ucs4.6.4 unreal = 0                   # Final Area
+ 
+ [A0I6 : ANfb]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -21728,10 +21728,10 @@
+ aran.4.0 unreal = 800                   # Cast Range
+ aran.5.0 unreal = 800                   # Cast Range
+ aran.6.0 unreal = 800                   # Cast Range
+-Ncl1.5.1 unreal = 180                   # Follow Through Time
+-Ncl1.6.1 unreal = 180                   # Follow Through Time
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl1.5.1 unreal = 0                   # Follow Through Time
++Ncl1.6.1 unreal = 0                   # Follow Through Time
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
+ 
+ [ATRS : AOws]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -22208,8 +22208,8 @@
+ amcs.6.0 int = 75                       # Mana Cost
+ Ncl1.5.1 unreal = 0                     # Follow Through Time
+ Ncl1.6.1 unreal = 0                     # Follow Through Time
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
+ 
+ [AHKS : AHtc]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -22266,8 +22266,8 @@
+ acdn.6.0 unreal = 6                     # Cooldown
+ amcs.5.0 int = 90                       # Mana Cost
+ amcs.6.0 int = 90                       # Mana Cost
+-Htc1.5.1 unreal = 150                   # AOE Damage
+-Htc1.6.1 unreal = 150                   # AOE Damage
++Htc1.5.1 unreal = 0                   # AOE Damage
++Htc1.6.1 unreal = 0                   # AOE Damage
+ 
+ [AHSS : AHtb]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -22311,8 +22311,8 @@
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [ARES : ANsi]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -22410,8 +22410,8 @@
+ abuf.6.0 string = "BPSE"                # Buffs
+ aare.5.0 unreal = 0                     # Area of Effect
+ aare.6.0 unreal = 0                     # Area of Effect
+-Wrs1.5.1 unreal = 100                   # Damage
+-Wrs1.6.1 unreal = 100                   # Damage
++Wrs1.5.1 unreal = 0                   # Damage
++Wrs1.6.1 unreal = 0                   # Damage
+ 
+ [AGSS : Aslo]
+ end = base
+@@ -22624,8 +22624,8 @@
+ acdn.6.0 unreal = 6                     # Cooldown
+ amcs.5.0 int = 90                       # Mana Cost
+ amcs.6.0 int = 90                       # Mana Cost
+-Wrs1.5.1 unreal = 75                    # Damage
+-Wrs1.6.1 unreal = 75                    # Damage
++Wrs1.5.1 unreal = 0                    # Damage
++Wrs1.6.1 unreal = 0                    # Damage
+ 
+ [AFOR : AUcs]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -22678,14 +22678,14 @@
+ abuf.6.0 string = "BUcs"                # Buffs
+ aare.5.0 unreal = 100                   # Area of Effect
+ aare.6.0 unreal = 100                   # Area of Effect
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs3.5.3 unreal = 800                   # Distance
+-Ucs3.6.3 unreal = 800                   # Distance
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++Ucs1.5.1 unreal = 0                   # Damage
++Ucs1.6.1 unreal = 0                   # Damage
++Ucs2.5.2 unreal = 0                  # Max Damage
++Ucs2.6.2 unreal = 0                  # Max Damage
++Ucs3.5.3 unreal = 0                   # Distance
++Ucs3.6.3 unreal = 0                   # Distance
++Ucs4.5.4 unreal = 0                   # Final Area
++Ucs4.6.4 unreal = 0                   # Final Area
+ 
+ [AENC : AHab]
+ end = base
+@@ -23262,8 +23262,8 @@
+ aeff.5.0 string = "XHfs"                # Effects
+ aeff.6.0 string = "XHfs"                # Effects
+ acas.5.0 unreal = 1.33                  # Casting Time
+-Hfs6.5.6 unreal = 220                   # Maximum Damage
+-Hfs6.6.6 unreal = 220                   # Maximum Damage
++Hfs6.5.6 unreal = 0                   # Maximum Damage
++Hfs6.6.6 unreal = 0                   # Maximum Damage
+ 
+ [AFFD : ANcl]
+ aher.0.0 int = 0                        # Hero Ability
+@@ -23523,8 +23523,8 @@
+ adur.6.0 unreal = 2                     # Duration - Normal
+ atar.5.0 string = "air,ground,friend,self,vuln,invu" # Targets Allowed
+ atar.6.0 string = "air,ground,friend,self,vuln,invu" # Targets Allowed
+-Uau2.5.2 unreal = 1.5                   # Life Regeneration Increase (%)
+-Uau2.6.2 unreal = 1.5                   # Life Regeneration Increase (%)
++Uau2.5.2 unreal = 0                   # Life Regeneration Increase (%)
++Uau2.6.2 unreal = 0                   # Life Regeneration Increase (%)
+ 
+ [A0AS : ACav]
+ aare.1.0 unreal = 1500 @base            # Area of Effect
+@@ -23872,8 +23872,8 @@
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [AHUL : Aasl]
+ aare.1.0 unreal = 0 @base               # Area of Effect
+@@ -24909,8 +24909,8 @@
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [A0L2 : AOws]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -28409,8 +28409,8 @@
+ aran.4.0 unreal = 850                   # Cast Range
+ aran.5.0 unreal = 900                   # Cast Range
+ aran.6.0 unreal = 1000                  # Cast Range
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
+ 
+ [A0PV : ANso]
+ end = base
+@@ -28584,8 +28584,8 @@
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [ATIN : Avul]
+ 
+@@ -28634,8 +28634,8 @@
+ abuf.6.0 string = "Bfro" @0             # Buffs
+ aare.5.0 unreal = 200 @0                # Area of Effect
+ aare.6.0 unreal = 200 @0                # Area of Effect
+-Ufn1.5.1 unreal = 150 @0                # Area of Effect Damage
+-Ufn1.6.1 unreal = 150 @0                # Area of Effect Damage
++Ufn1.5.1 unreal = 0 @0                # Area of Effect Damage
++Ufn1.6.1 unreal = 0 @0                # Area of Effect Damage
+ 
+ [A0Q1 : AEfk]
+ aare.1.0 unreal = 150                   # Area of Effect
+@@ -28738,10 +28738,10 @@
+ Ncl3.6.3 int = 1                        # Options
+ Ncl4.5.4 unreal = 0.98                  # Art Duration
+ Ncl4.6.4 unreal = 0.98                  # Art Duration
+-Ncl1.5.1 unreal = 180                   # Follow Through Time
+-Ncl1.6.1 unreal = 180                   # Follow Through Time
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl1.5.1 unreal = 0                   # Follow Through Time
++Ncl1.6.1 unreal = 0                   # Follow Through Time
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
+ 
+ [S007 : Scri]
+ alev.0.0 int = 6                        # Levels
+@@ -30302,10 +30302,10 @@
+ abuf.6.0 string = "BOeq,BOea"           # Buffs
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                    # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                    # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                  # Units Slowed (%)
++Oeq3.6.3 unreal = 0                  # Units Slowed (%)
+ 
+ [A0RQ : ANs1]
+ end = base
+@@ -31738,8 +31738,8 @@
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [A0UG : Arav]
+ end = base
+@@ -32983,8 +32983,8 @@
+ acdn.4.0 unreal = 8                     # Cooldown
+ Ocl1.5.1 unreal = 0                     # Damage per Target
+ Ocl1.6.1 unreal = 0                     # Damage per Target
+-Ocl3.5.3 unreal = 0.15                  # Damage Reduction per Target
+-Ocl3.6.3 unreal = 0.15                  # Damage Reduction per Target
++Ocl3.5.3 unreal = 0                  # Damage Reduction per Target
++Ocl3.6.3 unreal = 0                  # Damage Reduction per Target
+ 
+ [A052 : AUcs]
+ Ucs1.1.1 unreal = 1                     # Damage
+@@ -33312,8 +33312,8 @@
+ abuf.5.0 string = "Bfro"                # Buffs
+ amcs.5.0 int = 125                      # Mana Cost
+ aare.5.0 unreal = 200                   # Area of Effect
+-Ufn1.5.1 unreal = 150                   # Area of Effect Damage
+-Ufn2.5.2 unreal = 100                   # Specific Target Damage
++Ufn1.5.1 unreal = 0                   # Area of Effect Damage
++Ufn2.5.2 unreal = 0                   # Specific Target Damage
+ 
+ [A0E6 : Afla]
+ aher.0.0 int = 1                        # Hero Ability
+@@ -34825,14 +34825,14 @@
+ abuf.6.0 string = "BOsh"                # Buffs
+ aare.5.0 unreal = 125                   # Area of Effect
+ aare.6.0 unreal = 125                   # Area of Effect
+-Osh1.5.1 unreal = 200                   # Damage
+-Osh1.6.1 unreal = 200                   # Damage
+-Osh2.5.2 unreal = 2400                  # Maximum Damage
+-Osh2.6.2 unreal = 2400                  # Maximum Damage
+-Osh3.5.3 unreal = 800                   # Distance
+-Osh3.6.3 unreal = 800                   # Distance
+-Osh4.5.4 unreal = 125                   # Final Area
+-Osh4.6.4 unreal = 125                   # Final Area
++Osh1.5.1 unreal = 0                   # Damage
++Osh1.6.1 unreal = 0                   # Damage
++Osh2.5.2 unreal = 0                  # Maximum Damage
++Osh2.6.2 unreal = 0                  # Maximum Damage
++Osh3.5.3 unreal = 0                   # Distance
++Osh3.6.3 unreal = 0                   # Distance
++Osh4.5.4 unreal = 0                   # Final Area
++Osh4.6.4 unreal = 0                   # Final Area
+ 
+ [A0GE : ACsl]
+ Usl1.1.1 unreal = 90                    # Stun Duration
+@@ -35027,10 +35027,10 @@
+ atar.6.0 string = "ground,enemy,neutral,organic" @0 # Targets Allowed
+ amcs.5.0 int = 25 @0                    # Mana Cost
+ amcs.6.0 int = 25 @0                    # Mana Cost
+-Eim2.5.2 unreal = 7 @0                  # Mana Drained per Second
+-Eim2.6.2 unreal = 7 @0                  # Mana Drained per Second
+-Eim3.5.3 unreal = 10 @0                 # Buffer Mana Required
+-Eim3.6.3 unreal = 10 @0                 # Buffer Mana Required
++Eim2.5.2 unreal = 0 @0                  # Mana Drained per Second
++Eim2.6.2 unreal = 0 @0                  # Mana Drained per Second
++Eim3.5.3 unreal = 0 @0                 # Buffer Mana Required
++Eim3.6.3 unreal = 0 @0                 # Buffer Mana Required
+ 
+ [A0IU : ANcl]
+ alev.0.0 int = 6                        # Levels
+@@ -35065,10 +35065,10 @@
+ aran.6.0 unreal = 500                   # Cast Range
+ Ncl4.5.4 unreal = 0.98                  # Art Duration
+ Ncl4.6.4 unreal = 0.98                  # Art Duration
+-Ncl1.5.1 unreal = 180                   # Follow Through Time
+-Ncl1.6.1 unreal = 180                   # Follow Through Time
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl1.5.1 unreal = 0                   # Follow Through Time
++Ncl1.6.1 unreal = 0                   # Follow Through Time
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
+ 
+ [A0JM : ANcl]
+ alev.0.0 int = 6                        # Levels
+@@ -35164,10 +35164,10 @@
+ Esh2.6.2 unreal = 0.5                   # Movement Speed Factor
+ Esh5.5.5 unreal = 225                   # Initial Damage
+ Esh5.6.5 unreal = 225                   # Initial Damage
+-Esh1.5.1 unreal = 45                    # Decaying Damage
+-Esh1.6.1 unreal = 45                    # Decaying Damage
+-Esh4.5.4 unreal = 3                     # Decay Power
+-Esh4.6.4 unreal = 3                     # Decay Power
++Esh1.5.1 unreal = 0                    # Decaying Damage
++Esh1.6.1 unreal = 0                    # Decaying Damage
++Esh4.5.4 unreal = 0                     # Decay Power
++Esh4.6.4 unreal = 0                     # Decay Power
+ 
+ [A0K7 : ANss]
+ end = base
+@@ -47161,81 +47161,4 @@
+ alev.0.0 int = 1                          # Levels
+ atar.1.0 string = "ground,air,organic,vuln,invu,friend,neutral"  # Targets Allowed
+ 
+-[AkSv : Absk]
+-abuf.1.0 string = ""                      # Buffs
+-abuf.2.0 string = ""                      # Buffs
+-abuf.3.0 string = ""                      # Buffs
+-acat.0.0 string = ""                      # Caster
+-acdn.1.0 unreal = 220                     # Cooldown
+-acdn.2.0 unreal = 210                     # Cooldown
+-acdn.3.0 unreal = 200                     # Cooldown
+-achd.0.0 int = 0                          # Check Dependencies
+-adur.1.0 unreal = 0.00999999978           # Duration - Normal
+-adur.2.0 unreal = 0.00999999978           # Duration - Normal
+-adur.3.0 unreal = 0.00999999978           # Duration - Normal
+-aeat.0.0 string = ""                      # Effect
+-ahdu.1.0 unreal = 0.00999999978           # Duration - Hero
+-ahdu.2.0 unreal = 0.00999999978           # Duration - Hero
+-ahdu.3.0 unreal = 0.00999999978           # Duration - Hero
+-aher.0.0 int = 1                          # Hero Ability
+-alev.0.0 int = 3                          # Levels
+-alsk.0.0 int = 5                          # Level Skip Requirement
+-amcs.1.0 int = 150                        # Mana Cost
+-amcs.2.0 int = 150                        # Mana Cost
+-amcs.3.0 int = 150                        # Mana Cost
+-arlv.0.0 int = 6                          # Required Level
+-atat.0.0 string = ""                      # Target
+-bsk1.1.1 unreal = 0                       # Movement Speed Increase
+-bsk1.2.1 unreal = 0                       # Movement Speed Increase
+-bsk1.3.1 unreal = 0                       # Movement Speed Increase
+-bsk2.1.2 unreal = 0                       # Attack Speed Increase
+-bsk2.2.2 unreal = 0                       # Attack Speed Increase
+-bsk2.3.2 unreal = 0                       # Attack Speed Increase
+-bsk3.1.3 unreal = 0                       # Damage Taken Increase
+-bsk3.2.3 unreal = 0                       # Damage Taken Increase
+-bsk3.3.3 unreal = 0                       # Damage Taken Increase
+-
+-[AkSi : ANsi]
+-Nsi1.1.1 int = 8                          # Attacks Prevented
+-Nsi1.2.1 int = 8                          # Attacks Prevented
+-Nsi1.3.1 int = 8                          # Attacks Prevented
+-Nsi2.1.2 unreal = 0                       # Chance To Miss (%)
+-Nsi2.2.2 unreal = 0                       # Chance To Miss (%)
+-Nsi2.3.2 unreal = 0                       # Chance To Miss (%)
+-Nsi3.1.3 unreal = 0.25                    # Movement Speed Modifier
+-Nsi3.2.3 unreal = 0.25                    # Movement Speed Modifier
+-Nsi3.3.3 unreal = 0.25                    # Movement Speed Modifier
+-Nsi4.1.4 unreal = 0                       # Attack Speed Modifier
+-Nsi4.2.4 unreal = 0                       # Attack Speed Modifier
+-Nsi4.3.4 unreal = 0                       # Attack Speed Modifier
+-aare.1.0 unreal = 500                     # Area of Effect
+-aare.2.0 unreal = 600                     # Area of Effect
+-aare.3.0 unreal = 700                     # Area of Effect
+-abuf.1.0 string = "BkSv"                  # Buffs
+-abuf.2.0 string = "BkSv"                  # Buffs
+-abuf.3.0 string = "BkSv"                  # Buffs
+-acat.0.0 string = ""                      # Caster
+-acdn.1.0 unreal = 0                       # Cooldown
+-acdn.2.0 unreal = 0                       # Cooldown
+-acdn.3.0 unreal = 0                       # Cooldown
+-adur.1.0 unreal = 1.10000002              # Duration - Normal
+-adur.2.0 unreal = 1.10000002              # Duration - Normal
+-adur.3.0 unreal = 1.10000002              # Duration - Normal
+-aeat.0.0 string = ""                      # Effect
+-ahdu.1.0 unreal = 1.10000002              # Duration - Hero
+-ahdu.2.0 unreal = 1.10000002              # Duration - Hero
+-ahdu.3.0 unreal = 1.10000002              # Duration - Hero
+-aher.0.0 int = 0                          # Hero Ability
+-alev.0.0 int = 3                          # Levels
+-amcs.1.0 int = 0                          # Mana Cost
+-amcs.2.0 int = 0                          # Mana Cost
+-amcs.3.0 int = 0                          # Mana Cost
+-anam.0.0 string = "Veil of Silence (pulse)"  # Name
+-aran.1.0 unreal = 10000                   # Cast Range
+-aran.2.0 unreal = 10000                   # Cast Range
+-aran.3.0 unreal = 10000                   # Cast Range
+-areq.0.0 string = ""                      # Requirements
+-atar.1.0 string = "air,ground,enemies,vuln"  # Targets Allowed
+-atar.2.0 string = "air,ground,enemies,vuln"  # Targets Allowed
+-atar.3.0 string = "air,ground,enemies,vuln"  # Targets Allowed
+-atat.0.0 string = ""                      # Target
++
+diff --git a/projects/799x/objects/war3map.w3h.txt b/projects/799x/objects/war3map.w3h.txt
+--- a/projects/799x/objects/war3map.w3h.txt
++++ b/projects/799x/objects/war3map.w3h.txt
+@@ -388,8 +388,3 @@
+ flig string = ""                        # Lightning
+ ftac int = 0                            # Target Attachments
+ 
+-[BkSv : BNsi]
+-fnam string = "Veil of Silence"           # Name (Editor Only)
+-ftat string = ""                          # Target
+-ftip string = "Silenced"                  # Tooltip
+-fube string = "Cannot cast spells and moves 25% slower."  # Tooltip - Extended
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -174,17 +174,17 @@
+ ua1s int = 4                            # Attack 1 - Damage Sides per Die
+ ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
+ ua1b int = 19                           # Attack 1 - Damage Base
+-udp1 unreal = 0.115                       # Attack 1 - Animation Damage Point
++udp1 unreal = 0.15                       # Attack 1 - Animation Damage Point
+ umvr unreal = 0.7                       # Turn Rate
+ umvs int = 330                          # Speed Base
+ ulbs int = 100                          # Lumber Bounty Awarded - Sides per Die
+-ua1z int = 2000                         # Attack 1 - Projectile Speed
++ua1z int = 1900                         # Attack 1 - Projectile Speed
+ uacq unreal = 650                       # Acquisition Range
+ usid int = 1500                         # Sight Radius (Day)
+ usin int = 900                          # Sight Radius (Night)
+ ubba int = 36                           # Gold Bounty Awarded - Base
+ ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
+-ubs1 unreal = 0.1                       # Attack 1 - Animation Backswing Point
++ubs1 unreal = 0.15                       # Attack 1 - Animation Backswing Point
+ ucol unreal = 30                        # Collision Size
+ ucpt unreal = 0.1                       # Animation - Cast Point
+ ucbs unreal = 0.1                       # Animation - Cast Backswing
+@@ -334,9 +334,9 @@
+ ua1r int = 0                            # Attack 1 - Range
+ udty string = "medium"                  # Defense Type
+ ua1g string = "air,debris,ground,item,structure,ward" # Attack 1 - Targets Allowed
+-ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
++ubs1 unreal = 0.2                      # Attack 1 - Animation Backswing Point
+ udp1 unreal = 0.2                      # Attack 1 - Animation Damage Point
+-ua1z int = 1200                         # Attack 1 - Projectile Speed
++ua1z int = 1150                         # Attack 1 - Projectile Speed
+ umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ usin int = 900                          # Sight Radius (Night)
+@@ -432,7 +432,7 @@
+ ua2b int = 20                           # Attack 2 - Damage Base
+ ua2d int = 1                            # Attack 2 - Damage Number of Dice
+ ua2s int = 2                            # Attack 2 - Damage Sides per Die
+-ua2g string = "structure"               # Attack 2 - Targets Allowed
++ua2g string = ""               # Attack 2 - Targets Allowed
+ umvs int = 400                          # Speed Base
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ ucbs unreal = 0.1                       # Animation - Cast Backswing
+@@ -443,7 +443,8 @@
+ ucpt unreal = 0.1                       # Animation - Cast Point
+ ua2c unreal = 1.5                       # Attack 2 - Cooldown Time
+ udef int = 3 @0                         # Defense Base
+-udty string = "large" @0                # Defense Type
++udty string = "medium" @0                # Defense Type
++uaen int = 1
+ 
+ [hwtw]
+ end = base
+@@ -996,7 +997,7 @@
+ ua1c unreal = 1.3                       # Attack 1 - Cooldown Time
+ ua1d int = 2                            # Attack 1 - Damage Number of Dice
+ ua1r int = 0                            # Attack 1 - Range
+-udty string = "none"                    # Defense Type
++udty string = "medium"                    # Defense Type
+ ulbs int = 170                          # Lumber Bounty Awarded - Sides per Die
+ uacq unreal = 645                       # Acquisition Range
+ ua1z int = 1950                         # Attack 1 - Projectile Speed
+@@ -1006,6 +1007,8 @@
+ ubba int = 36                           # Gold Bounty Awarded - Base
+ ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
+ ua1t string = "magic"                   # Attack 1 - Attack Type
++uaen int = 1
++ua2g string = ""
+ 
+ [hdhw]
+ end = base
+@@ -1603,8 +1606,10 @@
+ ubba int = 30                           # Gold Bounty Awarded - Base
+ ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
+ uarm string = "Flesh" @0                # Armor Type
+-udty string = "none" @0                 # Defense Type
++udty string = "medium" @0                 # Defense Type
+ ua1t string = "magic"                   # Attack 1 - Attack Type
++uaen int = 1
++ua2g string = ""
+ 
+ [owtw]
+ end = base
+@@ -9979,7 +9984,7 @@
+ ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
+ 
+ [E00Z : Edem]
+-uhab string = "ASHS,A0LH,ALDR,AkSv"
++uhab string = "ASHS,A0LH,ALDR,A00Q"
+ uagp unreal = 1
+ uinp unreal = 3.2
+ ustp unreal = 1.8
+@@ -16181,31 +16186,6 @@
+ upgr string = ""                          # Upgrades Used
+ urac string = "creeps"                    # Race
+ 
+-[hkRv : hfoo]
+-uabi string = "Aloc,Atru"                 # Normal
+-uaen int = 0                              # Attacks Enabled
+-ubba int = 0                              # Gold Bounty Awarded - Base
+-ubdi int = 0                              # Gold Bounty Awarded - Number of Dice
+-ubsi int = 0                              # Gold Bounty Awarded - Sides per Die
+-ucbs unreal = 0                           # Animation - Cast Backswing
+-ucol unreal = 8                           # Collision Size
+-ucpt unreal = 0                           # Animation - Cast Point
+-udea int = 0                              # Death Type
+-udtm unreal = 0.100000001                 # Death Time (seconds)
+-ufle int = 0                              # Can Flee
+-ufoo int = 0                              # Food Cost
+-ugol int = 50                             # Gold Cost
+-uhpm int = 500000                         # Hit Points Maximum (Base)
+-uhpr unreal = 0                           # Hit Points Regeneration Rate
+-uhrt string = "none"                      # Hit Points Regeneration Type
+-umpi int = 100000                         # Mana Initial Amount
+-umpm int = 100000                         # Mana Maximum
+-umvs int = 0                              # Speed Base
+-umvt string = ""                          # Type
+-unam string = "Shadow Step Vision"        # Name
+-upgr string = ""                          # Upgrades Used
+-usid int = 563                            # Sight Radius (Day)
+-usin int = 563                            # Sight Radius (Night)
+ 
+ [v8e1 : oeye]
+ end = new
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -18134,20 +18134,3 @@
+ aub1.5.0 string = "Calls down <AHbz,DataA5> waves of freezing ice shards that deal <AHbz,DataB5> damage to units in a target area."
+ aub1.6.0 string = "Calls down <AHbz,DataA6> waves of freezing ice shards that deal <AHbz,DataB6> damage to units in a target area."
+ 
+-[AkSv : Absk]
+-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDemonForgedAtlas.blp"  # Icon - Normal
+-abpx.0.0 int = 3                          # Button Position - Normal (X)
+-ahky.0.0 string = "V"                     # Hotkey - Normal
+-anam.0.0 string = "Veil of Silence"       # Name
+-ansf.0.0 string = "(Akama - Ultimate)"    # Editor Suffix
+-arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDemonForgedAtlas.blp"  # Icon - Research
+-aret.0.0 string = "Learn Veil of Silence - [|cffffcc00Level %d|r]"  # Tooltip - Learn
+-arhk.0.0 string = "R"                     # Hotkey - Learn
+-arpx.0.0 int = 3                          # Button Position - Research (X)
+-arut.0.0 string = "For 15 seconds Akama carries a moving silence that also slows enemies by 25%. It lingers for about 1 second. Usable while invulnerable.|nRadius 500 / 600 / 700. Mana 150. Cooldown 220 / 210 / 200 seconds."  # Tooltip - Learn - Extended
+-atp1.1.0 string = "Veil of Silence - Level 1"  # Tooltip - Normal
+-atp1.2.0 string = "Veil of Silence - Level 2"  # Tooltip - Normal
+-atp1.3.0 string = "Veil of Silence - Level 3"  # Tooltip - Normal
+-aub1.1.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 500 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 220s."  # Tooltip - Normal - Extended
+-aub1.2.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 600 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 210s."  # Tooltip - Normal - Extended
+-aub1.3.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 700 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 200s."  # Tooltip - Normal - Extended
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -4861,7 +4861,7 @@
+ uawt string = "TRIGSTR_1527"
+ utip string = "TRIGSTR_10356"           # Tooltip - Basic
+ utpr string = "TRIGSTR_1528"
+-utub string = "|cffffcc00Akama|r  -  Ranged hero killer  -  Hard|nShadow Step, Shadow Strike and Life Drain.|n|n|cffffcc00Veil of Silence|r follows Akama for 15 seconds, silencing and slowing nearby enemies.|n|nStart with Life Drain to heal while fighting enemy heroes.|n|cffffcc00Attacks ground and air units.|r"
++utub string = "TRIGSTR_8246"            # Tooltip - Extended
+ uhot string = "TRIGSTR_2389"            # Hotkey
+ ubpy int = 2                            # Button Position (Y)
+ upru int = 1
+diff --git a/tests/simulation/scenarios/799x_switch_combat.lua b/tests/simulation/scenarios/799x_switch_combat.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_switch_combat.lua
+@@ -0,0 +1,71 @@
++-- Exercise the real upgrade event and production callback for every race switch.
++local M=require("modes")
++M.boot()
++M.startPro()
++T.advance(10)
++T.pickHeroes()
++local base=udg_base[1]
++T.check("Naga armor does not overwrite switched Dryad",function()
++ T.eq(udg_colossal_unit_armor_type[32],2,"Naga Summoner")
++ T.eq(udg_unit_armor_type[32],1,"Dryad")
++end)
++local rec
++local original=FFGS_ApplyUnit
++local range=MF_SetAttackRange
++local cd=BlzSetUnitWeaponRealField
++local dmg=BlzSetUnitBaseDamage
++local dice=BlzSetUnitDiceNumber
++local armor=BlzSetUnitArmor
++local hp=BlzSetUnitMaxHP
++MF_SetAttackRange=function(u,r) if rec then rec.range=r end return range(u,r) end
++BlzSetUnitWeaponRealField=function(u,f,i,val)
++ if rec and f==UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN then rec.cd=val end
++ return cd(u,f,i,val)
++end
++BlzSetUnitBaseDamage=function(u,v,i) if rec then rec.damage=v end return dmg(u,v,i) end
++BlzSetUnitDiceNumber=function(u,v,i) if rec then rec.dice=v end return dice(u,v,i) end
++BlzSetUnitArmor=function(u,v) if rec then rec.armor=v end return armor(u,v) end
++BlzSetUnitMaxHP=function(u,v) if rec then rec.hp=v end return hp(u,v) end
++local capture
++FFGS_ApplyUnit=function(u,idx,pn)
++ if pn==1 then rec={id=GetUnitTypeId(u)} end
++ original(u,idx,pn)
++ if pn==1 then
++  rec.level=BlzGetUnitIntegerField(u,UNIT_IF_LEVEL)
++  rec.defense=BlzGetUnitIntegerField(u,UNIT_IF_DEFENSE_TYPE)
++  capture=rec
++  rec=nil
++  RemoveUnit(u)
++ end
++end
++local function produce(i)
++ T.upgrade(base,T.str(udg_base_type[i]))
++ T.eq(GetUnitTypeId(udg_base[1]),udg_base_type[i],"base")
++ T.ok(FFGS_PlayerEligible(i,1,1),"player eligible "..i)
++ capture=nil
++ FFGS_ProcessIndex(i)
++ assert(capture,"no spawn for "..i)
++ return capture
++end
++for _,level in ipairs({0,1,3}) do
++ for _,id in ipairs({"Rhme","Rhar","Rhan","Robs","R004"}) do
++  SetPlayerTechResearched(Player(0),FourCC(id),level)
++ end
++ for alt=26,50 do
++  local i=1
++  while i<=25 and udg_spawn_unit[i]~=udg_spawn_unit[alt] do i=i+1 end
++  T.check("switch "..alt.." vs "..i.." tech "..level,function()
++   T.ok(i<=25,"standard counterpart")
++   T.eq(ffgs_spawn_ticks[alt],ffgs_spawn_ticks[i],"interval")
++   T.eq(ffgs_spawn_unlock_phase[alt],ffgs_spawn_unlock_phase[i],"unlock phase")
++   local a=produce(i)
++   local b=produce(alt)
++   for _,field in ipairs({"id","range","hp","cd","damage","dice","armor","defense","level"}) do
++    T.ok(a[field]~=nil,field.." set")
++    T.eq(b[field],a[field],field)
++   end
++   if i==3 then T.eq(b.range,655+(level>0 and 100+55*(level-1) or 0),"Archer range upgrade") end
++   if i==9 or i==18 or i==20 then T.eq(b.defense,1,"medium armor") end
++  end)
++ end
++end
+diff --git a/tests/simulation/scenarios/799x_part1_roster.lua b/tests/simulation/scenarios/799x_part1_roster.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_part1_roster.lua
+@@ -0,0 +1,17 @@
++local M=require("modes")
++M.boot()
++M.startPub(true,"AP")
++M.untilStarted(30)
++T.advance(2)
++T.check("Part 1 roster",function()
++ T.eq(HeroPick_RosterSize(),90,"RC3 roster")
++ T.ok(not HeroPick_InPlay(FourCC("H043")),"Guardian out")
++ T.ok(HeroPick_InPlay(FourCC("E00Z")),"Akama in")
++ T.ok(HeroPick_InPlay(FourCC("H04Y")),"Doctor in")
++end)
++T.check("Akama summons Shadow Clone",function()
++ local u=T.unit(1,"E00Z")
++ T.learn(u,"A00Q")
++ T.cast(u,"A00Q")
++ T.ok(#T.unitsOf(1,"hSHC")==1,"Shadow Clone created")
++end)

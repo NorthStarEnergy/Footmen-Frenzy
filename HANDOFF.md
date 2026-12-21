@@ -2,7 +2,7 @@
 
 ## 799X League map pushes
 
-1. **Part 1 (v9)** keeps the gameplay changes through League v8. Leave the Stats button and its spell and item hotkey editor out. Keep ordinary game hotkeys and match reporting intact.
+1. **Part 1 (v10)** keeps the gameplay changes through League v8 and enables League Guardian (`H043`) in taverns and Single Draft. His spells are Time Warp, Force Field, Psionic Recall and Guardian Shield. Keep the Stats button and hotkey editor off as in v9.
 2. **Part 2** starts from Part 1. Add Gragas and Gul’Dan, then restore the Stats button with Hotkeys accessible from Stats. Enable both `stats_panel` and `hotkeys_panel` under `settings.ui` in the League project. Check both heroes in the pick pool and test spell and item rebinding in a lobby.
 
 ## December 10, 2026 snapshot

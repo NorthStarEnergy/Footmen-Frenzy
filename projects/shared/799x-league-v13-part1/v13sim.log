@@ -1,0 +1,368 @@
+799x_alchemist_bounty.lua 0 PASS 799x_alchemist_bounty :: Chemical Rage removes bonus dice from the Alchemist's bounty
+ 
+799x_ar_repeat.lua 0 PASS 799x_ar_repeat :: a full-roster repick cannot spend its use on the outgoing type
+ 
+799x_ar_replacement.lua 0 PASS 799x_ar_replacement :: initial twelve picks obey the team's limits
+PASS 799x_ar_replacement :: the outgoing hero alone is not a valid redraw
+PASS 799x_ar_replacement :: repick once with a different hero and keep the team limits
+ 
+799x_berserker_regen.lua 0 PASS 799x_berserker_regen :: index setup starts exactly one regeneration timer
+PASS 799x_berserker_regen :: only eligible Berserkers gain half a hit point per second
+ 
+799x_claimed_offer.lua 0 PASS 799x_claimed_offer :: a stale draft offer cannot redraw an opponent's current hero
+ 
+799x_cleanup_idle.lua 0 PASS 799x_cleanup_idle :: grace is armed for eliminated seat 3
+PASS 799x_cleanup_idle :: one pass and back to idle for 3
+PASS 799x_cleanup_idle :: grace is armed for eliminated seat 2
+PASS 799x_cleanup_idle :: one pass and back to idle for 2
+ 
+799x_damage_table.lua 0 PASS 799x_damage_table :: ordinary hero and troop damage never query an absent death state table
+ 
+799x_fixed_deaths.lua 0 PASS 799x_fixed_deaths :: kill events slot 3
+PASS 799x_fixed_deaths :: kill events slot 9
+PASS 799x_fixed_deaths :: kill events slot 21
+PASS 799x_fixed_deaths :: kill events slot 22
+PASS 799x_fixed_deaths :: kill events slot 23
+PASS 799x_fixed_deaths :: kill events slot 6
+PASS 799x_fixed_deaths :: kill events slot 10
+PASS 799x_fixed_deaths :: kill events slot 16
+ 
+799x_fixed_payouts.lua 0 PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 0
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 1
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 2
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 3
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 4
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 5
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 6
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 7
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 8
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 9
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 10
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 11
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 12
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 13
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 14
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 15
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 16
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 17
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 18
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 19
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 20
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 21
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 22
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 23
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 24
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 25
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 26
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 27
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 28
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 29
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 30
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 31
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 32
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 33
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 34
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 35
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 36
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 37
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 38
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 39
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 40
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 41
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 42
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 43
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 44
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 45
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 46
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 47
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 48
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 49
+PASS 799x_fixed_payouts :: opening v10 per-kill rewards slot 50
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 0
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 1
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 2
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 3
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 4
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 5
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 6
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 7
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 8
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 9
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 10
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 11
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 12
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 13
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 14
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 15
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 16
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 17
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 18
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 19
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 20
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 21
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 22
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 23
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 24
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 25
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 26
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 27
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 28
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 29
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 30
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 31
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 32
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 33
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 34
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 35
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 36
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 37
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 38
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 39
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 40
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 41
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 42
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 43
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 44
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 45
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 46
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 47
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 48
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 49
+PASS 799x_fixed_payouts :: late v10 per-kill rewards slot 50
+ 
+799x_fort_militia.lua 0 PASS 799x_fort_militia :: Fortification starts with a 330 second lifetime
+PASS 799x_fort_militia :: both unupgraded Militia paths apply 950 HP with existing armor and cooldown
+PASS 799x_fort_militia :: Fortification still available before 5:30
+PASS 799x_fort_militia :: Fortification disabled for all participants at 5:30
+ 
+799x_fourth_hill.lua 0 PASS 799x_fourth_hill :: the four hills follow the 15 minute cadence from first spawn
+PASS 799x_fourth_hill :: correct hill and rate for stage 2
+PASS 799x_fourth_hill :: correct hill and rate for stage 3
+PASS 799x_fourth_hill :: correct hill and rate for stage 4
+PASS 799x_fourth_hill :: fourth hill uses its Overdrive values
+ 
+799x_gold_lock.lua 0 PASS 799x_gold_lock :: No-Pool denies Collect Gold while the base stands
+PASS 799x_gold_lock :: Destroy pays the full balance exactly once even in No-Pool
+ 
+799x_gold_open.lua 0 PASS 799x_gold_open :: pre-open collection does nothing
+PASS 799x_gold_open :: Split never pays the computer
+PASS 799x_gold_open :: open collection uses the same receiver
+PASS 799x_gold_open :: queued tick cannot pay the old team on a neutral hill
+ 
+799x_handoff_rage.lua 0 PASS 799x_handoff_rage :: Chemical Rage restores the RC3 level base without bonus dice
+ 
+799x_impact.lua 0 PASS 799x_impact :: impact rank 1
+PASS 799x_impact :: impact rank 2
+PASS 799x_impact :: impact rank 3
+PASS 799x_impact :: impact rank 4
+PASS 799x_impact :: impact rank 5
+PASS 799x_impact :: impact rank 6
+ 
+799x_koth_no_self_attack.lua 0 PASS 799x_koth_no_self_attack :: while the hill is neutral, any player can attack it
+PASS 799x_koth_no_self_attack :: once team 1 holds the hill, team 1 owns it and cannot attack it
+ 
+799x_leaver_reminders.lua 0 PASS 799x_leaver_reminders :: a pooling game points to the bar once
+PASS 799x_leaver_reminders :: a live no-pool base stays watched
+PASS 799x_leaver_reminders :: a dead handle stops reminders before it is cleared
+ 
+799x_legacy_xp.lua 0 PASS 799x_legacy_xp :: W rates are 200 at four and 100 at five through 35
+PASS 799x_legacy_xp :: unregistered and illusory heroes do not unlock catch-up
+PASS 799x_legacy_xp :: Public catch-up is per player until that player's own level four
+PASS 799x_legacy_xp :: Inhouse catch-up is per player until that player's own level four
+ 
+799x_mode_pro.lua 0 PASS 799x_mode_pro :: seven wave choices
+PASS 799x_mode_pro :: Pro vote resolves on timer
+PASS 799x_mode_pro :: the game starts once, with start gold 100
+PASS 799x_mode_pro :: SD taverns stand and sell heroes
+PASS 799x_mode_pro :: pooling-enabled: PBI is inactive
+PASS 799x_mode_pro :: 10 s in: the Allies menu's gold trading locked
+PASS 799x_mode_pro :: 10 s in: -pool is refused
+PASS 799x_mode_pro :: after 230 s: the Allies menu's gold trading open
+PASS 799x_mode_pro :: after 230 s: gold trading with allies only
+PASS 799x_mode_pro :: after 230 s: -pool opens the pool dialog
+PASS 799x_mode_pro :: after 230 s: autopool moves the gold to the ally
+PASS 799x_mode_pro :: tied colossal vote defaults to 10 waves
+PASS 799x_mode_pro :: Random Hero is not part of this game
+PASS 799x_mode_pro :: Pro: the autopool keeps back the threshold the player set
+PASS 799x_mode_pro :: modes row: colossal=10 inhouse=0 pro=1 pub=1 sel=3
+ 
+799x_mode_pro_5colos.lua 0 PASS 799x_mode_pro_5colos :: early-finish: Pro starts immediately once all active humans voted
+PASS 799x_mode_pro_5colos :: the game starts once, with start gold 100
+PASS 799x_mode_pro_5colos :: SD taverns stand and sell heroes
+PASS 799x_mode_pro_5colos :: pooling-enabled: PBI is inactive
+PASS 799x_mode_pro_5colos :: 10 s in: the Allies menu's gold trading locked
+PASS 799x_mode_pro_5colos :: 10 s in: -pool is refused
+PASS 799x_mode_pro_5colos :: after 230 s: the Allies menu's gold trading open
+PASS 799x_mode_pro_5colos :: after 230 s: gold trading with allies only
+PASS 799x_mode_pro_5colos :: after 230 s: -pool opens the pool dialog
+PASS 799x_mode_pro_5colos :: after 230 s: autopool moves the gold to the ally
+PASS 799x_mode_pro_5colos :: 5 colossal waves selected by vote
+PASS 799x_mode_pro_5colos :: modes row: colossal=5 inhouse=0 pro=1 pub=1 sel=3
+ 
+799x_mode_pub.lua 0 PASS 799x_mode_pub :: all active humans see Vote 1 (Pooling) immediately
+PASS 799x_mode_pub :: fast-track: slot 1 immediately sees Vote 2 (Hero Mode) while others still see Vote 1
+PASS 799x_mode_pub :: game waits for slot 4 until the 10 s timer expires
+PASS 799x_mode_pub :: vote timer starts the game
+PASS 799x_mode_pub :: the game starts once, with start gold 100
+PASS 799x_mode_pub :: ten colossal waves in Pub
+PASS 799x_mode_pub :: SD taverns stand and sell heroes
+PASS 799x_mode_pub :: pooling-enabled: PBI is inactive
+PASS 799x_mode_pub :: 10 s in: the Allies menu's gold trading locked
+PASS 799x_mode_pub :: 10 s in: -pool is refused
+PASS 799x_mode_pub :: after 230 s: the Allies menu's gold trading open
+PASS 799x_mode_pub :: after 230 s: gold trading with allies only
+PASS 799x_mode_pub :: after 230 s: -pool opens the pool dialog
+PASS 799x_mode_pub :: after 230 s: autopool moves the gold to the ally
+PASS 799x_mode_pub :: modes row: colossal=10 inhouse=0 pro=0 pub=1 sel=3
+ 
+799x_part1_roster.lua 0 PASS 799x_part1_roster :: Part 1 roster
+PASS 799x_part1_roster :: Akama summons Shadow Clone
+ 
+799x_private_0.lua 0 PASS 799x_private_0 :: Public, Private, Tournament menu
+PASS 799x_private_0 :: Private wave count and economy
+ 
+799x_private_1.lua 0 PASS 799x_private_1 :: Public, Private, Tournament menu
+PASS 799x_private_1 :: Private wave count and economy
+ 
+799x_private_10.lua 0 PASS 799x_private_10 :: Public, Private, Tournament menu
+PASS 799x_private_10 :: Private wave count and economy
+ 
+799x_private_11.lua 0 PASS 799x_private_11 :: Public, Private, Tournament menu
+PASS 799x_private_11 :: Private wave count and economy
+ 
+799x_private_12.lua 0 PASS 799x_private_12 :: Public, Private, Tournament menu
+PASS 799x_private_12 :: Private wave count and economy
+ 
+799x_private_2.lua 0 PASS 799x_private_2 :: Public, Private, Tournament menu
+PASS 799x_private_2 :: Private wave count and economy
+ 
+799x_private_3.lua 0 PASS 799x_private_3 :: Public, Private, Tournament menu
+PASS 799x_private_3 :: Private wave count and economy
+ 
+799x_private_4.lua 0 PASS 799x_private_4 :: Public, Private, Tournament menu
+PASS 799x_private_4 :: Private wave count and economy
+ 
+799x_private_5.lua 0 PASS 799x_private_5 :: Public, Private, Tournament menu
+PASS 799x_private_5 :: Private wave count and economy
+ 
+799x_pub_wave_limit.lua 0 PASS 799x_pub_wave_limit :: Public schedules wave 10 and never schedules 11
+ 
+799x_same_team_hill.lua 0 PASS 799x_same_team_hill :: same-team hill death preserves ownership and the hold counter
+ 
+799x_spawn_xp.lua 0 PASS 799x_spawn_xp :: all 51 final spawn levels match W-RC6
+ 
+799x_switch_combat.lua 0 PASS 799x_switch_combat :: Naga armor does not overwrite switched Dryad
+PASS 799x_switch_combat :: switch 26 vs 21 tech 0
+PASS 799x_switch_combat :: switch 27 vs 23 tech 0
+PASS 799x_switch_combat :: switch 28 vs 22 tech 0
+PASS 799x_switch_combat :: switch 29 vs 24 tech 0
+PASS 799x_switch_combat :: switch 30 vs 25 tech 0
+PASS 799x_switch_combat :: switch 31 vs 3 tech 0
+PASS 799x_switch_combat :: switch 32 vs 4 tech 0
+PASS 799x_switch_combat :: switch 33 vs 5 tech 0
+PASS 799x_switch_combat :: switch 34 vs 1 tech 0
+PASS 799x_switch_combat :: switch 35 vs 2 tech 0
+PASS 799x_switch_combat :: switch 36 vs 13 tech 0
+PASS 799x_switch_combat :: switch 37 vs 7 tech 0
+PASS 799x_switch_combat :: switch 38 vs 8 tech 0
+PASS 799x_switch_combat :: switch 39 vs 9 tech 0
+PASS 799x_switch_combat :: switch 40 vs 10 tech 0
+PASS 799x_switch_combat :: switch 41 vs 11 tech 0
+PASS 799x_switch_combat :: switch 42 vs 12 tech 0
+PASS 799x_switch_combat :: switch 43 vs 6 tech 0
+PASS 799x_switch_combat :: switch 44 vs 17 tech 0
+PASS 799x_switch_combat :: switch 45 vs 19 tech 0
+PASS 799x_switch_combat :: switch 46 vs 15 tech 0
+PASS 799x_switch_combat :: switch 47 vs 20 tech 0
+PASS 799x_switch_combat :: switch 48 vs 18 tech 0
+PASS 799x_switch_combat :: switch 49 vs 14 tech 0
+PASS 799x_switch_combat :: switch 50 vs 16 tech 0
+PASS 799x_switch_combat :: switch 26 vs 21 tech 1
+PASS 799x_switch_combat :: switch 27 vs 23 tech 1
+PASS 799x_switch_combat :: switch 28 vs 22 tech 1
+PASS 799x_switch_combat :: switch 29 vs 24 tech 1
+PASS 799x_switch_combat :: switch 30 vs 25 tech 1
+PASS 799x_switch_combat :: switch 31 vs 3 tech 1
+PASS 799x_switch_combat :: switch 32 vs 4 tech 1
+PASS 799x_switch_combat :: switch 33 vs 5 tech 1
+PASS 799x_switch_combat :: switch 34 vs 1 tech 1
+PASS 799x_switch_combat :: switch 35 vs 2 tech 1
+PASS 799x_switch_combat :: switch 36 vs 13 tech 1
+PASS 799x_switch_combat :: switch 37 vs 7 tech 1
+PASS 799x_switch_combat :: switch 38 vs 8 tech 1
+PASS 799x_switch_combat :: switch 39 vs 9 tech 1
+PASS 799x_switch_combat :: switch 40 vs 10 tech 1
+PASS 799x_switch_combat :: switch 41 vs 11 tech 1
+PASS 799x_switch_combat :: switch 42 vs 12 tech 1
+PASS 799x_switch_combat :: switch 43 vs 6 tech 1
+PASS 799x_switch_combat :: switch 44 vs 17 tech 1
+PASS 799x_switch_combat :: switch 45 vs 19 tech 1
+PASS 799x_switch_combat :: switch 46 vs 15 tech 1
+PASS 799x_switch_combat :: switch 47 vs 20 tech 1
+PASS 799x_switch_combat :: switch 48 vs 18 tech 1
+PASS 799x_switch_combat :: switch 49 vs 14 tech 1
+PASS 799x_switch_combat :: switch 50 vs 16 tech 1
+PASS 799x_switch_combat :: switch 26 vs 21 tech 3
+PASS 799x_switch_combat :: switch 27 vs 23 tech 3
+PASS 799x_switch_combat :: switch 28 vs 22 tech 3
+PASS 799x_switch_combat :: switch 29 vs 24 tech 3
+PASS 799x_switch_combat :: switch 30 vs 25 tech 3
+PASS 799x_switch_combat :: switch 31 vs 3 tech 3
+PASS 799x_switch_combat :: switch 32 vs 4 tech 3
+PASS 799x_switch_combat :: switch 33 vs 5 tech 3
+PASS 799x_switch_combat :: switch 34 vs 1 tech 3
+PASS 799x_switch_combat :: switch 35 vs 2 tech 3
+PASS 799x_switch_combat :: switch 36 vs 13 tech 3
+PASS 799x_switch_combat :: switch 37 vs 7 tech 3
+PASS 799x_switch_combat :: switch 38 vs 8 tech 3
+PASS 799x_switch_combat :: switch 39 vs 9 tech 3
+PASS 799x_switch_combat :: switch 40 vs 10 tech 3
+PASS 799x_switch_combat :: switch 41 vs 11 tech 3
+PASS 799x_switch_combat :: switch 42 vs 12 tech 3
+PASS 799x_switch_combat :: switch 43 vs 6 tech 3
+PASS 799x_switch_combat :: switch 44 vs 17 tech 3
+PASS 799x_switch_combat :: switch 45 vs 19 tech 3
+PASS 799x_switch_combat :: switch 46 vs 15 tech 3
+PASS 799x_switch_combat :: switch 47 vs 20 tech 3
+PASS 799x_switch_combat :: switch 48 vs 18 tech 3
+PASS 799x_switch_combat :: switch 49 vs 14 tech 3
+PASS 799x_switch_combat :: switch 50 vs 16 tech 3
+ 
+799x_team_gold.lua 0 PASS 799x_team_gold :: a computer is never a third recipient, even with a live base
+PASS 799x_team_gold :: a computer base pays once before its troops are cleared
+PASS 799x_team_gold :: cleanup finishes and a departed player stops sharing
+ 
+799x_team_shops.lua 0 PASS 799x_team_shops :: the same shops in every base corner
+PASS 799x_team_shops :: slot 1 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 2 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 3 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 4 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 5 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 6 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 7 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 8 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 9 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 10 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 11 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: slot 12 owns an Upgrades Shop in its corner
+PASS 799x_team_shops :: team 1: Overdrive researched by its second player reaches all three bases
+PASS 799x_team_shops :: team 2: Overdrive researched by its second player reaches all three bases
+PASS 799x_team_shops :: team 3: Overdrive researched by its second player reaches all three bases
+PASS 799x_team_shops :: team 4: Overdrive researched by its second player reaches all three bases
+ 
+799x_w_bounty.lua 0 PASS 799x_w_bounty :: all 51 W troop bounties retain their base, dice count and sides
+PASS 799x_w_bounty :: all 26 W mode overrides preserve dice and leave the other slots alone
+PASS 799x_w_bounty :: all 18 hero levels and four W hero-specific multipliers
+PASS 799x_w_bounty :: the delayed hero bounty refresh retains the same multipliers
+ 
+799x_w_xp.lua 0 PASS 799x_w_xp :: Public uses the W tier and Footman tables
+PASS 799x_w_xp :: Inhouse uses the W tier and Footman tables
+PASS 799x_w_xp :: W includes the radius boundary and truncates each integer share
+PASS 799x_w_xp :: the original divisor includes over-level allied heroes and never deducts XP
+PASS 799x_w_xp :: no scripted supplement for allies, missing killers or unrelated units
+PASS 799x_w_xp :: Footman supplement expires at 480 seconds even in Public
+ 
+neutral_hill.lua 0 PASS neutral_hill :: tier 2 stops income until a new capture
+PASS neutral_hill :: tier 3 stops income until a new capture
+PASS neutral_hill :: tier 4 stops income until a new capture
+ 

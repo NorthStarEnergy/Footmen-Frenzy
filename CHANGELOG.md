@@ -205,3 +205,29 @@ Installed 799X League v8. Restored Cat, Akama, Witch Doctor and independent spel
 Installed 799X League v9 for Part 1 with Stats and the hotkey editor disabled. All 14 object files match v8. Part 2 adds Gragas and Gul'Dan and restores both panels. No live game test.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-21T07:13:06.5631321Z · League v10 Guardian
+
+Enabled Guardian for Part 1. Verified both installed copies and archived v9. Concurrent hill changes included in b0227be27abcd62b4f1443b368df216ffcb5c2df5597561fdcfc932908f829a1. Three roster checks passed. Local checkpoint only. No live test.
+
+## 2026-12-21T07:15:33.268228+00:00 · League v10 verification
+
+Confirmed the installed Guardian build includes hill ownership and allied attack protection, Lawyer summon and interval fixes, Jaina damage correction, Scout cooldown and Holy Dog Aura duration. Verified 142 simulation checks and 14 object round trips. Both v9 archives preserved. Local checkpoint only. No live game test.
+
+## 2026-12-21T08:09:13.188779+00:00 · League v11 spawn rewards
+
+Adjusted seven troop intervals and kept Crypt Fiends at 6.5 seconds. Matched W-RC3 average gold and XP per minute across 51 slots, including late bounties. Restored CPT flat Chemical Rage bounty and retained v10 catch-up and hill payouts. Both League copies verified, both v10 copies archived. Passed JASS and archive checks and 257 simulation checks. Local checkpoint only. No live gameplay test.
+
+## 2026-12-21T08:15:42.438584+00:00 · League v12 restored troop rewards
+
+Restored v10 per-kill troop bounties and experience including fixed unit levels. Retained v11 spawn intervals, flat Chemical Rage bounty, catch-up and hill payout. Both League copies verified, both v11 copies archived. Passed JASS and archive checks and 257 simulation checks. Local checkpoint only. No live gameplay test.
+
+## 2026-12-21T08:46:03.272845+00:00 · League v13 Part 1
+
+Kept the Witch Doctor wards, restored Akama Shadow Clone and deferred the rework and Guardian to Part 2. Restored RC3 Archer and Huntress timing, medium armor and single attacks on Banshee, Wraith and Militia. Fixed race-switch range and armor parity and isolated Naga Summoner armor. Cleared 127 rank 5 and 6 overrides while retaining Decoy impact. Both League copies verified, v12 preserved. Passed 328 simulation checks, JASS compilation and 14 object round trips. Local checkpoint only. No live game test.
+
+## 2026-12-21T10:15:00+00:00 · ffa — FFA Foots Shared Balance v8.w3x
+
+Update eight-player FFA and King to League v13 balance with the Part 2 heroes and panels. Start with 100 gold, unlock tech at 3:30, 8:00 and 10:30, match troop intervals and switch upgrades, repair draft and hill handling and add Decoy impact. Preserve the earlier FFA working tree. Passed 101 simulated checks and 14 object round trips. No live lobby test.
+
+Installed and verified. Map SHA256 `05a8e2ab8deee80ffb389179a29ce6668c1d6fa840e201c5d511f4859956dd0d`. 1625 payloads checked.

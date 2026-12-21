@@ -81,8 +81,10 @@ def build(project, name, verify_only=False):
     baseline = folder / 'release' / meta['release']
     if hashlib.sha256(baseline.read_bytes()).hexdigest() != meta['sha256']:
         raise RuntimeError('Baseline checksum mismatch; run git lfs pull or restore the verified release')
-    files = {str(p.relative_to(folder / 'src')).replace('/', '\\'): p
-             for p in (folder / 'src').rglob('*') if p.is_file()}
+    # A separate source tree keeps the older editable FFA project intact.
+    source_dir = folder / meta.get('source_dir', 'src')
+    files = {str(p.relative_to(source_dir)).replace('/', '\\'): p
+             for p in source_dir.rglob('*') if p.is_file()}
     if not verify_only and project != 'poker':
         draft_art = ROOT / 'projects' / 'shared' / 'sd-draft-ground'
         for texture in draft_art.rglob('*.blp'):

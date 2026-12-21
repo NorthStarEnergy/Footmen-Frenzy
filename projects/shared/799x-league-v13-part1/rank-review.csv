@@ -1,0 +1,128 @@
+﻿Ability,ID,Field,Rank,CPT,v12,Direct script reference example
+Tidal Smash,A006,Ocl3,5,0,0.15,Trig_Beast_Attack_Conditions
+Tidal Smash,A006,Ocl3,6,0,0.15,Trig_Beast_Attack_Conditions
+ICE Blast,A050,Ufn1,5,0,150.0,
+ICE Blast,A050,Ufn1,6,0,150.0,
+Mass Entangling Roots,A06O,Oeq2,5,0,40.0,Trig_HERO_Mass_Roots_Func002C
+Mass Entangling Roots,A06O,Oeq2,6,0,40.0,Trig_HERO_Mass_Roots_Func002C
+Mass Entangling Roots,A06O,Oeq3,5,0,0.75,Trig_HERO_Mass_Roots_Func002C
+Mass Entangling Roots,A06O,Oeq3,6,0,0.75,Trig_HERO_Mass_Roots_Func002C
+Bloodrush,A07X,Eim2,5,0,7.0,Trig_HERO_Blooddancer_Bloodrush_ON_Conditions
+Bloodrush,A07X,Eim2,6,0,7.0,Trig_HERO_Blooddancer_Bloodrush_ON_Conditions
+Bloodrush,A07X,Eim3,5,0,10.0,Trig_HERO_Blooddancer_Bloodrush_ON_Conditions
+Bloodrush,A07X,Eim3,6,0,10.0,Trig_HERO_Blooddancer_Bloodrush_ON_Conditions
+Acid Cloud,A098,Nab3,5,0,4,Trig_HERO_Reptile_Acid_Cloud_Actions
+Acid Cloud,A098,Nab3,6,0,4,Trig_HERO_Reptile_Acid_Cloud_Actions
+Acid Cloud,A09C,Ufn2,5,0,100.0,Trig_HERO_Reptile_Acid_Cloud_Conditions
+Acid Cloud,A09C,Ufn2,6,0,100.0,Trig_HERO_Reptile_Acid_Cloud_Conditions
+Mass Entangling Roots,A09K,Oeq2,5,0,40.0,Trig_HERO_Mass_Roots_Func002C
+Mass Entangling Roots,A09K,Oeq2,6,0,40.0,Trig_HERO_Mass_Roots_Func002C
+Mass Entangling Roots,A09K,Oeq3,5,0,0.75,Trig_HERO_Mass_Roots_Func002C
+Mass Entangling Roots,A09K,Oeq3,6,0,0.75,Trig_HERO_Mass_Roots_Func002C
+Split Cold Arrows,A0CY,Ufn1,5,0,150.0,
+Split Cold Arrows,A0CY,Ufn2,5,0,100.0,
+Charge,A0D3,Osh1,5,0,200.0,Trig_Charge_Pos_2_and_Pos_3_Func001C
+Charge,A0D3,Osh1,6,0,200.0,Trig_Charge_Pos_2_and_Pos_3_Func001C
+Charge,A0D3,Osh2,5,0,2400.0,Trig_Charge_Pos_2_and_Pos_3_Func001C
+Charge,A0D3,Osh2,6,0,2400.0,Trig_Charge_Pos_2_and_Pos_3_Func001C
+Charge,A0D3,Osh3,5,0,800.0,Trig_Charge_Pos_2_and_Pos_3_Func001C
+Charge,A0D3,Osh3,6,0,800.0,Trig_Charge_Pos_2_and_Pos_3_Func001C
+Charge,A0D3,Osh4,5,0,125.0,Trig_Charge_Pos_2_and_Pos_3_Func001C
+Charge,A0D3,Osh4,6,0,125.0,Trig_Charge_Pos_2_and_Pos_3_Func001C
+Magical Nest,A0D6,Nab3,5,0,4,
+Magical Nest,A0D6,Nab3,6,0,4,
+Magical Nest,A0D6,Nab4,5,0,16.0,
+Magical Nest,A0D6,Nab4,6,0,16.0,
+Magical Nest,A0D6,Nab5,5,0,12.0,
+Magical Nest,A0D6,Nab5,6,0,12.0,
+Attack speed bonus,A0DH,Oae1,5,0,0.3,
+Attack speed bonus,A0DH,Oae1,6,0,0.3,
+A0F6,A0F6,Htc3,5,0,0.5,Trig_HERO_Death_Wards_Actions
+A0F6,A0F6,Htc3,6,0,0.5,Trig_HERO_Death_Wards_Actions
+A0F6,A0F6,Htc4,5,0,0.5,Trig_HERO_Death_Wards_Actions
+A0F6,A0F6,Htc4,6,0,0.5,Trig_HERO_Death_Wards_Actions
+-1 HP AURA,A0FG,Uau1,5,0,0.3,
+-1 HP AURA,A0FG,Uau1,6,0,0.3,
+Elemental Wave,A0FJ,Osh1,5,0,200.0,
+Elemental Wave,A0FJ,Osh1,6,0,200.0,
+Elemental Wave,A0FJ,Osh2,5,0,2400.0,
+Elemental Wave,A0FJ,Osh2,6,0,2400.0,
+Elemental Wave,A0FJ,Osh3,5,0,800.0,
+Elemental Wave,A0FJ,Osh3,6,0,800.0,
+Elemental Wave,A0FJ,Osh4,5,0,125.0,
+Elemental Wave,A0FJ,Osh4,6,0,125.0,
+A0FZ,A0FZ,Htc1,5,0,150.0,Trig_HERO_Corruptor_Defile_Action_Actions
+A0FZ,A0FZ,Htc1,6,0,150.0,Trig_HERO_Corruptor_Defile_Action_Actions
+A0FZ,A0FZ,Htc4,5,0,0.5,Trig_HERO_Corruptor_Defile_Action_Actions
+A0FZ,A0FZ,Htc4,6,0,0.5,Trig_HERO_Corruptor_Defile_Action_Actions
+A0G2,A0G2,Roa1,5,0,0.45,Trig_HERO_Corruptor_Corruption_Mass_Curse_Actions
+A0G2,A0G2,Roa1,6,0,0.45,Trig_HERO_Corruptor_Corruption_Mass_Curse_Actions
+A0HE,A0HE,Ebl2,6,0,200.0,
+Hop,A0HF,Ebl2,6,0,200.0,
+Projectile,A0I5,Ucs1,5,0,200.0,
+Projectile,A0I5,Ucs1,6,0,200.0,
+Projectile,A0I5,Ucs2,5,0,1000.0,
+Projectile,A0I5,Ucs2,6,0,1000.0,
+Projectile,A0I5,Ucs4,5,0,300.0,
+Projectile,A0I5,Ucs4,6,0,300.0,
+Death Ward,A0IP,Eim2,5,0,7.0,Trig_HERO_Death_Wards_Actions
+Death Ward,A0IP,Eim2,6,0,7.0,Trig_HERO_Death_Wards_Actions
+Death Ward,A0IP,Eim3,5,0,10.0,Trig_HERO_Death_Wards_Actions
+Death Ward,A0IP,Eim3,6,0,10.0,Trig_HERO_Death_Wards_Actions
+Decoy Bomb,A0IS,Wrs1,5,0,75.0,Trig_SovietSniper_Decoy_Bomb_Loop_Func002A
+Decoy Bomb,A0IS,Wrs1,6,0,75.0,Trig_SovietSniper_Decoy_Bomb_Loop_Func002A
+Blood Shield,A0IU,Ncl1,5,0,180.0,
+Blood Shield,A0IU,Ncl1,6,0,180.0,
+Blood Shield,A0IU,Ncl5,5,0,1,
+Blood Shield,A0IU,Ncl5,6,0,1,
+Dragon Fire,A0IZ,Hfs6,5,0,220.0,
+Dragon Fire,A0IZ,Hfs6,6,0,220.0,
+Swift Aura,A0JK,Uau2,5,0,1.5,
+Swift Aura,A0JK,Uau2,6,0,1.5,
+Blood Mark,A0K6,Esh1,5,0,45.0,
+Blood Mark,A0K6,Esh1,6,0,45.0,
+Blood Mark,A0K6,Esh4,5,0,3.0,
+Blood Mark,A0K6,Esh4,6,0,3.0,
+ThunderAxe,A0L1,Htb1,5,0,300.0,
+ThunderAxe,A0L1,Htb1,6,0,300.0,
+Silence Wave,A0PI,Ncl1,5,0,180.0,
+Silence Wave,A0PI,Ncl1,6,0,180.0,
+Silence Wave,A0PI,Ncl5,5,0,1,
+Silence Wave,A0PI,Ncl5,6,0,1,
+Black Tornado,A0PU,Ncl5,5,0,1,
+Black Tornado,A0PU,Ncl5,6,0,1,
+Cold Strike,A0PZ,Ufn1,5,0,150.0,
+Cold Strike,A0PZ,Ufn1,6,0,150.0,
+Throw Snowball,A0RP,Oeq2,5,0,40.0,
+Throw Snowball,A0RP,Oeq2,6,0,40.0,
+Throw Snowball,A0RP,Oeq3,5,0,0.75,
+Throw Snowball,A0RP,Oeq3,6,0,0.75,
+Hammer,A0UF,Htb1,5,0,300.0,Trig_Axe_OnHit_Actions
+Hammer,A0UF,Htb1,6,0,300.0,Trig_Axe_OnHit_Actions
+Force Field,AFOR,Ucs1,5,0,200.0,
+Force Field,AFOR,Ucs1,6,0,200.0,
+Force Field,AFOR,Ucs2,5,0,1000.0,
+Force Field,AFOR,Ucs2,6,0,1000.0,
+Force Field,AFOR,Ucs3,5,0,800.0,
+Force Field,AFOR,Ucs3,6,0,800.0,
+Force Field,AFOR,Ucs4,5,0,300.0,
+Force Field,AFOR,Ucs4,6,0,300.0,
+Hammer,AHAS,Htb1,5,0,300.0,Trig_Hammer_OnHit_Actions
+Hammer,AHAS,Htb1,6,0,300.0,Trig_Hammer_OnHit_Actions
+Hellseeker,AHES,Ncl5,5,0,1,Trig_TheNook_Hellseek_Cast_Conditions
+Hellseeker,AHES,Ncl5,6,0,1,Trig_TheNook_Hellseek_Cast_Conditions
+Hellseek,AHKS,Htc1,5,0,150.0,Trig_TheNook_Hellseek_Loop_Func002A
+Hellseek,AHKS,Htc1,6,0,150.0,Trig_TheNook_Hellseek_Loop_Func002A
+Hellseek,AHSS,Htb1,5,0,300.0,Trig_TheNook_Hellseek_Loop_Func002A
+Hellseek,AHSS,Htb1,6,0,300.0,Trig_TheNook_Hellseek_Loop_Func002A
+Gust,AJTD,Htb1,5,0,300.0,Trig_Medivh_Gust_Stun_Actions
+Gust,AJTD,Htb1,6,0,300.0,Trig_Medivh_Gust_Stun_Actions
+Reap,AREA,Wrs1,5,0,100.0,Trig_TheNook_Reap_Cast_Conditions
+Reap,AREA,Wrs1,6,0,100.0,Trig_TheNook_Reap_Cast_Conditions
+Trample,ATRA,Ncl1,5,0,180.0,
+Trample,ATRA,Ncl1,6,0,180.0,
+Trample,ATRA,Ncl5,5,0,1,
+Trample,ATRA,Ncl5,6,0,1,
+Cold Strike,AUfn,Ufn1,5,0,150.0,
+Cold Strike,AUfn,Ufn1,6,0,150.0,
+allb,allb,Ebl2,6,0,200.0,

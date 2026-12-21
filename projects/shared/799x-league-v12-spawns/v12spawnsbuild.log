@@ -1,0 +1,84 @@
+PACK: ignored 1 deleted hash entry of the starting map.
+PACK: 4 file(s) of the starting map were stored twice with identical contents; kept one copy each.
+PACK: changed war3map.j
+PACK: changed war3map.w3a
+PACK: changed war3map.w3h
+PACK: changed war3map.w3q
+PACK: changed war3map.w3t
+PACK: changed war3map.w3u
+PACK: changed war3map.wts
+PACK: changed war3mapSkin.w3a
+PACK: changed war3mapSkin.w3q
+PACK: changed war3mapSkin.w3t
+PACK: changed war3mapSkin.w3u
+PACK: dropped FF_SOURCE_MANIFEST.json
+PACK: dropped source_roundtrip\FF_Runtime.j
+PACK: dropped source_roundtrip\globals.j
+PACK: 7 vacated hash slot(s) marked deleted, so every lookup chain stays intact.
+PACK: hash-table layout preserved (2048 slots).
+PACK: 1443 entries — 1297 unchanged, 11 replaced, 0 added -> C:\Users\User\Documents\GitHub\Footmen Frenzy\build\league799-v12-spawns\build\799x\packed.w3x
+JASS: addon 00-common.j
+JASS: addon 10-killlog.j
+JASS: addon 15-stats.j
+JASS: addon 16-usage.j
+JASS: addon 18-ping.j
+JASS: addon 20-gameresult.j
+JASS: addon 25-afk.j
+JASS: addon 30-observercamera.j
+JASS: addon 40-botvision.j
+JASS: addon 90-init.j
+JASS: map addon 05-settings.j
+JASS: map addon 45-modes.j
+JASS: map addon 48-afk.j
+JASS: map addon 49-leavergold.j
+JASS: map addon 50-debug.j
+JASS: hooked FFP_Transfer (replaced `set FF_st_poolOut[senderId] = FF_st_poolOut[senderId] + amount`, +1 line(s)).
+JASS: hooked FFP_Transfer (+4 line(s) after `set FF_st_poolIn[targetId] = FF_st_poolIn[targetId] + amount`).
+JASS: hooked Trig_Objection_Actions (replaced `call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy)`, +0 line(s)).
+JASS: hooked Trig_Parasite_Actions (replaced `call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy)`, +0 line(s)).
+JASS: hooked Trig_HERO_Elemental_Hellfire_Actions (replaced `call UnitApplyTimedLifeBJ(4.00, 'BTLF', udg_dummy)`, +0 line(s)).
+JASS: hooked Trig_HERO_Thor_Mjolnir_Loop_Actions (replaced `call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy_mjolnir[udg_X])`, +0 line(s)).
+JASS: hooked Trig_HERO_Jaina_Ulti_Actions (replaced `call RemoveUnit(orb1)`, +2 line(s)).
+JASS: hooked Trig_HERO_Jaina_Ulti_Actions (replaced `call RemoveUnit(orb2)`, +2 line(s)).
+JASS: hooked Trig_HERO_Jaina_Ulti_Actions (replaced `call RemoveUnit(orb3)`, +2 line(s)).
+JASS: hooked DPS_Create (+1 line(s) after `call BlzFrameSetLevel(DPS_Panel, 19)`).
+JASS: injected 334 FF_ symbols; init hook after InitCustomTriggers(), FF_EarlyInit() before it.
+ASSETS: rename FrostWyrmV2.01.mdx -> FrostWyrmV201.mdx
+ASSETS: rename GreatElderHydraAcidSpewV.153.mdx -> GreatElderHydraAcidSpewV153.mdx
+ASSETS: rename ReplaceableTextures\CommandButtonsDisabled\DISBTNMr.Steampunk.blp -> ReplaceableTextures\CommandButtonsDisabled\DISBTNMrSteampunk.blp
+ASSETS: rename ReplaceableTextures\CommandButtons\BTNMr.Steampunk.blp -> ReplaceableTextures\CommandButtons\BTNMrSteampunk.blp
+ASSETS: rename ShadowOrbMissile_v1.2.mdx -> ShadowOrbMissile_v12.mdx
+ASSETS: renamed 5 file(s), rewrote 12 reference(s) (WC3 3.0 dotted file names).
+JASS: parse OK.
+JASS: transpile smoke test OK (identifiers resolve).
+LEVELFILL: +258 cells on 83 abilities (unset levels 5+ <- 2.0.4 level-4 defaults, ability_level_defaults.csv)
+OVERRIDES: 24 ability cell(s) set/removed from C:\Users\User\Documents\GitHub\Footmen Frenzy\build\league799-v12-spawns\data\object_overrides.csv
+BRAND: map name (STRING 1) -> 799X League v12
+PACK: 7 vacated hash slot(s) marked deleted, so every lookup chain stays intact.
+PACK: hash-table layout preserved (2048 slots).
+PACK: 1444 entries — 1433 carried over unchanged (1432 unnamed, no listfile), replaced war3map.j + branding + the war3map.w3a level fill + asset-path rewrites; added 5 new entries.
+BUILD OK -> C:\Users\User\Documents\GitHub\Footmen Frenzy\build\league799-v12-spawns\build\799x\799X League v12.w3x
+VERIFY: PASS map name '799X League v12' == '799X League v12'
+VERIFY: PASS script defines FF_KillLog_Init
+VERIFY: PASS script defines FF_Ping_Init
+VERIFY: PASS script defines FF_Stats_Init
+VERIFY: PASS script defines FF_Usage_Init
+VERIFY: PASS script defines FF_GameResult_Init
+VERIFY: PASS script defines FF_Afk_Init
+VERIFY: PASS script defines FF_ObserverCamera_Init
+VERIFY: PASS script defines FF_BotVision_Init
+VERIFY: PASS script defines FF_EarlyInit
+VERIFY: PASS script defines FF_MapInit
+VERIFY: PASS main() calls FF_Init()
+VERIFY: PASS main() calls FF_MapInit()
+VERIFY: PASS main() calls FF_EarlyInit() before InitCustomTriggers()
+VERIFY: PASS no e2e test addon (FF_E2E_)
+VERIFY: PASS no e2e test abilities (E2xx) in the object data
+VERIFY: PASS bot lists (FF_IsHostBotName, FF_IsBotName) as in scripting/jass/00-common.j
+VERIFY: PASS no referenced import has a dotted file name (WC3 3.0)
+VERIFY: PASS anchor hooks from anchors.txt: 10/10 in place
+VERIFY: PASS game data TFT/Custom
+VERIFY: PASS WC3 3.0 level fill complete (a fresh fill would add 0 cell(s))
+VERIFY: PASS map fixes from object_overrides.csv: 24/24 cell(s) as listed
+VERIFY OK -> C:\Users\User\Documents\GitHub\Footmen Frenzy\build\league799-v12-spawns\build\799x\799X League v12.w3x
+built C:\Users\User\Documents\GitHub\Footmen Frenzy\build\league799-v12-spawns\build\799x\799X League v12.w3x

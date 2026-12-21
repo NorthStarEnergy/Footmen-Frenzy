@@ -1,0 +1,51 @@
+﻿Slot,Type,Base ID,Name,Gold,Build seconds
+1,Upgrade,h013,Human Tier 4,4000,5
+2,Upgrade,h00O,Human Tier 5,13500,5
+3,Upgrade,h002,Night Elf Tier 1,800,5
+4,Upgrade,h00L,Night Elf Tier 4,4000,5
+5,Upgrade,h00X,Night Elf Tier 5,13500,5
+6,Upgrade,h003,Orc Tier 3,2500,5
+7,Upgrade,h00N,Undead Tier 4,4000,5
+8,Upgrade,h012,Undead Tier 5,13500,5
+9,Upgrade,u00B,Elintian Tier 1,800,5
+10,Upgrade,e00G,Elintian Tier 3,2500,5
+11,Upgrade,h016,Elintian Tier 4,4000,5
+12,Upgrade,h017,Elintian Tier 5,13500,5
+13,Upgrade,h00B,Undead Tier 2,1500,5
+14,Upgrade,h00V,Human Tier 3,2500,5
+15,Upgrade,h00J,Night Elf Tier 3,2500,5
+16,Upgrade,h00C,Orc Tier 2,1500,5
+17,Upgrade,h00Z,Undead Tier 1,800,5
+18,Upgrade,h00G,Human Tier 2,1500,5
+19,Upgrade,h00I,Undead Tier 3,2500,5
+20,Upgrade,n01N,Elintian Tier 2,1500,5
+21,Upgrade,h00W,Human Tier 1,800,5
+22,Upgrade,h00D,Night Elf Tier 2,1500,5
+23,Upgrade,h00H,Orc Tier 1,800,5
+24,Upgrade,h00M,Orc Tier 4,4000,5
+25,Upgrade,h011,Orc Tier 5,13500,5
+26,Switch,h02N,Human Tier 1,200,5
+27,Switch,h023,Orc Tier 1,200,5
+28,Switch,h027,Night Elf Tier 2,250,5
+29,Switch,h026,Orc Tier 4,500,5
+30,Switch,h02M,Orc Tier 5,1000,5
+31,Switch,h022,Night Elf Tier 1,200,5
+32,Switch,h02K,Night Elf Tier 4,500,5
+33,Switch,h02L,Night Elf Tier 5,1000,5
+34,Switch,h041,Human Tier 4,500,5
+35,Switch,h042,Human Tier 5,1000,5
+36,Switch,h03J,Undead Tier 2,250,5
+37,Switch,h03L,Undead Tier 4,500,5
+38,Switch,h03W,Undead Tier 5,1000,5
+39,Switch,u011,Elintian Tier 1,200,5
+40,Switch,e013,Elintian Tier 3,300,5
+41,Switch,h04C,Elintian Tier 4,500,5
+42,Switch,h04G,Elintian Tier 5,1000,5
+43,Switch,h025,Orc Tier 3,300,5
+44,Switch,h02O,Undead Tier 1,200,5
+45,Switch,h03K,Undead Tier 3,300,5
+46,Switch,h028,Night Elf Tier 3,300,5
+47,Switch,n01M,Elintian Tier 2,250,5
+48,Switch,h03X,Human Tier 2,250,5
+49,Switch,h040,Human Tier 3,300,5
+50,Switch,h024,Orc Tier 2,250,5
