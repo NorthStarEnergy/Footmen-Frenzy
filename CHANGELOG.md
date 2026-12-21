@@ -191,3 +191,17 @@ Current workspace sources for 799X, Solo Foots, and FFA Foots.
 Save the 54 reviewed CptBeef main revisions and the reversible source patch. Added neutral hill resets, fourth hill scheduling, inactive-army cleanup and portable tests in drafts 84 through 87. Updated the gold, spell, troop, repick and package reviews. Both full checks passed on main 8c04031 with 519 standard and 578 League simulation checks. No installed map changed.
 
 Current workspace sources for 799X, Solo Foots, and FFA Foots.
+
+## 2026-12-21T06:00:18.482390+00:00 · League v7
+
+Installed 799X League v7. Restored 100 gold and 230-second competitive pooling, tuned troops and spells, added Decoy Bomb impact damage and verified 119 targeted checks. Both v6 copies archived. No live test. Local backup only. SHA256 a26945ab57c0982951efb1b712facdcef6f5154a62482c75a8f5cc2512447874.
+
+## 2026-12-21T06:21:36.306174+00:00 · League v8
+
+Installed 799X League v8. Restored Cat, Akama, Witch Doctor and independent spells, matched Ravage to W-RC3, updated hero stats and spells, set RC3 tech prices and uniform switching costs. Verified 126 simulation checks and 14 object round trips. No live lobby. Archived v7. Local backup only. SHA256 5c527a9d623fcf9703a43c91f1d1ef340d76cc96b03fc7b8be454212adea49d1.
+
+## 2026-12-21T06:27:06+00:00 · Source checkpoint
+
+Installed 799X League v9 for Part 1 with Stats and the hotkey editor disabled. All 14 object files match v8. Part 2 adds Gragas and Gul'Dan and restores both panels. No live game test.
+
+Current workspace sources for 799X, Solo Foots, and FFA Foots.

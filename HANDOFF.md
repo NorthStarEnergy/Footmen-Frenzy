@@ -1,4 +1,11 @@
-# Footmen Frenzy handoff · December 10, 2026
+# Footmen Frenzy handoff
+
+## 799X League map pushes
+
+1. **Part 1 (v9)** keeps the gameplay changes through League v8. Leave the Stats button and its spell and item hotkey editor out. Keep ordinary game hotkeys and match reporting intact.
+2. **Part 2** starts from Part 1. Add Gragas and Gul’Dan, then restore the Stats button with Hotkeys accessible from Stats. Enable both `stats_panel` and `hotkeys_panel` under `settings.ui` in the League project. Check both heroes in the pick pool and test spell and item rebinding in a lobby.
+
+## December 10, 2026 snapshot
 
 Resume in the existing Footmen Frenzy repository. The working checkout was on `Units` when this handoff was written. Start with [AGENTS.md](AGENTS.md) and the [iteration changelog](CHANGELOG.md). The last completed work set up source checkpoints for 799X, Solo Foots, and FFA Foots. The next gameplay change is open.
 

@@ -1,0 +1,507 @@
+--- a/projects/799x/project.json
++++ b/projects/799x/project.json
+@@ -19,7 +19,7 @@
+     "pooling": {
+       "pub_open_s": 230,
+       "pub_voted_open_s": 230,
+-      "pro_open_s": 0,
++      "pro_open_s": 230,
+       "pair_limit": 0
+     },
+     "modes": {
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -23930,7 +23930,7 @@
+         call ForForce(GetPlayersAll(), function Trig_Start_game_Func035Func001A)
+     endif
+     if FFR4Pro then
+-        set udg_startgold=140
++        set udg_startgold=100
+     elseif FFMode4K then
+         set udg_startgold=4000
+     endif
+@@ -38008,6 +38008,22 @@
+     return true
+ endfunction
+ 
++function NS_DecoyImpact takes unit caster, location point returns nothing
++    local group targets=GetUnitsInRangeOfLocAll(250.00, point)
++    local real amount=25.00 * I2R(GetUnitAbilityLevel(caster, 'ADEC'))
++    local unit target
++    loop
++        set target=FirstOfGroup(targets)
++        exitwhen target == null
++        call GroupRemoveUnit(targets, target)
++        if IsUnitAliveBJ(target) and IsUnitEnemy(target, GetOwningPlayer(caster)) and not IsUnitType(target, UNIT_TYPE_STRUCTURE) and not BlzIsUnitInvulnerable(target) and not IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) then
++            call UnitDamageTargetBJ(caster, target, amount, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
++        endif
++    endloop
++    call DestroyGroup(targets)
++    set targets=null
++endfunction
++
+ function Trig_SovietSniper_Decoy_Bomb_Create_Bomb_Actions takes nothing returns nothing
+     set udg_SovietSniper=udg_UDexUnits[udg_MissileData]
+     //                                                                                                          
+@@ -38077,6 +38093,7 @@
+     //                                                                                                          
+     call GroupAddUnitSimple(udg_SovietSniper_Unit[0], udg_SovietSniper_DB_Bomb_Group)
+     call EnableTrigger(gg_trg_SovietSniper_Decoy_Bomb_Loop)
++    call NS_DecoyImpact(udg_SovietSniper, udg_MissileFinish)
+ endfunction
+ 
+ function InitTrig_SovietSniper_Decoy_Bomb_Create_Bomb takes nothing returns nothing
+@@ -49500,17 +49517,17 @@
+ 
+ // Banshee
+ set udg_spawn_unit[9]='uban'
+-set udg_unit_HP[9]=530
++set udg_unit_HP[9]=540
+ set udg_unit_armor_type[9]=7
+ set udg_unit_armor[9]=1
+-set udg_unit_att_base[9]=34
++set udg_unit_att_base[9]=35
+ set udg_unit_att_num_dice[9]=1
+ set udg_unit_att_dice_sides[9]=4
+ set udg_unit_att_CD[9]=1.2
+ set udg_unit_bounty_base[9]=38
+ set udg_unit_bounty_num_dice[9]=1
+ set udg_unit_bounty_dice_sides[9]=3
+-set udg_unit_range[9]=640
++set udg_unit_range[9]=650
+ set udg_unit_level[9]=2
+ 
+ // Warlock
+@@ -49637,11 +49654,11 @@
+ set udg_spawn_unit[18]='hmil'
+ set udg_unit_HP[18]=950
+ set udg_unit_armor_type[18]=2
+-set udg_unit_armor[18]=0
++set udg_unit_armor[18]=3
+ set udg_unit_att_base[18]=34
+ set udg_unit_att_num_dice[18]=1
+ set udg_unit_att_dice_sides[18]=3
+-set udg_unit_att_CD[18]=1.222222222
++set udg_unit_att_CD[18]=1.1
+ set udg_unit_bounty_base[18]=40
+ set udg_unit_bounty_num_dice[18]=1
+ set udg_unit_bounty_dice_sides[18]=2
+@@ -49665,17 +49682,17 @@
+ 
+ // Wraith
+ set udg_spawn_unit[20]='ngh2'
+-set udg_unit_HP[20]=660
++set udg_unit_HP[20]=680
+ set udg_unit_armor_type[20]=7
+ set udg_unit_armor[20]=0
+-set udg_unit_att_base[20]=43
++set udg_unit_att_base[20]=44
+ set udg_unit_att_num_dice[20]=1
+ set udg_unit_att_dice_sides[20]=3
+ set udg_unit_att_CD[20]=1.2
+ set udg_unit_bounty_base[20]=39
+ set udg_unit_bounty_num_dice[20]=1
+ set udg_unit_bounty_dice_sides[20]=3
+-set udg_unit_range[20]=680
++set udg_unit_range[20]=690
+ set udg_unit_level[20]=3
+ 
+ // Riflemen
+@@ -49951,17 +49968,17 @@
+ 
+ // [39] Banshee (from 9)
+ set udg_spawn_unit[39]='uban'
+-set udg_unit_HP[39]=530
++set udg_unit_HP[39]=540
+ set udg_unit_armor_type[39]=7
+ set udg_unit_armor[39]=1
+-set udg_unit_att_base[39]=34
++set udg_unit_att_base[39]=35
+ set udg_unit_att_num_dice[39]=1
+ set udg_unit_att_dice_sides[39]=4
+ set udg_unit_att_CD[39]=1.2
+ set udg_unit_bounty_base[39]=38
+ set udg_unit_bounty_num_dice[39]=1
+ set udg_unit_bounty_dice_sides[39]=3
+-set udg_unit_range[39]=640
++set udg_unit_range[39]=650
+ set udg_unit_level[39]=2
+ 
+ // [40] Warlock (from 10)
+@@ -50071,28 +50088,28 @@
+ 
+ // [47] Wraith (from 20)
+ set udg_spawn_unit[47]='ngh2'
+-set udg_unit_HP[47]=660
++set udg_unit_HP[47]=680
+ set udg_unit_armor_type[47]=7
+ set udg_unit_armor[47]=0
+-set udg_unit_att_base[47]=43
++set udg_unit_att_base[47]=44
+ set udg_unit_att_num_dice[47]=1
+ set udg_unit_att_dice_sides[47]=3
+ set udg_unit_att_CD[47]=1.2
+ set udg_unit_bounty_base[47]=39
+ set udg_unit_bounty_num_dice[47]=1
+ set udg_unit_bounty_dice_sides[47]=3
+-set udg_unit_range[47]=680
++set udg_unit_range[47]=690
+ set udg_unit_level[47]=3
+ 
+ // [48] Militia (from 18)
+ set udg_spawn_unit[48]='hmil'
+ set udg_unit_HP[48]=950
+ set udg_unit_armor_type[48]=2
+-set udg_unit_armor[48]=0
++set udg_unit_armor[48]=3
+ set udg_unit_att_base[48]=34
+ set udg_unit_att_num_dice[48]=1
+ set udg_unit_att_dice_sides[48]=3
+-set udg_unit_att_CD[48]=1.222222222
++set udg_unit_att_CD[48]=1.1
+ set udg_unit_bounty_base[48]=40
+ set udg_unit_bounty_num_dice[48]=1
+ set udg_unit_bounty_dice_sides[48]=2
+--- a/projects/799x/src/war3map.wts
++++ b/projects/799x/src/war3map.wts
+@@ -58456,13 +58456,7 @@
+ STRING 9427
+ // Abilities: ADEC (Decoy Bomb), Researchubertip (Tooltip - Learn - Extended)
+ {
+-Throw a decoy bomb at the target point, deploying a trap which continuously taunts nearby enemy units until it explodes 3 seconds later. The explosion deals damage and stuns enemy units.|n
+-|cff808080Level 1 - |r|cffffff00Damage:|r 25 | |cffffff00Stun:|r 0.5s
+-|cff808080Level 2 - |r|cffffff00Damage:|r 50 | |cffffff00Stun:|r 0.75s
+-|cff808080Level 3 - |r|cffffff00Damage:|r 75 | |cffffff00Stun:|r 1s
+-|cff808080Level 4 - |r|cffffff00Damage:|r 100 | |cffffff00Stun:|r 1.25s
+-|cff808080Level 5 - |r|cffffff00Damage:|r 125 | |cffffff00Stun:|r 1.5s
+-|cff808080Level 6 - |r|cffffff00Damage:|r 150 | |cffffff00Stun:|r 2s
++Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 1|r - Impact 25 / Explosion 75 / Stun 0.5s|n|cffffcc00Level 2|r - Impact 50 / Explosion 125 / Stun 0.75s|n|cffffcc00Level 3|r - Impact 75 / Explosion 175 / Stun 1s|n|cffffcc00Level 4|r - Impact 100 / Explosion 200 / Stun 1.25s|n|cffffcc00Level 5|r - Impact 125 / Explosion 275 / Stun 1.5s|n|cffffcc00Level 6|r - Impact 150 / Explosion 400 / Stun 2s
+ }
+ 
+ STRING 9428
+@@ -62257,9 +62251,7 @@
+ STRING 10021
+ // Abilities: ADEC (Decoy Bomb), Ubertip (Tooltip - Normal - Extended)
+ {
+-Throw a decoy bomb at the target point, deploying a trap which continuously taunts nearby enemy units until it explodes 2 seconds later. The explosion deals damage and stuns enemy units.|n
+-|cff808080Level 1 - |r|cffffff00Damage:|r 25 | |cffffff00Stun:|r 0.5s
+-
++Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 1|r - Impact 25 / Explosion 75 / Stun 0.5s
+ }
+ 
+ STRING 10022
+@@ -62667,10 +62659,7 @@
+ STRING 10087
+ // Abilities: ADEC (Decoy Bomb), Ubertip (Tooltip - Normal - Extended)
+ {
+-Throw a decoy bomb at the target point, deploying a trap which continuously taunts nearby enemy units until it explodes 2 seconds later. The explosion deals damage and stuns enemy units.|
+-
+-|cff808080Level 2 - |r|cffffff00Damage:|r 50 | |cffffff00Stun:|r .75s
+-
++Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 2|r - Impact 50 / Explosion 125 / Stun 0.75s
+ }
+ 
+ STRING 10088
+@@ -63077,9 +63066,7 @@
+ STRING 10149
+ // Abilities: ADEC (Decoy Bomb), Ubertip (Tooltip - Normal - Extended)
+ {
+-Throw a decoy bomb at the target point, deploying a trap which continuously taunts nearby enemy units until it explodes 2 seconds later. The explosion deals damage and stuns enemy units.|n
+-|cff808080Level 3 - |r|cffffff00Damage:|r 75 | |cffffff00Stun:|r 1s
+-
++Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 3|r - Impact 75 / Explosion 175 / Stun 1s
+ }
+ 
+ STRING 10150
+@@ -63200,9 +63187,7 @@
+ STRING 10169
+ // Abilities: ADEC (Decoy Bomb), Ubertip (Tooltip - Normal - Extended)
+ {
+-Throw a decoy bomb at the target point, deploying a trap which continuously taunts nearby enemy units until it explodes 2 seconds later. The explosion deals damage and stuns enemy units.|n
+-|cff808080Level 4 - |r|cffffff00Damage:|r 100 | |cffffff00Stun:|r 1.25s
+-
++Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 4|r - Impact 100 / Explosion 200 / Stun 1.25s
+ }
+ 
+ STRING 10170
+@@ -63241,9 +63226,7 @@
+ STRING 10175
+ // Abilities: ADEC (Decoy Bomb), Ubertip (Tooltip - Normal - Extended)
+ {
+-Throw a decoy bomb at the target point, deploying a trap which continuously taunts nearby enemy units until it explodes 2 seconds later. The explosion deals damage and stuns enemy units.|n
+-|cff808080Level 5 - |r|cffffff00Damage:|r 125| |cffffff00Stun:|r 1.5s
+-
++Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 5|r - Impact 125 / Explosion 275 / Stun 1.5s
+ }
+ 
+ STRING 10176
+@@ -66431,10 +66414,10 @@
+ // Units: u00B (Elintian Tier 1), Ubertip (Tooltip - Extended)
+ {
+ |cffffff00Spawned Units:|r Banshee
+-|cff808080Range:|r 635
++|cff808080Range:|r 650
+ |cff808080Damage Type:|r Magic
+ |cff808080Armor Type:|r Unarmored (15% Magic Resistance)
+-|cff808080Health:|r 535
++|cff808080Health:|r 540
+ |cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Slow & Evasion(5%)
+ }
+ 
+@@ -66551,10 +66534,10 @@
+ // Units: n01N (Elintian Tier 2), Ubertip (Tooltip - Extended)
+ {
+ |cffffff00Spawned Units:|r Wraith
+-|cff808080Range:|r 660
++|cff808080Range:|r 690
+ |cff808080Damage Type:|r Magic
+ |cff808080Armor Type:|r Unarmored (10% Magic Resistance)
+-|cff808080Health:|r 640
++|cff808080Health:|r 680
+ |cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Slow
+ }
+ 
+@@ -71188,7 +71171,7 @@
+ STRING 11420
+ // Abilities: ADEV (Fortification Aura), Ubertip (Tooltip - Normal - Extended)
+ {
+-Grants friendly units within 1,000 range +4.5 armor until 5:30 after the game starts.
++Increases nearby allied armor until 5:30 after the game starts.
+ }
+ 
+ STRING 11421
+@@ -71778,8 +71761,7 @@
+ STRING 11511
+ // Abilities: ADEC (Decoy Bomb), Ubertip (Tooltip - Normal - Extended)
+ {
+-Throw a decoy bomb at the target point, deploying a trap which continuously taunts nearby enemy units until it explodes 2 seconds later. The explosion deals damage and stuns enemy units.|n
+-|cff808080Level 6 - |r|cffffff00Damage:|r 150 | |cffffff00Stun:|r 2s
++Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 6|r - Impact 150 / Explosion 400 / Stun 2s
+ }
+ 
+ STRING 11512
+@@ -105243,10 +105225,10 @@
+ // Units: n01M (Elintian Tier 2), Ubertip (Tooltip - Extended)
+ {
+ |cffffff00Spawned Units:|r Wraith
+-|cff808080Range:|r 660
++|cff808080Range:|r 690
+ |cff808080Damage Type:|r Magic
+ |cff808080Armor Type:|r Unarmored (10% Magic Resistance)
+-|cff808080Health:|r 640
++|cff808080Health:|r 680
+ |cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Slow
+ }
+ 
+@@ -105386,10 +105368,10 @@
+ // Units: u011 (Elintian Tier 1), Ubertip (Tooltip - Extended)
+ {
+ |cffffff00Spawned Units:|r Banshee
+-|cff808080Range:|r 635
++|cff808080Range:|r 650
+ |cff808080Damage Type:|r Magic
+ |cff808080Armor Type:|r Unarmored (15% Magic Resistance)
+-|cff808080Health:|r 535
++|cff808080Health:|r 540
+ |cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Slow & Evasion(5%)
+ }
+ 
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -174,7 +174,7 @@
+ ua1s int = 4                            # Attack 1 - Damage Sides per Die
+ ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
+ ua1b int = 19                           # Attack 1 - Damage Base
+-udp1 unreal = 0.1                       # Attack 1 - Animation Damage Point
++udp1 unreal = 0.115                       # Attack 1 - Animation Damage Point
+ umvr unreal = 0.7                       # Turn Rate
+ umvs int = 330                          # Speed Base
+ ulbs int = 100                          # Lumber Bounty Awarded - Sides per Die
+@@ -335,7 +335,7 @@
+ udty string = "medium"                  # Defense Type
+ ua1g string = "air,debris,ground,item,structure,ward" # Attack 1 - Targets Allowed
+ ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
+-udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
++udp1 unreal = 0.2                      # Attack 1 - Animation Damage Point
+ ua1z int = 1200                         # Attack 1 - Projectile Speed
+ umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+@@ -369,7 +369,7 @@
+ umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
+ udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
+ ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
+-ua1z int = 1200                         # Attack 1 - Projectile Speed
++ua1z int = 1100                         # Attack 1 - Projectile Speed
+ ucbs unreal = 0.1                       # Animation - Cast Backswing
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ uhpr unreal = 2.5                       # Hit Points Regeneration Rate
+@@ -420,7 +420,7 @@
+ ufoo int = 0                            # Food Cost
+ uhpm int = 950                          # Hit Points Maximum (Base)
+ ua1b int = 19                           # Attack 1 - Damage Base
+-ua1c unreal = 1.2222222                 # Attack 1 - Cooldown Time
++ua1c unreal = 1.1                 # Attack 1 - Cooldown Time
+ ubba int = 33                           # Gold Bounty Awarded - Base
+ ugol int = 220                          # Gold Cost
+ ua1r int = 0 @0                         # Attack 1 - Range
+@@ -442,7 +442,7 @@
+ ulev int = 3                            # Level
+ ucpt unreal = 0.1                       # Animation - Cast Point
+ ua2c unreal = 1.5                       # Attack 2 - Cooldown Time
+-udef int = 0 @0                         # Defense Base
++udef int = 3 @0                         # Defense Base
+ udty string = "large" @0                # Defense Type
+ 
+ [hwtw]
+@@ -1599,7 +1599,7 @@
+ udea int = 3                            # Death Type
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ uhpr unreal = 1.25                      # Hit Points Regeneration Rate
+-ua1z int = 1900                         # Attack 1 - Projectile Speed
++ua1z int = 1800                         # Attack 1 - Projectile Speed
+ ubba int = 30                           # Gold Bounty Awarded - Base
+ ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
+ uarm string = "Flesh" @0                # Armor Type
+@@ -3003,7 +3003,7 @@
+ ua1b int = 100                          # Attack 1 - Damage Base
+ upgr string = ""                        # Upgrades Used
+ ubba int = 2000                         # Gold Bounty Awarded - Base
+-ulev int = 15                           # Level
++ulev int = 20                           # Level
+ util string = "*"                       # Tilesets
+ udup int = 1                            # Defense Upgrade Bonus
+ umpi int = 1500                         # Mana Initial Amount
+@@ -5224,7 +5224,7 @@
+ ua1b int = 225                          # Attack 1 - Damage Base
+ upgr string = "R00K,R00M,Rhar,Rhme,R001,R002,R003" # Upgrades Used
+ ubba int = 3000                         # Gold Bounty Awarded - Base
+-ulev int = 20                           # Level
++ulev int = 50                           # Level
+ util string = "*"                       # Tilesets
+ umpi int = 5000                         # Mana Initial Amount
+ umpm int = 5000                         # Mana Maximum
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -417,7 +417,7 @@
+ adur.6.0 unreal = 0.33 @0               # Duration - Normal
+ aran.5.0 unreal = 99999 @0              # Cast Range
+ aran.6.0 unreal = 99999 @0              # Cast Range
+-Ebl2.6.2 unreal = 200 @0                # Minimum Range
++Ebl2.6.2 unreal = 0 @0                # Minimum Range
+ 
+ [ANrf]
+ end = base
+@@ -1544,8 +1544,8 @@
+ Udp1.1.1 unreal = 0.05                  # Life Converted to Mana
+ acdn.5.0 unreal = 15 @0                 # Cooldown
+ acdn.6.0 unreal = 15 @0                 # Cooldown
+-amcs.5.0 int = 50 @0                    # Mana Cost
+-amcs.6.0 int = 50 @0                    # Mana Cost
++amcs.5.0 int = 0 @0                    # Mana Cost
++amcs.6.0 int = 0 @0                    # Mana Cost
+ 
+ [AUfn]
+ end = base
+@@ -3740,10 +3740,10 @@
+ abuf.6.0 string = "BNcr"                # Buffs
+ Eme2.5.2 int = 1                        # Morphing Flags
+ Eme2.6.2 int = 1                        # Morphing Flags
+-adur.5.0 unreal = 0.35                  # Duration - Normal
+-adur.6.0 unreal = 0.35                  # Duration - Normal
+-amcs.5.0 int = 25                       # Mana Cost
+-amcs.6.0 int = 25                       # Mana Cost
++adur.5.0 unreal = 0                  # Duration - Normal
++adur.6.0 unreal = 0                  # Duration - Normal
++amcs.5.0 int = 0                       # Mana Cost
++amcs.6.0 int = 0                       # Mana Cost
+ 
+ [ANab]
+ end = base
+@@ -16453,7 +16453,7 @@
+ adur.6.0 unreal = 0.33 @0               # Duration - Normal
+ aran.5.0 unreal = 99999 @0              # Cast Range
+ aran.6.0 unreal = 99999 @0              # Cast Range
+-Ebl2.6.2 unreal = 200 @0                # Minimum Range
++Ebl2.6.2 unreal = 0 @0                # Minimum Range
+ 
+ [A0D6 : ANab]
+ amsp.0.0 int = 0                        # Missile Speed
+@@ -22565,10 +22565,10 @@
+ Ncs5.6.5 unreal = 1                     # Building Damage Factor
+ aeff.5.0 string = "XNcs"                # Effects
+ aeff.6.0 string = "XNcs"                # Effects
+-Ncs1.5.1 unreal = 25                    # Damage Amount
+-Ncs1.6.1 unreal = 25                    # Damage Amount
+-Ncs4.5.4 unreal = 300                   # Max Damage
+-Ncs4.6.4 unreal = 300                   # Max Damage
++Ncs1.5.1 unreal = 0                    # Damage Amount
++Ncs1.6.1 unreal = 0                    # Damage Amount
++Ncs4.5.4 unreal = 0                   # Max Damage
++Ncs4.6.4 unreal = 0                   # Max Damage
+ 
+ [A0IR : AImh]
+ Ilif.1.1 int = 0                        # Max Life Gained
+@@ -22991,8 +22991,6 @@
+ 
+ [ADEV : AHad]
+ end = base
+-Had1.1.1 unreal = 4.5                   # Armor Bonus
+-aare.1.0 unreal = 1000                  # Area of Effect
+ Had1.4.1 unreal = 8                     # Armor Bonus
+ Had1.5.1 unreal = 11                    # Armor Bonus
+ aare.5.0 unreal = 1400                  # Area of Effect
+@@ -25829,7 +25827,7 @@
+ adur.6.0 unreal = 0.33 @0               # Duration - Normal
+ aran.5.0 unreal = 99999 @0              # Cast Range
+ aran.6.0 unreal = 99999 @0              # Cast Range
+-Ebl2.6.2 unreal = 200 @0                # Minimum Range
++Ebl2.6.2 unreal = 0 @0                # Minimum Range
+ 
+ [A0M0 : AEmb]
+ end = base
+@@ -27704,16 +27702,16 @@
+ amcs.3.0 int = 90                       # Mana Cost
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-aare.5.0 unreal = 100                   # Area of Effect
+-aare.6.0 unreal = 100                   # Area of Effect
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs3.5.3 unreal = 800                   # Distance
+-Ucs3.6.3 unreal = 800                   # Distance
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++aare.5.0 unreal = 0                   # Area of Effect
++aare.6.0 unreal = 0                   # Area of Effect
++Ucs1.5.1 unreal = 0                   # Damage
++Ucs1.6.1 unreal = 0                   # Damage
++Ucs2.5.2 unreal = 0                  # Max Damage
++Ucs2.6.2 unreal = 0                  # Max Damage
++Ucs3.5.3 unreal = 0                   # Distance
++Ucs3.6.3 unreal = 0                   # Distance
++Ucs4.5.4 unreal = 0                   # Final Area
++Ucs4.6.4 unreal = 0                   # Final Area
+ 
+ [A0OF : AHtb]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -27753,12 +27751,12 @@
+ ahdu.6.0 unreal = 3                     # Duration - Hero
+ abuf.5.0 string = "BPSE"                # Buffs
+ abuf.6.0 string = "BPSE"                # Buffs
+-acdn.5.0 unreal = 9                     # Cooldown
+-acdn.6.0 unreal = 9                     # Cooldown
+-amcs.5.0 int = 75                       # Mana Cost
+-amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++acdn.5.0 unreal = 0                     # Cooldown
++acdn.6.0 unreal = 0                     # Cooldown
++amcs.5.0 int = 0                       # Mana Cost
++amcs.6.0 int = 0                       # Mana Cost
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [A0OG : AOws]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
