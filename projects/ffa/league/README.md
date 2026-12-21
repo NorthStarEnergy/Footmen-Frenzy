@@ -1,4 +1,4 @@
-# Eight-player FFA + King v8
+# Eight-player FFA + King v9
 
 Build this map from the repository root with Build-Map.ps1, project `ffa`, a fresh versioned name and a plain-language change note. The FFA project selects `league/src` so the previous v17-based work in `projects/ffa/src` remains intact. The complete v7 release and the original v17 release are both retained. This is the existing FFA test family.
 
@@ -6,4 +6,12 @@ The map starts with 100 gold. R00D, R00G and R00E gate tiers one, two and three 
 
 The hill returns to neutral at 15, 30 and 45 minutes after its first setup. A fresh capture pays the extra League bonus to the controlling side. King income follows the King. A same-side kill preserves hold progress. FFA has its own tavern and no team leaver-base collection or active All Random repick flow. Single Draft checks current claims on purchase and random selection. Four absent spell IDs account for 20 of the 127 League rank-review cells. All 107 present cells are zero.
 
-Run `python projects/ffa/league/verify.py` to check the active data. Pass the built map path to check all 1,625 archived payloads against the active files and verify the eight-player lobby header. The test scripts use the League v13 simulation runner with the FFA JASS transpiled as `ffa.lua` alongside common.lua and Blizzard.lua. Run the seven cases individually with Lua 5.3 using `tests/simulation/run.lua data/common.j <lua-directory> ffa <scenario>`. These checks simulate game events. A live lobby is still needed for visual and multiplayer verification.
+## v9 shop and base balance
+
+All eight bases have the same rear row, rotated to face mid. From one end to the other it holds the draft Tavern, Legends, Personal, Creeps, Protection, Recipes, Assault, Waveplayers, Kids and the owner's Upgrades Shop. The eight neutral counters use 450 range. The tavern and upgrades belong to the seat. Neutral counters still allow nearby enemy buyers. Old four-team kill and push areas are disabled in FFA.
+
+Press N to cycle the three creep pages or two recipe pages. Each base has independent stock. Opening delays and refill times come from the catalog in F9_LoadCatalog, checked against the object data. A purchase removes that entry until it refills, even across page changes. Four recipes without an explicit interval use 120 seconds (I00M, I00N, I00O and I00S). Each shop still offers one copy per entry. Global Silence remains a single purchase shared by all eight shops. Heroes get their free starting amulet directly. It is no longer for sale. A rejected nws1 purchase now refunds its full 450 gold.
+
+Troop rates, combat stats, per-kill rewards, hero abilities, opening prices and tech gates remain at v8 values. In a live lobby, check the command cards and item delivery from a nearby hero, walk the row at both a diagonal and cardinal base, and check that enemy incursions at both behave alike. The pathing test checks terrain and conservative building footprints. The simulation provides stock and event logic but cannot show rendered models or confirm Warcraft's native purchase UI.
+
+Run `python projects/ffa/league/verify.py` to check the active data. Pass the built map path to check all 1,625 archived payloads against the active files and verify the eight-player lobby header. The test scripts use the League v13 simulation runner with the FFA JASS transpiled as `ffa.lua` alongside common.lua and Blizzard.lua. Run the eight cases individually with Lua 5.3 using `tests/simulation/run.lua data/common.j <lua-directory> ffa <scenario>`. These checks simulate game events. A live lobby is still needed for visual and multiplayer verification.

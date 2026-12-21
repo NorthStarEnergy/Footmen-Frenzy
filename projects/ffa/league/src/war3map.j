@@ -12023,117 +12023,117 @@ endfunction
 function CreateAllUnits takes nothing returns nothing
     local unit u
     set u=BlzCreateUnitWithSkin(Player(9), 'hwtw', -3640.000, 384.000, -9.972, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(9), 'n003', -4736.000, -1120.000, 10.339, 'n003')
+    set u=BlzCreateUnitWithSkin(Player(9), 'n003', -4320.000, -1156.000, 0.000, 'n003')
     set u=BlzCreateUnitWithSkin(Player(9), 'hwtw', -3640.000, -896.000, 9.972, 'hwtw')
-    set gg_unit_necr_0140=BlzCreateUnitWithSkin(Player(9), 'necr', - 4366.538, - 488.000, 203.020, 'necr')
+    set gg_unit_necr_0140=BlzCreateUnitWithSkin(Player(9), 'necr', -4032.000, -768.000, 0.000, 'necr')
     set u=BlzCreateUnitWithSkin(Player(11), 'hwtw', -3026.417, -2377.320, 35.028, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(11), 'n003', -2749.231, -4227.112, 55.305, 'n003')
+    set u=BlzCreateUnitWithSkin(Player(11), 'n003', -2418.305, -3947.097, 45.000, 'n003')
     set u=BlzCreateUnitWithSkin(Player(11), 'hwtw', -2121.320, -3282.417, 54.972, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(11), 'necr', - 2923.560, - 3507.658, 248.020, 'necr')
+    set u=BlzCreateUnitWithSkin(Player(11), 'necr', -2489.016, -3469.093, 45.000, 'necr')
     set u=BlzCreateUnitWithSkin(Player(6), 'hwtw', -640.000, -3896.000, 80.028, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(6), 'n003', 864.000, -5008.000, 100.305, 'n003')
+    set u=BlzCreateUnitWithSkin(Player(6), 'n003', 900.000, -4576.000, 90.000, 'n003')
     set u=BlzCreateUnitWithSkin(Player(6), 'hwtw', 640.000, -3896.000, 99.972, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(6), 'necr', 232.000, - 4622.538, 293.020, 'necr')
+    set u=BlzCreateUnitWithSkin(Player(6), 'necr', 512.000, -4288.000, 90.000, 'necr')
     set u=BlzCreateUnitWithSkin(Player(7), 'hwtw', 2121.320, -3282.417, 125.028, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(7), 'n003', 3971.112, -3005.231, 145.305, 'n003')
+    set u=BlzCreateUnitWithSkin(Player(7), 'n003', 3691.097, -2674.305, 135.000, 'n003')
     set u=BlzCreateUnitWithSkin(Player(7), 'hwtw', 3026.417, -2377.320, 144.972, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(7), 'necr', 3251.658, - 3179.560, 338.020, 'necr')
+    set u=BlzCreateUnitWithSkin(Player(7), 'necr', 3213.093, -2745.016, 135.000, 'necr')
     set u=BlzCreateUnitWithSkin(Player(3), 'hwtw', 3640.000, -896.000, 170.028, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(3), 'n003', 4720.000, 608.000, 190.373, 'n003')
+    set u=BlzCreateUnitWithSkin(Player(3), 'n003', 4320.000, 644.000, 180.000, 'n003')
     set u=BlzCreateUnitWithSkin(Player(3), 'hwtw', 3640.000, 384.000, -170.028, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(3), 'necr', 4366.538, - 24.000, 23.020, 'necr')
+    set u=BlzCreateUnitWithSkin(Player(3), 'necr', 4032.000, 256.000, 180.000, 'necr')
     set u=BlzCreateUnitWithSkin(Player(4), 'hwtw', 3026.417, 1865.320, -144.972, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(4), 'n003', 2749.231, 3715.112, 235.305, 'n003')
+    set u=BlzCreateUnitWithSkin(Player(4), 'n003', 2418.305, 3435.097, 225.000, 'n003')
     set u=BlzCreateUnitWithSkin(Player(4), 'hwtw', 2121.320, 2770.417, -125.028, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(4), 'necr', 2923.560, 2995.658, 68.020, 'necr')
+    set u=BlzCreateUnitWithSkin(Player(4), 'necr', 2489.016, 2957.093, 225.000, 'necr')
     set u=BlzCreateUnitWithSkin(Player(1), 'hwtw', 640.000, 3384.000, -99.972, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(1), 'n003', -864.000, 4480.000, 280.339, 'n003')
+    set u=BlzCreateUnitWithSkin(Player(1), 'n003', -900.000, 4064.000, 270.000, 'n003')
     set u=BlzCreateUnitWithSkin(Player(1), 'hwtw', -640.000, 3384.000, -80.028, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(1), 'necr', - 232.000, 4110.538, 113.020, 'necr')
+    set u=BlzCreateUnitWithSkin(Player(1), 'necr', -512.000, 3776.000, 270.000, 'necr')
     set u=BlzCreateUnitWithSkin(Player(0), 'hwtw', -2121.320, 2770.417, -54.972, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(0), 'n003', -3971.112, 2493.231, 325.305, 'n003')
+    set u=BlzCreateUnitWithSkin(Player(0), 'n003', -3691.097, 2162.305, 315.000, 'n003')
     set u=BlzCreateUnitWithSkin(Player(0), 'hwtw', -3026.417, 1865.320, -35.028, 'hwtw')
-    set u=BlzCreateUnitWithSkin(Player(0), 'necr', - 3251.658, 2667.560, 158.020, 'necr')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', -4384.000, 32.000, 356.241, 'n00R')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', -3280.975, -3129.682, 41.214, 'n00R')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', -288.000, -4640.000, 86.241, 'n00R')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', 2873.682, -3536.975, 131.214, 'n00R')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', 4384.000, -544.000, 176.241, 'n00R')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', 3280.975, 2617.682, 221.214, 'n00R')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', 288.000, 4128.000, 266.241, 'n00R')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', -2873.682, 3024.975, 311.214, 'n00R')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', -4384.000, -160.000, 358.746, 'n01T')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', -3133.897, -3254.133, 43.732, 'n01T')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', -96.000, -4640.000, 88.746, 'n01T')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', 2998.133, -3389.897, 133.732, 'n01T')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', 4384.000, -352.000, 178.746, 'n01T')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', 3133.897, 2742.133, 223.732, 'n01T')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', 96.000, 4128.000, 268.746, 'n01T')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', -2998.133, 2877.897, 313.732, 'n01T')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', -4384.000, -352.000, 1.254, 'n01Y')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', -3122.584, -3514.348, 46.219, 'n01Y')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', 96.000, -4640.000, 91.254, 'n01Y')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', 3258.348, -3378.584, 136.219, 'n01Y')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', 4384.000, -160.000, 181.254, 'n01Y')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', 3122.584, 3002.348, 226.219, 'n01Y')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', -96.000, 4128.000, 271.254, 'n01Y')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', -3258.348, 2866.584, 316.219, 'n01Y')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n007', -4384.000, 224.000, 353.752, 'n007')
+    set u=BlzCreateUnitWithSkin(Player(0), 'necr', -3213.093, 2233.016, 315.000, 'necr')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', -4320.000, 44.000, 0.000, 'n00R')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', -3266.833, -3098.569, 45.000, 'n00R')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', -300.000, -4576.000, 90.000, 'n00R')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', 2842.569, -3522.833, 135.000, 'n00R')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', 4320.000, -556.000, 180.000, 'n00R')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', 3266.833, 2586.569, 225.000, 'n00R')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', 300.000, 4064.000, 270.000, 'n00R')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n00R', -2842.569, 3010.833, 315.000, 'n00R')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', -4320.000, -156.000, 0.000, 'n01T')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', -3125.412, -3239.991, 45.000, 'n01T')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', -100.000, -4576.000, 90.000, 'n01T')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', 2983.991, -3381.412, 135.000, 'n01T')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', 4320.000, -356.000, 180.000, 'n01T')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', 3125.412, 2727.991, 225.000, 'n01T')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', 100.000, 4064.000, 270.000, 'n01T')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01T', -2983.991, 2869.412, 315.000, 'n01T')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', -4320.000, -356.000, 0.000, 'n01Y')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', -2983.991, -3381.412, 45.000, 'n01Y')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', 100.000, -4576.000, 90.000, 'n01Y')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', 3125.412, -3239.991, 135.000, 'n01Y')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', 4320.000, -156.000, 180.000, 'n01Y')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', 2983.991, 2869.412, 225.000, 'n01Y')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', -100.000, 4064.000, 270.000, 'n01Y')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n01Y', -3125.412, 2727.991, 315.000, 'n01Y')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n007', -4320.000, 244.000, 0.000, 'n007')
     call GroupAddUnit(GSI_Shops,u)
     call AddItemToStock(u,'IGs1',1,1)
-    set u=BlzCreateUnitWithSkin(Player(27), 'n007', -3428.054, -3005.231, 38.729, 'n007')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n007', -3408.255, -2957.148, 45.000, 'n007')
     call GroupAddUnit(GSI_Shops,u)
     call AddItemToStock(u,'IGs1',1,1)
-    set u=BlzCreateUnitWithSkin(Player(27), 'n007', -480.000, -4640.000, 83.752, 'n007')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n007', -500.000, -4576.000, 90.000, 'n007')
     call GroupAddUnit(GSI_Shops,u)
     call AddItemToStock(u,'IGs1',1,1)
-    set u=BlzCreateUnitWithSkin(Player(27), 'n007', 2749.231, -3684.054, 128.729, 'n007')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n007', 2701.148, -3664.255, 135.000, 'n007')
     call GroupAddUnit(GSI_Shops,u)
     call AddItemToStock(u,'IGs1',1,1)
-    set u=BlzCreateUnitWithSkin(Player(27), 'n007', 4384.000, -736.000, 173.752, 'n007')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n007', 4320.000, -756.000, 180.000, 'n007')
     call GroupAddUnit(GSI_Shops,u)
     call AddItemToStock(u,'IGs1',1,1)
-    set u=BlzCreateUnitWithSkin(Player(27), 'n007', 3428.054, 2493.231, 218.729, 'n007')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n007', 3408.255, 2445.148, 225.000, 'n007')
     call GroupAddUnit(GSI_Shops,u)
     call AddItemToStock(u,'IGs1',1,1)
-    set u=BlzCreateUnitWithSkin(Player(27), 'n007', 480.000, 4128.000, 263.752, 'n007')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n007', 500.000, 4064.000, 270.000, 'n007')
     call GroupAddUnit(GSI_Shops,u)
     call AddItemToStock(u,'IGs1',1,1)
-    set u=BlzCreateUnitWithSkin(Player(27), 'n007', -2749.231, 3172.054, 308.729, 'n007')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n007', -2701.148, 3152.255, 315.000, 'n007')
     call GroupAddUnit(GSI_Shops,u)
     call AddItemToStock(u,'IGs1',1,1)
-    set u=BlzCreateUnitWithSkin(Player(27), 'n012', -4384.000, 416.000, 351.285, 'n012')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n012', -3563.818, -2869.467, 36.254, 'n012')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n012', -672.000, -4640.000, 81.285, 'n012')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n012', 2613.467, -3819.818, 126.254, 'n012')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n012', 4384.000, -928.000, 171.285, 'n012')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n012', 3563.818, 2357.467, 216.254, 'n012')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n012', 672.000, 4128.000, 261.285, 'n012')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n012', -2613.467, 3307.818, 306.254, 'n012')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n045', -4704.000, -736.000, 5.826, 'n045')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n045', -2986.819, -3921.642, 50.826, 'n045')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n045', 480.000, -4960.000, 95.826, 'n045')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n045', 3665.642, -3242.819, 140.826, 'n045')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n045', 4704.000, 224.000, 185.826, 'n045')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n045', 2986.819, 3409.642, 230.826, 'n045')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n045', -480.000, 4448.000, 275.826, 'n045')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n045', -3665.642, 2730.819, 320.826, 'n045')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', -4736.000, -544.000, 3.480, 'n02N')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', -3133.897, -3797.191, 48.492, 'n02N')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', 288.000, -4976.000, 93.492, 'n02N')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', 3541.191, -3389.897, 138.492, 'n02N')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', 4736.000, 32.000, 183.480, 'n02N')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', 3133.897, 3285.191, 228.492, 'n02N')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', -288.000, 4480.000, 273.480, 'n02N')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', -3541.191, 2877.897, 318.492, 'n02N')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n046', -4736.000, -928.000, 8.076, 'n046')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n046', -2851.055, -4057.406, 53.130, 'n046')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n046', 672.000, -4976.000, 98.103, 'n046')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n046', 3801.406, -3107.055, 143.130, 'n046')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n046', 4736.000, 416.000, 188.076, 'n046')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n046', 2851.055, 3545.406, 233.130, 'n046')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n046', -672.000, 4480.000, 278.076, 'n046')
-    set u=BlzCreateUnitWithSkin(Player(27), 'n046', -3801.406, 2595.055, 323.130, 'n046')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n012', -4320.000, 444.000, 0.000, 'n012')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n012', -3549.676, -2815.727, 45.000, 'n012')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n012', -700.000, -4576.000, 90.000, 'n012')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n012', 2559.727, -3805.676, 135.000, 'n012')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n012', 4320.000, -956.000, 180.000, 'n012')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n012', 3549.676, 2303.727, 225.000, 'n012')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n012', 700.000, 4064.000, 270.000, 'n012')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n012', -2559.727, 3293.676, 315.000, 'n012')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n045', -4320.000, -756.000, 0.000, 'n045')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n045', -2701.148, -3664.255, 45.000, 'n045')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n045', 500.000, -4576.000, 90.000, 'n045')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n045', 3408.255, -2957.148, 135.000, 'n045')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n045', 4320.000, 244.000, 180.000, 'n045')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n045', 2701.148, 3152.255, 225.000, 'n045')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n045', -500.000, 4064.000, 270.000, 'n045')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n045', -3408.255, 2445.148, 315.000, 'n045')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', -4320.000, -556.000, 0.000, 'n02N')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', -2842.569, -3522.833, 45.000, 'n02N')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', 300.000, -4576.000, 90.000, 'n02N')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', 3266.833, -3098.569, 135.000, 'n02N')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', 4320.000, 44.000, 180.000, 'n02N')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', 2842.569, 3010.833, 225.000, 'n02N')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', -300.000, 4064.000, 270.000, 'n02N')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n02N', -3266.833, 2586.569, 315.000, 'n02N')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n046', -4320.000, -956.000, 0.000, 'n046')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n046', -2559.727, -3805.676, 45.000, 'n046')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n046', 700.000, -4576.000, 90.000, 'n046')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n046', 3549.676, -2815.727, 135.000, 'n046')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n046', 4320.000, 444.000, 180.000, 'n046')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n046', 2559.727, 3293.676, 225.000, 'n046')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n046', -700.000, 4064.000, 270.000, 'n046')
+    set u=BlzCreateUnitWithSkin(Player(27), 'n046', -3549.676, 2303.727, 315.000, 'n046')
     set gg_unit_n000_0054=BlzCreateUnitWithSkin(Player(27), 'n000', 0.000, -256.000, 270.000, 'n000')
     set gg_unit_n01B_0055=BlzCreateUnitWithSkin(Player(27), 'n01B', 1478.207, 356.293, 202.500, 'n01B')
     set gg_unit_n004_0057=BlzCreateUnitWithSkin(Player(27), 'n004', 612.293, 1222.207, 247.500, 'n004')
@@ -18145,7 +18145,7 @@ function SF_OpenTaverns takes nothing returns nothing
         if udg_player_active[p] then
             set a=SF_Angle[p]
             set SF_Tavern[p]=CreateUnit(Player(p-1),'nFHT',SF_TavernX[p],SF_TavernY[p],Atan2(-256.-SF_TavernY[p],-SF_TavernX[p])*bj_RADTODEG)
-            set SF_DraftWisp[p]=CreateUnit(Player(p-1), 'eTWP', SF_TavernX[p], SF_TavernY[p]-96., 90.)
+            set SF_DraftWisp[p]=CreateUnit(Player(p-1), 'eTWP', SF_TavernX[p]-128.*Cos(a), SF_TavernY[p]-128.*Sin(a), 90.)
             call SetUnitTypeSlots(SF_Tavern[p], 12)
             set i=1
             loop
@@ -22775,14 +22775,13 @@ function Trig_limit_amount_of_creeps_Actions takes nothing returns nothing
     set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(udg_temp_unit))
     if ( Trig_limit_amount_of_creeps_Func011C() ) then
         call RemoveUnit(udg_temp_unit)
-        call DisplayTextToForce(udg_temp_playergroup, ( ( "|cffff0000Sorry, only " + I2S(( udg_temp_int - 1 )) ) + ( ( " " + GetUnitName(udg_temp_unit) ) + ( " allowed per team!|r - you have been refundend |cffffff00" + ( I2S(udg_creep_gold_cost) + "|r Gold." ) ) ) ))
+        call DisplayTextToForce(udg_temp_playergroup, ( ( "|cffff0000Sorry, only " + I2S(( udg_temp_int - 1 )) ) + ( ( " " + GetUnitName(udg_temp_unit) ) + ( " allowed per side!|r - refunded |cffffff00" + ( I2S(udg_creep_gold_cost) + "|r Gold." ) ) ) ))
         call AdjustPlayerStateBJ(udg_creep_gold_cost, udg_temp_player, PLAYER_STATE_RESOURCE_GOLD)
     else
         call DoNothing()
     endif
-    call GroupClear(udg_creep)
+    call DestroyGroup(udg_creep)
     call DestroyForce(udg_temp_playergroup)
-    call DestroyGroup(udg_temp_unitgroup)
 endfunction
 
 function InitTrig_limit_amount_of_creeps takes nothing returns nothing
@@ -48401,14 +48400,6 @@ function InitCustomTriggers takes nothing returns nothing
     call InitTrig_GM_info()
     call InitTrig_Phoken()
     call InitTrig_GM_send_messages()
-    call InitTrig_block_from_shop_t1()
-    call InitTrig_block_from_shop_t2()
-    call InitTrig_block_from_shop_t3()
-    call InitTrig_block_from_shop_t4()
-    call InitTrig_kill_blink_shop_t1()
-    call InitTrig_kill_blink_shop_t2()
-    call InitTrig_kill_blink_shop_t3()
-    call InitTrig_kill_blink_shop_t4()
     call InitTrig_MH_shop_redirect()
     call InitTrig_MH_shop_click()
     call InitTrig_MH_hide_fake_shop_rat()
@@ -48704,6 +48695,7 @@ function InitCustomTriggers takes nothing returns nothing
     call InitTrig_BASE__Overdrive_END()
     call InitTrig_BASE_production_ONOFF()
     call InitTrig_BASE_AutoSend_ONOFF()
+    // No legacy four-corner kill or push rectangles in eight-seat FFA.
     call InitTrig_SHOP_Redirect()
     call InitTrig_Base_to_Dummy()
     call InitTrig_Dummy_to_Base()
@@ -49500,7 +49492,108 @@ function InitAllyPriorities takes nothing returns nothing
     call SetStartLocPrio(19, 10, 18, MAP_LOC_PRIO_HIGH)
 endfunction
 
+// Each shop owns its own timers. Changing pages only changes the visible list.
+// Rawcode keys store the page and refill time. Shop keys store pending timers.
+function F9_ShowStock takes unit shop,integer id returns nothing
+    local integer key=GetHandleId(shop)
+    if LoadInteger(F8_Shops,key,0)==LoadInteger(F8_Shops,id,0) and not HaveSavedHandle(F8_Shops,key,id) then
+        if GetUnitTypeId(shop)=='n01Y' then
+            call AddItemToStock(shop,id,1,1)
+        else
+            call AddUnitToStock(shop,id,1,1)
+        endif
+    endif
+endfunction
+function F9_Ready takes nothing returns nothing
+    local timer t=GetExpiredTimer()
+    local integer key=GetHandleId(t)
+    local unit shop=LoadUnitHandle(F8_Shops,key,0)
+    local integer id=LoadInteger(F8_Shops,key,1)
+    call RemoveSavedHandle(F8_Shops,GetHandleId(shop),id)
+    call F9_ShowStock(shop,id)
+    call FlushChildHashtable(F8_Shops,key)
+    call DestroyTimer(t)
+    set shop=null
+    set t=null
+endfunction
+function F9_Reserve takes unit shop,integer id,integer seconds returns nothing
+    local timer t
+    if seconds>0 and not HaveSavedHandle(F8_Shops,GetHandleId(shop),id) then
+        set t=CreateTimer()
+        call SaveTimerHandle(F8_Shops,GetHandleId(shop),id,t)
+        call SaveUnitHandle(F8_Shops,GetHandleId(t),0,shop)
+        call SaveInteger(F8_Shops,GetHandleId(t),1,id)
+        call TimerStart(t,I2R(seconds),false,function F9_Ready)
+        set t=null
+    endif
+endfunction
+function F9_StockEntry takes unit shop,integer id,integer page,integer start,integer refill returns nothing
+    call SaveInteger(F8_Shops,id,0,page)
+    call SaveInteger(F8_Shops,id,1,refill)
+    call F9_Reserve(shop,id,start)
+endfunction
+function F9_SoldStock takes nothing returns nothing
+    local unit shop=GetSellingUnit()
+    local integer shopType=GetUnitTypeId(shop)
+    local integer id
+    if shopType=='n01Y' and GetTriggerEventId()==EVENT_PLAYER_UNIT_SELL_ITEM then
+        set id=GetItemTypeId(GetSoldItem())
+        call RemoveItemFromStock(shop,id)
+        call F9_Reserve(shop,id,LoadInteger(F8_Shops,id,1))
+    elseif shopType=='n00R' and GetTriggerEventId()==EVENT_PLAYER_UNIT_SELL then
+        set id=GetUnitTypeId(GetSoldUnit())
+        if id!='h02U' and id!=0 then
+            call RemoveUnitFromStock(shop,id)
+            call F9_Reserve(shop,id,LoadInteger(F8_Shops,id,1))
+        endif
+    endif
+    set shop=null
+endfunction
+function F9_LoadCatalog takes unit shop returns nothing
+    if GetUnitTypeId(shop)=='n00R' then
+        call F9_StockEntry(shop,'hrdh',0,0,240)
+        call F9_StockEntry(shop,'o00H',0,0,60)
+        call F9_StockEntry(shop,'n00Q',0,0,60)
+        call F9_StockEntry(shop,'uobs',0,430,300)
+        call F9_StockEntry(shop,'n00S',0,300,120)
+        call F9_StockEntry(shop,'h00R',0,190,120)
+        call F9_StockEntry(shop,'o00A',0,400,150)
+        call F9_StockEntry(shop,'n005',0,0,120)
+        call F9_StockEntry(shop,'h000',0,0,3)
+        call F9_StockEntry(shop,'n006',0,90,160)
+        call F9_StockEntry(shop,'n011',1,260,300)
+        call F9_StockEntry(shop,'n00T',1,240,60)
+        call F9_StockEntry(shop,'n052',1,0,120)
+        call F9_StockEntry(shop,'n00A',1,60,60)
+        call F9_StockEntry(shop,'nws1',1,540,800)
+        call F9_StockEntry(shop,'h03B',1,0,20)
+        call F9_StockEntry(shop,'n001',1,600,360)
+        call F9_StockEntry(shop,'ushd',1,0,240)
+        call F9_StockEntry(shop,'n033',1,300,60)
+        call F9_StockEntry(shop,'o00K',1,300,150)
+        call F9_StockEntry(shop,'n03M',2,90,180)
+    else
+        call F9_StockEntry(shop,'I00B',0,160,120)
+        call F9_StockEntry(shop,'I02L',0,160,120)
+        call F9_StockEntry(shop,'I00Z',0,10,10)
+        call F9_StockEntry(shop,'I00L',0,160,120)
+        call F9_StockEntry(shop,'I00M',0,160,120)
+        call F9_StockEntry(shop,'I00Q',0,160,120)
+        call F9_StockEntry(shop,'I00O',0,120,120)
+        call F9_StockEntry(shop,'I00N',0,160,120)
+        call F9_StockEntry(shop,'I02O',0,1,9999)
+        call F9_StockEntry(shop,'I02X',0,1,9999)
+        call F9_StockEntry(shop,'I03Z',1,1,9999)
+        call F9_StockEntry(shop,'I015',1,140,3600)
+        call F9_StockEntry(shop,'I04B',1,1,360)
+        call F9_StockEntry(shop,'I00S',1,160,120)
+        call F9_StockEntry(shop,'I00K',1,160,120)
+        call F9_StockEntry(shop,'I01I',1,220,3600)
+        call F9_StockEntry(shop,'I01S',1,160,300)
+    endif
+endfunction
 function F8_RefreshShop takes unit shop,integer page returns nothing
+    call SaveInteger(F8_Shops,GetHandleId(shop),0,page)
     if GetUnitTypeId(shop)=='n00R' then
         call RemoveUnitFromStock(shop,'h02U')
         call RemoveUnitFromStock(shop,'hrdh')
@@ -49526,29 +49619,29 @@ function F8_RefreshShop takes unit shop,integer page returns nothing
         call RemoveUnitFromStock(shop,'n03M')
         call AddUnitToStock(shop,'h02U',1,1)
         if page==0 then
-            call AddUnitToStock(shop,'hrdh',1,1)
-            call AddUnitToStock(shop,'n00Q',1,1)
-            call AddUnitToStock(shop,'uobs',1,1)
-            call AddUnitToStock(shop,'n00S',1,1)
-            call AddUnitToStock(shop,'h00R',1,1)
-            call AddUnitToStock(shop,'n005',1,1)
-            call AddUnitToStock(shop,'o00H',1,1)
-            call AddUnitToStock(shop,'o00A',1,1)
-            call AddUnitToStock(shop,'h000',1,1)
-            call AddUnitToStock(shop,'n006',1,1)
+            call F9_ShowStock(shop,'hrdh')
+            call F9_ShowStock(shop,'n00Q')
+            call F9_ShowStock(shop,'uobs')
+            call F9_ShowStock(shop,'n00S')
+            call F9_ShowStock(shop,'h00R')
+            call F9_ShowStock(shop,'n005')
+            call F9_ShowStock(shop,'o00H')
+            call F9_ShowStock(shop,'o00A')
+            call F9_ShowStock(shop,'h000')
+            call F9_ShowStock(shop,'n006')
         elseif page==1 then
-            call AddUnitToStock(shop,'n00A',1,1)
-            call AddUnitToStock(shop,'n052',1,1)
-            call AddUnitToStock(shop,'o00K',1,1)
-            call AddUnitToStock(shop,'n011',1,1)
-            call AddUnitToStock(shop,'n00T',1,1)
-            call AddUnitToStock(shop,'n033',1,1)
-            call AddUnitToStock(shop,'h03B',1,1)
-            call AddUnitToStock(shop,'nws1',1,1)
-            call AddUnitToStock(shop,'n001',1,1)
-            call AddUnitToStock(shop,'ushd',1,1)
+            call F9_ShowStock(shop,'n00A')
+            call F9_ShowStock(shop,'n052')
+            call F9_ShowStock(shop,'o00K')
+            call F9_ShowStock(shop,'n011')
+            call F9_ShowStock(shop,'n00T')
+            call F9_ShowStock(shop,'n033')
+            call F9_ShowStock(shop,'h03B')
+            call F9_ShowStock(shop,'nws1')
+            call F9_ShowStock(shop,'n001')
+            call F9_ShowStock(shop,'ushd')
         elseif page==2 then
-            call AddUnitToStock(shop,'n03M',1,1)
+            call F9_ShowStock(shop,'n03M')
         endif
     elseif GetUnitTypeId(shop)=='n01Y' then
         call RemoveUnitFromStock(shop,'h037')
@@ -49571,27 +49664,26 @@ function F8_RefreshShop takes unit shop,integer page returns nothing
         call RemoveItemFromStock(shop,'I01S')
         call AddUnitToStock(shop,'h037',1,1)
         if page==0 then
-            call AddItemToStock(shop,'I00B',1,1)
-            call AddItemToStock(shop,'I02L',1,1)
-            call AddItemToStock(shop,'I00Z',1,1)
-            call AddItemToStock(shop,'I00L',1,1)
-            call AddItemToStock(shop,'I00M',1,1)
-            call AddItemToStock(shop,'I00Q',1,1)
-            call AddItemToStock(shop,'I00O',1,1)
-            call AddItemToStock(shop,'I00N',1,1)
-            call AddItemToStock(shop,'I02O',1,1)
-            call AddItemToStock(shop,'I02X',1,1)
+            call F9_ShowStock(shop,'I00B')
+            call F9_ShowStock(shop,'I02L')
+            call F9_ShowStock(shop,'I00Z')
+            call F9_ShowStock(shop,'I00L')
+            call F9_ShowStock(shop,'I00M')
+            call F9_ShowStock(shop,'I00Q')
+            call F9_ShowStock(shop,'I00O')
+            call F9_ShowStock(shop,'I00N')
+            call F9_ShowStock(shop,'I02O')
+            call F9_ShowStock(shop,'I02X')
         elseif page==1 then
-            call AddItemToStock(shop,'I03Z',1,1)
-            call AddItemToStock(shop,'I015',1,1)
-            call AddItemToStock(shop,'I04B',1,1)
-            call AddItemToStock(shop,'I00S',1,1)
-            call AddItemToStock(shop,'I00K',1,1)
-            call AddItemToStock(shop,'I01I',1,1)
-            call AddItemToStock(shop,'I01S',1,1)
+            call F9_ShowStock(shop,'I03Z')
+            call F9_ShowStock(shop,'I015')
+            call F9_ShowStock(shop,'I04B')
+            call F9_ShowStock(shop,'I00S')
+            call F9_ShowStock(shop,'I00K')
+            call F9_ShowStock(shop,'I01I')
+            call F9_ShowStock(shop,'I01S')
         endif
     endif
-    call SaveInteger(F8_Shops,GetHandleId(shop),0,page)
 endfunction
 
 function F8_FinishShopPage takes nothing returns nothing
@@ -49708,6 +49800,7 @@ function F8_ShopInitEnum takes nothing returns nothing
     local unit u=GetEnumUnit()
     local integer id=GetUnitTypeId(u)
     if id=='n00R' or id=='n01Y' then
+        call F9_LoadCatalog(u)
         call F8_RefreshShop(u,0)
     endif
     if id=='nFHT' or id=='hhou' then
@@ -50006,6 +50099,10 @@ function F8_InitShops takes nothing returns nothing
     call DestroyGroup(g)
     call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SELL)
     call TriggerAddAction(t,function F8_ShopSale)
+    set t=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SELL)
+    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SELL_ITEM)
+    call TriggerAddAction(t,function F9_SoldStock)
     // Keep Warcraft's marketplace cleanup for other shops, but let recipe stock replenish.
     call TriggerAddCondition(bj_stockItemPurchased,Condition(function F8_KeepRecipeStock))
     set g=null
@@ -50169,22 +50266,22 @@ function SF_Initialize takes nothing returns nothing
     set SF_BaseX[1]=-2706.239
     set SF_BaseY[1]=2450.239
     set SF_Angle[1]=2.356194490
-    set SF_TavernX[1]=-2489.016
-    set SF_TavernY[1]=3454.896
-    set SF_TavernX[5]=3710.896
-    set SF_TavernY[5]=2233.016
-    set SF_TavernX[8]=2489.016
-    set SF_TavernY[8]=-3966.896
-    set SF_TavernX[12]=-3710.896
-    set SF_TavernY[12]=-2745.016
-    set SF_TavernX[2]=864.000
-    set SF_TavernY[2]=4128.000
-    set SF_TavernX[4]=4384.000
-    set SF_TavernY[4]=-1120.000
-    set SF_TavernX[7]=-864.000
-    set SF_TavernY[7]=-4640.000
-    set SF_TavernX[10]=-4384.000
-    set SF_TavernY[10]=608.000
+    set SF_TavernX[1]=-2418.305
+    set SF_TavernY[1]=3435.097
+    set SF_TavernX[5]=3691.097
+    set SF_TavernY[5]=2162.305
+    set SF_TavernX[8]=2418.305
+    set SF_TavernY[8]=-3947.097
+    set SF_TavernX[12]=-3691.097
+    set SF_TavernY[12]=-2674.305
+    set SF_TavernX[2]=900.000
+    set SF_TavernY[2]=4064.000
+    set SF_TavernX[4]=4320.000
+    set SF_TavernY[4]=-1156.000
+    set SF_TavernX[7]=-900.000
+    set SF_TavernY[7]=-4576.000
+    set SF_TavernX[10]=-4320.000
+    set SF_TavernY[10]=644.000
     set SF_GameClock=CreateTimer()
     call TimerStart(SF_GameClock, 86400., false, null)
     set SF_Deadline=CreateTimer()
@@ -57514,7 +57611,7 @@ call ExecuteFunc("TimerUtils___init")
 endfunction
 
 function config takes nothing returns nothing
-    call SetMapName("FFA Foots Shared Balance v8")
+    call SetMapName("FFA Foots Shared Balance v9")
     call SetMapDescription("TRIGSTR_3435")
     call SetPlayers(20)
     call SetTeams(20)

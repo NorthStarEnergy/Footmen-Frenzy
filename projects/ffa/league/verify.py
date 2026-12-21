@@ -5,7 +5,7 @@ sys.path.insert(0,str(root/'tools'))
 from map_archive import Archive,parse_object_data
 cfg=json.loads((root/'tools.local.json').read_bytes())
 src=Path(__file__).parent/'src'
-name='FFA Foots Shared Balance v8'
+name='FFA Foots Shared Balance v9'
 def check(read):
  def rows(ext):
   raw=read('war3map'+ext)
@@ -29,6 +29,8 @@ def check(read):
  tables={e+suffix:rows(e+suffix)for suffix in ['w3u','w3a','w3t','w3q','w3h','w3b','w3d']for e in ('.','Skin.')}
  u=tables['.w3u'];a=tables['.w3a'];t=tables['.w3t']
  j=read('war3map.j').decode('utf-8-sig')
+ from shop_checks import verify_shops
+ verify_shops(read,tables,j)
  assert read('war3map.w3i')[28:].split(b'\0')[0]==name.encode()
  assert 'call SetMapName("'+name+'")' in j
  assert j.count('call NS_DecoyImpact(')==1 and 'set udg_unit_armor_type[32]=2' not in j

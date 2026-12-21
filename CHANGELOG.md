@@ -231,3 +231,9 @@ Kept the Witch Doctor wards, restored Akama Shadow Clone and deferred the rework
 Update eight-player FFA and King to League v13 balance with the Part 2 heroes and panels. Start with 100 gold, unlock tech at 3:30, 8:00 and 10:30, match troop intervals and switch upgrades, repair draft and hill handling and add Decoy impact. Preserve the earlier FFA working tree. Passed 101 simulated checks and 14 object round trips. No live lobby test.
 
 Installed and verified. Map SHA256 `05a8e2ab8deee80ffb389179a29ce6668c1d6fa840e201c5d511f4859956dd0d`. 1625 payloads checked.
+
+## 2026-12-21T10:28:26+00:00 · ffa — FFA Foots Shared Balance v9.w3x
+
+Balance all eight FFA bases with matching shop rows, 450 buyer range and equal access. Remove four-corner push and kill zones, fix shop hotkeys, prevent page changes from resetting stock, remove repeat free amulet purchases and refund the full 450 for a capped summon. Keep v8 hero, troop and economy balance. Passed 128 simulation checks, layout and object checks. No live lobby test.
+
+Installed and verified. Map SHA256 `e65cf63f57d5ea9d30951c97d4eaf930dadb1dbec459286cf687b25bd1bde0d6`. 1625 payloads checked.
